@@ -3,7 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 app="$PWD/artifacts/macos-arm64/yovoice.app"
 result=$(mktemp -d /tmp/voice-workbench-smoke.XXXXXX)
-WORKBENCH_DATA="$result" WORKBENCH_SMOKE_SCRIPT="$PWD/scripts/desktop/smoke-macos.js" "$app/Contents/MacOS/VoiceWorkbenchMac" &
+# 测试按中文界面查找控件，新数据目录的界面语言跟随系统语言。
+WORKBENCH_DATA="$result" WORKBENCH_SMOKE_SCRIPT="$PWD/scripts/desktop/smoke-macos.js" "$app/Contents/MacOS/VoiceWorkbenchMac" -AppleLanguages '(zh-Hans)' &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 for ((i=0;i<60;i++)); do
