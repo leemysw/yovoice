@@ -6023,6 +6023,15 @@
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "向前 / 向後刪除"
   },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "對齊歌詞"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "需要先下載歌詞對齊模型，點擊前往設定下載。"
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "依演唱時間標出每句歌詞和每個字：播放頁逐字點亮，匯出 LRC、分享到社群時一併帶上。"
+  },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "還沒有下載歌詞對齊模型。在「歌詞工具」選單裡選「智慧對齊」可以前往下載。"
   },

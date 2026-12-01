@@ -6023,6 +6023,15 @@
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Xóa lùi / xóa tiến"
   },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Căn lời bài hát"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Cần mô hình căn lời. Nhấn để tải trong Cài đặt."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Gắn thời gian cho từng dòng và từng chữ theo giọng hát: lời sáng lên từng chữ ở trang phát và đi kèm khi xuất LRC hoặc chia sẻ lên cộng đồng."
+  },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Chưa tải mô hình căn chỉnh lời bài hát. Chọn Tự căn chỉnh trong menu Công cụ lời bài hát để tải về."
   },

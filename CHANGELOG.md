@@ -10,6 +10,7 @@
 - Report a problem: after the app or the inference engine stops unexpectedly, yovoice offers to report it on next launch. Settings › Logs › Report a problem exports a diagnostics package — now with the engine's error output and the system's crash reports — and opens a GitHub issue with your version, system, engine and recent error codes filled in.
 - Model downloads queue up: while one model is downloading, clicking Download on another adds it to the queue and it starts automatically when the current one finishes. Queued downloads can be paused or cancelled.
 - New AI services OpenCode Zen (pay as you go) and OpenCode Go (subscription). When a gateway marks which API each model supports, the model list only shows the ones the selected protocol can call.
+- Songs with lyrics that have not been aligned show Align lyrics in the player bar, so lyrics can be timed to the vocals without opening the now-playing page. If the alignment model is missing, the button opens Settings to download it.
 
 ### 简体中文
 
@@ -17,6 +18,7 @@
 - 反馈问题：应用或推理引擎意外退出后，下次启动会提示反馈。“设置 › 日志 › 反馈问题”导出诊断包（新增推理引擎的错误输出和系统崩溃报告），并打开已填好版本、系统、内核和最近错误码的 GitHub issue。
 - 模型下载可以排队：一个模型在下载时，点别的模型的“下载”会加入队列，前一个下载结束后自动开始；排队中的任务可以暂停或取消。
 - 新增 AI 服务 OpenCode Zen（按量计费）和 OpenCode Go（订阅套餐）。网关标明了每个模型支持哪种接口时，模型列表只显示当前协议能调用的模型。
+- 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”，不用进播放页就能按演唱时间对齐；没下载对齐模型时点它会带你去设置下载。
 
 ## [0.9.0] - 2026-11-22
 

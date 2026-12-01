@@ -6023,6 +6023,15 @@
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Borrar hacia atrás / adelante"
   },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Sincronizar letra"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Necesita el modelo de sincronización de letras. Haz clic para descargarlo en Ajustes."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Ajusta cada línea y cada palabra a la voz: la letra se ilumina palabra por palabra en la página de reproducción y se incluye al exportar LRC o compartir."
+  },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "El modelo de alineación de letra aún no está descargado. Elige Alinear automáticamente en el menú Herramientas de letra para descargarlo."
   },

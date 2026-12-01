@@ -6023,6 +6023,15 @@
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Rückwärts / vorwärts löschen"
   },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Liedtext synchronisieren"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Dafür wird das Modell zur Liedtext-Synchronisierung benötigt. Klicken, um es in den Einstellungen zu laden."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Richtet jede Zeile und jedes Wort am Gesang aus: Der Text leuchtet in der Wiedergabeansicht Wort für Wort auf und wird beim LRC-Export und beim Teilen mitgenommen."
+  },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Das Modell zur Liedtext-Ausrichtung ist noch nicht heruntergeladen. Wähle im Menü Liedtext-Werkzeuge „Automatisch ausrichten“, um es herunterzuladen."
   },

@@ -6023,6 +6023,15 @@
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "向前 / 向后删除"
   },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "对齐歌词"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "需要先下载歌词对齐模型，点击前往设置下载。"
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "按演唱时间标出每句歌词和每个字：播放页逐字点亮，导出 LRC、分享到社区时一起带上。"
+  },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "还没有下载歌词对齐模型。在“歌词工具”菜单里选“智能对齐”可以去下载。"
   },
