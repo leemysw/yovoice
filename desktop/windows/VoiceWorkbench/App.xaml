@@ -1,1 +1,18 @@
-<Application x:Class="VoiceWorkbench.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"><Application.Resources/></Application>
+<Application x:Class="VoiceWorkbench.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="ThemeWindowBackground" Color="#F7F7F7" />
+        <SolidColorBrush x:Key="ThemeChromeBackground" Color="#F7F7F7" />
+        <SolidColorBrush x:Key="ThemeChromeForeground" Color="#18181A" />
+        <SolidColorBrush x:Key="ThemeChromeMutedForeground" Color="#6B6B6E" />
+        <SolidColorBrush x:Key="ThemeChromeHoverBackground" Color="#12000000" />
+        <SolidColorBrush x:Key="ThemeChromePressedBackground" Color="#1E000000" />
+        <SolidColorBrush x:Key="ThemeChromeHighlightForeground" Color="#18181A" />
+        <SolidColorBrush x:Key="ThemePopupBackground" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="ThemePopupBorder" Color="#1F000000" />
+        <SolidColorBrush x:Key="ThemeMenuHighlightBackground" Color="#12000000" />
+        <SolidColorBrush x:Key="ThemeDialogBackground" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="ThemeDialogButtonBackground" Color="#EFEFEF" />
+        <SolidColorBrush x:Key="ThemeDialogPrimaryBackground" Color="#18181A" />
+        <SolidColorBrush x:Key="ThemeDialogPrimaryForeground" Color="#FFFFFF" />
+    </Application.Resources>
+</Application>
