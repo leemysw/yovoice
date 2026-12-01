@@ -1,6 +1,6 @@
 // 在真实 WKWebView 中验证桥接、录音导入、播放和草稿保存。
 const wait = async (predicate, what = '') => {
-  for (let i = 0; i < 100; i++) { if (predicate()) return; await new Promise(resolve => setTimeout(resolve, 100)); }
+  for (let i = 0; i < 100; i++) { if (await predicate()) return; await new Promise(resolve => setTimeout(resolve, 100)); }
   throw new Error('界面等待超时：' + (what || predicate.toString()));
 };
 const rpc = (method, data = {}) => new Promise((resolve, reject) => {
@@ -13,7 +13,12 @@ const rpc = (method, data = {}) => new Promise((resolve, reject) => {
   });
   window.chrome.webview.postMessage({id, method, data});
 });
-const initial = await rpc('state.get');
+// 等待前端按系统语言完成首次 uiLocale 持久化后再写入引导标记，避免并发 preferences.save 覆盖或掩盖语言检测。
+let initial;
+await wait(async () => {
+  initial = await rpc('state.get');
+  return initial.state.preferences.uiLocale === 'zh-CN';
+}, '简体中文初始化');
 if (!initial.desktop || !initial.state.runtimePath || initial.state.preferences.backend !== 'metal') throw new Error('原生内核未就绪');
 await rpc('preferences.save', {...initial.state.preferences, introSeen: true, tourSeen: true});
 const editorSelector = 'textarea[aria-label="正文"]';
