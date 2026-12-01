@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 языков · Голос по умолчанию и клонирование · 44,1 кГц"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Многоязычность и диалекты · Клонирование голоса и инструкции · 24 кГц"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Инструкция по подаче (необязательно)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Одним предложением опишите, как читать: диалект, эмоцию или темп. Если инструкция заполнена, модель следует ей и не использует расшифровку."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Например: Говори тепло и чётко."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Задана инструкция по подаче, поэтому расшифровка в этот раз не используется."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Пауза между фрагментами (секунды)"
   },

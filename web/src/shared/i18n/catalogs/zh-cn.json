@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 种语言 · 默认音色与音色克隆 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "多语言与方言 · 音色克隆与演绎指令 · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "演绎指令（可选）"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "用一句话说明怎么读，比如方言、情绪或语速。填写后按指令读，不再使用参考原文。"
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "例如：请用广东话表达。"
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "已填写演绎指令，这次不使用原文。"
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "段间静音（秒）"
   },

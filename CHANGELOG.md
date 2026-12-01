@@ -11,6 +11,7 @@
 - Model downloads queue up: while one model is downloading, clicking Download on another adds it to the queue and it starts automatically when the current one finishes. Queued downloads can be paused or cancelled.
 - New AI services OpenCode Zen (pay as you go) and OpenCode Go (subscription). When a gateway marks which API each model supports, the model list only shows the ones the selected protocol can call.
 - Inference engine upgraded to audio.cpp v0.9.7. The Linux build works on Ubuntu 24.04 and other systems with glibc 2.38 or later again. Click Upgrade to v0.9.7 in Settings › Inference engine; downloaded models keep working without being downloaded again.
+- New voice model CosyVoice 3 (0.5B, Q8 2.26 GB, requires engine v0.9.7): clones a reference voice in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese. Add the reference transcript to stay closer to the original, or write a delivery instruction such as "请用广东话表达。" to change dialect, emotion or pace. Speed is under Advanced.
 - When Transcribe to MIDI hears no notes, it now says no notes were recognized instead of reporting an unreadable MIDI file.
 - Songs with lyrics that have not been aligned show Align lyrics in the player bar, so lyrics can be timed to the vocals without opening the now-playing page. If the alignment model is missing, the button opens Settings to download it.
 
@@ -21,6 +22,7 @@
 - 模型下载可以排队：一个模型在下载时，点别的模型的“下载”会加入队列，前一个下载结束后自动开始；排队中的任务可以暂停或取消。
 - 新增 AI 服务 OpenCode Zen（按量计费）和 OpenCode Go（订阅套餐）。网关标明了每个模型支持哪种接口时，模型列表只显示当前协议能调用的模型。
 - 推理内核升级到 audio.cpp v0.9.7，Linux 版在 Ubuntu 24.04 等 glibc 2.38 及以上的系统上恢复可用。在“设置 › 推理引擎”点“升级到 v0.9.7”即可，已下载的模型不用重新下载。
+- 新增语音模型 CosyVoice 3（0.5B，Q8 2.26 GB，需要 v0.9.7 内核）：克隆参考音色，支持中、英、日、韩、德、西、法、意、俄语和粤语。填写参考原文更贴近原声，也可以写演绎指令（如“请用广东话表达。”）改变方言、情绪或语速；语速在“高级”里调。
 - “转为 MIDI”没听出音符时，改为提示没有识别出音符，不再误报“无法读取这个 MIDI 文件”。
 - 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”，不用进播放页就能按演唱时间对齐；没下载对齐模型时点它会带你去设置下载。
 

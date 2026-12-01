@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 idiomas · Voz padrão e clonagem · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Multilíngue e dialetos · Clonagem de voz e instruções · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Instrução de interpretação (opcional)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Diga em uma frase como ler, por exemplo dialeto, emoção ou ritmo. Quando preenchida, a instrução é seguida e a transcrição não é usada."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Por exemplo: Fale com calor e boa dicção."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Há uma instrução de interpretação, então a transcrição não será usada desta vez."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Silêncio entre trechos (segundos)"
   },

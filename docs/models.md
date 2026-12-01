@@ -20,6 +20,7 @@ Choose a model based on whether you have a reference recording or want a built-i
 | Gradium Phonon | Lightweight English speech | Default voice only; no reference audio or cloning; requires engine v0.9.3 |
 | Drama 3 / Drama3-small | Speaker/event tags, default voice and cloning | Cloning requires reference audio and its full transcript; Fish Audio Community License; requires engine v0.9.3 |
 | Audio8 TTS Realistic | Default voice and cloning in 11 languages | Cloning requires reference audio and its full transcript; Apache-2.0; requires engine v0.9.3 |
+| CosyVoice 3 | Multilingual cloning with delivery instructions and Chinese dialects | Always needs reference audio; transcript and instruction are optional; Apache-2.0; requires engine v0.9.7 |
 | Kokoro | Lightweight built-in voices | Speaker ID; no reference audio |
 
 Use `yovoice models list --json` for model IDs, available precisions, file sizes, voices, and advanced parameter definitions. The app lists models in Settings. See the [CLI guide](cli.md) to download an engine and model.
@@ -59,6 +60,7 @@ YoVoice downloads and verifies the new package separately, then switches the reg
 | Breeze TTS 2 | ~3B | Q4 · 3.79 GB<br>Q8 · 5.08 GB<br>BF16 · 7.34 GB | Chinese and English voice design, cloning and voice direction; GPU recommended, requires the v0.9.1 engine |
 | Ming 3.0 TTS | 0.5B | Q8 · 1.74 GB<br>BF16 · 3.00 GB | Voice design and cloning in Chinese, English, Japanese, Korean, German, French and Spanish; 44.1 kHz output; requires engine v0.9.3 |
 | Audio8 TTS Realistic | 0.6B | Q8 · 1.43 GB<br>BF16 · 1.89 GB | Default voice and cloning with automatic language detection across Cantonese, Mandarin, English, Japanese, Korean, German, French, Spanish, Italian, Dutch and Polish; 44.1 kHz output; requires engine v0.9.3 |
+| CosyVoice 3 | 0.5B | Q8 · 2.26 GB | Voice cloning in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese with automatic language detection; delivery instructions for dialect, emotion and pace; 24 kHz output; requires engine v0.9.7 |
 | Kokoro-82M 1.0 Official | 82M | Q8 · 189.55 MB<br>BF16 · 211.95 MB | 49 built-in voices, multilingual speech excluding Japanese |
 | Kokoro-82M 1.1-zh | 82M | Q8 · 255.32 MB | 100 Chinese and 3 English voices; experimental |
 | ACE-Step 1.5 Turbo | — | Q8 · 6.19 GB<br>BF16 · 10.09 GB | Songs and instrumentals from a style prompt and lyrics, 50+ vocal languages; requires engine v0.9.1 |
@@ -109,6 +111,7 @@ Reference duration guidance varies by implementation:
 | Breeze TTS 2 | YoVoice suggests 5–15 seconds of clean speech with its exact transcript. The official open-weight model card does not specify a fixed duration limit. [Model card](https://huggingface.co/BreezeBlue/Breeze-TTS-2) |
 | XTTS v2 | audio.cpp recommends 6–30 seconds; the Python configuration defaults to a 10-second decoder conditioning cap. [audio.cpp guide](https://github.com/0xShug0/audio.cpp/blob/main/docs/community_models/xtts_v2.md) · [Coqui config](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/tts/configs/xtts_config.py) |
 | Ming 3.0, Plapre 3, Drama 3, Audio8 | The linked upstream cloning examples do not specify a universal fixed duration limit. [Ming 3.0](https://github.com/inclusionAI/Ming-3.0-tts) · [Plapre](https://syv.ai/produkter/plapre) · [Drama 3](https://huggingface.co/fishaudio/drama-3) · [Audio8](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b) |
+| CosyVoice 3 | The official frontend does not extract speech tokens from reference audio longer than 30 seconds. [Official frontend](https://github.com/FunAudioLLM/CosyVoice/blob/main/cosyvoice/cli/frontend.py) |
 
 ## Voice design and built-in voices
 
@@ -214,6 +217,15 @@ Q8 (1.43 GB) and BF16 (1.89 GB) of the 0.6B model, derived from Fish Audio S2. T
 ```sh
 yovoice generate --model audio8-tts-0.6b-q8 --text "Welcome back." --output audio8.wav
 yovoice generate --model audio8-tts-0.6b-q8 --reference voice.wav --reference-text "The exact reference transcript." --text "A cloned take." --output audio8-clone.wav
+```
+
+### CosyVoice 3
+
+Q8 (2.26 GB) of Fun-CosyVoice3 0.5B. Every request clones a reference voice, so reference audio is always required. With the exact transcript (`--reference-text`) the result stays closer to the reference; without it only the timbre is used, which also suits text in another language. `--voice-description` is a delivery instruction such as "请用广东话表达。" (speak Cantonese) or "Speak slowly and calmly."; when it is set the transcript is not used. Language is detected from the text. Advanced options are `speed` (0.5–2), `top_k`, `num_inference_steps` and `text_chunk_size`. Weights use Apache-2.0.
+
+```sh
+yovoice generate --model cosyvoice3-0.5b-q8 --reference voice.wav --reference-text "The exact reference transcript." --text "A cloned take." --output cosyvoice.wav
+yovoice generate --model cosyvoice3-0.5b-q8 --reference voice.wav --voice-description "请用广东话表达。" --text "今日天气几好。" --option speed=1.1 --output cosyvoice-yue.wav
 ```
 
 ## Kokoro

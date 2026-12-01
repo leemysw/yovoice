@@ -132,7 +132,7 @@ func TestStandalone(t *testing.T) {
 		s.RuntimeBackend = &b
 		v := catalog.EngineVersion
 		s.RuntimeVersion = &v
-		s.Models = []schema.InstalledModel{{ID: "index-2.5-q8", Path: model}, {ID: "voxcpm2-q8", Path: model}, {ID: "omnivoice-q8", Path: model}, {ID: "qwen3-tts-base-q8", Path: model}, {ID: "qwen3-tts-customvoice-q8", Path: model}, {ID: "qwen3-tts-voicedesign-q8", Path: model}, {ID: "ming3-tts-0.5b-q8", Path: model}, {ID: "audio8-tts-0.6b-q8", Path: model}, {ID: "ace-step-1.5-turbo-q8", Path: model}, {ID: "yue2-3b-q8", Path: model}, {ID: "stable-audio-3-small-sfx-q8", Path: model}, {ID: "qwen3-asr-0.6b-q8", Path: asr}}
+		s.Models = []schema.InstalledModel{{ID: "index-2.5-q8", Path: model}, {ID: "voxcpm2-q8", Path: model}, {ID: "omnivoice-q8", Path: model}, {ID: "qwen3-tts-base-q8", Path: model}, {ID: "qwen3-tts-customvoice-q8", Path: model}, {ID: "qwen3-tts-voicedesign-q8", Path: model}, {ID: "ming3-tts-0.5b-q8", Path: model}, {ID: "audio8-tts-0.6b-q8", Path: model}, {ID: "cosyvoice3-0.5b-q8", Path: model}, {ID: "ace-step-1.5-turbo-q8", Path: model}, {ID: "yue2-3b-q8", Path: model}, {ID: "stable-audio-3-small-sfx-q8", Path: model}, {ID: "qwen3-asr-0.6b-q8", Path: asr}}
 	}, true)
 	if e != nil {
 		t.Fatal(e)
@@ -216,6 +216,8 @@ func TestStandalone(t *testing.T) {
 		{"ming3-tts-0.5b-q8", "ming3_tts", []string{"--speaker", "灵小安", "--option", `template_name="ip"`}},
 		{"audio8-tts-0.6b-q8", "audio8_tts", []string{"--option", "temperature=0.7"}},
 		{"audio8-tts-0.6b-q8", "audio8_tts", []string{"--reference", ref, "--reference-text", "原文"}},
+		{"cosyvoice3-0.5b-q8", "cosyvoice3", []string{"--reference", ref, "--reference-text", "原文", "--option", "speed=1.2"}},
+		{"cosyvoice3-0.5b-q8", "cosyvoice3", []string{"--reference", ref, "--voice-description", "请用广东话表达。"}},
 		{"ace-step-1.5-turbo-q8", "ace_step", []string{"--lyrics", "[verse]\n晚风吹过海岸线", "--language", "zh", "--option", "duration_seconds=30"}},
 		{"yue2-3b-q8", "yue2", []string{"--lyrics", "[Verse]\n晚风吹过海岸线", "--option", `cot="off"`, "--seed", "7"}},
 		{"stable-audio-3-small-sfx-q8", "stable_audio", []string{"--option", "duration_seconds=3"}},
@@ -289,6 +291,9 @@ func TestModelSpecificFlags(t *testing.T) {
 		{"--model", "voxcpm2-q8", "--inference-steps", "0"},
 		{"--model", "omnivoice-q8", "--voice-mode", "clone", "--reference", "unused.wav"},
 		{"--model", "qwen3-tts-voicedesign-q8"},
+		{"--model", "cosyvoice3-0.5b-q8"},
+		{"--model", "cosyvoice3-0.5b-q8", "--reference", "unused.wav", "--language", "zh"},
+		{"--model", "cosyvoice3-0.5b-q8", "--reference", "unused.wav", "--reference-text", "原文", "--voice-description", "温柔"},
 		{"--model", "qwen3-tts-customvoice-q8", "--speaker", "unknown"},
 		{"--model", "omnivoice-q8", "--option", "streaming=true"},
 		{"--model", "voxcpm2-q8", "--option", "max_tokens=100", "--option", "min_tokens=101"},

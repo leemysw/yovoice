@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11개 언어 · 기본 음색과 음색 복제 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "다국어 및 방언 · 음성 복제와 연기 지시 · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "연기 지시 (선택)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "방언, 감정, 말하는 속도 등 읽는 방식을 한 문장으로 적어 주세요. 입력하면 지시대로 읽고 참조 원문은 사용하지 않습니다."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "예: 따뜻하고 또박또박 말해 주세요."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "연기 지시가 입력되어 있어 이번에는 원문을 사용하지 않습니다."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "청크 사이 무음(초)"
   },

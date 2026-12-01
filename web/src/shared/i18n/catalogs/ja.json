@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 言語 · デフォルト音声と音声クローン · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "多言語・方言 · 音声クローンと演技指示 · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "演技指示（任意）"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "方言、感情、話す速さなど、読み方を一文で指示します。入力すると指示に従って読み、参照音声の書き起こしは使いません。"
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "例：温かく、はっきりと話してください。"
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "演技指示が入力されているため、今回は書き起こしを使いません。"
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "チャンク間の無音（秒）"
   },
