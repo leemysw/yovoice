@@ -1,7 +1,7 @@
 // 在真实 WKWebView 中验证桥接、录音导入、播放和草稿保存。
-const wait = async predicate => {
-  for (let i = 0; i < 100; i++) { if (predicate()) return; await new Promise(resolve => setTimeout(resolve, 100)); }
-  throw new Error('界面等待超时');
+const wait = async (predicate, what = '') => {
+  for (let i = 0; i < 100; i++) { if (await predicate()) return; await new Promise(resolve => setTimeout(resolve, 100)); }
+  throw new Error('界面等待超时：' + (what || predicate.toString()));
 };
 const rpc = (method, data = {}) => new Promise((resolve, reject) => {
   const id = crypto.randomUUID();
@@ -13,9 +13,17 @@ const rpc = (method, data = {}) => new Promise((resolve, reject) => {
   });
   window.chrome.webview.postMessage({id, method, data});
 });
-await wait(() => document.querySelector('textarea[aria-label="正文"]'));
-const initial = await rpc('state.get');
+// 等待前端按系统语言完成首次 uiLocale 持久化后再写入引导标记，避免并发 preferences.save 覆盖或掩盖语言检测。
+let initial;
+await wait(async () => {
+  initial = await rpc('state.get');
+  return initial.state.preferences.uiLocale === 'zh-CN';
+}, '简体中文初始化');
 if (!initial.desktop || !initial.state.runtimePath || initial.state.preferences.backend !== 'metal') throw new Error('原生内核未就绪');
+await rpc('preferences.save', {...initial.state.preferences, introSeen: true, tourSeen: true});
+const editorSelector = 'textarea[aria-label="正文"]';
+const visible = element => element?.getBoundingClientRect().width > 0;
+await wait(() => visible(document.querySelector(editorSelector)) && !document.querySelector('.intro-screen, .guide-tour'), '语音工作台');
 const bytes = new Uint8Array(44 + 64000);
 const view = new DataView(bytes.buffer);
 const str = (offset, value) => [...value].forEach((c, i) => bytes[offset + i] = c.charCodeAt(0));
@@ -25,9 +33,11 @@ let binary = ''; for (const value of bytes) binary += String.fromCharCode(value)
 const voice = await rpc('voice.record', {name: 'Mac 原生测试音色', base64: btoa(binary)});
 const button = label => [...document.querySelectorAll('button')].find(element => element.getAttribute('aria-label') === label || element.textContent.trim() === label);
 button('添加参考音频').click();
-await wait(() => button('Mac 原生测试音色'));
+await wait(() => button('Mac 原生测试音色'), '参考音频选项');
 button('Mac 原生测试音色').click();
-await wait(() => button('试听当前音色'));
+await wait(() => button('使用所选参考音频'), '使用所选参考音频');
+button('使用所选参考音频').click();
+await wait(() => button('试听当前音色'), '试听当前音色');
 const player = document.querySelector('footer audio');
 player.muted = true;
 button('试听当前音色').click();
@@ -37,7 +47,7 @@ const response = await fetch(`/media/voices/${voice.fileName}`);
 if (!response.ok) throw new Error('音频读取失败');
 const context = new AudioContext(); const decoded = await context.decodeAudioData(await response.arrayBuffer()); await context.close();
 if (decoded.duration !== 2) throw new Error('音频长度不正确');
-const editor = document.querySelector('textarea[aria-label="正文"]');
+const editor = document.querySelector(editorSelector);
 Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(editor, '这是 macOS 原生窗口中的yovoice。');
 editor.dispatchEvent(new Event('input', {bubbles:true}));
 // __workbenchDraft 只在存在未保存修改时有值，自动保存完成后会清空，先取出快照再使用。
