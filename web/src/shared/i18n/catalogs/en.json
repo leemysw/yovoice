@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "Paused"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "Queued"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Downloading"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 languages · Default voice and cloning · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Multilingual and dialects · Voice cloning and instructions · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Delivery instruction (optional)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Say in one sentence how to read it, such as a dialect, emotion or pace. When filled in, the instruction is followed and the transcript is not used."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "For example: Speak warmly with clear articulation."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "A delivery instruction is set, so the transcript is not used this time."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Silence between chunks (seconds)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Delete backward / forward"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Align lyrics"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Needs the lyric alignment model. Click to download it in Settings."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Times each line and word to the vocals: lyrics light up word by word on the now-playing page and come along when you export LRC or share to the community."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "The lyric aligner isn't downloaded yet. Choose Auto-align in the Lyric tools menu to download it."

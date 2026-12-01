@@ -108,6 +108,20 @@ func TestMIDIRoundTrip(t *testing.T) {
 	if _, err := FromMIDI([]byte("not midi")); !errors.As(err, &ce) || ce.Code != msg.ErrMidiInvalid {
 		t.Fatal(err)
 	}
+	// MuScriptor 没听出音符时返回只有速度事件的 MIDI：导入时仍算无法读取，转 MIDI 时说明没有识别出音符。
+	silent := []byte("MThd\x00\x00\x00\x06\x00\x01\x00\x01\x01\xe0MTrk\x00\x00\x00\x0b\x00\xff\x51\x03\x07\xa1\x20\x00\xff\x2f\x00")
+	if _, err := FromMIDI(silent); !errors.As(err, &ce) || ce.Code != msg.ErrMidiInvalid {
+		t.Fatal(err)
+	}
+	if _, err := FromTranscribedMIDI(silent); !errors.As(err, &ce) || ce.Code != msg.ErrMidiEmpty {
+		t.Fatal(err)
+	}
+	if _, err := FromTranscribedMIDI([]byte("not midi")); !errors.As(err, &ce) || ce.Code != msg.ErrMidiInvalid {
+		t.Fatal(err)
+	}
+	if got, err := FromTranscribedMIDI(data); err != nil || len(got.Tracks) != 2 {
+		t.Fatalf("%+v %v", got, err)
+	}
 	if _, err := FromMIDI(data[:len(data)-10]); err == nil {
 		t.Fatal("截断的 MIDI 应失败")
 	}

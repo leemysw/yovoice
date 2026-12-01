@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "En pausa"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "En cola"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Descargando"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 idiomas · Voz predeterminada y clonación · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Multilingüe y dialectos · Clonación de voz e instrucciones · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Instrucción de interpretación (opcional)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Indica en una frase cómo leerlo, por ejemplo un dialecto, una emoción o el ritmo. Si la rellenas, se sigue la instrucción y no se usa la transcripción."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Por ejemplo: Habla con calidez y buena dicción."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Hay una instrucción de interpretación, así que esta vez no se usa la transcripción."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Silencio entre fragmentos (segundos)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Borrar hacia atrás / adelante"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Sincronizar letra"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Necesita el modelo de sincronización de letras. Haz clic para descargarlo en Ajustes."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Ajusta cada línea y cada palabra a la voz: la letra se ilumina palabra por palabra en la página de reproducción y se incluye al exportar LRC o compartir."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "El modelo de alineación de letra aún no está descargado. Elige Alinear automáticamente en el menú Herramientas de letra para descargarlo."

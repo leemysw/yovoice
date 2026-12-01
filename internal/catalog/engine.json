@@ -1,15 +1,15 @@
 {
-  "version": "v0.9.3",
+  "version": "v0.9.7",
   "minimum": "v0.7.4",
   "archives": {
-    "audio-v0.9.3-bin-ubuntu-x64-cpu-portable.tar.gz": "02156f7a7bd9924902cec26be35087d3806c7e348be344b1ec28cac0c1af3929",
-    "audio-v0.9.3-bin-ubuntu-x64-vulkan-portable.tar.gz": "10ac6b5cb72bc9266e5a600407dbcc2a3eaf87139a3e01c064bf3035d11f81b8",
-    "audio-v0.9.3-bin-macos-arm64-metal.tar.gz": "70a84c2b61ce5ef99547a12affab9b0d40daf08666baf7da4f940d5c7b722819",
-    "audio-v0.9.3-bin-windows-x64-cpu-portable.zip": "f5fa4662b7ec323dbe31d37e224e46159b064836a9005da384551a5248771eeb",
-    "audio-v0.9.3-bin-windows-x64-vulkan-portable.zip": "51f8d8ce6cc7789bc9dc3d15f35e05f143aaf2ce1cbecc525a4104bcdde82a42",
-    "audio-v0.9.3-bin-windows-x64-cuda12.4.zip": "976b1fe4329407be45b272fc656d91006f081d22706f453f8879bc69dbb4a9b3",
-    "audio-v0.9.3-cudart-windows-x64-cuda12.4.zip": "866a2bc12c4d887eb3b1b62f82f7a8fdd93391cb77ea02b63b0f360cfb3bb4d8",
-    "audio-v0.9.3-bin-windows-x64-cuda13.3.zip": "0bd3988be10c31ec078c40df2bd0d4266e660804f6d5083aeb05d1309d091e43",
-    "audio-v0.9.3-cudart-windows-x64-cuda13.3.zip": "839eb20f684a8aab64895b1e466b32ce9b29dfc19dc1ce15b2ef35218512ac0a"
+    "audio-v0.9.7-bin-ubuntu-x64-cpu-portable.tar.gz": "32b0e038296de3ebc4aff83d8b24d8cea4f620c9a7420cfacf1914895d7027f5",
+    "audio-v0.9.7-bin-ubuntu-x64-vulkan-portable.tar.gz": "31b238ae41289fd72829fd0bf83c0813eef9e4ba99dcb407baf64161875eb91a",
+    "audio-v0.9.7-bin-macos-arm64-metal.tar.gz": "10a56675e169c68a3c61fbf87d9243e3cb549352e74babc919cdf93ab86f215f",
+    "audio-v0.9.7-bin-windows-x64-cpu-portable.zip": "d6eb194ad9e009d962ac0274825bb042e12d9db82976ca992d6c27cbc6bd078f",
+    "audio-v0.9.7-bin-windows-x64-vulkan-portable.zip": "8adbafdc9156f6ed5b5e2d15c9e4ece773f5b21a532ff3e28f106b5e5222ae36",
+    "audio-v0.9.7-bin-windows-x64-cuda12.4.zip": "441597172ea58ce1ff8d0b78e30e65dbc71897cb8d2abd6df0bc717e64120cce",
+    "audio-v0.9.7-cudart-windows-x64-cuda12.4.zip": "4a4118d416c211671709c2237cd0ea3b8be4783f02ad894dff8571fabf4cc99a",
+    "audio-v0.9.7-bin-windows-x64-cuda13.3.zip": "151c940ec23a0cfa1b6daba554f086bc4e232762095350c6f519c104b30125c7",
+    "audio-v0.9.7-cudart-windows-x64-cuda13.3.zip": "09da3ba1498629ffd21a085ae14d66cc191f3c80faec30307a04301419da74b0"
   }
 }

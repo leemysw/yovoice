@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "Đã tạm dừng"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "Đang chờ"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Đang tải xuống"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 ngôn ngữ · Giọng mặc định và nhân bản giọng · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Đa ngôn ngữ và phương ngữ · Nhân bản giọng nói và chỉ dẫn · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Chỉ dẫn cách đọc (tùy chọn)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Mô tả trong một câu cách đọc, ví dụ phương ngữ, cảm xúc hoặc tốc độ. Khi điền, mô hình làm theo chỉ dẫn và không dùng bản ghi lời."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Ví dụ: Hãy nói ấm áp và rõ ràng."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Đã có chỉ dẫn cách đọc nên lần này không dùng bản ghi lời."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Khoảng lặng giữa các đoạn (giây)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Xóa lùi / xóa tiến"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Căn lời bài hát"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Cần mô hình căn lời. Nhấn để tải trong Cài đặt."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Gắn thời gian cho từng dòng và từng chữ theo giọng hát: lời sáng lên từng chữ ở trang phát và đi kèm khi xuất LRC hoặc chia sẻ lên cộng đồng."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Chưa tải mô hình căn chỉnh lời bài hát. Chọn Tự căn chỉnh trong menu Công cụ lời bài hát để tải về."

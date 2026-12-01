@@ -58,7 +58,7 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 
 - 🔒 **100% 本地离线与数据隐私**：所有模型均在本地显卡/CPU 推理，文本稿件和声音样本永远不会上传到第三方云端。
 - 💸 **零按字/按秒扣费**：无需订阅昂贵的云端 API（告别 ElevenLabs、Suno、商用配音会员计费）。
-- ⚡ **原生 C++ 极速引擎，免配 Python**：基于 [audio.cpp](https://github.com/0xShug0/audio.cpp) v0.9.3 原生构建，支持 macOS Metal 与 Windows NVIDIA CUDA 12.4/13.3 开箱即用，告别 Conda 与 PyTorch 依赖地狱。
+- ⚡ **原生 C++ 极速引擎，免配 Python**：基于 [audio.cpp](https://github.com/0xShug0/audio.cpp) v0.9.7 原生构建，支持 macOS Metal 与 Windows NVIDIA CUDA 12.4/13.3 开箱即用，告别 Conda 与 PyTorch 依赖地狱。
 - 🎛️ **全流程专业创作流**：多版本试听对比（Takes）、多轨时间轴吸附裁剪、General MIDI 音色库本地渲染与分轨导出（Stems）。
 - 🤖 **原生 MCP 与 AI Agent 协创**：接入 DeepSeek、通义千问、Claude、OpenAI 或本地 Ollama，用对话完成写歌写谱到生成的全流程，并提供 Model Context Protocol (MCP) 服务，支持在 Cursor 或 Claude Code 中直接调用。
 
@@ -82,7 +82,7 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 | --- | --- |
 | 音色克隆与情绪控制 | IndexTTS 2.0 / 2.5、Qwen3-TTS Base |
 | 声音设计与克隆 | VoxCPM2、OmniVoice、Qwen3-TTS VoiceDesign、Breeze TTS 2、Ming 3.0 TTS |
-| 更多音色克隆 | XTTS v2（17 种语言）、Plapre 3（丹麦语）、Fish Audio Drama 3（说话人与事件标签）、Audio8 TTS Realistic（11 种语言） |
+| 更多音色克隆 | XTTS v2（17 种语言）、Plapre 3（丹麦语）、Fish Audio Drama 3（说话人与事件标签）、Audio8 TTS Realistic（11 种语言）、CosyVoice 3（演绎指令与中文方言） |
 | 内置音色 | Kokoro-82M、Qwen3-TTS CustomVoice、Voxtral 4B TTS、Gradium Phonon |
 | 歌曲与纯音乐 | ACE-Step 1.5 Turbo / XL Turbo、YuE2 3B |
 | 纯音乐与音效 | Stable Audio 3 Small Music / Small SFX / Medium |

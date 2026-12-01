@@ -919,3 +919,50 @@ func TestAudio8Request(t *testing.T) {
 		}
 	}
 }
+
+// CosyVoice 3 总要参考音频；模板按填写内容选：演绎指导 → instruct，原文 → zero_shot，都没有 → cross_lingual。
+func TestCosyVoice3Request(t *testing.T) {
+	d := schema.DefaultDraft()
+	d.ModelID = "cosyvoice3-0.5b-q8"
+	d.Text = " 你好，欢迎收听。 "
+	d.ModelOptions = map[string]map[string]any{"cosyvoice3": {"speed": 1.2, "top_k": float64(30), "num_inference_steps": float64(12), "text_chunk_size": float64(200)}}
+	seed := 4294967295
+	d.Seed = &seed
+	if !d.RequiresVoice() {
+		t.Fatal("CosyVoice 3 必须要求参考音频")
+	}
+	if _, err := BuildRequest(d, "", ""); err == nil {
+		t.Fatal("缺少参考音频时应报错")
+	}
+	request := func(d schema.Draft) (map[string]any, map[string]any) {
+		p, err := BuildRequest(d, "voice.wav", "")
+		must(t, err)
+		r := p["request"].(map[string]any)
+		return r, r["options"].(map[string]any)
+	}
+	r, o := request(d)
+	if r["text"] != "你好，欢迎收听。" || r["voice_ref"] != "voice.wav" || r["language"] != nil || o["template_name"] != "cross_lingual" || o["reference_text"] != nil || o["instruct"] != nil ||
+		o["speed"] != 1.2 || o["top_k"] != float64(30) || o["num_inference_steps"] != float64(12) || o["text_chunk_size"] != float64(200) || o["seed"] != seed {
+		t.Fatal(r)
+	}
+	d.ReferenceText = " 参考原文。 "
+	if _, o = request(d); o["template_name"] != "zero_shot" || o["reference_text"] != "参考原文。" {
+		t.Fatal(o)
+	}
+	// 指令模式不用参考原文，只带指令。
+	d.VoiceDescription = " 请用广东话表达。 "
+	if _, o = request(d); o["template_name"] != "instruct" || o["instruct"] != "请用广东话表达。" || o["reference_text"] != nil {
+		t.Fatal(o)
+	}
+	for _, options := range []map[string]any{{"speed": 0.4}, {"speed": float64(3)}, {"top_k": float64(0)}, {"num_inference_steps": 1.5}} {
+		invalid := d
+		invalid.ModelOptions = map[string]map[string]any{"cosyvoice3": options}
+		if _, err := BuildRequest(invalid, "voice.wav", ""); err == nil {
+			t.Fatal("应拒绝超出范围的参数", options)
+		}
+	}
+	d.VoiceDescription = strings.Repeat("长", 501)
+	if schema.Validate(d) == nil {
+		t.Fatal("演绎指导超长时应拒绝")
+	}
+}

@@ -5,7 +5,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack, Layout } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
-import { PanelLeft, PanelRight, Check, Disc3, FolderOpen, History, LoaderCircle, MoreHorizontal, Share2 } from 'lucide-react';
+import { PanelLeft, PanelRight, AudioLines, Check, Disc3, FolderOpen, History, LoaderCircle, MoreHorizontal, Share2 } from 'lucide-react';
 import { NewProject, Projects, useNewProject } from '../features/library/projects';
 import { MediaLibrary } from '../features/library/media-library';
 import { CharacterEditor, CharacterLibrary } from '../features/library/characters';
@@ -19,7 +19,8 @@ import { Timeline } from '../features/media/timeline';
 import { Player } from '../features/media/player';
 import { call, exportOutput, isDesktop } from '../shared/lib/client';
 import { noticeMessage } from '../shared/lib/call-error';
-import { isYuE, projectKind, createDraft, requiresVoice, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, preferredModel, newId } from '../shared/workbench';
+import { formatActivity } from '../shared/i18n/format';
+import { isAligner, isYuE, projectKind, createDraft, requiresVoice, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, preferredModel, newId } from '../shared/workbench';
 // 助手（含形象与点阵动画）首屏后再加载，不占主包。
 const AssistantDock = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantDock })));
 const AssistantTitleButton = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantTitleButton })));
@@ -286,10 +287,22 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const inspector = <InspectorSlot draft={draft} setDraft={setDraft} change={change} state={state} catalog={catalog} generate={generate} run={run} openSettings={openSettings} setShowInspector={setShowInspector} advanced={advanced} setAdvanced={setAdvanced} cues={cues} selectedCharacter={selectedCharacter} setVoicePicker={setVoicePicker} audition={audition} createVoice={createVoice} openCharacter={openCharacter} applyCharacter={applyCharacter} characterSelectorId={characterSelectorId} />;
   // 播放器工具栏右侧：打开当前音频所在位置（导出在“更多”菜单里），查看历史（语音生成是“历史生成”，音乐与编曲是本作品的“版本记录”），删除在历史里处理；音乐另有播放页。
   const historyLabel = t(projectKind(draft) === 'text' ? '@yovoice.history.generations' : '@yovoice.history.versions');
+  // 歌词对齐原本只在播放页的“歌词工具”菜单里，很多人找不到：有歌词、还没对齐或校准过的歌曲版本在播放栏直接给出入口。
+  // 对齐中换成转圈的“停止对齐”；对齐完成后按钮消失，重新对齐仍在播放页。没装对齐模型时点它去设置下载。
+  const aligningSong = activity?.status === 'running' && activity.task === 'align' && activity.projectId === draft.id;
+  const alignable = !!currentVersion && music && !currentVersion.stemOf && !currentVersion.settings.instrumental && !!currentVersion.settings.lyrics?.trim()
+    && !currentVersion.lyricWords?.length && !currentVersion.lyricTimes?.length;
+  const hasAligner = state.models.some(model => isAligner(model.id));
+  const alignSong = (item: Generation) => {
+    if (!hasAligner) { openSettings(catalog.find(model => model.family === 'lyric_align')?.id, 'models'); return; }
+    void call('generation.alignLyrics', { id: item.id }).catch(e => onError(noticeMessage(e)));
+  };
   const playerActions = projectKind(draft) === 'story' ? undefined : <HStack gap={2} vAlign="center">
     {currentVersion ? <AudioCheckBadge check={currentVersion.check} /> : null}
     {/* 歌曲版本的主操作：分享到社区放在播放栏最前面，用主色按钮。 */}
     {currentVersion && music && !currentVersion.stemOf ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
+    {aligningSong ? <Button className="player-tool" label={t('@yovoice.music.stopAlign')} tooltip={`${formatActivity(t, activity)} · ${t('@yovoice.music.stopAlign')}`} size="sm" icon={<LoaderCircle className="generation-spinner" />} onClick={() => { void call('operation.cancel').catch(() => undefined); }} />
+      : alignable && currentVersion ? <Button className="player-tool" label={t('@yovoice.music.alignAction')} tooltip={t(hasAligner ? '@yovoice.music.alignHint' : '@yovoice.music.alignGetModel')} size="sm" icon={<AudioLines />} isDisabled={hasAligner && busy} onClick={() => alignSong(currentVersion)} /> : null}
     {currentVersion ? <Button className="player-tool" label={t('@yovoice.player.reveal')} tooltip={t('@yovoice.player.reveal')} size="sm" icon={<FolderOpen />} onClick={() => { void call('media.reveal', { kind: 'outputs', id: currentVersion.id }).catch(e => onError(noticeMessage(e))); }} /> : null}
     {currentVersion && music ? <Button className="player-tool" label={t('@yovoice.music.nowPlaying')} tooltip={withHotkey(t('@yovoice.music.nowPlaying'), songEditing ? nowPlayingKeys : '')} aria-keyshortcuts={songEditing ? nowPlayingAria : undefined} size="sm" variant="ghost" icon={<Disc3 />} onClick={() => setNowPlaying(currentVersion)} /> : null}
     {/* 历史入口始终保留：还没生成过时也能进入历史页查看其他作品的生成记录。 */}

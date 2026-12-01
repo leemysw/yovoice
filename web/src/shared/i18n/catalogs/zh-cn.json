@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "已暂停"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "排队中"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "正在下载"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 种语言 · 默认音色与音色克隆 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "多语言与方言 · 音色克隆与演绎指令 · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "演绎指令（可选）"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "用一句话说明怎么读，比如方言、情绪或语速。填写后按指令读，不再使用参考原文。"
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "例如：请用广东话表达。"
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "已填写演绎指令，这次不使用原文。"
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "段间静音（秒）"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "向前 / 向后删除"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "对齐歌词"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "需要先下载歌词对齐模型，点击前往设置下载。"
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "按演唱时间标出每句歌词和每个字：播放页逐字点亮，导出 LRC、分享到社区时一起带上。"
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "还没有下载歌词对齐模型。在“歌词工具”菜单里选“智能对齐”可以去下载。"

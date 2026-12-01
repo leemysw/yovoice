@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "En pause"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "En file d’attente"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Téléchargement"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 langues · Voix par défaut et clonage · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Multilingue et dialectes · Clonage de voix et instructions · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Consigne d’interprétation (facultative)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Indiquez en une phrase comment lire le texte : dialecte, émotion ou débit. Si elle est remplie, la consigne est suivie et la transcription n’est pas utilisée."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Par exemple : Parle chaleureusement, en articulant bien."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Une consigne d’interprétation est définie : la transcription n’est pas utilisée cette fois."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Silence entre les segments (secondes)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Supprimer vers l’arrière / l’avant"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Synchroniser les paroles"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Le modèle de synchronisation des paroles est nécessaire. Cliquez pour le télécharger dans les réglages."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Cale chaque ligne et chaque mot sur le chant : les paroles s’allument mot à mot dans la page de lecture et sont incluses à l’export LRC et au partage."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Le modèle d’alignement des paroles n’est pas encore téléchargé. Choisissez Aligner automatiquement dans le menu Outils des paroles pour le télécharger."

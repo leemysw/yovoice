@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "In pausa"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "In coda"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Download in corso"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 lingue · Voce predefinita e clonazione · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Multilingue e dialetti · Clonazione vocale e istruzioni · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Istruzione di interpretazione (facoltativa)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Indica in una frase come leggere, ad esempio dialetto, emozione o ritmo. Se compilata, l’istruzione viene seguita e la trascrizione non viene usata."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Ad esempio: Parla con calore e scandisci bene."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "È impostata un’istruzione di interpretazione, quindi questa volta la trascrizione non viene usata."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Silenzio tra i segmenti (secondi)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Elimina indietro / avanti"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Sincronizza testo"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Serve il modello di sincronizzazione del testo. Fai clic per scaricarlo nelle impostazioni."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Allinea ogni riga e ogni parola alla voce: il testo si illumina parola per parola nella pagina di riproduzione ed è incluso nell’export LRC e nella condivisione."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Il modello di allineamento del testo non è ancora scaricato. Scegli Allinea automaticamente nel menu Strumenti testo per scaricarlo."

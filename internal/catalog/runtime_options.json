@@ -137,6 +137,10 @@
   "audio8_tts": [
     {"key": "audio8_tts.mem_saver", "type": "boolean", "default": false}
   ],
+  "cosyvoice3": [
+    {"key": "cosyvoice3.reference_cache_slots", "type": "number", "default": 4, "min": 0, "max": 1048576, "step": 1},
+    {"key": "cosyvoice3.mem_saver", "type": "boolean", "default": false}
+  ],
   "fish_drama3": [
     {"key": "fish_drama3.perf_mode", "type": "select", "default": "off", "values": ["off", "cuda_perf"]},
     {"key": "fish_drama3.fused_moe", "type": "boolean", "default": false},

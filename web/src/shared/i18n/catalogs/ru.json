@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "Приостановлено"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "В очереди"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Скачивание"
   },
@@ -4256,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 языков · Голос по умолчанию и клонирование · 44,1 кГц"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Многоязычность и диалекты · Клонирование голоса и инструкции · 24 кГц"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Инструкция по подаче (необязательно)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Одним предложением опишите, как читать: диалект, эмоцию или темп. Если инструкция заполнена, модель следует ей и не использует расшифровку."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Например: Говори тепло и чётко."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Задана инструкция по подаче, поэтому расшифровка в этот раз не используется."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Пауза между фрагментами (секунды)"
   },
@@ -6019,6 +6037,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Удалить назад / вперёд"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Синхронизировать текст"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Нужна модель синхронизации текста. Нажмите, чтобы скачать её в настройках."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Привязывает каждую строку и слово к вокалу: текст подсвечивается по словам на странице воспроизведения и сохраняется при экспорте LRC и публикации."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Модель выравнивания текста ещё не загружена. Выберите «Автовыравнивание» в меню «Инструменты текста», чтобы загрузить её."

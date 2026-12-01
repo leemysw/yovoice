@@ -470,6 +470,12 @@
     {"key": "max_tokens", "type": "number", "default": 1024, "min": 1, "max": 4096, "step": 1},
     {"key": "text_chunk_size", "type": "number", "default": 200, "min": 1, "max": 12000, "step": 1}
   ],
+  "cosyvoice3": [
+    {"key": "speed", "type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.05},
+    {"key": "top_k", "type": "number", "default": 25, "min": 1, "max": 200, "step": 1},
+    {"key": "num_inference_steps", "type": "number", "default": 10, "min": 1, "max": 50, "step": 1},
+    {"key": "text_chunk_size", "type": "number", "default": 600, "min": 1, "max": 12000, "step": 1}
+  ],
   "kokoro_tts": [
     {
       "key": "text_chunk_size",
