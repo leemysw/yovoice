@@ -15,6 +15,7 @@
 - When Transcribe to MIDI hears no notes, it now says no notes were recognized instead of reporting an unreadable MIDI file.
 - Songs with lyrics that have not been aligned show Align lyrics in the player bar, so lyrics can be timed to the vocals without opening the now-playing page. If the alignment model is missing, the button opens Settings to download it.
 - Windows: the title bar, menus, and native dialogs now follow the active theme (including dark themes such as Ink and Abyss and system theme changes) and restore the last theme on launch without flashing white.
+- The Linux `.deb` package now declares `libc6 (>= 2.38)` so `apt` rejects installation on systems with an older glibc instead of failing when the inference engine starts.
 
 ### 简体中文
 
@@ -27,6 +28,7 @@
 - “转为 MIDI”没听出音符时，改为提示没有识别出音符，不再误报“无法读取这个 MIDI 文件”。
 - 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”，不用进播放页就能按演唱时间对齐；没下载对齐模型时点它会带你去设置下载。
 - Windows：标题栏、菜单和原生对话框现已跟随当前主题（包括夜墨、深海等深色主题及系统外观切换），启动时也会沿用上次的主题底色，不再闪白。
+- Linux `.deb` 安装包新增 `libc6 (>= 2.38)` 依赖声明，glibc 版本过低的系统在 `apt` 安装阶段就会提示不满足依赖，不再安装后再因引擎启动失败报错。
 
 ## [0.9.0] - 2026-11-22
 
