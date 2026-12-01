@@ -45,7 +45,7 @@ string path = Path.Combine(directory, "window-theme.json");
 try
 {
     Require(WindowTheme.Load(path) == WindowTheme.Default, "首次启动应默认跟随系统。");
-    var savedInk = new WindowTheme("#0F0F11", Dark: true, System: false);
+    var savedInk = new WindowTheme("#0F0F11", Dark: true, System: false, Theme: "ink");
     savedInk.Save(path);
     Require(WindowTheme.Load(path) == savedInk, "主题应能保存并原样恢复。");
     foreach (string broken in new[] { "{broken", "{}", "{\"background\":\"bad\",\"dark\":true,\"system\":false}" })

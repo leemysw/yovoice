@@ -29,12 +29,12 @@ public readonly record struct WindowThemePalette(
     ArgbColor DialogPrimaryForeground);
 
 // 窗口主题状态：与网页 window.theme 载荷一致，支持持久化和启动前恢复，避免深色主题启动闪白。
-public sealed record WindowTheme(string Background, bool Dark, bool System)
+public sealed record WindowTheme(string Background, bool Dark, bool System, string? Theme = null)
 {
     public const string PaperBackground = "#F7F7F7";
     public const string InkBackground = "#0F0F11";
 
-    public static readonly WindowTheme Default = new(PaperBackground, false, true);
+    public static readonly WindowTheme Default = new(PaperBackground, false, true, "system");
 
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 

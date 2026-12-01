@@ -292,12 +292,13 @@ public partial class MainWindow : Window
         int roundCorners = 2, mainWindowBackdrop = 2;
         _ = DwmSetWindowAttribute(handle, windowCornerPreference, ref roundCorners, sizeof(int));
         _ = DwmSetWindowAttribute(handle, systemBackdropType, ref mainWindowBackdrop, sizeof(int));
-        ApplyDwmTheme(handle, resolvedTheme);
+        if (!SystemParameters.HighContrast) ApplyDwmTheme(handle, resolvedTheme);
     }
     private void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
     {
-        if (e.Category != UserPreferenceCategory.General || closed || !currentTheme.System) return;
-        _ = Dispatcher.InvokeAsync(() => { if (!closed && currentTheme.System) ApplyWindowTheme(currentTheme); });
+        if (closed) return;
+        if (e.Category == UserPreferenceCategory.Accessibility || (e.Category == UserPreferenceCategory.General && currentTheme.System))
+            _ = Dispatcher.InvokeAsync(() => { if (!closed) ApplyWindowTheme(currentTheme); });
     }
     private static bool IsSystemDarkMode()
     {
@@ -316,28 +317,50 @@ public partial class MainWindow : Window
         var resolved = theme.Resolve(IsSystemDarkMode());
         resolvedTheme = resolved;
         IsDarkTheme = resolved.Dark;
-        var palette = WindowTheme.BuildPalette(resolved);
         var resources = Application.Current?.Resources;
         if (resources is not null)
         {
-            SetBrush(resources, "ThemeWindowBackground", palette.WindowBackground);
-            SetBrush(resources, "ThemeChromeBackground", palette.ChromeBackground);
-            SetBrush(resources, "ThemeChromeForeground", palette.ChromeForeground);
-            SetBrush(resources, "ThemeChromeMutedForeground", palette.ChromeMutedForeground);
-            SetBrush(resources, "ThemeChromeHoverBackground", palette.ChromeHoverBackground);
-            SetBrush(resources, "ThemeChromePressedBackground", palette.ChromePressedBackground);
-            SetBrush(resources, "ThemePopupBackground", palette.PopupBackground);
-            SetBrush(resources, "ThemePopupBorder", palette.PopupBorder);
-            SetBrush(resources, "ThemeMenuHighlightBackground", palette.MenuHighlightBackground);
-            SetBrush(resources, "ThemeDialogBackground", palette.DialogBackground);
-            SetBrush(resources, "ThemeDialogButtonBackground", palette.DialogButtonBackground);
-            SetBrush(resources, "ThemeDialogPrimaryBackground", palette.DialogPrimaryBackground);
-            SetBrush(resources, "ThemeDialogPrimaryForeground", palette.DialogPrimaryForeground);
+            if (SystemParameters.HighContrast)
+            {
+                // 高对比度模式下沿用系统配色，保证无障碍可读性。
+                SetSystemBrush(resources, "ThemeWindowBackground", SystemColors.WindowColor);
+                SetSystemBrush(resources, "ThemeChromeBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemeChromeForeground", SystemColors.WindowTextColor);
+                SetSystemBrush(resources, "ThemeChromeMutedForeground", SystemColors.GrayTextColor);
+                SetSystemBrush(resources, "ThemeChromeHoverBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeChromePressedBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemePopupBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemePopupBorder", SystemColors.WindowFrameColor);
+                SetSystemBrush(resources, "ThemeMenuHighlightBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeDialogBackground", SystemColors.WindowColor);
+                SetSystemBrush(resources, "ThemeDialogButtonBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemeDialogPrimaryBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeDialogPrimaryForeground", SystemColors.HighlightTextColor);
+            }
+            else
+            {
+                var palette = WindowTheme.BuildPalette(resolved);
+                SetBrush(resources, "ThemeWindowBackground", palette.WindowBackground);
+                SetBrush(resources, "ThemeChromeBackground", palette.ChromeBackground);
+                SetBrush(resources, "ThemeChromeForeground", palette.ChromeForeground);
+                SetBrush(resources, "ThemeChromeMutedForeground", palette.ChromeMutedForeground);
+                SetBrush(resources, "ThemeChromeHoverBackground", palette.ChromeHoverBackground);
+                SetBrush(resources, "ThemeChromePressedBackground", palette.ChromePressedBackground);
+                SetBrush(resources, "ThemePopupBackground", palette.PopupBackground);
+                SetBrush(resources, "ThemePopupBorder", palette.PopupBorder);
+                SetBrush(resources, "ThemeMenuHighlightBackground", palette.MenuHighlightBackground);
+                SetBrush(resources, "ThemeDialogBackground", palette.DialogBackground);
+                SetBrush(resources, "ThemeDialogButtonBackground", palette.DialogButtonBackground);
+                SetBrush(resources, "ThemeDialogPrimaryBackground", palette.DialogPrimaryBackground);
+                SetBrush(resources, "ThemeDialogPrimaryForeground", palette.DialogPrimaryForeground);
+            }
         }
         if (web is not null) web.DefaultBackgroundColor = System.Drawing.Color.FromArgb(resolved.R, resolved.G, resolved.B);
         var handle = new WindowInteropHelper(this).Handle;
-        if (handle != IntPtr.Zero) ApplyDwmTheme(handle, resolved);
+        if (handle != IntPtr.Zero && !SystemParameters.HighContrast) ApplyDwmTheme(handle, resolved);
     }
+    private static void SetSystemBrush(ResourceDictionary resources, string key, System.Windows.Media.Color color)
+        => SetBrush(resources, key, new ArgbColor(color.A, color.R, color.G, color.B));
     private static void SetBrush(ResourceDictionary resources, string key, ArgbColor color)
     {
         var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(color.A, color.R, color.G, color.B));
@@ -495,7 +518,11 @@ public partial class MainWindow : Window
             core.CookieManager.AddOrUpdateCookie(cookie);
             string sidebarFile = Path.Combine(service.Root, "sidebar.json");
             string sidebar = File.Exists(sidebarFile) ? await File.ReadAllTextAsync(sidebarFile) : "";
-            await core.AddScriptToExecuteOnDocumentCreatedAsync("window.__workbenchMediaBase = '/media/'; const savedSidebar = " + JsonSerializer.Serialize(sidebar) + "; if (savedSidebar) localStorage.setItem('astryx-resizable:workbench-sidebar', savedSidebar);");
+            string savedTheme = currentTheme.Theme ?? "";
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(
+                "window.__workbenchMediaBase = '/media/'; const savedSidebar = " + JsonSerializer.Serialize(sidebar)
+                + "; if (savedSidebar) localStorage.setItem('astryx-resizable:workbench-sidebar', savedSidebar); const savedTheme = "
+                + JsonSerializer.Serialize(savedTheme) + "; if (savedTheme) localStorage.setItem('yovoice-theme', savedTheme);");
             core.NavigationStarting += (_, args) => { if (!Trusted(args.Uri)) args.Cancel = true; };
             // 页面不开新窗口；用户点击打开的 https 链接（如获取 AI 密钥）交给系统浏览器。
             // 回环地址的 http 链接也放行：连本机的社区服务调试时，登录确认页在 localhost 上。
@@ -552,7 +579,8 @@ public partial class MainWindow : Window
                     if (!WindowTheme.TryParseHex(background, out _, out _, out _)) { result = false; break; }
                     bool dark = data.TryGetProperty("dark", out var darkValue) && darkValue.ValueKind == JsonValueKind.True;
                     bool system = data.TryGetProperty("system", out var systemValue) && systemValue.ValueKind == JsonValueKind.True;
-                    var nextTheme = new WindowTheme(background!, dark, system);
+                    string? themeChoice = data.TryGetProperty("theme", out var themeValue) && themeValue.ValueKind == JsonValueKind.String ? themeValue.GetString() : null;
+                    var nextTheme = new WindowTheme(background!, dark, system, themeChoice);
                     currentTheme = nextTheme;
                     nextTheme.Save(WindowThemePath);
                     ApplyWindowTheme(nextTheme);
