@@ -14,6 +14,7 @@
 - New voice model CosyVoice 3 (0.5B, Q8 2.26 GB, requires engine v0.9.7): clones a reference voice in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese. Add the reference transcript to stay closer to the original, or write a delivery instruction such as "请用广东话表达。" to change dialect, emotion or pace. Speed is under Advanced.
 - When Transcribe to MIDI hears no notes, it now says no notes were recognized instead of reporting an unreadable MIDI file.
 - Songs with lyrics that have not been aligned show Align lyrics in the player bar, so lyrics can be timed to the vocals without opening the now-playing page. If the alignment model is missing, the button opens Settings to download it.
+- Windows: the title bar, menus, and native dialogs now follow the active theme (including dark themes such as Ink and Abyss and system theme changes) and restore the last theme on launch without flashing white.
 
 ### 简体中文
 
@@ -25,6 +26,7 @@
 - 新增语音模型 CosyVoice 3（0.5B，Q8 2.26 GB，需要 v0.9.7 内核）：克隆参考音色，支持中、英、日、韩、德、西、法、意、俄语和粤语。填写参考原文更贴近原声，也可以写演绎指令（如“请用广东话表达。”）改变方言、情绪或语速；语速在“高级”里调。
 - “转为 MIDI”没听出音符时，改为提示没有识别出音符，不再误报“无法读取这个 MIDI 文件”。
 - 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”，不用进播放页就能按演唱时间对齐；没下载对齐模型时点它会带你去设置下载。
+- Windows：标题栏、菜单和原生对话框现已跟随当前主题（包括夜墨、深海等深色主题及系统外观切换），启动时也会沿用上次的主题底色，不再闪白。
 
 ## [0.9.0] - 2026-11-22
 
