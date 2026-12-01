@@ -65,4 +65,5 @@ export const isXTTSModel = (id: string) => id.startsWith('xtts-v2-');
 export const isGradiumModel = (id: string) => id.startsWith('gradium-phonon-');
 export const isDramaModel = (id: string) => id.startsWith('fish-drama3-');
 export const isAudio8Model = (id: string) => id.startsWith('audio8-tts-');
+export const isCosyVoiceModel = (id: string) => id.startsWith('cosyvoice3-');
 export const requiresVoice = (draft: Draft) => isKokoroModel(draft.modelId) || isVoxtralModel(draft.modelId) || isGradiumModel(draft.modelId) || !isVoiceModel(draft.modelId) ? false : draft.modelId.startsWith('qwen3-tts-') ? !/customvoice|voicedesign/.test(draft.modelId) : draft.modelId.startsWith('omnivoice-') || isBreezeModel(draft.modelId) || isMingModel(draft.modelId) || isPlapreModel(draft.modelId) || isDramaModel(draft.modelId) || isAudio8Model(draft.modelId) ? draft.voiceMode === 'clone' : !isVoxModel(draft.modelId) || ['clone', 'continuation'].includes(draft.voxMode ?? 'design');

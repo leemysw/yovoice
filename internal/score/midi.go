@@ -130,6 +130,39 @@ func midiRole(program int, drums bool) string {
 // FromMIDI 读取类型 0/1 的标准 MIDI 文件：按“轨道 × 通道”拆分声部，速度取第一个速度事件，
 // 后续速度变化忽略；拍号取第一个拍号事件。
 func FromMIDI(data []byte) (schema.Score, error) {
+	s, err := parseMIDI(data)
+	if err != nil {
+		return schema.Score{}, err
+	}
+	return validated(s)
+}
+
+// FromTranscribedMIDI 读取转 MIDI 模型给出的文件：模型没听出音符时返回 ErrMidiEmpty，
+// 而不是把格式正确的空 MIDI 当成无法读取。
+func FromTranscribedMIDI(data []byte) (schema.Score, error) {
+	s, err := parseMIDI(data)
+	if err != nil {
+		return schema.Score{}, err
+	}
+	if !slices.ContainsFunc(s.Tracks, func(t schema.ScoreTrack) bool { return len(t.Notes) > 0 }) {
+		return schema.Score{}, msg.Err(msg.ErrMidiEmpty, nil)
+	}
+	return validated(s)
+}
+
+// validated 校验解析出的乐谱：太长的 MIDI 如实说明，其余问题仍按无法读取处理。
+func validated(s schema.Score) (schema.Score, error) {
+	if e := schema.ValidateScore(&s); e != nil {
+		if ce, ok := e.(*msg.CallError); ok && ce.Code == msg.ErrScoreTooLong {
+			return schema.Score{}, e
+		}
+		return schema.Score{}, msg.Err(msg.ErrMidiInvalid, nil)
+	}
+	return s, nil
+}
+
+// parseMIDI 解析 MIDI 结构并按声部整理音符，不做乐谱校验。
+func parseMIDI(data []byte) (schema.Score, error) {
 	bad := msg.Err(msg.ErrMidiInvalid, nil)
 	r := bytes.NewReader(data)
 	var header struct {
@@ -297,13 +330,6 @@ func FromMIDI(data []byte) (schema.Score, error) {
 			}
 			return 0
 		})
-	}
-	// 太长的 MIDI 如实说明，其余问题仍按无法读取处理。
-	if e := schema.ValidateScore(&s); e != nil {
-		if ce, ok := e.(*msg.CallError); ok && ce.Code == msg.ErrScoreTooLong {
-			return schema.Score{}, e
-		}
-		return schema.Score{}, bad
 	}
 	return s, nil
 }

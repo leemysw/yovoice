@@ -124,6 +124,16 @@ func Validate(d Draft) error {
 		}
 		return nil
 	}
+	// CosyVoice 3 总是克隆：参考音频必填，原文与演绎指导可选，语言按正文自动识别。
+	if m.Family == "cosyvoice3" {
+		if TextLen(d.VoiceDescription) > 500 || TextLen(d.ReferenceText) > 2000 {
+			return msg.Err(msg.ErrDraftLimits, nil)
+		}
+		if d.Seed != nil && (*d.Seed < 0 || int64(*d.Seed) > 4294967295) {
+			return msg.Err(msg.ErrParamsOutOfRange, nil)
+		}
+		return nil
+	}
 	if m.Family == "gradium_phonon" {
 		if !slices.Contains([]string{"", "auto", "en"}, d.SynthesisLanguage) {
 			return msg.Err(msg.ErrLanguageUnsupported, nil)

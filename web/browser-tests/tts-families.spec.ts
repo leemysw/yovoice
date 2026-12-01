@@ -68,3 +68,12 @@ test('Audio8 TTS 默认音色不带声音描述，克隆原文必填', async ({ 
   await transcript.fill('逐字参考原文。');
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1') ?? '{}').drafts?.[0]?.referenceText)).toBe('逐字参考原文。');
 });
+
+test('CosyVoice 3 填写演绎指令后停用参考原文', async ({ page }) => {
+  await openModel(page, 'cosyvoice3-0.5b-q8');
+  const transcript = page.getByRole('textbox', { name: '参考音频原文（可选）', exact: true });
+  await transcript.fill('逐字参考原文。');
+  await page.getByRole('textbox', { name: '演绎指令（可选）', exact: true }).fill('请用广东话表达。');
+  await expect(transcript).toBeDisabled();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1') ?? '{}').drafts?.[0]?.voiceDescription)).toBe('请用广东话表达。');
+});

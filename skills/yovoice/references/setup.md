@@ -9,7 +9,7 @@ yovoice status --json
 yovoice setup
 ```
 
-`setup` 下载并校验 audio.cpp v0.9.3，不下载模型。默认 Mac 使用 Metal，Windows/Linux 使用 CPU。
+`setup` 下载并校验 audio.cpp v0.9.7，不下载模型。默认 Mac 使用 Metal，Windows/Linux 使用 CPU。
 
 | 平台 | 可选后端 | 命令 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ yovoice setup
 | Windows x64 | CPU、Vulkan、CUDA 12.4、CUDA 13.3 | `yovoice setup --backend cpu`、`--backend vulkan`、`--backend cuda`（12.4）或 `--backend cuda13`（13.3） |
 | Linux x64 | CPU、Vulkan | `yovoice setup --backend cpu` 或 `--backend vulkan` |
 
-GPU 后端需要兼容的硬件与系统驱动。Linux 使用上游 Ubuntu x64 portable 包；不提供 Linux ARM64 包。切换后端或升级 yovoice 后内核版本变化时，重新执行 `setup`（`status` 中 `state.runtimeVersion` 与 `engineVersion` 不一致即需要更新）。下载地址为 [audio.cpp v0.9.3 Releases](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.3)，CLI 自动选择平台包并校验 SHA-256，无需手动解压。
+GPU 后端需要兼容的硬件与系统驱动。Linux 使用上游 Ubuntu x64 portable 包；不提供 Linux ARM64 包。切换后端或升级 yovoice 后内核版本变化时，重新执行 `setup`（`status` 中 `state.runtimeVersion` 与 `engineVersion` 不一致即需要更新）。下载地址为 [audio.cpp v0.9.7 Releases](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.7)，CLI 自动选择平台包并校验 SHA-256，无需手动解压。
 
 ## 下载或登记模型
 
@@ -40,6 +40,7 @@ yovoice models download index-2.5-q8
 | `ming3-tts-0.5b-bf16` | 3.00 GB | 同上 |
 | `audio8-tts-0.6b-q8` | 1.43 GB | 粤语、普通话、英语、日语、韩语、德语、法语、西班牙语、意大利语、荷兰语、波兰语自动识别，44.1 kHz 输出 |
 | `audio8-tts-0.6b-bf16` | 1.89 GB | 同上 |
+| `cosyvoice3-0.5b-q8` | 2.26 GB | 中文、英语、日语、韩语、德语、西班牙语、法语、意大利语、俄语、粤语自动识别，24 kHz 输出 |
 
 默认使用 ModelScope；可指定下载来源：
 

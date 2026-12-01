@@ -1,6 +1,6 @@
 # 模型能力与高级参数
 
-以 yovoice 内置 audio.cpp v0.9.3 为准。App 和独立 CLI 共用模型与生成实现；所有模型均完整生成后播放，不提供流式。
+以 yovoice 内置 audio.cpp v0.9.7 为准。App 和独立 CLI 共用模型与生成实现；所有模型均完整生成后播放，不提供流式。
 
 ## 能力覆盖
 
@@ -20,6 +20,7 @@
 | Gradium Phonon | 英文默认音色、流噪声温度、种子、按 Token 长文分段 | 仅英文和默认音色，不能克隆；需要 v0.9.3 内核 |
 | Drama 3 / Drama3-small | 默认音色、参考克隆、说话人及事件标签、采样、种子、长文分段、CUDA 性能优先 | 克隆必须提供完整原文；Fish Audio Community License；需要 v0.9.3 内核 |
 | Audio8 TTS Realistic 0.6B | 默认音色、参考克隆、11 种语言自动识别、采样（温度 / top_p / top_k）、种子、长文分段 | 克隆必须提供完整原文；Apache-2.0；需要 v0.9.3 内核 |
+| CosyVoice 3 0.5B | 参考克隆、可选原文、演绎指令（方言、情绪、语速）、语速、top_k、流匹配步数、种子、长文分段 | 始终需要参考音频；中英日韩德西法意俄及粤语自动识别；Apache-2.0；需要 v0.9.7 内核 |
 | Kokoro-82M 1.0 / 1.1-zh | 内置音色、多语言、长文分段 | 只用内置音色（`--speaker`），不能克隆；1.0 有 49 个音色，支持中文、英语、西班牙语、法语、印地语、意大利语、巴西葡萄牙语，不含日语；1.1-zh 为 100 个中文和 3 个英文音色（实验性），音色 ID 与 1.0 不通用；首次下载会一并下载约 10 MB 发音库 |
 
 此处覆盖语音生成能力，并非 audio.cpp 的全部底层调优开关。图内存、运行时重量化、缓存槽位、调试用噪声文件等引擎参数继续使用默认值，不作为声音设置展示。训练、微调、ASR、对齐及批量训练数据处理不属于此 TTS 接入。
@@ -74,6 +75,7 @@ Windows/Linux 后端选择见 [引擎与模型下载](setup.md)。精度影响�
 | `fish-drama3-small-iq3` | Drama3-small | IQ3_XXS | 10.46 GB |
 | `fish-drama3-q2` / `-q4` | Drama 3 | Q2_K / Q4_K_S | 17.05 / 24.60 GB |
 | `audio8-tts-0.6b-q8` / `-bf16` | Audio8 TTS Realistic 0.6B | Q8 / BF16 | 1.43 / 1.89 GB |
+| `cosyvoice3-0.5b-q8` | CosyVoice 3 0.5B | Q8 | 2.26 GB |
 | `kokoro-82m-q8` / `-bf16` | Kokoro-82M 1.0 | Q8 / BF16 | 190 / 212 MB |
 | `kokoro-1.1-zh-q8` | Kokoro-82M 1.1-zh | Q8 | 255 MB |
 | `yue2-3b-q8` / `-bf16` / `-q4` | YuE2 3B（音乐） | Q8 / BF16 / Q4 | 4.53 / 7.53 / 2.93 GB |
@@ -246,20 +248,25 @@ Ming 3.0 TTS 用 `--voice-mode design|clone` 选择方式（有参考音频时�
 
 `temperature` 0.05–1.95（0.8）、`top_p` 0.01–1（0.8）、`top_k` 1–200（30）、`max_tokens` 1–4096（1024，每段语义步数上限）、`text_chunk_size` 1–12000（200）。默认音色用 design；克隆用 `--reference FILE --reference-text TEXT`，原文必填。语言按正文自动识别，不接受 `--language`。
 
+### cosyvoice3
+
+`speed` 0.5–2（1）、`top_k` 1–200（25）、`num_inference_steps` 1–50（10，流匹配步数）、`text_chunk_size` 1–12000（600）。必须提供 `--reference FILE`；`--reference-text` 可选，填写逐字原文时用 zero_shot 模板，不填时用 cross_lingual 只取音色；`--voice-description` 是演绎指令，使用 instruct 模板且不再使用原文，两者不能同时给。语言按正文自动识别，不接受 `--language`；种子范围 0–4294967295。
+
 VoxCPM2 的 `stateless` 适合普通文本或参考克隆长文，跨段风格延续应保留默认 `continuation`。VoxCPM2 的 CFG 和步数继续用 `--guidance-scale`、`--inference-steps`，与 App 控件一致。
 
 ## 上游依据
 
-- [audio.cpp IndexTTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/index_tts.md)
-- [audio.cpp VoxCPM2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/tts.md#voxcpm2)
-- [audio.cpp OmniVoice 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/omnivoice.md)
-- [audio.cpp Qwen3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/qwen3.md)
-- [audio.cpp BreezeTTS 2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/breeze_tts.md)
-- [audio.cpp Ming 3.0 TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/ming3_tts.md)
-- [audio.cpp Voxtral TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/voxtral_tts.md)
-- [audio.cpp Plapre 3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/plapre.md)
-- [audio.cpp XTTS v2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/community_models/xtts_v2.md)
-- [audio.cpp Gradium Phonon 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/gradium_phonon.md)
-- [audio.cpp Drama 3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/fish_drama3.md)
-- [audio.cpp Audio8 TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/audio8_tts.md)
+- [audio.cpp IndexTTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/index_tts2.md)
+- [audio.cpp VoxCPM2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/tts.md#voxcpm2)
+- [audio.cpp OmniVoice 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/omnivoice.md)
+- [audio.cpp Qwen3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/qwen3.md)
+- [audio.cpp BreezeTTS 2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/breeze_tts.md)
+- [audio.cpp Ming 3.0 TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/ming3_tts.md)
+- [audio.cpp Voxtral TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/voxtral_tts.md)
+- [audio.cpp Plapre 3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/plapre.md)
+- [audio.cpp XTTS v2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/community_models/xtts_v2.md)
+- [audio.cpp Gradium Phonon 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/gradium_phonon.md)
+- [audio.cpp Drama 3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/fish_drama3.md)
+- [audio.cpp Audio8 TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/audio8_tts.md)
+- [audio.cpp CosyVoice3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/cosyvoice3.md)
 - [Qwen 官方模型与说话人](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)

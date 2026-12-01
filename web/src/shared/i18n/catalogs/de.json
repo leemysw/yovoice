@@ -4259,6 +4259,21 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 Sprachen · Standardstimme und Klonen · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.cosyvoice": {
+    "defaultMessage": "Mehrsprachig und Dialekte · Stimmklonen und Anweisungen · 24 kHz"
+  },
+  "@yovoice.cosy.instruction": {
+    "defaultMessage": "Vortragsanweisung (optional)"
+  },
+  "@yovoice.cosy.instructionHelp": {
+    "defaultMessage": "Beschreiben Sie in einem Satz, wie gelesen werden soll, etwa Dialekt, Stimmung oder Tempo. Ist sie ausgefüllt, wird sie befolgt und das Transkript nicht verwendet."
+  },
+  "@yovoice.cosy.instructionPlaceholder": {
+    "defaultMessage": "Zum Beispiel: Sprich warm und deutlich."
+  },
+  "@yovoice.cosy.transcriptUnused": {
+    "defaultMessage": "Eine Vortragsanweisung ist gesetzt, daher wird das Transkript diesmal nicht verwendet."
+  },
   "@yovoice.options.silence_duration_sec": {
     "defaultMessage": "Stille zwischen Abschnitten (Sekunden)"
   },

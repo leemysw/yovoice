@@ -58,7 +58,7 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 		return map[string]any{"model": "index", "request": map[string]any{"text": d.Text, "voice_id": d.KokoroSpeaker(m), "options": o}}, nil
 	}
 	switch m.Family {
-	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts":
+	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts", "cosyvoice3":
 		return nativeTTSRequest(d, m, voice)
 	}
 	if m.Family == "omnivoice" || m.Family == "qwen3_tts" {
@@ -213,7 +213,7 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 	return map[string]any{"model": "index", "request": r}, nil
 }
 
-// nativeTTSRequest 构建 audio.cpp v0.9.3 新增 TTS 家族的请求：正文与音色（内置音色或参考音频）放顶层，
+// nativeTTSRequest 构建 audio.cpp v0.9.3 起新增 TTS 家族的请求：正文与音色（内置音色或参考音频）放顶层，
 // 高级参数、随机种子和参考原文放 options，均使用上游参数名。
 func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map[string]any, error) {
 	o, _ := d.GenerationOptions(m.Family)
@@ -234,10 +234,20 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		if auto {
 			r["language"] = "zh-cn"
 		}
+	case "cosyvoice3":
+		// CosyVoice 3 总要参考音频，模板按填写内容选：有演绎指导用 instruct（不看原文），
+		// 有原文用 zero_shot；都没有用 cross_lingual，只取音色，不会把空原文当成提示续写。
+		o["template_name"] = "cross_lingual"
+		if instruct := strings.TrimSpace(d.VoiceDescription); instruct != "" {
+			o["template_name"], o["instruct"] = "instruct", instruct
+		} else if strings.TrimSpace(d.ReferenceText) != "" {
+			o["template_name"] = "zero_shot"
+		}
 	}
 	if d.RequiresVoice() {
-		// XTTS 只用参考音频，不接受原文。
-		if err := attachReference(r, o, d, voice, m.Family != "xtts_v2"); err != nil {
+		// XTTS 只用参考音频，不接受原文；CosyVoice 3 只在 zero_shot 模板用原文。
+		withTranscript := m.Family != "xtts_v2" && (m.Family != "cosyvoice3" || o["template_name"] == "zero_shot")
+		if err := attachReference(r, o, d, voice, withTranscript); err != nil {
 			return nil, err
 		}
 		return map[string]any{"model": "index", "request": r}, nil

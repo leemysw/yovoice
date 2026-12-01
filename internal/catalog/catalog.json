@@ -723,6 +723,18 @@
       "sha256": "77b1025faec0ef371d2c332f25bf1df5fae9f5c51f3b342f99cdf197e71a1394"
     },
     {
+      "id": "cosyvoice3-0.5b-q8",
+      "name": "CosyVoice 3",
+      "family": "cosyvoice3",
+      "version": "0.5B",
+      "task": "tts",
+      "engineMinimum": "v0.9.7",
+      "precision": "Q8",
+      "remotePath": "CosyVoice3-GGUF/cosyvoice3-q8_0.gguf",
+      "size": 2257658336,
+      "sha256": "d13bd731ead92d6d514d5749d9b59ea1b3ae735569fa46978250caaf5c983133"
+    },
+    {
       "id": "kokoro-82m-q8",
       "name": "Kokoro-82M 1.0 Official",
       "family": "kokoro_tts",
