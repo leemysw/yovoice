@@ -329,6 +329,7 @@ public partial class MainWindow : Window
                 SetSystemBrush(resources, "ThemeChromeMutedForeground", SystemColors.GrayTextColor);
                 SetSystemBrush(resources, "ThemeChromeHoverBackground", SystemColors.HighlightColor);
                 SetSystemBrush(resources, "ThemeChromePressedBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeChromeHighlightForeground", SystemColors.HighlightTextColor);
                 SetSystemBrush(resources, "ThemePopupBackground", SystemColors.ControlColor);
                 SetSystemBrush(resources, "ThemePopupBorder", SystemColors.WindowFrameColor);
                 SetSystemBrush(resources, "ThemeMenuHighlightBackground", SystemColors.HighlightColor);
@@ -346,6 +347,7 @@ public partial class MainWindow : Window
                 SetBrush(resources, "ThemeChromeMutedForeground", palette.ChromeMutedForeground);
                 SetBrush(resources, "ThemeChromeHoverBackground", palette.ChromeHoverBackground);
                 SetBrush(resources, "ThemeChromePressedBackground", palette.ChromePressedBackground);
+                SetBrush(resources, "ThemeChromeHighlightForeground", palette.ChromeForeground);
                 SetBrush(resources, "ThemePopupBackground", palette.PopupBackground);
                 SetBrush(resources, "ThemePopupBorder", palette.PopupBorder);
                 SetBrush(resources, "ThemeMenuHighlightBackground", palette.MenuHighlightBackground);
@@ -357,10 +359,21 @@ public partial class MainWindow : Window
         }
         if (web is not null) web.DefaultBackgroundColor = System.Drawing.Color.FromArgb(resolved.R, resolved.G, resolved.B);
         var handle = new WindowInteropHelper(this).Handle;
-        if (handle != IntPtr.Zero && !SystemParameters.HighContrast) ApplyDwmTheme(handle, resolved);
+        if (handle != IntPtr.Zero)
+        {
+            if (SystemParameters.HighContrast) ResetDwmTheme(handle);
+            else ApplyDwmTheme(handle, resolved);
+        }
     }
     private static void SetSystemBrush(ResourceDictionary resources, string key, System.Windows.Media.Color color)
         => SetBrush(resources, key, new ArgbColor(color.A, color.R, color.G, color.B));
+    private static void ResetDwmTheme(IntPtr handle)
+    {
+        ApplyDwmDarkMode(handle, IsSystemDarkMode());
+        const int captionColor = 35;
+        int defaultColor = unchecked((int)0xFFFFFFFF);
+        _ = DwmSetWindowAttribute(handle, captionColor, ref defaultColor, sizeof(int));
+    }
     private static void SetBrush(ResourceDictionary resources, string key, ArgbColor color)
     {
         var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(color.A, color.R, color.G, color.B));
@@ -520,9 +533,9 @@ public partial class MainWindow : Window
             string sidebar = File.Exists(sidebarFile) ? await File.ReadAllTextAsync(sidebarFile) : "";
             string savedTheme = currentTheme.Theme ?? "";
             await core.AddScriptToExecuteOnDocumentCreatedAsync(
-                "window.__workbenchMediaBase = '/media/'; const savedSidebar = " + JsonSerializer.Serialize(sidebar)
+                "window.__workbenchMediaBase = '/media/'; try { const savedSidebar = " + JsonSerializer.Serialize(sidebar)
                 + "; if (savedSidebar) localStorage.setItem('astryx-resizable:workbench-sidebar', savedSidebar); const savedTheme = "
-                + JsonSerializer.Serialize(savedTheme) + "; if (savedTheme) localStorage.setItem('yovoice-theme', savedTheme);");
+                + JsonSerializer.Serialize(savedTheme) + "; if (savedTheme) localStorage.setItem('yovoice-theme', savedTheme); } catch {}");
             core.NavigationStarting += (_, args) => { if (!Trusted(args.Uri)) args.Cancel = true; };
             // 页面不开新窗口；用户点击打开的 https 链接（如获取 AI 密钥）交给系统浏览器。
             // 回环地址的 http 链接也放行：连本机的社区服务调试时，登录确认页在 localhost 上。

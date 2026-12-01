@@ -48,9 +48,11 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
                                 <Setter TargetName="MenuSurface" Property="Background" Value="{DynamicResource ThemeMenuHighlightBackground}" />
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeChromeHighlightForeground}" />
                             </Trigger>
                             <Trigger Property="IsSubmenuOpen" Value="True">
                                 <Setter TargetName="MenuSurface" Property="Background" Value="{DynamicResource ThemeMenuHighlightBackground}" />
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeChromeHighlightForeground}" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Foreground" Value="{DynamicResource ThemeChromeMutedForeground}" />
@@ -85,12 +87,15 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Surface" Property="Background" Value="{DynamicResource ThemeChromeHoverBackground}" />
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeChromeHighlightForeground}" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Surface" Property="Background" Value="{DynamicResource ThemeChromeHoverBackground}" />
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeChromeHighlightForeground}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Surface" Property="Background" Value="{DynamicResource ThemeChromePressedBackground}" />
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeChromeHighlightForeground}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

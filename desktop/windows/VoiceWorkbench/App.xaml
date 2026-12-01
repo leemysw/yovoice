@@ -6,6 +6,7 @@
         <SolidColorBrush x:Key="ThemeChromeMutedForeground" Color="#6B6B6E" />
         <SolidColorBrush x:Key="ThemeChromeHoverBackground" Color="#12000000" />
         <SolidColorBrush x:Key="ThemeChromePressedBackground" Color="#1E000000" />
+        <SolidColorBrush x:Key="ThemeChromeHighlightForeground" Color="#18181A" />
         <SolidColorBrush x:Key="ThemePopupBackground" Color="#FFFFFF" />
         <SolidColorBrush x:Key="ThemePopupBorder" Color="#1F000000" />
         <SolidColorBrush x:Key="ThemeMenuHighlightBackground" Color="#12000000" />
