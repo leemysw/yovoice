@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "Приостановлено"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "В очереди"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Скачивание"
   },
@@ -6019,6 +6022,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Удалить назад / вперёд"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Синхронизировать текст"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Нужна модель синхронизации текста. Нажмите, чтобы скачать её в настройках."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Привязывает каждую строку и слово к вокалу: текст подсвечивается по словам на странице воспроизведения и сохраняется при экспорте LRC и публикации."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Модель выравнивания текста ещё не загружена. Выберите «Автовыравнивание» в меню «Инструменты текста», чтобы загрузить её."

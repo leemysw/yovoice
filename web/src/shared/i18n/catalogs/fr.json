@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "En pause"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "En file d’attente"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "Téléchargement"
   },
@@ -6019,6 +6022,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "Supprimer vers l’arrière / l’avant"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "Synchroniser les paroles"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "Le modèle de synchronisation des paroles est nécessaire. Cliquez pour le télécharger dans les réglages."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "Cale chaque ligne et chaque mot sur le chant : les paroles s’allument mot à mot dans la page de lecture et sont incluses à l’export LRC et au partage."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "Le modèle d’alignement des paroles n’est pas encore téléchargé. Choisissez Aligner automatiquement dans le menu Outils des paroles pour le télécharger."

@@ -791,6 +791,9 @@
   "@yovoice.settings.download.paused": {
     "defaultMessage": "일시 정지됨"
   },
+  "@yovoice.settings.download.queued": {
+    "defaultMessage": "대기 중"
+  },
   "@yovoice.settings.download.running": {
     "defaultMessage": "다운로드 중"
   },
@@ -6019,6 +6022,15 @@
   },
   "@yovoice.hotkeys.cmd.story.emacsDelete": {
     "defaultMessage": "앞 / 뒤 삭제"
+  },
+  "@yovoice.music.alignAction": {
+    "defaultMessage": "가사 맞추기"
+  },
+  "@yovoice.music.alignGetModel": {
+    "defaultMessage": "가사 정렬 모델이 필요합니다. 클릭하면 설정에서 다운로드합니다."
+  },
+  "@yovoice.music.alignHint": {
+    "defaultMessage": "노래에 맞춰 각 줄과 단어의 시간을 표시합니다. 재생 화면에서 단어별로 강조되고 LRC 내보내기와 커뮤니티 공유에 함께 포함됩니다."
   },
   "@yovoice.music.alignNeedsModel": {
     "defaultMessage": "가사 정렬 모델을 아직 내려받지 않았습니다. “가사 도구” 메뉴에서 “자동 정렬”을 선택하면 내려받을 수 있습니다."
