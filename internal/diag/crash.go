@@ -8,7 +8,13 @@ import (
 	"runtime"
 	"runtime/debug"
 	"strings"
+	"sync"
 	"time"
+)
+
+var (
+	crashOutputMu    sync.Mutex
+	crashOutputEpoch uint64
 )
 
 // 服务运行期间存在的标记文件：正常退出时删除，下次启动时还在说明上次没有正常退出（崩溃、被强制结束或断电）。
@@ -21,7 +27,7 @@ const CrashLog = "crash.log"
 const crashLogLimit = 1 << 20
 
 // MarkRunning 在服务启动时调用：上次的标记还在就记一条 service.crashed，再写入本次的标记，
-// 并让运行时把致命错误追加到 logs/crash.log。返回的函数在正常退出时删除标记。
+// 并让运行时把致命错误追加到 logs/crash.log。返回的函数在正常退出时释放崩溃输出句柄并删除标记。
 func MarkRunning(root string) func() {
 	dir := filepath.Join(root, "logs")
 	_ = os.MkdirAll(dir, 0700)
@@ -33,12 +39,28 @@ func MarkRunning(root string) func() {
 	_ = os.WriteFile(marker, []byte(time.Now().UTC().Format(time.RFC3339)+"\n"), 0600)
 	crash := filepath.Join(dir, CrashLog)
 	trimCrashLog(crash)
+	var epoch uint64
 	if f, err := os.OpenFile(crash, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0600); err == nil {
 		// SetCrashOutput 复制了文件描述符，这里关闭不影响之后的写入。
-		_ = debug.SetCrashOutput(f, debug.CrashOptions{})
+		crashOutputMu.Lock()
+		if debug.SetCrashOutput(f, debug.CrashOptions{}) == nil {
+			crashOutputEpoch++
+			epoch = crashOutputEpoch
+		}
+		crashOutputMu.Unlock()
 		_ = f.Close()
 	}
-	return func() { _ = os.Remove(marker) }
+	return func() {
+		if epoch != 0 {
+			crashOutputMu.Lock()
+			if crashOutputEpoch == epoch {
+				_ = debug.SetCrashOutput(nil, debug.CrashOptions{})
+				crashOutputEpoch++
+			}
+			crashOutputMu.Unlock()
+		}
+		_ = os.Remove(marker)
+	}
 }
 
 // recentCrash 判断上次运行期间 crash.log 是否有新内容，有则返回 "yes"，让日志里能区分程序崩溃和被强制结束。
