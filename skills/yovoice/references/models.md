@@ -1,6 +1,6 @@
 # 模型能力与高级参数
 
-以 yovoice 内置 audio.cpp v0.9.3 为准。App 和独立 CLI 共用模型与生成实现；所有模型均完整生成后播放，不提供流式。
+以 yovoice 内置 audio.cpp v0.9.7 为准。App 和独立 CLI 共用模型与生成实现；所有模型均完整生成后播放，不提供流式。
 
 ## 能力覆盖
 
@@ -250,16 +250,16 @@ VoxCPM2 的 `stateless` 适合普通文本或参考克隆长文，跨段风格�
 
 ## 上游依据
 
-- [audio.cpp IndexTTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/index_tts.md)
-- [audio.cpp VoxCPM2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/tts.md#voxcpm2)
-- [audio.cpp OmniVoice 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/omnivoice.md)
-- [audio.cpp Qwen3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/qwen3.md)
-- [audio.cpp BreezeTTS 2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/breeze_tts.md)
-- [audio.cpp Ming 3.0 TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/ming3_tts.md)
-- [audio.cpp Voxtral TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/voxtral_tts.md)
-- [audio.cpp Plapre 3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/plapre.md)
-- [audio.cpp XTTS v2 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/community_models/xtts_v2.md)
-- [audio.cpp Gradium Phonon 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/gradium_phonon.md)
-- [audio.cpp Drama 3 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/fish_drama3.md)
-- [audio.cpp Audio8 TTS 文档（v0.9.3）](https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/audio8_tts.md)
+- [audio.cpp IndexTTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/index_tts2.md)
+- [audio.cpp VoxCPM2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/tts.md#voxcpm2)
+- [audio.cpp OmniVoice 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/omnivoice.md)
+- [audio.cpp Qwen3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/qwen3.md)
+- [audio.cpp BreezeTTS 2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/breeze_tts.md)
+- [audio.cpp Ming 3.0 TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/ming3_tts.md)
+- [audio.cpp Voxtral TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/voxtral_tts.md)
+- [audio.cpp Plapre 3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/plapre.md)
+- [audio.cpp XTTS v2 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/community_models/xtts_v2.md)
+- [audio.cpp Gradium Phonon 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/gradium_phonon.md)
+- [audio.cpp Drama 3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/fish_drama3.md)
+- [audio.cpp Audio8 TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/audio8_tts.md)
 - [Qwen 官方模型与说话人](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)
