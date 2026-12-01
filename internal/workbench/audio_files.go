@@ -123,12 +123,9 @@ func (w *Workbench) TranscribeMIDIFile(input, output string) error {
 			return e
 		}
 		// 与桌面端一致先转成乐谱，再按扩展名写出 MIDI 或乐谱 JSON，和编曲页导出的文件相同。
-		sc, e := score.FromMIDI(midi)
+		sc, e := score.FromTranscribedMIDI(midi)
 		if e != nil {
 			return e
-		}
-		if !slices.ContainsFunc(sc.Tracks, func(t schema.ScoreTrack) bool { return len(t.Notes) > 0 }) {
-			return msg.Err(msg.ErrMidiEmpty, nil)
 		}
 		data, e := score.Encode(output, sc)
 		if e != nil {
