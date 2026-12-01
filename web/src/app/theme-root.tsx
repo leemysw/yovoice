@@ -12,7 +12,7 @@ export function ThemeRoot({ children }: { children: ReactNode }) {
   // 告诉宿主页面底色与深浅：macOS 的透明标题栏露出窗口底色，要和页面一致。
   const background = entry.theme.tokens['--color-background-body'];
   useEffect(() => {
-    if (isDesktop) void call('window.theme', { background, dark: entry.dark, system: choice === 'system' }).catch(() => undefined);
+    if (isDesktop) void call('window.theme', { background, dark: entry.dark, system: choice === 'system', theme: choice }).catch(() => undefined);
   }, [background, entry.dark, choice]);
   return <Theme theme={entry.theme} mode={entry.dark ? 'dark' : 'light'}>{children}</Theme>;
 }

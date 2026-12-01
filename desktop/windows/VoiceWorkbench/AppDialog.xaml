@@ -5,8 +5,8 @@
         Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStyle="None"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14"
-        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
-        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}">
+        Background="{DynamicResource ThemeDialogBackground}"
+        Foreground="{DynamicResource ThemeChromeForeground}">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
     </shell:WindowChrome.WindowChrome>
@@ -15,8 +15,8 @@
             <Setter Property="MinWidth" Value="96" />
             <Setter Property="Height" Value="36" />
             <Setter Property="Padding" Value="16,0" />
-            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+            <Setter Property="Background" Value="{DynamicResource ThemeDialogButtonBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeChromeForeground}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -36,7 +36,7 @@
             </Setter>
         </Style>
     </Window.Resources>
-    <Border Padding="24" BorderThickness="1" CornerRadius="12" BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+    <Border Padding="24" BorderThickness="1" CornerRadius="12" BorderBrush="{DynamicResource ThemePopupBorder}">
         <Grid KeyboardNavigation.TabNavigation="Cycle">
             <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
             <TextBlock x:Name="Heading" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12" />
@@ -46,8 +46,8 @@
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
                 <Button x:Name="CancelAction" IsCancel="True" Margin="0,0,8,0" />
                 <Button x:Name="ConfirmAction" Click="Confirm_Click"
-                        Background="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
-                        Foreground="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+                        Background="{DynamicResource ThemeDialogPrimaryBackground}"
+                        Foreground="{DynamicResource ThemeDialogPrimaryForeground}" />
             </StackPanel>
         </Grid>
     </Border>
