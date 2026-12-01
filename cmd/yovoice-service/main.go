@@ -72,9 +72,14 @@ func run() error {
 	}
 	defer lock.Close()
 	// 记录本次运行；上次没有正常退出时写一条 service.crashed，界面据此提示反馈问题。
-	// 只在 run 正常返回时清除标记，os.Exit 与崩溃都会把它留到下次启动。
+	// 只在 runService 正常返回时释放崩溃输出句柄并清除标记，panic 与 os.Exit 都会保留它们到崩溃输出写完和下次启动。
 	running := diag.MarkRunning(root)
-	defer running()
+	e = runService(root, secret, assets, hadState)
+	running()
+	return e
+}
+
+func runService(root, secret, assets string, hadState bool) error {
 	wb, e := workbench.New(root)
 	if e != nil {
 		return e
