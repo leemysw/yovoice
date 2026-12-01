@@ -40,9 +40,18 @@ func TestMarkRunningCleanupReleasesCrashLog(t *testing.T) {
 	stale := MarkRunning(first)
 	active := MarkRunning(second)
 	defer active()
+	crashOutputMu.Lock()
+	activeEpoch := crashOutputEpoch
+	crashOutputMu.Unlock()
 	stale()
 	if _, err := os.Stat(filepath.Join(first, "logs", runningMarker)); !os.IsNotExist(err) {
 		t.Fatalf("旧清理函数应删除自身标记文件: err=%v", err)
+	}
+	crashOutputMu.Lock()
+	afterStale := crashOutputEpoch
+	crashOutputMu.Unlock()
+	if afterStale != activeEpoch {
+		t.Fatalf("旧清理函数不应释放新的崩溃输出句柄: epoch=%d want=%d", afterStale, activeEpoch)
 	}
 	if runtime.GOOS == "windows" {
 		if err := os.Remove(filepath.Join(second, "logs", CrashLog)); err == nil {
@@ -50,6 +59,12 @@ func TestMarkRunningCleanupReleasesCrashLog(t *testing.T) {
 		}
 	}
 	active()
+	crashOutputMu.Lock()
+	afterActive := crashOutputEpoch
+	crashOutputMu.Unlock()
+	if afterActive == activeEpoch {
+		t.Fatal("新清理函数应释放崩溃输出句柄")
+	}
 	if err := os.Remove(filepath.Join(second, "logs", CrashLog)); err != nil {
 		t.Fatalf("新清理函数应释放 crash.log 句柄: %v", err)
 	}
