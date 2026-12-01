@@ -4,31 +4,31 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-01
+
 ### English
 
-- macOS and Windows check for updates through a small file published with each release instead of the GitHub API, so a shared network that has used up GitHub's hourly limit no longer makes updates fail. On macOS, when GitHub does limit checks, the app says so and when to try again; other update errors show their HTTP status.
-- Report a problem: after the app or the inference engine stops unexpectedly, yovoice offers to report it on next launch. Settings › Logs › Report a problem exports a diagnostics package — now with the engine's error output and the system's crash reports — and opens a GitHub issue with your version, system, engine and recent error codes filled in.
-- Model downloads queue up: while one model is downloading, clicking Download on another adds it to the queue and it starts automatically when the current one finishes. Queued downloads can be paused or cancelled.
-- New AI services OpenCode Zen (pay as you go) and OpenCode Go (subscription). When a gateway marks which API each model supports, the model list only shows the ones the selected protocol can call.
-- Inference engine upgraded to audio.cpp v0.9.7. The Linux build works on Ubuntu 24.04 and other systems with glibc 2.38 or later again. Click Upgrade to v0.9.7 in Settings › Inference engine; downloaded models keep working without being downloaded again.
-- New voice model CosyVoice 3 (0.5B, Q8 2.26 GB, requires engine v0.9.7): clones a reference voice in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese. Add the reference transcript to stay closer to the original, or write a delivery instruction such as "请用广东话表达。" to change dialect, emotion or pace. Speed is under Advanced.
-- When Transcribe to MIDI hears no notes, it now says no notes were recognized instead of reporting an unreadable MIDI file.
-- Songs with lyrics that have not been aligned show Align lyrics in the player bar, so lyrics can be timed to the vocals without opening the now-playing page. If the alignment model is missing, the button opens Settings to download it.
-- Windows: the title bar, menus, and native dialogs now follow the active theme (including dark themes such as Ink and Abyss and system theme changes) and restore the last theme on launch without flashing white.
-- The Linux `.deb` package now declares `libc6 (>= 2.38)` so `apt` rejects installation on systems with an older glibc instead of failing when the inference engine starts.
+- New voice model CosyVoice 3 (0.5B, Q8 2.26 GB): clones a reference voice in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese. Add the reference transcript to stay closer to the original, or write a delivery instruction such as "请用广东话表达。" to change dialect, emotion or pace. Speed is under Advanced.
+- Inference engine upgraded to audio.cpp v0.9.7 (required by CosyVoice 3). The Linux build works again on Ubuntu 24.04 and other systems with glibc 2.38 or later, and the `.deb` now declares that requirement so `apt` refuses older systems up front. Click Upgrade to v0.9.7 in Settings › Inference engine; downloaded models do not need downloading again.
+- Model downloads queue up: clicking Download while another model is downloading adds it to the queue, and queued downloads can be paused or cancelled.
+- Report a problem: after the app or engine stops unexpectedly, yovoice offers to report it on next launch. Settings › Logs › Report a problem exports a diagnostics package with the engine's error output and system crash reports, and opens a pre-filled GitHub issue.
+- macOS and Windows check for updates through a small file published with each release instead of the GitHub API, so shared networks that hit GitHub's hourly limit no longer fail to update.
+- New AI services OpenCode Zen (pay as you go) and OpenCode Go (subscription); the model list only shows models the selected protocol can call when the gateway says so.
+- Songs with unaligned lyrics show Align lyrics in the player bar; if the alignment model is missing, it opens Settings to download it.
+- Windows: the title bar, menus and native dialogs follow the active theme, including dark themes and system appearance changes, and launch without a white flash.
+- Fixes: Transcribe to MIDI now says no notes were recognized instead of reporting an unreadable MIDI file.
 
 ### 简体中文
 
-- macOS 和 Windows 改为从每个版本附带的小文件检查更新，不再依赖 GitHub 接口；多人共用的网络用光了 GitHub 每小时的查询次数时，不会再更新失败。macOS 上遇到 GitHub 限制检查次数时会说明原因和多久后可重试，其他更新错误会显示 HTTP 状态码。
-- 反馈问题：应用或推理引擎意外退出后，下次启动会提示反馈。“设置 › 日志 › 反馈问题”导出诊断包（新增推理引擎的错误输出和系统崩溃报告），并打开已填好版本、系统、内核和最近错误码的 GitHub issue。
-- 模型下载可以排队：一个模型在下载时，点别的模型的“下载”会加入队列，前一个下载结束后自动开始；排队中的任务可以暂停或取消。
-- 新增 AI 服务 OpenCode Zen（按量计费）和 OpenCode Go（订阅套餐）。网关标明了每个模型支持哪种接口时，模型列表只显示当前协议能调用的模型。
-- 推理内核升级到 audio.cpp v0.9.7，Linux 版在 Ubuntu 24.04 等 glibc 2.38 及以上的系统上恢复可用。在“设置 › 推理引擎”点“升级到 v0.9.7”即可，已下载的模型不用重新下载。
-- 新增语音模型 CosyVoice 3（0.5B，Q8 2.26 GB，需要 v0.9.7 内核）：克隆参考音色，支持中、英、日、韩、德、西、法、意、俄语和粤语。填写参考原文更贴近原声，也可以写演绎指令（如“请用广东话表达。”）改变方言、情绪或语速；语速在“高级”里调。
-- “转为 MIDI”没听出音符时，改为提示没有识别出音符，不再误报“无法读取这个 MIDI 文件”。
-- 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”，不用进播放页就能按演唱时间对齐；没下载对齐模型时点它会带你去设置下载。
-- Windows：标题栏、菜单和原生对话框现已跟随当前主题（包括夜墨、深海等深色主题及系统外观切换），启动时也会沿用上次的主题底色，不再闪白。
-- Linux `.deb` 安装包新增 `libc6 (>= 2.38)` 依赖声明，glibc 版本过低的系统在 `apt` 安装阶段就会提示不满足依赖，不再安装后再因引擎启动失败报错。
+- 新增语音模型 CosyVoice 3（0.5B，Q8 2.26 GB）：克隆参考音色，支持中、英、日、韩、德、西、法、意、俄语和粤语。填写参考原文更贴近原声，也可以写演绎指令（如“请用广东话表达。”）改变方言、情绪或语速；语速在“高级”里调。
+- 推理内核升级到 audio.cpp v0.9.7（CosyVoice 3 需要）。Linux 版在 Ubuntu 24.04 等 glibc 2.38 及以上的系统上恢复可用，`.deb` 也声明了这一要求，旧系统在 `apt` 安装时就会提示。在“设置 › 推理引擎”点“升级到 v0.9.7”即可，已下载的模型不用重新下载。
+- 模型下载可以排队：一个模型在下载时点别的“下载”会加入队列，排队中的任务可以暂停或取消。
+- 反馈问题：应用或推理引擎意外退出后，下次启动会提示反馈。“设置 › 日志 › 反馈问题”导出带引擎错误输出和系统崩溃报告的诊断包，并打开已填好信息的 GitHub issue。
+- macOS 和 Windows 改为从每个版本附带的小文件检查更新，不再依赖 GitHub 接口，多人共用网络用光 GitHub 每小时查询次数时也能正常更新。
+- 新增 AI 服务 OpenCode Zen（按量计费）和 OpenCode Go（订阅套餐）；网关标明接口时，模型列表只显示当前协议能调用的模型。
+- 有歌词、还没对齐的歌曲在播放栏直接显示“对齐歌词”；没下载对齐模型时点它会带你去设置下载。
+- Windows：标题栏、菜单和原生对话框跟随当前主题（包括深色主题和系统外观切换），启动时不再闪白。
+- 修复：“转为 MIDI”没听出音符时改为提示没有识别出音符，不再误报无法读取 MIDI 文件。
 
 ## [0.9.0] - 2026-11-22
 
