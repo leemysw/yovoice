@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### English
+
+- AI services add AI/ML API (OpenAI-compatible). After adding a key, **Sync model list** shows only its chat models.
+
+### 简体中文
+
+- AI 服务新增 AI/ML API（兼容 OpenAI 接口），填好密钥后“同步模型列表”只列出其对话模型。
+
 ## [0.10.0] - 2026-12-01
 
 ### English
