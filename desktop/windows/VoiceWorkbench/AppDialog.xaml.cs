@@ -27,8 +27,10 @@ public partial class AppDialog : Window
         };
         SourceInitialized += (_, _) =>
         {
+            var handle = new WindowInteropHelper(this).Handle;
             int corners = 2;
-            _ = DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 33, ref corners, sizeof(int));
+            _ = DwmSetWindowAttribute(handle, 33, ref corners, sizeof(int));
+            MainWindow.ApplyDwmDarkMode(handle, MainWindow.IsDarkTheme);
         };
     }
 

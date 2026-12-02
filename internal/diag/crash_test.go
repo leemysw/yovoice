@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -14,13 +15,58 @@ func TestMarkRunningDetectsUncleanExit(t *testing.T) {
 	root := t.TempDir()
 	MarkRunning(root)() // 正常退出：标记被删除，下次启动不报崩溃。
 	MarkRunning(root)   // 这次没有清除标记，模拟崩溃或被强制结束。
-	MarkRunning(root)
+	defer MarkRunning(root)()
 	page, err := Query(root, Filter{Text: "service.crashed"})
 	if err != nil || page.Total != 1 {
 		t.Fatalf("应只记录一次异常退出: total=%d err=%v", page.Total, err)
 	}
 	if page.Entries[0].Level != "ERROR" || page.Entries[0].Fields["previous_start"] == "" {
 		t.Fatalf("异常退出记录不完整: %+v", page.Entries[0])
+	}
+}
+
+func TestMarkRunningCleanupReleasesCrashLog(t *testing.T) {
+	root := t.TempDir()
+	cleanup := MarkRunning(root)
+	cleanup()
+	// 重复调用清理应保持幂等，不出错也不影响后续删除。
+	cleanup()
+	if err := os.Remove(filepath.Join(root, "logs", CrashLog)); err != nil {
+		t.Fatalf("清理后应释放 crash.log 句柄: %v", err)
+	}
+
+	first := t.TempDir()
+	second := t.TempDir()
+	stale := MarkRunning(first)
+	active := MarkRunning(second)
+	defer active()
+	crashOutputMu.Lock()
+	activeEpoch := crashOutputEpoch
+	crashOutputMu.Unlock()
+	stale()
+	if _, err := os.Stat(filepath.Join(first, "logs", runningMarker)); !os.IsNotExist(err) {
+		t.Fatalf("旧清理函数应删除自身标记文件: err=%v", err)
+	}
+	crashOutputMu.Lock()
+	afterStale := crashOutputEpoch
+	crashOutputMu.Unlock()
+	if afterStale != activeEpoch {
+		t.Fatalf("旧清理函数不应释放新的崩溃输出句柄: epoch=%d want=%d", afterStale, activeEpoch)
+	}
+	if runtime.GOOS == "windows" {
+		if err := os.Remove(filepath.Join(second, "logs", CrashLog)); err == nil {
+			t.Fatal("旧清理函数不应释放新的 crash.log 句柄")
+		}
+	}
+	active()
+	crashOutputMu.Lock()
+	afterActive := crashOutputEpoch
+	crashOutputMu.Unlock()
+	if afterActive == activeEpoch {
+		t.Fatal("新清理函数应释放崩溃输出句柄")
+	}
+	if err := os.Remove(filepath.Join(second, "logs", CrashLog)); err != nil {
+		t.Fatalf("新清理函数应释放 crash.log 句柄: %v", err)
 	}
 }
 

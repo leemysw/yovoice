@@ -35,7 +35,7 @@ rm -rf artifacts/linux-x64/yovoice
 mv "$app" artifacts/linux-x64/yovoice
 if [[ "${YOVOICE_PACKAGE:-0}" == 1 ]]; then
     tar -czf artifacts/yovoice-linux-x64.tar.gz -C artifacts/linux-x64 yovoice
-    # deb 安装到 /opt/yovoice，由包管理器补齐 WebKitGTK 与 OpenMP 运行库。
+    # deb 安装到 /opt/yovoice，由包管理器补齐 WebKitGTK、OpenMP 并约束内置引擎所需的最低 glibc 版本。
     deb="$staging/deb"
     mkdir -p "$deb/DEBIAN" "$deb/opt" "$deb/usr/share/applications" "$deb/usr/share/icons/hicolor/256x256/apps"
     cp -a artifacts/linux-x64/yovoice "$deb/opt/yovoice"
@@ -47,7 +47,7 @@ Package: yovoice
 Version: ${version}
 Architecture: amd64
 Maintainer: yovoice <https://github.com/leemysw/yovoice/issues>
-Depends: libwebkit2gtk-4.1-0, libgomp1
+Depends: libc6 (>= 2.38), libwebkit2gtk-4.1-0, libgomp1
 Section: sound
 Priority: optional
 Homepage: https://yovoice.leemysw.com
@@ -56,5 +56,6 @@ Description: Local-first speech, voice cloning and music creation studio
  multi-track scores entirely on this computer.
 CONTROL
     dpkg-deb --root-owner-group --build "$deb" artifacts/yovoice-linux-x64.deb
+    python3 scripts/desktop/check-linux-deb.py artifacts/yovoice-linux-x64.deb artifacts/linux-x64/yovoice
 fi
 echo "artifacts/linux-x64/yovoice"

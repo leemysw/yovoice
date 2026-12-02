@@ -32,11 +32,18 @@ public partial class MainWindow : Window
     private bool serviceRecovering;
     private readonly System.Drawing.Icon trayIcon;
     private string WindowPlacementPath => Path.Combine(service.Root, "window-placement.json");
+    private string WindowThemePath => Path.Combine(service.Root, "window-theme.json");
+    private WindowTheme currentTheme = WindowTheme.Default;
+    private ResolvedWindowTheme resolvedTheme = WindowTheme.Default.Resolve(false);
+    internal static bool IsDarkTheme { get; private set; }
     public MainWindow()
     {
-        // 先按数据目录中保存的界面语言初始化，原生菜单与对话框与网页保持一致。
+        // 先按数据目录中保存的界面语言与主题初始化，原生标题栏、菜单与对话框在首帧就与网页一致。
         HostL10n.LoadFrom(service.Root);
+        currentTheme = WindowTheme.Load(WindowThemePath);
+        ApplyWindowTheme(currentTheme);
         InitializeComponent();
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
         AnimateGhost();
         StateChanged += (_, _) => { ApplyMaximizeLabel(); SyncWebVisibility(); };
         // 关闭到托盘（Hide）与最小化一样会留下浏览器的输入窗口，显示状态变化时同样同步。
@@ -126,7 +133,7 @@ public partial class MainWindow : Window
                 shutdownComplete = true; Close();
             }
         };
-        Closed += (_, _) => { closed = true; HostL10n.Changed -= OnLocaleChanged; tray.Visible = false; tray.Dispose(); trayMenu.Dispose(); trayIcon.Dispose(); updater.Dispose(); service.Dispose(); web?.Dispose(); };
+        Closed += (_, _) => { closed = true; SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged; HostL10n.Changed -= OnLocaleChanged; tray.Visible = false; tray.Dispose(); trayMenu.Dispose(); trayIcon.Dispose(); updater.Dispose(); service.Dispose(); web?.Dispose(); };
     }
     // 查询仅用于提示；本地服务已停止时视为没有运行中的操作，后续保存失败会提供备份后退出。
     private async Task<bool> IsOperationRunningAsync()
@@ -280,11 +287,112 @@ public partial class MainWindow : Window
         MinWidth = MinHeight = 0;
         if (WindowPlacement.Load(WindowPlacementPath) is { } placement) placement.Apply(handle);
         FitWindowToScreen();
-        // 交由 DWM 绘制系统圆角和窗口效果。
+        // 交由 DWM 绘制系统圆角、深浅边框和窗口效果。
         const int windowCornerPreference = 33, systemBackdropType = 38;
         int roundCorners = 2, mainWindowBackdrop = 2;
         _ = DwmSetWindowAttribute(handle, windowCornerPreference, ref roundCorners, sizeof(int));
         _ = DwmSetWindowAttribute(handle, systemBackdropType, ref mainWindowBackdrop, sizeof(int));
+        if (!SystemParameters.HighContrast) ApplyDwmTheme(handle, resolvedTheme);
+    }
+    private void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        if (closed) return;
+        if (e.Category == UserPreferenceCategory.Accessibility || (e.Category == UserPreferenceCategory.General && currentTheme.System))
+            _ = Dispatcher.InvokeAsync(() => { if (!closed) ApplyWindowTheme(currentTheme); });
+    }
+    private static bool IsSystemDarkMode()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            return key?.GetValue("AppsUseLightTheme") is int value && value == 0;
+        }
+        catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+        {
+            return false;
+        }
+    }
+    private void ApplyWindowTheme(WindowTheme theme)
+    {
+        var resolved = theme.Resolve(IsSystemDarkMode());
+        resolvedTheme = resolved;
+        IsDarkTheme = resolved.Dark;
+        var resources = Application.Current?.Resources;
+        if (resources is not null)
+        {
+            if (SystemParameters.HighContrast)
+            {
+                // 高对比度模式下沿用系统配色，保证无障碍可读性。
+                SetSystemBrush(resources, "ThemeWindowBackground", SystemColors.WindowColor);
+                SetSystemBrush(resources, "ThemeChromeBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemeChromeForeground", SystemColors.WindowTextColor);
+                SetSystemBrush(resources, "ThemeChromeMutedForeground", SystemColors.GrayTextColor);
+                SetSystemBrush(resources, "ThemeChromeHoverBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeChromePressedBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeChromeHighlightForeground", SystemColors.HighlightTextColor);
+                SetSystemBrush(resources, "ThemePopupBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemePopupBorder", SystemColors.WindowFrameColor);
+                SetSystemBrush(resources, "ThemeMenuHighlightBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeDialogBackground", SystemColors.WindowColor);
+                SetSystemBrush(resources, "ThemeDialogButtonBackground", SystemColors.ControlColor);
+                SetSystemBrush(resources, "ThemeDialogPrimaryBackground", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeDialogPrimaryForeground", SystemColors.HighlightTextColor);
+            }
+            else
+            {
+                var palette = WindowTheme.BuildPalette(resolved);
+                SetBrush(resources, "ThemeWindowBackground", palette.WindowBackground);
+                SetBrush(resources, "ThemeChromeBackground", palette.ChromeBackground);
+                SetBrush(resources, "ThemeChromeForeground", palette.ChromeForeground);
+                SetBrush(resources, "ThemeChromeMutedForeground", palette.ChromeMutedForeground);
+                SetBrush(resources, "ThemeChromeHoverBackground", palette.ChromeHoverBackground);
+                SetBrush(resources, "ThemeChromePressedBackground", palette.ChromePressedBackground);
+                SetBrush(resources, "ThemeChromeHighlightForeground", palette.ChromeForeground);
+                SetBrush(resources, "ThemePopupBackground", palette.PopupBackground);
+                SetBrush(resources, "ThemePopupBorder", palette.PopupBorder);
+                SetBrush(resources, "ThemeMenuHighlightBackground", palette.MenuHighlightBackground);
+                SetBrush(resources, "ThemeDialogBackground", palette.DialogBackground);
+                SetBrush(resources, "ThemeDialogButtonBackground", palette.DialogButtonBackground);
+                SetBrush(resources, "ThemeDialogPrimaryBackground", palette.DialogPrimaryBackground);
+                SetBrush(resources, "ThemeDialogPrimaryForeground", palette.DialogPrimaryForeground);
+            }
+        }
+        if (web is not null) web.DefaultBackgroundColor = System.Drawing.Color.FromArgb(resolved.R, resolved.G, resolved.B);
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle != IntPtr.Zero)
+        {
+            if (SystemParameters.HighContrast) ResetDwmTheme(handle);
+            else ApplyDwmTheme(handle, resolved);
+        }
+    }
+    private static void SetSystemBrush(ResourceDictionary resources, string key, System.Windows.Media.Color color)
+        => SetBrush(resources, key, new ArgbColor(color.A, color.R, color.G, color.B));
+    private static void ResetDwmTheme(IntPtr handle)
+    {
+        ApplyDwmDarkMode(handle, IsSystemDarkMode());
+        const int captionColor = 35;
+        int defaultColor = unchecked((int)0xFFFFFFFF);
+        _ = DwmSetWindowAttribute(handle, captionColor, ref defaultColor, sizeof(int));
+    }
+    private static void SetBrush(ResourceDictionary resources, string key, ArgbColor color)
+    {
+        var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(color.A, color.R, color.G, color.B));
+        brush.Freeze();
+        resources[key] = brush;
+    }
+    internal static void ApplyDwmTheme(IntPtr handle, ResolvedWindowTheme theme)
+    {
+        ApplyDwmDarkMode(handle, theme.Dark);
+        const int captionColor = 35;
+        int colorRef = theme.ColorRef;
+        _ = DwmSetWindowAttribute(handle, captionColor, ref colorRef, sizeof(int));
+    }
+    internal static void ApplyDwmDarkMode(IntPtr handle, bool dark)
+    {
+        const int immersiveDarkMode = 20, legacyImmersiveDarkMode = 19;
+        int useDark = dark ? 1 : 0;
+        if (DwmSetWindowAttribute(handle, immersiveDarkMode, ref useDark, sizeof(int)) != 0)
+            _ = DwmSetWindowAttribute(handle, legacyImmersiveDarkMode, ref useDark, sizeof(int));
     }
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
@@ -400,7 +508,7 @@ public partial class MainWindow : Window
         {
             await service.StartAsync();
             web?.Dispose(); Container.Children.Clear();
-            web = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.FromArgb(247, 247, 247) }; Container.Children.Add(web); SyncWebVisibility();
+            web = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.FromArgb(resolvedTheme.R, resolvedTheme.G, resolvedTheme.B) }; Container.Children.Add(web); SyncWebVisibility();
             var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(service.Root, "web-cache"));
             await web.EnsureCoreWebView2Async(environment);
             var core = web.CoreWebView2;
@@ -423,7 +531,11 @@ public partial class MainWindow : Window
             core.CookieManager.AddOrUpdateCookie(cookie);
             string sidebarFile = Path.Combine(service.Root, "sidebar.json");
             string sidebar = File.Exists(sidebarFile) ? await File.ReadAllTextAsync(sidebarFile) : "";
-            await core.AddScriptToExecuteOnDocumentCreatedAsync("window.__workbenchMediaBase = '/media/'; const savedSidebar = " + JsonSerializer.Serialize(sidebar) + "; if (savedSidebar) localStorage.setItem('astryx-resizable:workbench-sidebar', savedSidebar);");
+            string savedTheme = currentTheme.Theme ?? "";
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(
+                "window.__workbenchMediaBase = '/media/'; try { const savedSidebar = " + JsonSerializer.Serialize(sidebar)
+                + "; if (savedSidebar) localStorage.setItem('astryx-resizable:workbench-sidebar', savedSidebar); const savedTheme = "
+                + JsonSerializer.Serialize(savedTheme) + "; if (savedTheme) localStorage.setItem('yovoice-theme', savedTheme); } catch {}");
             core.NavigationStarting += (_, args) => { if (!Trusted(args.Uri)) args.Cancel = true; };
             // 页面不开新窗口；用户点击打开的 https 链接（如获取 AI 密钥）交给系统浏览器。
             // 回环地址的 http 链接也放行：连本机的社区服务调试时，登录确认页在 localhost 上。
@@ -475,7 +587,16 @@ public partial class MainWindow : Window
                     ToggleInspectorButton.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
                     ToggleInspectorMenu.IsEnabled = available; result = true; break;
                 case "window.theme":
-                    // macOS 的透明标题栏要跟着主题换底色；Windows 用系统标题栏，网页铺满客户区，无需处理。
+                    // 同步自定义标题栏、菜单、原生对话框与 DWM 窗口外观，并持久化供下次启动前恢复。
+                    string? background = data.TryGetProperty("background", out var bgValue) && bgValue.ValueKind == JsonValueKind.String ? bgValue.GetString() : null;
+                    if (!WindowTheme.TryParseHex(background, out _, out _, out _)) { result = false; break; }
+                    bool dark = data.TryGetProperty("dark", out var darkValue) && darkValue.ValueKind == JsonValueKind.True;
+                    bool system = data.TryGetProperty("system", out var systemValue) && systemValue.ValueKind == JsonValueKind.True;
+                    string? themeChoice = data.TryGetProperty("theme", out var themeValue) && themeValue.ValueKind == JsonValueKind.String ? themeValue.GetString() : null;
+                    var nextTheme = new WindowTheme(background!, dark, system, themeChoice);
+                    currentTheme = nextTheme;
+                    nextTheme.Save(WindowThemePath);
+                    ApplyWindowTheme(nextTheme);
                     result = true; break;
                 case "window.immersive":
                     // macOS 播放页把网页铺进标题栏；Windows 的标题栏放着菜单，保持原样。

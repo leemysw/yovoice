@@ -65,7 +65,7 @@ final class UpdateReleaseTests: XCTestCase {
 
     func testReleaseManifestDecodesLikeReleaseApi() throws {
         // 与 scripts/release-manifest.py 生成的 latest.json 同形。
-        let json = #"{"tag_name":"v0.10.0","draft":false,"prerelease":false,"published_at":"2026-11-24T08:00:00Z","body":"## [0.10.0]","assets":[{"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/leemysw/yovoice/releases/download/v0.10.0/SHA256SUMS.txt"},{"name":"yovoice-v0.10.0-macos-arm64.zip","browser_download_url":"https://github.com/leemysw/yovoice/releases/download/v0.10.0/yovoice-v0.10.0-macos-arm64.zip"}]}"#
+        let json = ###"{"tag_name":"v0.10.0","draft":false,"prerelease":false,"published_at":"2026-11-24T08:00:00Z","body":"## [0.10.0]","assets":[{"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/leemysw/yovoice/releases/download/v0.10.0/SHA256SUMS.txt"},{"name":"yovoice-v0.10.0-macos-arm64.zip","browser_download_url":"https://github.com/leemysw/yovoice/releases/download/v0.10.0/yovoice-v0.10.0-macos-arm64.zip"}]}"###
         let release = try JSONDecoder().decode(UpdateRelease.self, from: Data(json.utf8))
         XCTAssertEqual(try release.package(newerThan: "0.9.0")?.name, "yovoice-v0.10.0-macos-arm64.zip")
         XCTAssertEqual(try release.asset(named: "SHA256SUMS.txt").name, "SHA256SUMS.txt")

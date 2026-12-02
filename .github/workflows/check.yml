@@ -370,7 +370,7 @@ jobs:
             artifacts/ffmpeg/
             artifacts/downloads/ffmpeg-*.tar.xz
           key: ffmpeg-linux-x64-${{ hashFiles('scripts/build-ffmpeg.py') }}
-      - run: scripts/desktop/build-linux.sh
+      - run: YOVOICE_PACKAGE=1 scripts/desktop/build-linux.sh
       - name: Wait for WebKitGTK and Xvfb
         run: |
           timeout 300 bash -c 'until [[ -f "$RUNNER_TEMP/apt.status" ]]; do sleep 1; done'
