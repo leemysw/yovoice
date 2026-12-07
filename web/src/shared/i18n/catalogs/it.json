@@ -6343,5 +6343,107 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Volume"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Musica della community"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Scegli un disco. Abbassa la puntina."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Ogni brano qui è stato creato con yovoice, sul computer di qualcuno."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Giradischi"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Cassa dei dischi"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Ordina"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "Nuovi arrivi"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Più ascoltati"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "Tutti"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Filtra per tag"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Cerca titoli"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "Nessun disco corrisponde"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "Testo non disponibile"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "Per questo brano non è disponibile alcun testo."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Ripristina vista"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "Mi piace"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Ascolti"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Caricamento del disco…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "Riproduci in ordine"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Casuale"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Ripeti questo brano"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Riproduci"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Pausa"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Posizione di riproduzione (trascina il braccio)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "La cassa è ancora vuota"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "Al momento la community non è raggiungibile. Riprova più tardi."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "Questo disco non si può riprodurre al momento."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Quando un brano è pronto, scegli «Condividi con la community» nella barra di riproduzione e comparirà qui."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "Le mie condivisioni"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Accedi alla community per vedere solo le tue condivisioni (Impostazioni › Community)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "Non hai ancora brani pubblici. Quelli che condividi compaiono qui dopo la revisione."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Riprova"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Carica altri"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Fai clic sul disco o sul braccio per riprodurre o mettere in pausa. Trascina il braccio per spostarti, gira il disco per lo scratch, trascina lo sfondo per ruotare la vista."
   }
 }

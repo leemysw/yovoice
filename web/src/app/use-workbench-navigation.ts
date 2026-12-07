@@ -6,9 +6,9 @@ import { readLocal, removeLocal, writeLocal } from '../shared/lib/local-store';
 import { hasTransitionSource, withViewTransition } from '../shared/lib/view-transition';
 import { featureHidden, modelTab, type Draft, type Feature, type ModelPackage, type Preferences } from '../shared/workbench';
 
-/** 页面或作品类型所属的可隐藏功能：编曲与音效随音乐生成一起隐藏；语音生成等不能隐藏的为 null。 */
+/** 页面或作品类型所属的可隐藏功能：编曲、音效与社区音乐随音乐生成一起隐藏；语音生成等不能隐藏的为 null。 */
 export function kindFeature(kind: string): Feature | null {
-  return kind === 'story' ? 'story' : kind === 'music' || kind === 'score' || kind === 'sfx' ? 'music' : kind === 'transcribe' ? 'transcribe' : null;
+  return kind === 'story' ? 'story' : kind === 'music' || kind === 'score' || kind === 'sfx' || kind === 'community-music' ? 'music' : kind === 'transcribe' ? 'transcribe' : null;
 }
 /** 这个页面或这类作品所属的功能在设置里被隐藏了：它的快捷键（含生成）不再响应。 */
 export function kindHidden(preferences: Preferences, kind: string): boolean {
@@ -29,7 +29,7 @@ export function useWorkbenchNavigation({ draft, catalog, preferences, overlay, s
   const [page, setPageNow] = useState(() => {
     if (isDesktop) {
       const saved = readLocal('yovoice-active-page');
-      const listPages = ['text', 'story', 'music', 'score', 'sfx', 'characters', 'transcribe', 'settings'];
+      const listPages = ['text', 'story', 'music', 'score', 'sfx', 'characters', 'community-music', 'transcribe', 'settings'];
       return saved && listPages.includes(saved) ? saved : 'text';
     }
     return 'create';

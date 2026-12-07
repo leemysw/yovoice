@@ -42,3 +42,7 @@
 
 - [MCP Go SDK v1.8.0](https://github.com/modelcontextprotocol/go-sdk/tree/v1.8.0)：官方 Model Context Protocol 实现，Apache-2.0 / MIT，见[原始许可](https://github.com/modelcontextprotocol/go-sdk/blob/v1.8.0/LICENSE)。
 - SDK 的 Go 依赖版本锁定在 `go.mod` / `go.sum`，包括 google/jsonschema-go、yosida95/uritemplate、segmentio/encoding 与 asm，以及 golang.org/x 下的 oauth2、sync、sys、time；各组件保留上游许可。
+
+## 社区音乐
+
+- [vinyl](https://github.com/rauchg/vinyl)：MIT，Copyright (c) Guillermo Rauch。社区音乐页的 3D 唱机渲染（WebGL2 着色器、几何与绘制），改为透明背景以跟随应用主题；许可原文在 `web/src/features/community-music/vinyl/LICENSE`。

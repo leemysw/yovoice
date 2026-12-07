@@ -8,6 +8,7 @@ import { encodeError, previewExportLogs, previewLog, previewQueryLogs } from '..
 import { preview, publish } from './store';
 import { blobDelete, blobStore } from './blobs';
 import { previewImportVoice } from './media';
+import { previewCommunityLike, previewCommunityLikes, previewCommunityPlayed, previewCommunitySong, previewCommunitySongs } from './community';
 import { decodeAudio, encodeWav } from '../sound';
 import { previewInspectMelody, previewTransformMelody } from './melody';
 import { assistantCancel, assistantDelete, assistantForget, assistantNew, assistantOpen, assistantProposal, assistantSend } from './assistant';
@@ -481,6 +482,11 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     return true as T;
   }
   if (method === 'community.mine') return [...communityItems] as T;
+  if (method === 'community.songs') return previewCommunitySongs(data as Parameters<typeof previewCommunitySongs>[0]) as T;
+  if (method === 'community.song') return previewCommunitySong((data as { id: string }).id) as T;
+  if (method === 'community.like' || method === 'community.unlike') return previewCommunityLike((data as { id: string }).id, method === 'community.like') as T;
+  if (method === 'community.likes') return previewCommunityLikes() as T;
+  if (method === 'community.played') return previewCommunityPlayed((data as { id: string }).id) as T;
   if (method === 'community.delete') { const index = communityItems.findIndex(item => item.id === (data as { id: string }).id); if (index >= 0) communityItems.splice(index, 1); return true as T; }
   // 预览没有真正运行的任务：取消只把进行中的活动标成已取消，演示停止按钮。
   if (method === 'operation.cancel') {

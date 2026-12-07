@@ -6343,5 +6343,107 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Громкость"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Музыка сообщества"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Выберите пластинку. Опустите иглу."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Каждая песня здесь создана в yovoice на чьём-то собственном компьютере."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Проигрыватель"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Ящик с пластинками"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Сортировка"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "Новые"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Популярные"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "Все"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Фильтр по тегу"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Поиск по названию"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "Подходящих пластинок нет"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "Текста нет"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "Для этой песни нет текста."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Сбросить вид"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "Нравится"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Прослушивания"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Загрузка пластинки…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "По порядку"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Вперемешку"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Повторять эту песню"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Воспроизвести"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Пауза"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Позиция воспроизведения (перетащите тонарм)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "Ящик пока пуст"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "Сообщество сейчас недоступно. Загляните позже."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "Эту пластинку сейчас не воспроизвести."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Когда песня готова, выберите «Поделиться с сообществом» на панели плеера — и она появится здесь."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "Мои публикации"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Войдите в сообщество, чтобы видеть только свои публикации (Настройки › Сообщество)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "Публичных песен пока нет. Песни, которыми вы поделились, появятся здесь после проверки."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Повторить"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Показать ещё"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Нажмите на пластинку или тонарм, чтобы играть или поставить на паузу. Перетащите тонарм для перемотки, крутите пластинку для скретча, тяните фон, чтобы повернуть вид."
   }
 }

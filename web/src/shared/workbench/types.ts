@@ -173,6 +173,16 @@ export interface CommunityShare {
 export interface CommunityState { account?: CommunityAccount; login?: CommunityLogin; share?: CommunityShare }
 /** 自己分享到社区的一个作品，由 community.mine 返回。 */
 export interface CommunityItem { id: string; kind: string; status: 'draft' | 'pending' | 'published' | 'rejected' | 'removed'; title: string; reviewNote?: string; likeCount: number; useCount: number; createdAt: string }
+/** 社区里公开的一首歌，由 community.songs / community.song 返回；字段沿用社区接口的写法（与 Go 的 community.Work 一致）。
+ * audio 是本机服务代理的试听地址；lyrics 只在 community.song 里有，列表只给行数 lyric_lines。 */
+export interface CommunitySong {
+  id: string; kind: string; status: string; title: string; description: string; tags: string[] | null; language: string; model: string; license: string;
+  duration: number; gene: string; cover_seed: string; lyric_lines: number; like_count: number; play_count: number; use_count: number;
+  published_at?: string | null; created_at: string; author: { id: string; nickname: string; avatar: string };
+  lyrics?: { start: number; end: number; text: string; words?: { text: string; start: number; end: number }[] }[] | null; audio: string;
+}
+/** 社区音乐页的一页歌曲。 */
+export interface CommunitySongPage { items: CommunitySong[]; total: number }
 // 可选的大模型服务，与 Go 的 schema.AIProvider 一致；密钥不在状态中，只有掩码。
 export interface AITest { ok: boolean; code?: string; params?: Record<string, unknown>; at: string }
 // 后台 AI 写作任务，与 Go 的 schema.AITask 一致；只在本次会话有效。

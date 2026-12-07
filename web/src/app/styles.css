@@ -9,6 +9,7 @@
 @import '../features/media/media.css';
 @import '../features/library/library.css';
 @import '../features/music/music.css';
+@import '../features/community-music/community-music.css';
 @import '../features/score/score.css';
 @import '../features/assistant/assistant.css';
 @import '../features/settings/settings.css';
