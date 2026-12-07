@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "보컬 줄과 반주 줄의 박자나 단위 음표가 다릅니다."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "악보에 처리할 음표가 없습니다."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "이동 폭이 너무 큽니다."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "이동하면 음표가 음역을 벗어납니다."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "로그"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "멜로디를 악기로 옮기기"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "보컬 한 옥타브 올리기"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "보컬 한 옥타브 내리기"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "남성 음역의 멜로디를 여성 음역으로 옮깁니다. 스타일에 \"female vocal\"만 써서는 목소리가 바뀌지 않습니다."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "여성 음역의 멜로디를 남성 음역으로 옮깁니다. 스타일에 \"male vocal\"만 써서는 목소리가 바뀌지 않습니다."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "곡 전체 반음 올리기"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "곡 전체 반음 내리기"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "보컬 라인이 낮습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "보컬 라인이 높습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "악보 온도"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "이 LoRA 삭제"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "가져올 때 LoRA가 어느 단계용인지 확인해 작곡 또는 음색 목록에 넣습니다."
+    "defaultMessage": "가져올 때 LoRA가 어느 단계용인지 확인해 작곡 또는 음색 목록에 넣습니다. ComfyUI LoRA처럼 두 단계가 한 파일에 있으면 나눠서 두 목록에 넣습니다."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "스타일 팩"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "작곡 단계용 에티오피아 음악 스타일."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "작곡 단계를 성인 남성 리드 보컬 쪽으로 기울입니다. 목소리는 여전히 악보 음역을 따르므로, 여성 음역 멜로디라면 보컬도 한 옥타브 내리세요."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "작곡 단계를 성인 여성 리드 보컬 쪽으로 기울입니다. 목소리는 여전히 악보 음역을 따르므로, 남성 음역 멜로디라면 보컬도 한 옥타브 올리세요."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "다운로드"

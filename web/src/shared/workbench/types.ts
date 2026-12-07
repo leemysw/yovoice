@@ -160,7 +160,8 @@ export interface TranscriptCaption { start: number; end: number; text: string }
 export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null }
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
-export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; score?: Score }
+// vocalMiddle 是人声线的中位音高（MIDI，谱面写法）；register 表示它低于 C4 或高于 A#5。
+export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; score?: Score }
 
 // 社区状态，与 Go 的 schema.Community* 一致。登录在浏览器里确认：code 是要核对的确认码，url 是确认页。
 export interface CommunityAccount { nickname: string; email: string }

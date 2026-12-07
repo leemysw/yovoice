@@ -19,6 +19,8 @@ const packNotes: Record<string, string> = {
   'yue2-instrumental': '@yovoice.lora.pack.instrumental',
   'yue2-real-audio': '@yovoice.lora.pack.realAudio',
   'yue2-ethio': '@yovoice.lora.pack.ethio',
+  'yue2-male-voice': '@yovoice.lora.pack.maleVoice',
+  'yue2-female-voice': '@yovoice.lora.pack.femaleVoice',
 };
 type Pack = (typeof stylePacks.packs)[number] & { lyrics?: string };
 const packs = stylePacks.packs as Pack[];

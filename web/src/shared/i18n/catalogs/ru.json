@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "у вокальной строки и аккомпанемента разные размеры или единицы длительности."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "в партитуре нет нот для обработки."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "слишком большой сдвиг."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "после сдвига ноты выйдут за пределы диапазона."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Журнал"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Передать мелодию инструментам"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Вокал на октаву выше"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Вокал на октаву ниже"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Переносит мелодию из мужского регистра в женский. Если только написать «female vocal» в стиле, голос не изменится."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Переносит мелодию из женского регистра в мужской. Если только написать «male vocal» в стиле, голос не изменится."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Всю песню на полтона выше"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Всю песню на полтона ниже"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "Вокальная линия лежит низко (средняя нота {note}). YuE2 сам пишет вокал в пределах C4–A#5; за этими пределами пение может страдать."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "Вокальная линия лежит высоко (средняя нота {note}). YuE2 сам пишет вокал в пределах C4–A#5; за этими пределами пение может страдать."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Температура партитуры"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Удалить эту LoRA"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "При импорте yovoice определяет, для какого этапа LoRA, и помещает её в список «Композиция» или «Тембр»."
+    "defaultMessage": "При импорте yovoice определяет, для какого этапа LoRA, и помещает её в список «Композиция» или «Тембр». Файл с обоими этапами, например LoRA для ComfyUI, разделяется на оба списка."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Стилевые пакеты"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Стили эфиопской музыки для этапа композиции."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Склоняет этап композиции к одному взрослому мужскому ведущему голосу. Голос всё равно следует партитуре: для мелодии в женском регистре ещё опустите вокал на октаву."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Склоняет этап композиции к одному взрослому женскому ведущему голосу. Голос всё равно следует партитуре: для мелодии в мужском регистре ещё поднимите вокал на октаву."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Скачать"

@@ -141,8 +141,25 @@ func TestInspectAndTransformMelody(t *testing.T) {
 	if out, err = TransformMelody(testkit.ABC, "instrumental", 0); err != nil || len(InspectMelody(out).Score.Tracks) != 3 || !strings.Contains(out, `"C"z`) {
 		t.Fatal(out, err)
 	}
-	if _, err = TransformMelody(out, "transpose", 0); err == nil {
+	if _, err = TransformMelody(out, "reverse", 0); err == nil {
 		t.Fatal("未知操作应失败")
+	}
+	// 人声降一个八度后中位音低于 C4，提示音区偏低；整首移调改调号。
+	if in.Register != "" || in.VocalMiddle == 0 {
+		t.Fatalf("原谱音区应正常：%+v", in)
+	}
+	out, err = TransformMelody(testkit.ABC, "octave", -1)
+	must(t, err)
+	if low := InspectMelody(out); low.Register != "low" || low.VocalMiddle != in.VocalMiddle-12 {
+		t.Fatalf("%+v", low)
+	}
+	out, err = TransformMelody(testkit.ABC, "transpose", 2)
+	must(t, err)
+	if moved := InspectMelody(out); moved.Key != "D major" || moved.VocalMiddle != in.VocalMiddle+2 {
+		t.Fatalf("%+v", moved)
+	}
+	if _, err = TransformMelody(testkit.ABC, "transpose", 0); err == nil {
+		t.Fatal("移 0 个半音应拒绝")
 	}
 }
 

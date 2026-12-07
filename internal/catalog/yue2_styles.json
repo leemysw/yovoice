@@ -54,6 +54,42 @@
           "scale": 1
         }
       ]
+    },
+    {
+      "id": "yue2-male-voice",
+      "name": "YuE2 Male Voice",
+      "author": "ntc-ai",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "ntc-ai/yue2-particle-sliders",
+          "revision": "31649319eee53e6da999cc4aff3e081d213f7911",
+          "path": "distilled-rank8-v2/native/male_v2_distilled_rank8.safetensors",
+          "size": 12891944,
+          "sha256": "d54e33bcc987d31e8143f9bb7e3ce9337e4f64c419aa61a6698a857ed643f311",
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "yue2-female-voice",
+      "name": "YuE2 Female Voice",
+      "author": "ntc-ai",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "ntc-ai/yue2-particle-sliders",
+          "revision": "31649319eee53e6da999cc4aff3e081d213f7911",
+          "path": "distilled-rank8-v2/native/female_v2_distilled_rank8.safetensors",
+          "size": 12891944,
+          "sha256": "318ddd368bd59552de42575936aa606f4b19eb3157915561568639e53324cc52",
+          "scale": 1
+        }
+      ]
     }
   ]
 }

@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "les lignes de voix et d’accompagnement utilisent des mesures ou des unités de note différentes."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "la partition ne contient aucune note à traiter."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "le décalage est trop grand."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "déplacer les notes les ferait sortir de la tessiture."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Journaux"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Confier la mélodie aux instruments"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Voix une octave plus haut"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Voix une octave plus bas"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Place une mélodie du registre masculin dans le registre féminin. Écrire seulement « female vocal » dans le style ne change pas la voix."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Place une mélodie du registre féminin dans le registre masculin. Écrire seulement « male vocal » dans le style ne change pas la voix."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Toute la chanson un demi-ton plus haut"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Toute la chanson un demi-ton plus bas"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "La ligne vocale est grave (note centrale {note}). YuE2 garde ses propres lignes vocales entre C4 et A#5 ; au-delà, le chant peut en pâtir."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "La ligne vocale est aiguë (note centrale {note}). YuE2 garde ses propres lignes vocales entre C4 et A#5 ; au-delà, le chant peut en pâtir."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Température de partition"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Supprimer cette LoRA"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "À l'import, yovoice détecte l'étape de la LoRA et la range sous Composition ou Timbre."
+    "defaultMessage": "À l'import, yovoice détecte l'étape de la LoRA et la range sous Composition ou Timbre. Un fichier contenant les deux étapes, comme une LoRA ComfyUI, est réparti dans les deux listes."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Packs de style"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Styles de musique éthiopienne pour l'étape de composition."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Oriente l'étape de composition vers une voix principale masculine adulte. La voix suit toujours la partition : pour une mélodie de registre féminin, baissez aussi la voix d'une octave."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Oriente l'étape de composition vers une voix principale féminine adulte. La voix suit toujours la partition : pour une mélodie de registre masculin, montez aussi la voix d'une octave."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Télécharger"

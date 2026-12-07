@@ -24,6 +24,9 @@ const maxLength = 64 << 10;
 const sourcePlaceholder = 'X:1\nT:Melody\nM:4/4\nL:1/8\nQ:1/4=96\nK:C\nC2 E2 G2 E2 | F2 A2 G4 |';
 
 type Notice = { kind: 'truncated' | 'cover' };
+const noteNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+// MIDI 音高写成音名，如 69 → A4。
+const noteName = (pitch: number) => `${noteNames[pitch % 12]}${Math.floor(pitch / 12) - 1}`;
 type View = 'staff' | 'tracks' | 'source';
 
 // 谱面校验与换算只在 Go 里做一份：编辑稍停后请后端检查，返回概要、问题位置和换算出的轨道。
@@ -114,7 +117,11 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   useEffect(() => settle(), [pending?.id]);
 
   const transformLabel = { stripChords: '@yovoice.melody.stripChords', tempo: '@yovoice.melody.tempo', instrumental: '@yovoice.melody.toInstrumental' } as const;
-  const transform = (op: 'stripChords' | 'tempo' | 'instrumental', value = 0) => attempt(async () => replace(await call<string>('melody.transform', { abc, op, tempo: value }), t(transformLabel[op])));
+  const rewrite = (op: string, params: { tempo?: number; shift?: number }, label: string) => attempt(async () => replace(await call<string>('melody.transform', { abc, op, ...params }), label));
+  const transform = (op: keyof typeof transformLabel, value = 0) => rewrite(op, { tempo: value }, t(transformLabel[op]));
+  // 嗓音跟着人声音区走：换男女声要移人声八度；整首移调连和弦与调一起移（改 K: 不会移调）。
+  const octave = (shift: 1 | -1) => rewrite('octave', { shift }, t(shift > 0 ? '@yovoice.melody.octaveUp' : '@yovoice.melody.octaveDown'));
+  const transpose = (shift: 1 | -1) => rewrite('transpose', { shift }, t(shift > 0 ? '@yovoice.melody.transposeUp' : '@yovoice.melody.transposeDown'));
   // 速度框只认普通回车提交；⌘↩ / Ctrl+Enter 留给生成快捷键。
   const commitTempo = () => { const value = Number(tempo); if (inspection?.tempo && value && value !== inspection.tempo) void transform('tempo', value); else setTempo(inspection?.tempo ? String(inspection.tempo) : ''); };
   const plan = () => attempt(() => call('melody.plan', draft));
@@ -131,6 +138,7 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   const canPlan = !busy && !!draft.text.trim() && (draft.instrumental || !!draft.lyrics?.trim());
   // 谱里还有人声旋律时，菜单里可以把它转给乐器。
   const sung = !!inspection?.score?.tracks.some(track => track.id === 'vocal');
+  const register = inspection && !inspection.issue ? inspection.register : undefined;
   const summary = inspection && !inspection.issue ? [inspection.key, inspection.meter?.join('/'), t('@yovoice.score.barCount', { count: inspection.bars ?? 0 }), formatTime(inspection.seconds ?? 0), t(inspection.chords ? '@yovoice.melody.withChords' : '@yovoice.melody.melodyOnly')].filter(Boolean).join(' · ') : '';
   const score = inspection?.score ? { ...inspection.score, tracks: inspection.score.tracks.map(track => ({ ...track, name: t(`@yovoice.melody.track.${track.id}`) })) } : undefined;
 
@@ -179,6 +187,11 @@ export function MelodyScore({ draft, state, change, onError, active }: {
             { type: 'divider' as const },
             { id: 'strip', label: t('@yovoice.melody.stripChords'), isDisabled: !inspection?.chords, onClick: () => void transform('stripChords') },
             { id: 'instrumental', label: t('@yovoice.melody.toInstrumental'), isDisabled: !sung, onClick: () => void transform('instrumental') },
+            { type: 'divider' as const },
+            { id: 'octaveDown', label: t('@yovoice.melody.octaveDown'), description: t('@yovoice.melody.octaveDownHint'), isDisabled: !sung, onClick: () => void octave(-1) },
+            { id: 'octaveUp', label: t('@yovoice.melody.octaveUp'), description: t('@yovoice.melody.octaveUpHint'), isDisabled: !sung, onClick: () => void octave(1) },
+            { id: 'transposeUp', label: t('@yovoice.melody.transposeUp'), isDisabled: !inspection || !!inspection.issue, onClick: () => void transpose(1) },
+            { id: 'transposeDown', label: t('@yovoice.melody.transposeDown'), isDisabled: !inspection || !!inspection.issue, onClick: () => void transpose(-1) },
             { type: 'divider' as const },
             { id: 'import', label: t('@yovoice.melody.import'), onClick: () => file.current?.click() },
             { id: 'export', label: t('@yovoice.melody.export'), onClick: () => void attempt(() => saveText(abc, draft.title || 'melody', 'abc')) },
@@ -229,6 +242,11 @@ export function MelodyScore({ draft, state, change, onError, active }: {
       </HStack> : inspectError ? <HStack className="melody-notice" data-tone="warning" gap={2} vAlign="start" role="alert">
         <CircleAlert size={16} aria-hidden="true" />
         <VStack className="grow" gap={0}><b>{t('@yovoice.melody.inspectFailed')}</b><small>{formatCallError(t, inspectError)}</small></VStack>
+      </HStack> : register ? <HStack className="melody-notice" data-tone="warning" gap={2} vAlign="center" role="status">
+        {/* 人声中位音超出 YuE2 自己写谱的音区（C4–A#5）时提示，并给出移回去的一步。 */}
+        <CircleAlert size={16} aria-hidden="true" />
+        <small className="grow">{t(`@yovoice.melody.register.${register}`, { note: noteName(inspection?.vocalMiddle ?? 0) })}</small>
+        <Button size="sm" variant="secondary" label={t(register === 'low' ? '@yovoice.melody.octaveUp' : '@yovoice.melody.octaveDown')} isDisabled={busy} onClick={() => void octave(register === 'low' ? 1 : -1)} />
       </HStack> : null}
       {view === 'staff' && !inspection?.issue ? <MelodyStaff abc={abc} label={t('@yovoice.melody.viewStaff')} time={preview.time} active={preview.status !== 'idle'} seek={preview.seek} />
         : view === 'tracks' && score ? <ScoreArrangement readOnly score={score} selected={selected} select={setSelected} updateTrack={() => {}}

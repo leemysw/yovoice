@@ -72,54 +72,87 @@ func (w *Workbench) ListAdapters() ([]Adapter, error) {
 }
 
 // ImportAdapter 读文件头判断阶段后把适配器复制进数据目录，名称取原文件名。
-// 内核认不出的格式（如 ComfyUI 专用的 diffusion_model 前缀）和两阶段混装的文件在这里就拒绝。
-func (w *Workbench) ImportAdapter(path string) (Adapter, error) {
+// 两个阶段装在一个文件里的（多是 ComfyUI 格式）按阶段拆成两个适配器（同名，分别出现在作曲和音色列表里），
+// 内核每个槽只认自己阶段的张量；ComfyUI 音色阶段的张量名顺便改成内核的写法。
+func (w *Workbench) ImportAdapter(path string) ([]Adapter, error) {
 	if !filepath.IsAbs(path) || !strings.EqualFold(filepath.Ext(path), ".safetensors") {
-		return Adapter{}, msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
 	f, e := os.Open(path)
 	if e != nil {
-		return Adapter{}, msg.Err(msg.ErrAudioPathInvalid, nil)
+		return nil, msg.Err(msg.ErrAudioPathInvalid, nil)
 	}
 	defer f.Close()
 	info, e := f.Stat()
 	if e != nil || !info.Mode().IsRegular() || info.Size() > adapterLimit {
-		return Adapter{}, msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
-	part, e := engine.AdapterPart(f, info.Size())
+	file, e := engine.ReadAdapter(f, info.Size())
 	if e != nil {
-		return Adapter{}, e
+		return nil, e
 	}
 	dir := engine.AdapterDir(w.Store.Root)
 	if e = os.MkdirAll(dir, 0700); e != nil {
-		return Adapter{}, e
+		return nil, e
 	}
-	a := Adapter{ID: schema.NewID(), Name: strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)), Size: info.Size(), Part: part, CreatedAt: time.Now().UTC()}
-	if schema.TextLen(a.Name) > 120 {
-		a.Name = string([]rune(a.Name)[:120])
+	name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+	if schema.TextLen(name) > 120 {
+		name = string([]rune(name)[:120])
 	}
-	dest := filepath.Join(dir, a.ID+".safetensors")
+	var imported []Adapter
+	for _, part := range engine.AdapterParts {
+		if len(file.Parts[part]) == 0 {
+			continue
+		}
+		a := Adapter{ID: schema.NewID(), Name: name, Part: part, CreatedAt: time.Now().UTC()}
+		dest := filepath.Join(dir, a.ID+".safetensors")
+		if file.Verbatim() {
+			a.Size, e = copyAdapter(dest, func(out io.Writer) error {
+				_, e := io.Copy(out, io.NewSectionReader(f, 0, info.Size()))
+				return e
+			})
+		} else {
+			a.Size, e = copyAdapter(dest, func(out io.Writer) error { return file.WritePart(out, f, part) })
+		}
+		if e == nil {
+			if e = saveAdapter(dir, a); e != nil {
+				_ = os.Remove(dest)
+			}
+		}
+		if e != nil {
+			for _, done := range imported {
+				_ = w.DeleteAdapter(done.ID)
+			}
+			return nil, e
+		}
+		imported = append(imported, a)
+		diag.Log(w.Store.Root, "adapter.imported", "adapter_id", a.ID, "size", a.Size, "part", a.Part, "converted", !file.Verbatim())
+	}
+	return imported, nil
+}
+
+// copyAdapter 经临时文件写出适配器，写完再改名，返回文件大小。
+func copyAdapter(dest string, write func(io.Writer) error) (int64, error) {
 	out, e := os.OpenFile(dest+".part", os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {
-		return Adapter{}, e
+		return 0, e
 	}
-	_, e = io.Copy(out, io.NewSectionReader(f, 0, info.Size()))
+	e = write(out)
 	if c := out.Close(); e == nil {
 		e = c
+	}
+	var info os.FileInfo
+	if e == nil {
+		info, e = os.Stat(dest + ".part")
 	}
 	if e == nil {
 		e = os.Rename(dest+".part", dest)
 	}
 	if e != nil {
 		_ = os.Remove(dest + ".part")
-		return Adapter{}, e
+		return 0, e
 	}
-	if e = saveAdapter(dir, a); e != nil {
-		_ = os.Remove(dest)
-		return Adapter{}, e
-	}
-	diag.Log(w.Store.Root, "adapter.imported", "adapter_id", a.ID, "size", a.Size, "part", a.Part)
-	return a, nil
+	return info.Size(), nil
 }
 
 // saveAdapter 写适配器的说明文件；文件本身已在 <ID>.safetensors。
@@ -180,13 +213,9 @@ func (w *Workbench) downloadStylePack(ctx context.Context, pack catalog.StylePac
 		}); err != nil {
 			return err
 		}
-		if part := adapterFilePart(temp); part != file.Part {
-			_ = os.Remove(temp)
-			return msg.Err(msg.ErrAdapterWrongPart, nil)
-		}
 		a := Adapter{ID: schema.NewID(), Name: pack.Name, Size: file.Size, Part: file.Part, Pack: pack.ID, CreatedAt: time.Now().UTC()}
 		dest := filepath.Join(dir, a.ID+".safetensors")
-		if err = os.Rename(temp, dest); err != nil {
+		if a.Size, err = settlePackFile(temp, dest, file.Part); err != nil {
 			return err
 		}
 		if err = saveAdapter(dir, a); err != nil {
@@ -197,6 +226,34 @@ func (w *Workbench) downloadStylePack(ctx context.Context, pack catalog.StylePac
 		diag.Log(w.Store.Root, "adapter.downloaded", "adapter_id", a.ID, "pack", pack.ID, "part", a.Part)
 	}
 	return nil
+}
+
+// settlePackFile 把下载好的风格包文件放到适配器位置：内核能原样用的直接改名，
+// 别的写法（ComfyUI、conceptmod）按阶段改写成内核的名字。文件不属于包里写的阶段时删掉并报错。
+func settlePackFile(temp, dest, part string) (int64, error) {
+	f, err := os.Open(temp)
+	if err != nil {
+		return 0, err
+	}
+	info, err := f.Stat()
+	var file *engine.AdapterFile
+	if err == nil {
+		file, err = engine.ReadAdapter(f, info.Size())
+	}
+	if err == nil && (len(file.Parts) != 1 || len(file.Parts[part]) == 0) {
+		err = msg.Err(msg.ErrAdapterWrongPart, nil)
+	}
+	if err == nil && file.Verbatim() {
+		f.Close()
+		return info.Size(), os.Rename(temp, dest)
+	}
+	var size int64
+	if err == nil {
+		size, err = copyAdapter(dest, func(out io.Writer) error { return file.WritePart(out, f, part) })
+	}
+	f.Close()
+	_ = os.Remove(temp)
+	return size, err
 }
 
 // DeleteAdapter 删除一个适配器；仍在用它的作品生成时会提示适配器已删除。

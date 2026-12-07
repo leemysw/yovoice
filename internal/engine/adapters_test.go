@@ -70,7 +70,7 @@ func safetensorsHeader(t *testing.T, names ...string) *bytes.Reader {
 }
 
 // 识别规则与内核的绑定一致：原生、PEFT、kohya、ComfyUI 下划线写法都按层投影归到作曲或音色，
-// vae2llm / llm2vae 的替换与 LoRA 归到音色；ComfyUI 的 diffusion_model 前缀、两阶段混装、越界层号都拒绝。
+// vae2llm / llm2vae 的替换与 LoRA 归到音色；ComfyUI 的 diffusion_model 前缀是音色阶段；两阶段混装、越界层号与别的模型的名字都拒绝。
 func TestAdapterPart(t *testing.T) {
 	cases := []struct {
 		names []string
@@ -83,7 +83,12 @@ func TestAdapterPart(t *testing.T) {
 		{[]string{"lora_unet_layers_2_mlp_gate_up_proj.lora_down.weight", "lora_unet_layers_2_mlp_gate_up_proj.lora_up.weight"}, "ar", ""},
 		{[]string{"model.layers.0.nar_mlp.down_proj.lora_A", "llm2vae.lora_A", "llm2vae.lora_B"}, "nar", ""},
 		{[]string{"layers.5.nar_self_attn.o_proj.lokr_w1", "layers.5.nar_self_attn.o_proj.lokr_w2", "vae2llm.weight", "vae2llm.bias"}, "nar", ""},
-		{[]string{"diffusion_model.model.layers.0.mlp.down_proj.lora_down.weight"}, "", msg.ErrAdapterUnsupported},
+		{[]string{"diffusion_model.model.layers.0.mlp.down_proj.lora_down.weight", "diffusion_model.llm2vae.lora_A"}, "nar", ""},
+		{[]string{"diffusion_model.model.layers.0.nar_mlp.down_proj.lora_down.weight"}, "", msg.ErrAdapterUnsupported},
+		{[]string{"adapters.model-layers-0-self_attn-k_proj.lora_down.weight", "adapters.model-layers-0-self_attn-k_proj.alpha"}, "ar", ""},
+		{[]string{"adapters.model-layers-0-nar_mlp-up_proj.lora_up.weight"}, "nar", ""},
+		{[]string{"adapters.model-hum_proj.lora_up.weight"}, "", msg.ErrAdapterUnsupported},
+		{[]string{"diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"layers.0.mlp.down_proj.lora_a"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"layers.28.mlp.down_proj.lora_A"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"hum_proj.0.weight"}, "", msg.ErrAdapterUnsupported},
@@ -105,8 +110,44 @@ func TestAdapterPart(t *testing.T) {
 	if _, err := AdapterPart(bytes.NewReader([]byte("not a safetensors")), 17); err == nil {
 		t.Error("不是 safetensors 应报错")
 	}
-	r := safetensorsHeader(t, "diffusion_model.model.layers.0.mlp.down_proj.lora_up.weight")
-	if _, err := AdapterPart(r, r.Size()); err.(*msg.CallError).Params["detail"] != "diffusion_model.model.layers.0.mlp.down_proj.lora_up.weight" {
+	r := safetensorsHeader(t, "diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight")
+	if _, err := AdapterPart(r, r.Size()); err.(*msg.CallError).Params["detail"] != "diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight" {
 		t.Errorf("认不出时应带上张量名：%v", err)
+	}
+}
+
+// 混装文件按阶段拆开：每份只留本阶段的张量与原元数据，张量数据原样搬过去，ComfyUI 的音色名改成内核的 nar_ 写法。
+func TestAdapterWritePart(t *testing.T) {
+	// ComfyUI 的写法：作曲在 text_encoders 下，音色在 diffusion_model 下且沿用作曲的模块名。
+	header := `{"__metadata__":{"rank":"8"},"text_encoders.model.layers.0.mlp.up_proj.lora_A.weight":{"dtype":"BF16","shape":[2],"data_offsets":[0,4]},"diffusion_model.model.layers.0.mlp.up_proj.lora_A.weight":{"dtype":"BF16","shape":[1],"data_offsets":[4,6]},"vae2llm.weight":{"dtype":"BF16","shape":[1],"data_offsets":[6,8]}}`
+	file := append(binary.LittleEndian.AppendUint64(nil, uint64(len(header))), header...)
+	file = append(file, 1, 2, 3, 4, 5, 6, 7, 8)
+	f, err := ReadAdapter(bytes.NewReader(file), int64(len(file)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Parts["ar"]) != 1 || len(f.Parts["nar"]) != 2 {
+		t.Fatalf("阶段归类不对：%v", f.Parts)
+	}
+	if f.Verbatim() {
+		t.Fatal("两阶段混装的文件不能原样交给内核")
+	}
+	want := map[string][]byte{"ar": {1, 2, 3, 4}, "nar": {5, 6, 7, 8}}
+	names := map[string]string{"ar": `"text_encoders.model.layers.0.mlp.up_proj.lora_A.weight"`, "nar": `"model.layers.0.nar_mlp.up_proj.lora_A.weight"`}
+	for part, data := range want {
+		var out bytes.Buffer
+		if err := f.WritePart(&out, bytes.NewReader(file), part); err != nil {
+			t.Fatal(err)
+		}
+		r := bytes.NewReader(out.Bytes())
+		got, err := AdapterPart(r, r.Size())
+		if err != nil || got != part {
+			t.Fatalf("%s：拆出的文件识别为 %q %v", part, got, err)
+		}
+		n := binary.LittleEndian.Uint64(out.Bytes())
+		head := out.Bytes()[8 : 8+n]
+		if n%8 != 0 || !bytes.Equal(out.Bytes()[8+n:], data) || !bytes.Contains(head, []byte(`"rank":"8"`)) || !bytes.Contains(head, []byte(names[part])) {
+			t.Fatalf("%s：数据或元数据不对：%q", part, out.Bytes())
+		}
 	}
 }

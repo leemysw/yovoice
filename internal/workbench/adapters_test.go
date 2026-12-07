@@ -37,11 +37,12 @@ func TestImportAdapter(t *testing.T) {
 	dir := t.TempDir()
 	good := filepath.Join(dir, "city pop.safetensors")
 	writeSafetensors(t, good, arHeader)
-	a, err := w.ImportAdapter(good)
+	imported, err := w.ImportAdapter(good)
 	must(t, err)
-	if a.Name != "city pop" || a.Size == 0 || a.Part != "ar" {
-		t.Fatalf("适配器信息不对：%+v", a)
+	if len(imported) != 1 || imported[0].Name != "city pop" || imported[0].Size == 0 || imported[0].Part != "ar" {
+		t.Fatalf("适配器信息不对：%+v", imported)
 	}
+	a := imported[0]
 	list, err := w.ListAdapters()
 	must(t, err)
 	if len(list) != 1 || list[0].ID != a.ID {
@@ -60,16 +61,31 @@ func TestImportAdapter(t *testing.T) {
 	if _, err = w.ImportAdapter("relative.safetensors"); !isCode(err, msg.ErrAdapterInvalid) {
 		t.Fatalf("相对路径应被拒绝：%v", err)
 	}
-	// 内核认不出的格式和两阶段混装的文件在导入时就拒绝，并说明原因。
+	// 内核认不出的格式在导入时就拒绝，并说明原因。
 	comfy := filepath.Join(dir, "comfy.safetensors")
-	writeSafetensors(t, comfy, `{"diffusion_model.model.layers.0.mlp.down_proj.lora_up.weight":{"dtype":"BF16","shape":[1],"data_offsets":[0,2]}}`)
+	writeSafetensors(t, comfy, `{"diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight":{"dtype":"BF16","shape":[1],"data_offsets":[0,2]}}`)
 	if _, err = w.ImportAdapter(comfy); !isCode(err, msg.ErrAdapterUnsupported) {
-		t.Fatalf("ComfyUI 格式应被拒绝：%v", err)
+		t.Fatalf("别的模型的 LoRA 应被拒绝：%v", err)
 	}
+	// 两阶段混装的文件拆成作曲、音色两个同名适配器，各自只含本阶段的张量。
 	mixed := filepath.Join(dir, "mixed.safetensors")
-	writeSafetensors(t, mixed, `{"layers.0.mlp.up_proj.lora_A":{"dtype":"BF16","shape":[1],"data_offsets":[0,2]},"layers.0.nar_mlp.up_proj.lora_A":{"dtype":"BF16","shape":[1],"data_offsets":[0,2]}}`)
-	if _, err = w.ImportAdapter(mixed); !isCode(err, msg.ErrAdapterMixed) {
-		t.Fatalf("两阶段混装应被拒绝：%v", err)
+	writeSafetensors(t, mixed, `{"__metadata__":{"rank":"8"},"layers.0.mlp.up_proj.lora_A":{"dtype":"BF16","shape":[1],"data_offsets":[0,2]},"layers.0.nar_mlp.up_proj.lora_A":{"dtype":"BF16","shape":[1],"data_offsets":[2,4]}}`)
+	split, err := w.ImportAdapter(mixed)
+	must(t, err)
+	if len(split) != 2 || split[0].Part != "ar" || split[1].Part != "nar" || split[0].Name != "mixed" || split[1].Name != "mixed" {
+		t.Fatalf("混装文件应拆成两个阶段：%+v", split)
+	}
+	for _, a := range split {
+		path := filepath.Join(engine.AdapterDir(w.Store.Root), a.ID+".safetensors")
+		f, err := os.Open(path)
+		must(t, err)
+		info, _ := f.Stat()
+		part, err := engine.AdapterPart(f, info.Size())
+		f.Close()
+		if err != nil || part != a.Part || info.Size() != a.Size {
+			t.Fatalf("拆出的 %s 文件不对：%q %v", a.Part, part, err)
+		}
+		must(t, w.DeleteAdapter(a.ID))
 	}
 	other := filepath.Join(dir, "model.gguf")
 	writeSafetensors(t, other, `{}`)

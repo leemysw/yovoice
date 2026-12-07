@@ -80,6 +80,10 @@ Side-by-side runs by community LoRA authors (dozens of songs per claim) and the 
 - **Keep sections short.** Four to eight lines each. The length of the song follows the lyrics.
 - **Openings.** A sung `[Intro]` is unstable; start on `[Verse]` or `[Chorus]`, and leave `[Intro]` or `[Interlude]` empty for an instrumental passage. A tag may name instruments, such as `[Intro: Piano & Flute]`, as a lean.
 - **Capitals are not stress marks.** A capital inside a word splits it into different tokens, so the whole song changes. To move stress, move the syllable onto a strong beat in the score.
+- **The voice follows the score's register, not the style's gender word.** `male vocal` over a score whose vocal sits in a woman's range still comes out female or as a strained high male voice, and the reverse. YuE2's own scores keep the vocal's middle note between C4 and A#5 as written (it sings an octave lower). To switch between a man's and a woman's voice, move the vocal line an octave (`transform_melody` {"op":"octave"}) as well as changing the style.
+- **A key change means moving the notes.** Editing `K:` only re-reads the same letters in the new key, which changes the melody. Transpose the whole score instead (`transform_melody` {"op":"transpose"}). Avoid keys spelled with E# or B# (A#m, D#): YuE2 reads them as E and B.
+- **Kanji get misread.** In Japanese, a line that keeps coming out wrong usually has a kanji sung with another reading; rewrite that line in kana. Do the same for hard-to-pronounce foreign words.
+- **Check the words by transcription.** Transcribing the sung vocal and comparing it with the lyrics finds wrong or skipped lines faster than listening; reseed the takes that do not match.
 - **Same seed, same song only with identical settings.** Change one thing at a time and compare against the previous take.
 
 ## Style packs (LoRA)
@@ -89,8 +93,11 @@ YuE2 has two stages, each with an optional LoRA: composition (`ar_lora`, writes 
 - **YuE2 Instrumental** (composition): no vocals in 17 of 17 test songs at strength 1 with full planning and bare lowercase section tags (`[intro]`, `[verse]`, `[chorus]`, `[bridge]`, `[outro]`) as lyrics. Melody planning, words in the lyrics or strength 0.5 bring the voice back.
 - **YuE2 Real Audio** (timbre): a sound closer to a real recording; combines with any composition LoRA.
 - **Ethio-Music-YuE2** (composition): Ethiopian styles.
+- **YuE2 Male Voice / YuE2 Female Voice** (composition): voice sliders that lean the lead toward one adult man or woman, strength 0 to 1. They do not overrule the score's register: pair the male pack with a vocal an octave down when the score sits in a woman's range, and the reverse.
 
-All three are CC BY-NC 4.0: say so when you suggest one, since the music is then for non-commercial use only.
+All of these are CC BY-NC 4.0: say so when you suggest one, since the music is then for non-commercial use only.
+
+To compare LoRAs, keep the score and the seed and change only the LoRA: the beat and the melody mostly stay, though the voice may enter a line early or late or drop a chorus tail. Songs with a clear beat and a melody that moves little survive a genre swap best. A file with both stages, such as a ComfyUI YuE LoRA, is split into both lists on import. Do not suggest LoRAs trained on other artists' recordings for anything the user will publish.
 
 ## Using this
 

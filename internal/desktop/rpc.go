@@ -452,6 +452,8 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			Abc   string `json:"abc"`
 			Op    string `json:"op"`
 			Tempo int    `json:"tempo"`
+			// Shift 是 octave 的八度数或 transpose 的半音数。
+			Shift int `json:"shift"`
 		}
 		if e := json.Unmarshal(data, &input); e != nil {
 			return nil, msg.Err(msg.ErrRequestInvalid, nil)
@@ -459,7 +461,11 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		if method == "melody.inspect" {
 			return workbench.InspectMelody(input.Abc), nil
 		}
-		return workbench.TransformMelody(input.Abc, input.Op, input.Tempo)
+		value := input.Tempo
+		if input.Op == "octave" || input.Op == "transpose" {
+			value = input.Shift
+		}
+		return workbench.TransformMelody(input.Abc, input.Op, value)
 	case "ai.cancel":
 		w.CancelAI()
 		return true, nil

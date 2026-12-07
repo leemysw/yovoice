@@ -24,8 +24,12 @@ YuE2 renders a song from a style prompt, lyrics and, optionally, a two-voice mel
 | Instrumental (纯音乐) | `update_work` {"instrumental": true}; lyrics optional (section tags only). Write and review the score first as in the first row; generating moves the vocal melody to Ins and plays it. `transform_melody` {"op":"instrumental"} converts the stored score in place. |
 | Skip the score | `update_work` settings `{"modelOptions":{"yue2":{"cot":"off"}}}`; the take then has no editable score. `"auto"` goes back to score-based generation. |
 | Keep the melody, let YuE2 re-arrange | `transform_melody` {"op":"stripChords"}. Change the tempo with {"op":"tempo","tempo":96}. |
+| Male ↔ female voice | The voice follows the vocal's register, not the style word. Change the style's voice and `transform_melody` {"op":"octave","shift":-1} (to male) or 1 (to female). |
+| Change key (换调) | `transform_melody` {"op":"transpose","shift":-12..12} moves notes, chords and key together; editing `K:` alone changes the melody. |
 | Change harmony, style, lyrics or structure | Read [references/editing.md](references/editing.md) first. |
 | Write or fix notation | Read [references/abc-dialect.md](references/abc-dialect.md) before writing any ABC. |
+
+When `get_generation_status` returns a planned or covered `melody`, and after every `transform_melody`, read `vocalMiddle` and `register`: `low` or `high` means the vocal's middle note is outside YuE2's usual C4–A#5. When the register and the voice in the style disagree (a male voice over a high vocal, a female voice over a low one), propose the octave move before generating, and say why.
 
 Reference files are in this skill's folder (from the workspace: `.agents/skills/yovoice-music/references/`); read only the one the task needs.
 

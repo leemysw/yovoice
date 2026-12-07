@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "dòng giọng hát và dòng đệm dùng số chỉ nhịp hoặc đơn vị nốt khác nhau."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "bản nhạc không có nốt nào để xử lý."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "mức dịch chuyển quá lớn."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "dịch chuyển sẽ đưa các nốt ra khỏi âm vực."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Nhật ký"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Chuyển giai điệu cho nhạc cụ"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Giọng hát lên một quãng tám"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Giọng hát xuống một quãng tám"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Chuyển giai điệu từ âm vực nam sang âm vực nữ. Chỉ ghi \"female vocal\" trong phong cách sẽ không đổi giọng."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Chuyển giai điệu từ âm vực nữ sang âm vực nam. Chỉ ghi \"male vocal\" trong phong cách sẽ không đổi giọng."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Cả bài lên nửa cung"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Cả bài xuống nửa cung"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "Dòng giọng hát nằm thấp (nốt giữa {note}). YuE2 tự viết giọng hát trong khoảng C4 đến A#5; ra ngoài khoảng đó giọng hát có thể kém đi."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "Dòng giọng hát nằm cao (nốt giữa {note}). YuE2 tự viết giọng hát trong khoảng C4 đến A#5; ra ngoài khoảng đó giọng hát có thể kém đi."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Nhiệt độ bản nhạc"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Xóa LoRA này"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "Khi nhập, yovoice nhận biết LoRA dành cho giai đoạn nào và xếp vào Sáng tác hoặc Âm sắc."
+    "defaultMessage": "Khi nhập, yovoice nhận biết LoRA dành cho giai đoạn nào và xếp vào Sáng tác hoặc Âm sắc. Tệp chứa cả hai giai đoạn, như LoRA của ComfyUI, được tách vào cả hai danh sách."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Gói phong cách"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Phong cách nhạc Ethiopia cho giai đoạn sáng tác."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Đẩy giai đoạn sáng tác về phía một giọng nam trưởng thành hát chính. Giọng vẫn theo bản nhạc: với giai điệu ở âm vực nữ, hãy hạ giọng hát xuống một quãng tám."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Đẩy giai đoạn sáng tác về phía một giọng nữ trưởng thành hát chính. Giọng vẫn theo bản nhạc: với giai điệu ở âm vực nam, hãy nâng giọng hát lên một quãng tám."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Tải xuống"

@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "the vocal and accompaniment lines use different meters or note units."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "the score has no notes to work with."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "that shift is too large."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "moving the notes would take them out of range."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Logs"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Give melody to instruments"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Vocal up an octave"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Vocal down an octave"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Moves a man's melody into a woman's range. Writing \"female vocal\" in the style alone won't change the voice."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Moves a woman's melody into a man's range. Writing \"male vocal\" in the style alone won't change the voice."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Whole song up a semitone"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Whole song down a semitone"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "The vocal line sits low (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "The vocal line sits high (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Score temperature"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Delete this LoRA"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "When you import a LoRA, yovoice checks which stage it is for and lists it under Composition or Timbre."
+    "defaultMessage": "When you import a LoRA, yovoice checks which stage it is for and lists it under Composition or Timbre. A file with both stages, such as a ComfyUI LoRA, is split into both lists."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Style packs"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Ethiopian music styles for the composition stage."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Nudges the composition stage toward one adult male lead. The voice still follows the score: for a woman's melody, also move the vocal down an octave."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Nudges the composition stage toward one adult female lead. The voice still follows the score: for a man's melody, also move the vocal up an octave."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Download"

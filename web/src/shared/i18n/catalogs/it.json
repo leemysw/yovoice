@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "le righe di voce e accompagnamento usano tempi o unità di nota diversi."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "lo spartito non ha note da elaborare."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "lo spostamento è troppo grande."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "spostando le note uscirebbero dall'estensione."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Log"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Affida la melodia agli strumenti"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Voce un'ottava sopra"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Voce un'ottava sotto"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Porta una melodia dal registro maschile a quello femminile. Scrivere solo \"female vocal\" nello stile non cambia la voce."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Porta una melodia dal registro femminile a quello maschile. Scrivere solo \"male vocal\" nello stile non cambia la voce."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Tutta la canzone un semitono sopra"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Tutta la canzone un semitono sotto"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "La linea vocale è bassa (nota centrale {note}). YuE2 tiene le proprie linee vocali tra C4 e A#5; fuori da lì il canto può peggiorare."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "La linea vocale è alta (nota centrale {note}). YuE2 tiene le proprie linee vocali tra C4 e A#5; fuori da lì il canto può peggiorare."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Temperatura della partitura"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Elimina questa LoRA"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "All'importazione yovoice riconosce la fase della LoRA e la mette in Composizione o Timbro."
+    "defaultMessage": "All'importazione yovoice riconosce la fase della LoRA e la mette in Composizione o Timbro. Un file con entrambe le fasi, come una LoRA di ComfyUI, viene diviso nelle due liste."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Pacchetti di stile"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Stili di musica etiope per la fase di composizione."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Orienta la fase di composizione verso una voce solista maschile adulta. La voce segue comunque lo spartito: con una melodia in registro femminile, abbassa anche la voce di un'ottava."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Orienta la fase di composizione verso una voce solista femminile adulta. La voce segue comunque lo spartito: con una melodia in registro maschile, alza anche la voce di un'ottava."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Scarica"

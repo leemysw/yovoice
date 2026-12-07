@@ -35,7 +35,47 @@ var (
 	adapterDotted     = regexp.MustCompile(`^(?:model\.)?layers\.(\d+)\.(nar_)?(?:self_attn\.(?:q|k|v|o|qkv)_proj|mlp\.(?:gate|up|down|gate_up)_proj)$`)
 	adapterUnderscore = regexp.MustCompile(`^(?:model_)?layers_(\d+)_(nar_)?(?:self_attn_(?:q|k|v|o|qkv)_proj|mlp_(?:gate|up|down|gate_up)_proj)$`)
 	adapterBridge     = regexp.MustCompile(`^(?:vae2llm|llm2vae)$`)
+	adapterLayerRoot  = regexp.MustCompile(`^((?:model\.)?layers\.\d+\.)`)
 )
+
+// comfyNAR 是 ComfyUI 原生 YuE2 的音色阶段前缀：ComfyUI 把作曲阶段放在 text_encoders 下、音色阶段放在 diffusion_model 下，
+// 音色阶段沿用作曲阶段的模块名（没有 nar_）。ai-toolkit 等训练出的 YuE2 LoRA 多是这种两阶段合一的文件。
+const comfyNAR = "diffusion_model."
+
+// conceptPrefix 是 conceptmod 格式（如 ntc-ai 的 YuE2 滑杆）的前缀：模块路径用短横线连接，
+// 如 adapters.model-layers-0-self_attn-k_proj.lora_down.weight，换成点号就是内核认得的名字。
+const conceptPrefix = "adapters."
+
+// adapterTensorName 返回张量所属的阶段，以及写给内核时要用的名字（不用改名时为空串）。
+// ComfyUI 音色阶段的名字改成内核的 nar_ 写法，conceptmod 的短横线路径改成点号；内核绑定不上的返回空阶段。
+func adapterTensorName(name string) (string, string) {
+	if rest, ok := strings.CutPrefix(name, conceptPrefix); ok {
+		target, suffix, found := strings.Cut(rest, ".")
+		if found && strings.Contains(target, "-") {
+			renamed := strings.ReplaceAll(target, "-", ".") + "." + suffix
+			if part := adapterTensorPart(renamed); part != "" {
+				return part, renamed
+			}
+		}
+		return "", ""
+	}
+	rest, ok := strings.CutPrefix(name, comfyNAR)
+	if !ok {
+		return adapterTensorPart(name), ""
+	}
+	switch adapterTensorPart(rest) {
+	case "ar":
+		if adapterLayerRoot.MatchString(rest) {
+			return "nar", adapterLayerRoot.ReplaceAllString(rest, "${1}nar_")
+		}
+	case "nar":
+		// 只有 vae2llm / llm2vae 本来就属于音色阶段；已带 nar_ 的说明不是 ComfyUI 的写法。
+		if !strings.Contains(rest, "nar_") {
+			return "nar", rest
+		}
+	}
+	return "", ""
+}
 
 // adapterTarget 返回去掉前缀与后缀后的目标名所属的阶段，内核没有绑定的返回空串。
 func adapterTarget(target string) string {
@@ -83,47 +123,131 @@ func adapterTensorPart(name string) string {
 	return ""
 }
 
-// AdapterPart 读 safetensors 文件头，判断这个 LoRA 挂在哪个阶段：ar 作曲或 nar 音色。
-// 内核认不出的张量返回 ErrAdapterUnsupported（带第一个认不出的名字），两阶段混在一个文件里返回 ErrAdapterMixed。
-func AdapterPart(r io.ReaderAt, size int64) (string, error) {
+// AdapterFile 是读过文件头的 safetensors LoRA，每个张量都归到 ar 或 nar。
+// 一些社区 LoRA 把两个阶段装在一个文件里；内核每个槽只认自己阶段的名字，遇到别的名字直接拒绝，
+// 所以这种文件要按阶段拆成两个文件分别挂（WritePart）。
+type AdapterFile struct {
+	// Parts 是阶段到张量名（按名字排序）的映射，只含文件里有的阶段。
+	Parts    map[string][]string
+	tensors  map[string]adapterTensor
+	renames  map[string]string
+	metadata json.RawMessage
+	data     int64
+}
+
+type adapterTensor struct {
+	Dtype   string   `json:"dtype"`
+	Shape   []int64  `json:"shape"`
+	Offsets [2]int64 `json:"data_offsets"`
+}
+
+// ReadAdapter 读 safetensors 文件头并按阶段归类张量。内核认不出的张量返回 ErrAdapterUnsupported（带第一个认不出的名字）。
+func ReadAdapter(r io.ReaderAt, size int64) (*AdapterFile, error) {
 	var head [8]byte
 	if _, e := r.ReadAt(head[:], 0); e != nil {
-		return "", msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
 	n := binary.LittleEndian.Uint64(head[:])
 	if n < 2 || n > 100<<20 || int64(n)+8 > size {
-		return "", msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
 	b := make([]byte, n)
 	if _, e := r.ReadAt(b, 8); e != nil {
-		return "", msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
 	var header map[string]json.RawMessage
 	if json.Unmarshal(b, &header) != nil {
-		return "", msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
+	f := &AdapterFile{Parts: map[string][]string{}, tensors: make(map[string]adapterTensor, len(header)), metadata: header["__metadata__"], data: 8 + int64(n), renames: map[string]string{}}
 	names := make([]string, 0, len(header))
-	for name := range header {
-		if name != "__metadata__" {
-			names = append(names, name)
+	for name, raw := range header {
+		if name == "__metadata__" {
+			continue
 		}
+		var t adapterTensor
+		if json.Unmarshal(raw, &t) != nil || t.Offsets[0] < 0 || t.Offsets[1] < t.Offsets[0] || f.data+t.Offsets[1] > size {
+			return nil, msg.Err(msg.ErrAdapterInvalid, nil)
+		}
+		f.tensors[name] = t
+		names = append(names, name)
 	}
 	if len(names) == 0 {
-		return "", msg.Err(msg.ErrAdapterInvalid, nil)
+		return nil, msg.Err(msg.ErrAdapterInvalid, nil)
 	}
 	slices.Sort(names)
-	part := ""
 	for _, name := range names {
-		p := adapterTensorPart(name)
+		p, rename := adapterTensorName(name)
 		if p == "" {
-			return "", msg.Err(msg.ErrAdapterUnsupported, msg.Params{"detail": name})
+			return nil, msg.Err(msg.ErrAdapterUnsupported, msg.Params{"detail": name})
 		}
-		if part != "" && p != part {
-			return "", msg.Err(msg.ErrAdapterMixed, nil)
+		if rename != "" {
+			f.renames[name] = rename
 		}
-		part = p
+		f.Parts[p] = append(f.Parts[p], name)
 	}
-	return part, nil
+	return f, nil
+}
+
+// Verbatim 表示文件可以原样交给内核：只有一个阶段，名字也不用改。
+func (f *AdapterFile) Verbatim() bool { return len(f.Parts) == 1 && len(f.renames) == 0 }
+
+// AdapterPart 读 safetensors 文件头，判断这个 LoRA 挂在哪个阶段：ar 作曲或 nar 音色；两阶段混在一个文件里返回 ErrAdapterMixed。
+func AdapterPart(r io.ReaderAt, size int64) (string, error) {
+	f, e := ReadAdapter(r, size)
+	if e != nil {
+		return "", e
+	}
+	if len(f.Parts) > 1 {
+		return "", msg.Err(msg.ErrAdapterMixed, nil)
+	}
+	for part := range f.Parts {
+		return part, nil
+	}
+	return "", msg.Err(msg.ErrAdapterInvalid, nil)
+}
+
+// WritePart 把一个阶段的张量写成独立的 safetensors：文件头只留这些张量（ComfyUI 的音色名改成内核写法）和原来的元数据，
+// 数据按原顺序紧排，内容不变。
+func (f *AdapterFile) WritePart(w io.Writer, r io.ReaderAt, part string) error {
+	names := slices.Clone(f.Parts[part])
+	if len(names) == 0 {
+		return msg.Err(msg.ErrAdapterInvalid, nil)
+	}
+	slices.SortFunc(names, func(a, b string) int { return int(f.tensors[a].Offsets[0] - f.tensors[b].Offsets[0]) })
+	header := make(map[string]any, len(names)+1)
+	if f.metadata != nil {
+		header["__metadata__"] = f.metadata
+	}
+	offset := int64(0)
+	for _, name := range names {
+		t := f.tensors[name]
+		length := t.Offsets[1] - t.Offsets[0]
+		written := name
+		if rename, ok := f.renames[name]; ok {
+			written = rename
+		}
+		header[written] = adapterTensor{Dtype: t.Dtype, Shape: t.Shape, Offsets: [2]int64{offset, offset + length}}
+		offset += length
+	}
+	b, e := json.Marshal(header)
+	if e != nil {
+		return e
+	}
+	// 文件头按 8 字节对齐，用空格补齐（safetensors 的惯例）。
+	for len(b)%8 != 0 {
+		b = append(b, ' ')
+	}
+	if _, e = w.Write(append(binary.LittleEndian.AppendUint64(nil, uint64(len(b))), b...)); e != nil {
+		return e
+	}
+	for _, name := range names {
+		t := f.tensors[name]
+		if _, e = io.Copy(w, io.NewSectionReader(r, f.data+t.Offsets[0], t.Offsets[1]-t.Offsets[0])); e != nil {
+			return e
+		}
+	}
+	return nil
 }
 
 // adapterPartOf 读导入时记下的阶段；旧版导入的没有记录，返回空串不检查。

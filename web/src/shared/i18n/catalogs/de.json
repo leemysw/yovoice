@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "Gesangs- und Begleitzeile verwenden unterschiedliche Taktarten oder Notenwerte."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "die Partitur enthält keine Noten zum Bearbeiten."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "die Verschiebung ist zu groß."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "die Noten würden den Tonumfang verlassen."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Protokolle"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Melodie an Instrumente geben"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Gesang eine Oktave höher"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Gesang eine Oktave tiefer"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Verschiebt eine Melodie aus der Männerlage in die Frauenlage. Nur „female vocal“ im Stil zu schreiben, ändert die Stimme nicht."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Verschiebt eine Melodie aus der Frauenlage in die Männerlage. Nur „male vocal“ im Stil zu schreiben, ändert die Stimme nicht."
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "Ganzen Song einen Halbton höher"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "Ganzen Song einen Halbton tiefer"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "Die Gesangslinie liegt tief (mittlerer Ton {note}). YuE2 hält seine eigenen Gesangslinien zwischen C4 und A#5; außerhalb davon kann der Gesang leiden."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "Die Gesangslinie liegt hoch (mittlerer Ton {note}). YuE2 hält seine eigenen Gesangslinien zwischen C4 und A#5; außerhalb davon kann der Gesang leiden."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Partitur-Temperatur"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "Diese LoRA löschen"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "Beim Import erkennt yovoice, für welche Stufe die LoRA ist, und ordnet sie unter Komposition oder Klangfarbe ein."
+    "defaultMessage": "Beim Import erkennt yovoice, für welche Stufe die LoRA ist, und ordnet sie unter Komposition oder Klangfarbe ein. Eine Datei mit beiden Stufen, etwa eine ComfyUI-LoRA, wird auf beide Listen aufgeteilt."
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "Stilpakete"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "Äthiopische Musikstile für die Kompositions-Stufe."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Lenkt die Kompositionsstufe zu einer erwachsenen männlichen Leadstimme. Die Stimme folgt weiter der Partitur: Bei einer Melodie in Frauenlage den Gesang zusätzlich eine Oktave tiefer setzen."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Lenkt die Kompositionsstufe zu einer erwachsenen weiblichen Leadstimme. Die Stimme folgt weiter der Partitur: Bei einer Melodie in Männerlage den Gesang zusätzlich eine Oktave höher setzen."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Herunterladen"

@@ -3335,6 +3335,15 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "ボーカル行と伴奏行の拍子または単位音価が異なります。"
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "譜面に扱える音符がありません。"
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "移動量が大きすぎます。"
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "移動すると音符が音域外になります。"
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "ログ"
   },
@@ -3998,6 +4007,30 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "旋律を楽器に移す"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "ボーカルを1オクターブ上げる"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "ボーカルを1オクターブ下げる"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "男性の音域のメロディを女性の音域に移します。スタイルに「female vocal」と書くだけでは声は変わりません。"
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "女性の音域のメロディを男性の音域に移します。スタイルに「male vocal」と書くだけでは声は変わりません。"
+  },
+  "@yovoice.melody.transposeUp": {
+    "defaultMessage": "曲全体を半音上げる"
+  },
+  "@yovoice.melody.transposeDown": {
+    "defaultMessage": "曲全体を半音下げる"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "ボーカルラインが低めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "ボーカルラインが高めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "譜面の温度"
   },
@@ -4629,7 +4662,7 @@
     "defaultMessage": "この LoRA を削除"
   },
   "@yovoice.lora.importHint": {
-    "defaultMessage": "読み込むときに LoRA がどの段階用かを判別し、作曲または音色のリストに入れます。"
+    "defaultMessage": "読み込むときに LoRA がどの段階用かを判別し、作曲または音色のリストに入れます。ComfyUI の LoRA など両方の段階を含むファイルは分けて両方のリストに入れます。"
   },
   "@yovoice.lora.packs": {
     "defaultMessage": "スタイルパック"
@@ -4642,6 +4675,12 @@
   },
   "@yovoice.lora.pack.ethio": {
     "defaultMessage": "作曲の段階向けのエチオピア音楽スタイル。"
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "作曲段階を成人男性のリードボーカル寄りにします。声は譜面の音域に従うので、女性の音域のメロディはボーカルを1オクターブ下げてください。"
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "作曲段階を成人女性のリードボーカル寄りにします。声は譜面の音域に従うので、男性の音域のメロディはボーカルを1オクターブ上げてください。"
   },
   "@yovoice.lora.download": {
     "defaultMessage": "ダウンロード"

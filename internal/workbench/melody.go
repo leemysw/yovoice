@@ -32,7 +32,10 @@ type MelodyInspection struct {
 	Bars    int             `json:"bars,omitempty"`
 	Seconds float64         `json:"seconds,omitempty"`
 	Chords  bool            `json:"chords,omitempty"`
-	Score   *schema.Score   `json:"score,omitempty"`
+	// VocalMiddle 是人声线按时长取的中位音高（MIDI，谱面写法）；Register 在它低于 C4 时为 low、高于 A#5 时为 high。
+	VocalMiddle int           `json:"vocalMiddle,omitempty"`
+	Register    string        `json:"register,omitempty"`
+	Score       *schema.Score `json:"score,omitempty"`
 }
 
 // InspectMelody 校验并概括旋律谱；谱面有误时只返回问题。
@@ -46,20 +49,34 @@ func InspectMelody(text string) MelodyInspection {
 		return MelodyInspection{Issue: issue}
 	}
 	converted := s.Score()
-	return MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Score: &converted}
+	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Score: &converted}
+	if middle, ok := s.VocalMiddle(); ok {
+		out.VocalMiddle = middle
+		if middle < score.VocalLow {
+			out.Register = "low"
+		} else if middle > score.VocalHigh {
+			out.Register = "high"
+		}
+	}
+	return out
 }
 
-// TransformMelody 是不需要模型的快捷改谱：stripChords 去掉和弦，tempo 改速度，instrumental 把人声旋律移到器乐声部。
-func TransformMelody(text, op string, tempo int) (string, error) {
+// TransformMelody 是不需要模型的快捷改谱：stripChords 去掉和弦，tempo 改速度（value 为 BPM），instrumental 把人声旋律移到器乐声部，
+// octave 把人声移 value 个八度（嗓音跟着音区走），transpose 把整首移 value 个半音。
+func TransformMelody(text, op string, value int) (string, error) {
 	var out string
 	var e error
 	switch op {
 	case "stripChords":
 		out, e = score.StripABCChords(text)
 	case "tempo":
-		out, e = score.SetABCTempo(text, tempo)
+		out, e = score.SetABCTempo(text, value)
 	case "instrumental":
 		out, _, e = score.InstrumentalABC(text)
+	case "octave":
+		out, e = score.ShiftVocalABC(text, value)
+	case "transpose":
+		out, e = score.TransposeABC(text, value)
 	default:
 		return "", msg.Err(msg.ErrRequestInvalid, nil)
 	}
