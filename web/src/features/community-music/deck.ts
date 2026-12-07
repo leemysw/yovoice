@@ -28,6 +28,8 @@ for (const x of [-0.185, 0.27]) for (const y of [-0.19, 0.19]) for (const z of [
 for (const x of [PIVOT_X - 0.03, PIVOT_X + 0.03]) for (const y of [PIVOT_Y - 0.03, PIVOT_Y + 0.07]) HULL.push([x, y, 0.05]);
 // 外框离画布边留的空（裁剪坐标，画布宽或高的一半为 1）。
 const MARGIN = 0.03;
+// 唱机只占画布的这么大：左边贴齐标题，上下居中，和右边说明区之间留出呼吸。
+const FILL = 0.85;
 
 // 正面视角下外框在画面上占的范围（裁剪坐标）。
 function bounds(aspect: number, dist: number) {
@@ -46,15 +48,15 @@ function bounds(aspect: number, dist: number) {
   return { left, right: rightEdge, bottom, top };
 }
 
-// 镜头距离：外框刚好装进画布；画面平移：外框贴左上角。
+// 镜头距离：外框装进画布的 FILL；画面平移：外框贴左边、上下居中。
 function framing(aspect: number): Pick<DeckView, 'dist' | 'at' | 'shift'> {
   let dist = 1;
   for (let i = 0; i < 4; i++) {
     const box = bounds(aspect, dist);
-    dist /= Math.min((2 - 2 * MARGIN) / (box.right - box.left), (2 - 2 * MARGIN) / (box.top - box.bottom));
+    dist /= Math.min((2 - 2 * MARGIN) * FILL / (box.right - box.left), (2 - 2 * MARGIN) * FILL / (box.top - box.bottom));
   }
   const box = bounds(aspect, dist);
-  return { dist, at: AT, shift: [-1 + MARGIN - box.left, 1 - MARGIN - box.top] };
+  return { dist, at: AT, shift: [-1 + MARGIN - box.left, -(box.top + box.bottom) / 2] };
 }
 // 新唱片从拿起到放稳的秒数。
 const DROP_SECONDS = 1.1;
@@ -182,7 +184,7 @@ export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): D
   const musicEnd = () => record?.end ?? R_PROGRAM - 100 * PITCH;
   const radiusAt = (progress: number) => R_PROGRAM - clamp(progress, 0, 1) * (R_PROGRAM - musicEnd());
 
-  // 取景：按正面视角下唱机的外框，镜头推到刚好装下，再把画面挪到左上角，和页面标题、右边的说明对齐。
+  // 取景：按正面视角下唱机的外框，镜头推到装下并留出余地，再把画面挪到靠左、上下居中，和页面标题、右边的说明对齐。
   // 转着看时沿用这一次的距离和位置，不跟着忽大忽小。
   let framed = '';
   function aim() {
