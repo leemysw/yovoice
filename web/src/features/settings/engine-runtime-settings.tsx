@@ -8,7 +8,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { ChevronRight } from 'lucide-react';
 import { Selector } from '../../shared/selector';
-import { call } from '../../shared/lib/client';
+import { call, isDesktop } from '../../shared/lib/client';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { formatNotice } from '../../shared/i18n/format';
 import { SettingsGroup, SettingsRow } from '../../shared/ui/settings-group';
@@ -68,7 +68,8 @@ export function EngineRuntimeSettings({ state, catalog, run }: { state: State; c
     <Button size="sm" variant="secondary" label={t('@yovoice.runtime.unload')} isLoading={unloading} isDisabled={state.activity?.status === 'running' || unloading} onClick={unload} />
     <Button size="sm" variant="secondary" label={t('@yovoice.runtime.reset')} isDisabled={!preferences.engine} onClick={() => run(() => call('preferences.save', { ...preferences, engine: undefined }))} />
   </HStack>}>
-    <EngineStatus policy />
+    {/* 模型状态单独占一行，和下面的参数行同样的内边距与分隔线 */}
+    {isDesktop ? <HStack className="settings-row engine-status-row" vAlign="center"><EngineStatus policy /></HStack> : null}
     {notice ? <SettingsRow label={<small role="status">{formatNotice(t, notice)}</small>} /> : null}
     <SettingsRow className="engine-setting-row" label={t('@yovoice.runtime.threads')}>
       <NumberInput size="sm" label={t('@yovoice.runtime.threads')} isLabelHidden isIntegerOnly min={0} max={256} value={engine.threads ?? 0} onChange={threads => save({ threads })} width="calc(var(--spacing-10) * 3)" />
