@@ -20,6 +20,24 @@
       ]
     },
     {
+      "id": "yue2-instrumental-kto",
+      "name": "YuE2 Instrumental KTO",
+      "author": "stevensu",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/stevensu/YuE2-3B-instrumental-kto-lora",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "stevensu/YuE2-3B-instrumental-kto-lora",
+          "revision": "e41653af9f59c963238c41217be04c1dd001529b",
+          "path": "adapter.safetensors",
+          "size": 69773128,
+          "sha256": "27643e2bc397a84eb6549eeddea3e704632b10ad02b248e951d0510ad39a829e",
+          "scale": 2
+        }
+      ]
+    },
+    {
       "id": "yue2-real-audio",
       "name": "YuE2 Real Audio",
       "author": "Mothersuperior",
@@ -87,6 +105,34 @@
           "path": "distilled-rank8-v2/native/female_v2_distilled_rank8.safetensors",
           "size": 12891944,
           "sha256": "318ddd368bd59552de42575936aa606f4b19eb3157915561568639e53324cc52",
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "yue2-grvl",
+      "name": "GRVL Thunder",
+      "author": "becausereasons",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/becausereasons/yue2-grvl-raspy-rock-soul",
+      "trigger": "grvl",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "becausereasons/yue2-grvl-raspy-rock-soul",
+          "revision": "e2ffbc815c0e767bf8daf63f16dc2e4f331f7e63",
+          "path": "grvl_thunder.safetensors",
+          "size": 117500808,
+          "sha256": "553f2f159600e5af193bf1f26e84939227c6ec1467a2cfb972919503c6401d53",
+          "scale": 1
+        },
+        {
+          "part": "nar",
+          "repo": "becausereasons/yue2-grvl-raspy-rock-soul",
+          "revision": "e2ffbc815c0e767bf8daf63f16dc2e4f331f7e63",
+          "path": "grvl_thunder.safetensors",
+          "size": 117500808,
+          "sha256": "553f2f159600e5af193bf1f26e84939227c6ec1467a2cfb972919503c6401d53",
           "scale": 1
         }
       ]

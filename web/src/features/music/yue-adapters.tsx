@@ -17,13 +17,20 @@ import type { Activity, Adapter, Draft } from '../../shared/workbench';
 const parts = [{ key: 'ar', label: '@yovoice.lora.ar' }, { key: 'nar', label: '@yovoice.lora.nar' }] as const;
 const packNotes: Record<string, string> = {
   'yue2-instrumental': '@yovoice.lora.pack.instrumental',
+  'yue2-instrumental-kto': '@yovoice.lora.pack.instrumentalKto',
   'yue2-real-audio': '@yovoice.lora.pack.realAudio',
   'yue2-ethio': '@yovoice.lora.pack.ethio',
   'yue2-male-voice': '@yovoice.lora.pack.maleVoice',
   'yue2-female-voice': '@yovoice.lora.pack.femaleVoice',
+  'yue2-grvl': '@yovoice.lora.pack.grvl',
 };
-type Pack = (typeof stylePacks.packs)[number] & { lyrics?: string };
+type Pack = (typeof stylePacks.packs)[number] & { lyrics?: string; trigger?: string };
 const packs = stylePacks.packs as Pack[];
+
+// hasTrigger 判断风格里是否已有触发词（按逗号或空白分开的整词，不分大小写）。
+function hasTrigger(style: string, trigger: string) {
+  return style.toLowerCase().split(/[\s,，]+/).includes(trigger.toLowerCase());
+}
 
 export function YueAdapters({ draft, change, disabled, activity }: { draft: Draft; change: (patch: Partial<Draft>) => void; disabled?: boolean; activity?: Activity | null }) {
   const t = useTranslator();
@@ -49,11 +56,14 @@ export function YueAdapters({ draft, change, disabled, activity }: { draft: Draf
   const removeAdapter = (id: string) => act(() => call('adapter.delete', { id }));
   const downloadPack = (id: string) => act(() => call('adapter.downloadPack', { id }));
   const packAdapters = (pack: Pack) => pack.files.map(file => ({ file, adapter: adapters.find(item => item.pack === pack.id && item.part === file.part) }));
-  // 应用风格包：把各阶段换成包里的适配器和推荐强度；歌词为空时填上包推荐的段落骨架。
+  // 应用风格包：把各阶段换成包里的适配器和推荐强度；歌词为空时填上包推荐的段落骨架；
+  // 有触发词而风格里还没有时补到风格开头（训练时它在最前面，不写 LoRA 几乎不起作用）。
   const applyPack = (pack: Pack) => {
     const patch: Record<string, string | number> = {};
     for (const { file, adapter } of packAdapters(pack)) if (adapter) { patch[`${file.part}_lora`] = adapter.id; patch[`${file.part}_lora_scale`] = file.scale; }
-    change({ modelOptions: { ...draft.modelOptions, yue2: { ...values, ...patch } }, ...(pack.lyrics && !draft.lyrics?.trim() ? { lyrics: pack.lyrics } : {}) });
+    const style = draft.text?.trim() ?? '';
+    const triggered = pack.trigger && !hasTrigger(style, pack.trigger) ? { text: style ? `${pack.trigger}, ${style}` : pack.trigger } : {};
+    change({ modelOptions: { ...draft.modelOptions, yue2: { ...values, ...patch } }, ...triggered, ...(pack.lyrics && !draft.lyrics?.trim() ? { lyrics: pack.lyrics } : {}) });
   };
   const locked = disabled || busy;
   return <VStack gap={3} className="yue-adapters">
@@ -80,7 +90,8 @@ export function YueAdapters({ draft, change, disabled, activity }: { draft: Draf
     {packs.map(pack => {
       const files = packAdapters(pack);
       const ready = files.every(item => item.adapter);
-      const size = pack.files.reduce((sum, file) => sum + file.size, 0);
+      // 两阶段合一的文件按阶段各列一次，大小只算一次。
+      const size = [...new Map(pack.files.map(file => [file.sha256, file.size])).values()].reduce((sum, value) => sum + value, 0);
       const active = downloading === pack.id;
       const applied = ready && files.every(({ file, adapter }) => values[`${file.part}_lora`] === adapter?.id);
       return <VStack key={pack.id} gap={1} className="yue-pack">
@@ -91,6 +102,7 @@ export function YueAdapters({ draft, change, disabled, activity }: { draft: Draf
             : <Button size="sm" variant="secondary" label={t('@yovoice.lora.download')} icon={<Download size={16} />} isDisabled={locked || downloading !== ''} onClick={() => downloadPack(pack.id)} />}
         </HStack>
         <small>{t(packNotes[pack.id] ?? '')}</small>
+        {pack.trigger ? <small className="helper">{t('@yovoice.lora.trigger', { word: pack.trigger })}</small> : null}
         <small className="helper">{pack.author} · {pack.license} · {formatBytes(size)}</small>
         {active ? <ProgressBar label={t('@yovoice.lora.downloading')} isLabelHidden value={activity?.received ?? 0} max={activity?.total || 1} isIndeterminate={!activity?.total} /> : null}
       </VStack>;

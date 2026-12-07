@@ -10,6 +10,7 @@ import (
 	"yovoice/internal/audio"
 	"yovoice/internal/catalog"
 	"yovoice/internal/diag"
+	"yovoice/internal/engine"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 )
@@ -180,6 +181,7 @@ func (w *Workbench) generateTake(ctx context.Context, s schema.State, d schema.D
 	defer func() {
 		if !keep {
 			_ = os.Remove(path)
+			_ = os.Remove(path + engine.SemanticSuffix)
 		}
 	}()
 	generatedScore := ""
@@ -194,6 +196,7 @@ func (w *Workbench) generateTake(ctx context.Context, s schema.State, d schema.D
 		return e
 	}
 	if previewID != "" {
+		_ = os.Remove(path + engine.SemanticSuffix)
 		e = w.Store.Update(func(s *schema.State) {
 			s.Previews = append(s.Previews, schema.CharacterPreview{ID: id, FileName: file, Duration: duration, Settings: d.SynthesisSettings, Text: d.Text})
 		}, true)
@@ -210,9 +213,9 @@ func (w *Workbench) generateTake(ctx context.Context, s schema.State, d schema.D
 	if generatedScore != "" {
 		snapshot.Abc = generatedScore
 	}
-	g := schema.Generation{ID: id, Title: d.Title, FileName: file, CreatedAt: time.Now().UTC(), Duration: duration, Settings: snapshot, Seed: part.draft.Seed, Check: w.checkAudio(path, projectKind(d), id)}
+	_, semantic := os.Stat(path + engine.SemanticSuffix)
+	g := schema.Generation{ID: id, Title: d.Title, FileName: file, CreatedAt: time.Now().UTC(), Duration: duration, Settings: snapshot, Seed: part.draft.Seed, Semantic: semantic == nil, Check: w.checkAudio(path, projectKind(d), id)}
 	if e = w.Store.Update(func(s *schema.State) { s.History = append([]schema.Generation{g}, s.History...) }, true); e != nil {
-		_ = os.Remove(path)
 		return e
 	}
 	keep = true

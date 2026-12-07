@@ -82,3 +82,29 @@ func TestTransposeABC(t *testing.T) {
 		t.Fatalf("Gm 升小三度应为 Bbm（不是 A#m）：\n%s", moved)
 	}
 }
+
+// 换调选项：同调式的其他 11 个调，方向让人声中位音落在 C4–A#5。
+func TestKeyOptions(t *testing.T) {
+	s, _ := ParseABC(sampleABC) // D 大调，人声中位音 73（C#5）
+	options := s.KeyOptions()
+	if len(options) != 11 {
+		t.Fatalf("应有 11 个调：%+v", options)
+	}
+	byName := map[string]int{}
+	for _, o := range options {
+		byName[o.Name] = o.Shift
+		if registerDistance(73+o.Shift) != 0 {
+			t.Fatalf("%s 移 %d 会让人声离开常用音区", o.Name, o.Shift)
+		}
+	}
+	// 两个方向都在音区内时取移得少的：C 大调往下一个全音而不是往上十个，A 大调往下纯四度而不是往上纯五度。
+	if byName["C major"] != -2 || byName["A major"] != -5 || byName["Eb major"] != 1 {
+		t.Fatalf("方向不对：%+v", byName)
+	}
+	high, _ := ParseABC(strings.Replace(sampleABC, "\"D\"D8F8A8F8|\"G\"G8B8d16-|\"G\"d16\"A\"c16|\"D\"d32|", "\"D\"d8f8a8f8|\"G\"g8b8d'16-|\"G\"d'16\"A\"c'16|\"D\"d'32|", 1))
+	for _, o := range high.KeyOptions() {
+		if o.Name == "E major" && o.Shift != -10 {
+			t.Fatalf("人声已偏高（中位音 C#6）时应往下移：%+v", o)
+		}
+	}
+}

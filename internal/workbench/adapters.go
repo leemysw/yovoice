@@ -196,64 +196,81 @@ func (w *Workbench) downloadStylePack(ctx context.Context, pack catalog.StylePac
 	if err != nil {
 		return err
 	}
+	// 两个阶段装在一个文件里的包，目录里同一文件按阶段各列一次：只下载一次，按阶段分别拆出，全部拆完再删临时文件。
 	total, done := pack.Size(), int64(0)
+	counted, fetched := map[string]bool{}, map[string]string{}
+	count := func(file catalog.StylePackFile) {
+		if !counted[file.SHA256] {
+			counted[file.SHA256] = true
+			done += file.Size
+		}
+	}
 	for _, file := range pack.Files {
 		if slices.ContainsFunc(have, func(a Adapter) bool { return a.Pack == pack.ID && a.Part == file.Part }) {
-			done += file.Size
+			count(file)
 			continue
 		}
-		url, err := file.URL(source)
-		if err != nil {
-			return err
-		}
-		// 固定的临时名让中断的下载能续传；校验通过后改名成新的适配器 ID。
-		temp := filepath.Join(dir, ".pack-"+pack.ID+"-"+file.Part+".safetensors")
-		if err = download.File(ctx, w.client, url, temp, file.SHA256, file.Size, func(received, _ int64) {
-			w.progressOf("download", msg.ActivityDownloading, msg.Params{"name": pack.Name}, done+received, total)
-		}); err != nil {
-			return err
+		// 固定的临时名让中断的下载能续传；校验通过后改名或拆成新的适配器 ID。
+		temp, ok := fetched[file.SHA256]
+		if _, e := os.Stat(temp); !ok || e != nil {
+			url, err := file.URL(source)
+			if err != nil {
+				return err
+			}
+			temp = filepath.Join(dir, ".pack-"+pack.ID+"-"+file.SHA256[:12]+".safetensors")
+			base := done
+			if counted[file.SHA256] {
+				base -= file.Size
+			}
+			if err = download.File(ctx, w.client, url, temp, file.SHA256, file.Size, func(received, _ int64) {
+				w.progressOf("download", msg.ActivityDownloading, msg.Params{"name": pack.Name}, base+received, total)
+			}); err != nil {
+				return err
+			}
+			fetched[file.SHA256] = temp
 		}
 		a := Adapter{ID: schema.NewID(), Name: pack.Name, Size: file.Size, Part: file.Part, Pack: pack.ID, CreatedAt: time.Now().UTC()}
 		dest := filepath.Join(dir, a.ID+".safetensors")
 		if a.Size, err = settlePackFile(temp, dest, file.Part); err != nil {
+			_ = os.Remove(temp)
 			return err
 		}
 		if err = saveAdapter(dir, a); err != nil {
 			_ = os.Remove(dest)
 			return err
 		}
-		done += file.Size
+		count(file)
 		diag.Log(w.Store.Root, "adapter.downloaded", "adapter_id", a.ID, "pack", pack.ID, "part", a.Part)
+	}
+	for _, temp := range fetched {
+		_ = os.Remove(temp)
 	}
 	return nil
 }
 
-// settlePackFile 把下载好的风格包文件放到适配器位置：内核能原样用的直接改名，
-// 别的写法（ComfyUI、conceptmod）按阶段改写成内核的名字。文件不属于包里写的阶段时删掉并报错。
+// settlePackFile 把下载好的风格包文件放到适配器位置：只有这一个阶段、内核能原样用的直接改名，
+// 别的（两阶段合一、ComfyUI、conceptmod）按阶段改写成内核的名字，临时文件留给调用方删。文件里没有包里写的阶段时报错。
 func settlePackFile(temp, dest, part string) (int64, error) {
 	f, err := os.Open(temp)
 	if err != nil {
 		return 0, err
 	}
+	defer f.Close()
 	info, err := f.Stat()
 	var file *engine.AdapterFile
 	if err == nil {
 		file, err = engine.ReadAdapter(f, info.Size())
 	}
-	if err == nil && (len(file.Parts) != 1 || len(file.Parts[part]) == 0) {
+	if err == nil && len(file.Parts[part]) == 0 {
 		err = msg.Err(msg.ErrAdapterWrongPart, nil)
 	}
-	if err == nil && file.Verbatim() {
-		f.Close()
+	if err != nil {
+		return 0, err
+	}
+	if file.Verbatim() {
 		return info.Size(), os.Rename(temp, dest)
 	}
-	var size int64
-	if err == nil {
-		size, err = copyAdapter(dest, func(out io.Writer) error { return file.WritePart(out, f, part) })
-	}
-	f.Close()
-	_ = os.Remove(temp)
-	return size, err
+	return copyAdapter(dest, func(out io.Writer) error { return file.WritePart(out, f, part) })
 }
 
 // DeleteAdapter 删除一个适配器；仍在用它的作品生成时会提示适配器已删除。

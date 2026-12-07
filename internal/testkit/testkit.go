@@ -188,10 +188,23 @@ func RunFakeEngine() {
 			return
 		}
 		result := map[string]any{}
+		// YuE2 精确复现：前缀必须是 token 数组、上限与前缀等长，走谱的路线还要带谱；否则拒绝。
+		if prefix, ok := p.Request.Options["semantic_prefix"].(string); ok {
+			var codes []int
+			_, given := p.Request.Options["abc"]
+			if json.Unmarshal([]byte(prefix), &codes) != nil || p.Request.Options["semantic_max_tokens"] != float64(len(codes)) || (!given && p.Request.Options["cot"] != "off") {
+				http.Error(w, "语义前缀不完整", http.StatusBadRequest)
+				return
+			}
+		}
+		if p.Request.Options["export_semantic"] == true && p.Request.Options["stop_after"] != "abc" {
+			result["artifacts"] = []any{map[string]any{"id": "semantic", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(SemanticCodes)), "meta": map[string]string{"format": "yue2-semantic-codec"}}}
+		}
 		// YuE2 自己规划（cot 非 off 且未给谱）或 SheetSage2 扒谱时附带旋律谱；只出谱或扒谱时没有音频。
 		_, given := p.Request.Options["abc"]
 		if (p.Request.Options["cot"] != nil && p.Request.Options["cot"] != "off" && !given) || p.Request.Audio != "" {
-			result["artifacts"] = []any{map[string]any{"id": "score", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(ABC)), "meta": map[string]string{"format": "abc", "truncated": "false"}}}
+			artifacts, _ := result["artifacts"].([]any)
+			result["artifacts"] = append(artifacts, map[string]any{"id": "score", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(ABC)), "meta": map[string]string{"format": "abc", "truncated": "false"}})
 		}
 		if p.Request.Options["stop_after"] != "abc" && p.Request.Audio == "" {
 			result["audio"] = base64.StdEncoding.EncodeToString(WAV())
@@ -201,6 +214,9 @@ func RunFakeEngine() {
 	_ = http.ListenAndServe(fmt.Sprintf("127.0.0.1:%d", config.Port), nil)
 	os.Exit(0)
 }
+
+// SemanticCodes 是模拟引擎导出的 YuE2 语义 token。
+const SemanticCodes = "[11,22,33]"
 
 // RecognizedText 是模拟引擎识别任何声音样本得到的文字。
 const RecognizedText = "今天天气真好，我们去散步吧。"

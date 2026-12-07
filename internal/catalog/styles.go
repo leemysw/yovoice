@@ -13,6 +13,7 @@ import (
 var stylesJSON []byte
 
 // StylePackFile 是风格包里的一个 LoRA 文件，Part 是它挂的阶段：ar 作曲、nar 音色。
+// 两个阶段装在一个文件里的，同一文件按阶段各列一次。
 type StylePackFile struct {
 	Part     string  `json:"part"`
 	Repo     string  `json:"repo"`
@@ -23,7 +24,8 @@ type StylePackFile struct {
 	Scale    float64 `json:"scale"`
 }
 
-// StylePack 是一组一起用的 LoRA。Lyrics 不为空时是这个包训练时用的段落骨架，歌词为空时填进去。
+// StylePack 是一组一起用的 LoRA。Lyrics 不为空时是这个包训练时用的段落骨架，歌词为空时填进去；
+// Trigger 是训练时放在风格最前面的触发词，应用时补到风格开头，不写它 LoRA 几乎不起作用。
 type StylePack struct {
 	ID      string          `json:"id"`
 	Name    string          `json:"name"`
@@ -31,6 +33,7 @@ type StylePack struct {
 	License string          `json:"license"`
 	Link    string          `json:"link"`
 	Lyrics  string          `json:"lyrics,omitempty"`
+	Trigger string          `json:"trigger,omitempty"`
 	Files   []StylePackFile `json:"files"`
 }
 
@@ -57,11 +60,15 @@ func LookupStylePack(id string) (StylePack, error) {
 	return StylePack{}, msg.Err(msg.ErrRequestInvalid, nil)
 }
 
-// Size 是包里全部文件的大小。
+// Size 是包里全部文件的大小；同一文件按阶段列了两次的只算一次。
 func (p StylePack) Size() int64 {
 	var n int64
+	seen := map[string]bool{}
 	for _, f := range p.Files {
-		n += f.Size
+		if !seen[f.SHA256] {
+			seen[f.SHA256] = true
+			n += f.Size
+		}
 	}
 	return n
 }

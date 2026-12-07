@@ -140,6 +140,7 @@ func TestDownloadStylePack(t *testing.T) {
 		return append(append(b, header...), 0, 0)
 	}
 	ar, nar := tensors(arHeader), tensors(narHeader)
+	both := tensors(`{"text_encoders.model.layers.0.mlp.up_proj.lora_A.weight":{"dtype":"BF16","shape":[1],"data_offsets":[0,1]},"diffusion_model.model.layers.0.mlp.up_proj.lora_A.weight":{"dtype":"BF16","shape":[1],"data_offsets":[1,2]}}`)
 	file := func(part, path string, content []byte) catalog.StylePackFile {
 		return catalog.StylePackFile{Part: part, Repo: "test/pack", Revision: "rev", Path: path, Size: int64(len(content)), SHA256: fmt.Sprintf("%x", sha256.Sum256(content)), Scale: 1}
 	}
@@ -151,6 +152,8 @@ func TestDownloadStylePack(t *testing.T) {
 			_, _ = out.Write(ar)
 		case "nar.safetensors", "wrong.safetensors":
 			_, _ = out.Write(nar)
+		case "both.safetensors":
+			_, _ = out.Write(both)
 		default:
 			http.NotFound(out, req)
 		}
@@ -178,6 +181,23 @@ func TestDownloadStylePack(t *testing.T) {
 	}
 	if list, _ = w.ListAdapters(); len(list) != 2 {
 		t.Fatalf("不符的文件不应登记：%+v", list)
+	}
+	// 两阶段合一的文件按阶段各列一次：只下载一次，拆成两个适配器，临时文件删掉。
+	mixed := catalog.StylePack{ID: "mixed", Name: "Mixed", Files: []catalog.StylePackFile{file("ar", "both.safetensors", both), file("nar", "both.safetensors", both)}}
+	if mixed.Size() != int64(len(both)) {
+		t.Fatalf("同一文件只应算一次大小：%d", mixed.Size())
+	}
+	must(t, w.downloadStylePack(context.Background(), mixed, "huggingface"))
+	list, _ = w.ListAdapters()
+	mixedParts := map[string]bool{}
+	for _, a := range list {
+		if a.Pack == "mixed" {
+			mixedParts[a.Part] = true
+		}
+	}
+	leftovers, _ := filepath.Glob(filepath.Join(engine.AdapterDir(w.Store.Root), ".pack-*"))
+	if !mixedParts["ar"] || !mixedParts["nar"] || requests["both.safetensors"] != 1 || len(leftovers) != 0 {
+		t.Fatalf("合一文件应下载一次拆成两个阶段：%v %v %v", mixedParts, requests, leftovers)
 	}
 	if err = w.DownloadStylePack("missing"); err == nil {
 		t.Fatal("不存在的风格包应报错")

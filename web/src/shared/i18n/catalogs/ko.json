@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "이동하면 음표가 음역을 벗어납니다."
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "그 마디는 구간의 시작이 아닙니다. 구간은 악보의 % chorus 같은 주석으로 정해집니다."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "로그"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "여성 음역의 멜로디를 남성 음역으로 옮깁니다. 스타일에 \"male vocal\"만 써서는 목소리가 바뀌지 않습니다."
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "곡 전체 반음 올리기"
+  "@yovoice.melody.key": {
+    "defaultMessage": "조"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "곡 전체 반음 내리기"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "반복 구간의 코드 맞추기"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "두 번째 후렴 등 반복되는 구간의 코드를 처음 나온 구간의 코드로 맞춥니다. 멜로디는 그대로입니다."
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "보컬 라인이 낮습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "스타일 팩"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "트리거 단어: {word}. 적용하면 스타일 맨 앞에 추가합니다."
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "보컬 없는 연주곡. 가사는 구간 태그만 적거나 '연주곡'을 켜세요."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "연주곡에 노래가 섞이지 않게 합니다. 작성자의 블라인드 테스트에서 목소리가 들어간 비율이 56%에서 0%로 줄었습니다. 멜로디 악보가 있을 때 작성자의 테스트 조건에 가장 가깝고, 강도 2가 작성자의 설정입니다."
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "음색 단계의 소리를 실제 녹음에 가깝게 만듭니다. 어떤 스타일에도 쓸 수 있습니다."
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "작곡 단계를 성인 여성 리드 보컬 쪽으로 기울입니다. 목소리는 여전히 악보 음역을 따르므로, 남성 음역 멜로디라면 보컬도 한 옥타브 올리세요."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "거칠고 힘 있는 여성 록·소울 보컬. 작곡과 음색을 함께 바꿉니다. 가사는 영어로 쓰고 멜로디 악보로 생성하세요."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "다운로드"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "새 테이크가 원본과 너무 달라 자연스럽게 이을 수 없습니다. 곡 전체를 다시 생성하거나 다른 시드로 시도하세요."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "음색만 다시 렌더링"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "다시 렌더링"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "같은 작곡으로 다시 렌더링하는 중"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "이 버전의 앱으로 생성한 YuE2 버전만 다시 렌더링할 수 있습니다. 먼저 한 번 더 생성하세요."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "허밍으로 입력"

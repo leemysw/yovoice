@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "移动后音符会超出音域。"
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "这个小节不是段落开头；段落来自谱里 % chorus 这类注释。"
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "日志"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "把女声音区的旋律移到男声音区。只在风格里写男声不会换嗓音。"
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "整首升半音"
+  "@yovoice.melody.key": {
+    "defaultMessage": "调"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "整首降半音"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "统一重复段落的和弦"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "后面的副歌等重复段落改用第一次出现时的和弦，旋律不变。"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "人声线偏低（中位音 {note}）。YuE2 自己写的谱把人声放在 C4 到 A#5 之间，超出时可能唱不好。"
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "风格包"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "触发词：{word}，应用时补到风格开头。"
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "没有人声的纯音乐。歌词只写段落标记，或打开“纯音乐”。"
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "让纯音乐不出人声：作者盲听测试里有人声的比例从 56% 降到 0%。已有旋律谱时最接近作者的测试条件。强度 2 对应作者的设置。"
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "让音色阶段的声音更像真实录音，适用于任何风格。"
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "让作曲阶段偏向一位成年女声。嗓音仍跟着谱走：男声音区的旋律还要把人声升一个八度。"
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "沙哑有力的女声摇滚与灵魂乐，作曲和音色一起改。歌词用英文，按旋律谱生成。"
   },
   "@yovoice.lora.download": {
     "defaultMessage": "下载"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "新唱的和原版差别太大，接不上。请整首重新生成，或换个种子再试。"
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "换个音色重新渲染"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "重新渲染"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "正在按原作曲重新渲染"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "只有用当前版本应用生成的 YuE2 版本才能重新渲染，请先重新生成一次。"
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "哼一段"

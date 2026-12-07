@@ -13,6 +13,7 @@ import { formatActivity, formatCallError, formatMelodyIssue } from '../../shared
 import { formatTime, type Draft, type MelodyInspection, type MelodyResult, type State } from '../../shared/workbench';
 import { ScoreArrangement } from '../score/score-arrangement';
 import { MelodyStaff } from './melody-staff';
+import { Selector } from '../../shared/selector';
 import { useMelodyPreview } from './melody-preview';
 import { useHumRecorder } from './use-hum-recorder';
 import { overflowTitle } from '../../shared/ui/overflow-title';
@@ -121,7 +122,10 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   const transform = (op: keyof typeof transformLabel, value = 0) => rewrite(op, { tempo: value }, t(transformLabel[op]));
   // 嗓音跟着人声音区走：换男女声要移人声八度；整首移调连和弦与调一起移（改 K: 不会移调）。
   const octave = (shift: 1 | -1) => rewrite('octave', { shift }, t(shift > 0 ? '@yovoice.melody.octaveUp' : '@yovoice.melody.octaveDown'));
-  const transpose = (shift: 1 | -1) => rewrite('transpose', { shift }, t(shift > 0 ? '@yovoice.melody.transposeUp' : '@yovoice.melody.transposeDown'));
+  // 换调：Go 列出同调式的其他调和要移的半音数（方向已按人声音区选好），这里只照着移。
+  const transpose = (shift: number) => rewrite('transpose', { shift }, t('@yovoice.melody.key'));
+  // 重复的同名段落（如几段副歌）以第一次出现为准统一和弦，旋律不变。
+  const syncChords = () => rewrite('syncChords', { shift: 0 }, t('@yovoice.melody.syncChords'));
   // 速度框只认普通回车提交；⌘↩ / Ctrl+Enter 留给生成快捷键。
   const commitTempo = () => { const value = Number(tempo); if (inspection?.tempo && value && value !== inspection.tempo) void transform('tempo', value); else setTempo(inspection?.tempo ? String(inspection.tempo) : ''); };
   const plan = () => attempt(() => call('melody.plan', draft));
@@ -139,7 +143,7 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   // 谱里还有人声旋律时，菜单里可以把它转给乐器。
   const sung = !!inspection?.score?.tracks.some(track => track.id === 'vocal');
   const register = inspection && !inspection.issue ? inspection.register : undefined;
-  const summary = inspection && !inspection.issue ? [inspection.key, inspection.meter?.join('/'), t('@yovoice.score.barCount', { count: inspection.bars ?? 0 }), formatTime(inspection.seconds ?? 0), t(inspection.chords ? '@yovoice.melody.withChords' : '@yovoice.melody.melodyOnly')].filter(Boolean).join(' · ') : '';
+  const summary = inspection && !inspection.issue ? [inspection.keys?.length ? '' : inspection.key, inspection.meter?.join('/'), t('@yovoice.score.barCount', { count: inspection.bars ?? 0 }), formatTime(inspection.seconds ?? 0), t(inspection.chords ? '@yovoice.melody.withChords' : '@yovoice.melody.melodyOnly')].filter(Boolean).join(' · ') : '';
   const score = inspection?.score ? { ...inspection.score, tracks: inspection.score.tracks.map(track => ({ ...track, name: t(`@yovoice.melody.track.${track.id}`) })) } : undefined;
 
   const pickers = <>
@@ -187,11 +191,10 @@ export function MelodyScore({ draft, state, change, onError, active }: {
             { type: 'divider' as const },
             { id: 'strip', label: t('@yovoice.melody.stripChords'), isDisabled: !inspection?.chords, onClick: () => void transform('stripChords') },
             { id: 'instrumental', label: t('@yovoice.melody.toInstrumental'), isDisabled: !sung, onClick: () => void transform('instrumental') },
+            { id: 'syncChords', label: t('@yovoice.melody.syncChords'), description: t('@yovoice.melody.syncChordsHint'), isDisabled: !inspection?.repeats || !inspection.chords, onClick: () => void syncChords() },
             { type: 'divider' as const },
             { id: 'octaveDown', label: t('@yovoice.melody.octaveDown'), description: t('@yovoice.melody.octaveDownHint'), isDisabled: !sung, onClick: () => void octave(-1) },
             { id: 'octaveUp', label: t('@yovoice.melody.octaveUp'), description: t('@yovoice.melody.octaveUpHint'), isDisabled: !sung, onClick: () => void octave(1) },
-            { id: 'transposeUp', label: t('@yovoice.melody.transposeUp'), isDisabled: !inspection || !!inspection.issue, onClick: () => void transpose(1) },
-            { id: 'transposeDown', label: t('@yovoice.melody.transposeDown'), isDisabled: !inspection || !!inspection.issue, onClick: () => void transpose(-1) },
             { type: 'divider' as const },
             { id: 'import', label: t('@yovoice.melody.import'), onClick: () => file.current?.click() },
             { id: 'export', label: t('@yovoice.melody.export'), onClick: () => void attempt(() => saveText(abc, draft.title || 'melody', 'abc')) },
@@ -210,6 +213,9 @@ export function MelodyScore({ draft, state, change, onError, active }: {
         isDisabled={preview.status === 'rendering' || !!inspection?.issue} onClick={() => void preview.toggle()} />
       <small className="score-summary grow" title={summary}>{summary || ' '}</small>
       {undoButton}
+      {inspection?.keys?.length && !inspection.issue ? <Selector size="sm" className="melody-key" label={t('@yovoice.melody.key')} isLabelHidden width="calc(var(--spacing-10) * 3.5)" value="0" isDisabled={busy}
+        options={[{ name: inspection.key ?? '', shift: 0 }, ...inspection.keys].sort((a, b) => a.shift - b.shift).map(option => ({ value: String(option.shift), label: option.shift ? `${option.name} (${option.shift > 0 ? '+' : ''}${option.shift})` : option.name }))}
+        onChange={value => { if (Number(value)) void transpose(Number(value)); }} /> : null}
       <label className="number-field compact melody-tempo" title={t('@yovoice.melody.tempo')}><input type="number" aria-label={t('@yovoice.melody.tempo')} min={30} max={300} step={1} value={tempo} disabled={!inspection?.tempo}
         onChange={event => setTempo(event.target.value)} onBlur={commitTempo} onKeyDown={event => { if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey && !event.altKey && !composing(event.nativeEvent)) commitTempo(); }} /><small aria-hidden="true">BPM</small></label>
     </HStack> : null}

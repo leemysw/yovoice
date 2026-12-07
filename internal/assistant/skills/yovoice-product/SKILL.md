@@ -210,6 +210,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.resingNoChange` 谱和歌词都和这一版一样，没有要重唱的地方。
 - `error.imageInvalid` 请选择 JPEG、PNG 或 WebP 图片，大小不超过 8 MB。
 - `error.resingAlign` 新唱的和原版差别太大，接不上。请整首重新生成，或换个种子再试。
+- `error.replaySource` 只有用当前版本应用生成的 YuE2 版本才能重新渲染，请先重新生成一次。
 - `error.alignLyrics` 这个版本没有可对齐的歌词
 - `error.alignEmpty` 没能从人声里对上歌词，可以手动校准
 - `error.engineUpgradeRequired` 该模型需要 {version} 及以上的推理内核，请在设置中更新内核。

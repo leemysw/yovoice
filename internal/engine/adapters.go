@@ -46,9 +46,22 @@ const comfyNAR = "diffusion_model."
 // 如 adapters.model-layers-0-self_attn-k_proj.lora_down.weight，换成点号就是内核认得的名字。
 const conceptPrefix = "adapters."
 
+// lowerFactors 是小写的 LoRA 因子后缀到内核写法的对照。
+var lowerFactors = map[string]string{".lora_a": ".lora_A", ".lora_b": ".lora_B"}
+
 // adapterTensorName 返回张量所属的阶段，以及写给内核时要用的名字（不用改名时为空串）。
 // ComfyUI 音色阶段的名字改成内核的 nar_ 写法，conceptmod 的短横线路径改成点号；内核绑定不上的返回空阶段。
 func adapterTensorName(name string) (string, string) {
+	// 有的训练脚本把因子写成小写的 lora_a / lora_b（如 stevensu 的纯音乐 KTO 包），内核只认大写。
+	for lower, upper := range lowerFactors {
+		if base, ok := strings.CutSuffix(name, lower); ok {
+			part, rename := adapterTensorName(base + upper)
+			if part != "" && rename == "" {
+				rename = base + upper
+			}
+			return part, rename
+		}
+	}
 	if rest, ok := strings.CutPrefix(name, conceptPrefix); ok {
 		target, suffix, found := strings.Cut(rest, ".")
 		if found && strings.Contains(target, "-") {

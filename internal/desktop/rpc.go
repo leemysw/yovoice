@@ -417,6 +417,16 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			return nil, msg.Err(msg.ErrRequestInvalid, nil)
 		}
 		return true, w.ResingGeneration(input.ID, input.Draft, input.Bars)
+	case "generation.replay":
+		var input struct {
+			ID    string `json:"id"`
+			Seed  *int   `json:"seed"`
+			Steps int    `json:"steps"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return true, w.ReplayGeneration(input.ID, input.Seed, input.Steps)
 	case "music.styleFromImage":
 		var input struct {
 			MediaType string `json:"mediaType"`
@@ -452,7 +462,7 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			Abc   string `json:"abc"`
 			Op    string `json:"op"`
 			Tempo int    `json:"tempo"`
-			// Shift 是 octave 的八度数或 transpose 的半音数。
+			// Shift 是 octave 的八度数、transpose 的半音数或 syncChords 作为准的段落开始的小节。
 			Shift int `json:"shift"`
 		}
 		if e := json.Unmarshal(data, &input); e != nil {
@@ -462,7 +472,7 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			return workbench.InspectMelody(input.Abc), nil
 		}
 		value := input.Tempo
-		if input.Op == "octave" || input.Op == "transpose" {
+		if input.Op != "tempo" {
 			value = input.Shift
 		}
 		return workbench.TransformMelody(input.Abc, input.Op, value)

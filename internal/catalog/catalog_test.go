@@ -167,8 +167,16 @@ func TestStylePacks(t *testing.T) {
 			t.Errorf("风格包 %q 信息不全或重复", p.ID)
 		}
 		seen[p.ID] = true
-		parts := map[string]bool{}
+		parts, paths := map[string]bool{}, map[string]string{}
+		if strings.TrimSpace(p.Trigger) != p.Trigger || strings.Contains(p.Trigger, ",") {
+			t.Errorf("%s: 触发词 %q 应是一个不带逗号的词", p.ID, p.Trigger)
+		}
 		for _, f := range p.Files {
+			// 两阶段合一的文件按阶段各列一次，两条必须是同一个文件。
+			if path, ok := paths[f.SHA256]; ok && path != f.Repo+"/"+f.Path {
+				t.Errorf("%s: 校验值相同的文件路径不同", p.ID)
+			}
+			paths[f.SHA256] = f.Repo + "/" + f.Path
 			if (f.Part != "ar" && f.Part != "nar") || parts[f.Part] {
 				t.Errorf("%s: 阶段 %q 无效或重复", p.ID, f.Part)
 			}

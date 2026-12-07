@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "移動すると音符が音域外になります。"
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "その小節はセクションの始まりではありません。セクションは譜面の % chorus のようなコメントで決まります。"
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "ログ"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "女性の音域のメロディを男性の音域に移します。スタイルに「male vocal」と書くだけでは声は変わりません。"
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "曲全体を半音上げる"
+  "@yovoice.melody.key": {
+    "defaultMessage": "キー"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "曲全体を半音下げる"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "繰り返しセクションのコードを揃える"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "2回目以降のサビなど、繰り返すセクションのコードを最初に出てきたときのものに揃えます。メロディは変わりません。"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "ボーカルラインが低めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "スタイルパック"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "トリガーワード：{word}。適用するとスタイルの先頭に追加します。"
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "ボーカルのないインストゥルメンタル。歌詞はセクションタグだけにするか、「インスト」をオンにしてください。"
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "インストを歌なしに保ちます。作者のブラインドテストでは声が入る割合が 56% から 0% に下がりました。旋律譜があるときが作者のテスト条件に最も近く、強さ 2 が作者の設定です。"
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "音色の段階の音を実際の録音に近づけます。どのスタイルにも使えます。"
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "作曲段階を成人女性のリードボーカル寄りにします。声は譜面の音域に従うので、男性の音域のメロディはボーカルを1オクターブ上げてください。"
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "しゃがれた力強い女性のロック／ソウルボーカル。作曲と音色の両方が変わります。歌詞は英語で、旋律譜から生成してください。"
   },
   "@yovoice.lora.download": {
     "defaultMessage": "ダウンロード"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "新しいテイクが元と違いすぎてつなげません。曲全体を生成し直すか、別のシードで試してください。"
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "音色だけ描き直す"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "再レンダリング"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "同じ作曲で再レンダリング中"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "このバージョンのアプリで生成した YuE2 のテイクだけが再レンダリングできます。先にもう一度生成してください。"
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "鼻歌で入力"

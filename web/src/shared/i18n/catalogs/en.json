@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "moving the notes would take them out of range."
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "no section starts at that bar; sections come from comments such as % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Logs"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "Moves a woman's melody into a man's range. Writing \"male vocal\" in the style alone won't change the voice."
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "Whole song up a semitone"
+  "@yovoice.melody.key": {
+    "defaultMessage": "Key"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "Whole song down a semitone"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Match chords of repeated sections"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "Later choruses and other repeated sections take the chords of their first appearance. The melody stays the same."
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "The vocal line sits low (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "Style packs"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Trigger word: {word}. Applying the pack adds it to the start of the style."
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "Instrumental music with no vocals. Keep the lyrics to section tags only, or turn on Instrumental."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Keeps instrumentals free of singing: in the author's blind test, tracks with a voice fell from 56% to 0%. Closest to the author's test when the song already has a score. Strength 2 matches the author's setting."
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "Makes the timbre stage sound more like a real recording. Works with any style."
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "Nudges the composition stage toward one adult female lead. The voice still follows the score: for a man's melody, also move the vocal up an octave."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "A raspy, powerful female rock and soul voice. Changes both composition and timbre. Write the lyrics in English and generate from a score."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Download"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "The new take is too different from the original to join smoothly. Regenerate the whole song, or try another seed."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Re-render the timbre"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Re-rendered"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Re-rendering with the same composition"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Only YuE2 versions made with this version of the app can be re-rendered. Generate the song again first."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Hum a tune"

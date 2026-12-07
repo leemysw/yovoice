@@ -89,7 +89,8 @@ func TestAdapterPart(t *testing.T) {
 		{[]string{"adapters.model-layers-0-nar_mlp-up_proj.lora_up.weight"}, "nar", ""},
 		{[]string{"adapters.model-hum_proj.lora_up.weight"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight"}, "", msg.ErrAdapterUnsupported},
-		{[]string{"layers.0.mlp.down_proj.lora_a"}, "", msg.ErrAdapterUnsupported},
+		{[]string{"model.layers.0.mlp.down_proj.lora_a", "model.layers.0.mlp.down_proj.lora_b"}, "ar", ""},
+		{[]string{"model.layers.0.mlp.hum_proj.lora_a"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"layers.28.mlp.down_proj.lora_A"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"hum_proj.0.weight"}, "", msg.ErrAdapterUnsupported},
 		{[]string{"layers.0.self_attn.q_proj.bias"}, "", msg.ErrAdapterUnsupported},
@@ -149,5 +150,21 @@ func TestAdapterWritePart(t *testing.T) {
 		if n%8 != 0 || !bytes.Equal(out.Bytes()[8+n:], data) || !bytes.Contains(head, []byte(`"rank":"8"`)) || !bytes.Contains(head, []byte(names[part])) {
 			t.Fatalf("%s：数据或元数据不对：%q", part, out.Bytes())
 		}
+	}
+}
+
+// 小写因子名的文件不能原样交给内核，写出时改成内核认的大写写法。
+func TestAdapterLowerFactors(t *testing.T) {
+	r := safetensorsHeader(t, "model.layers.0.mlp.down_proj.lora_a", "model.layers.0.mlp.down_proj.lora_b")
+	f, err := ReadAdapter(r, r.Size())
+	if err != nil || f.Verbatim() {
+		t.Fatalf("应识别且需要改名：%v", err)
+	}
+	var out bytes.Buffer
+	if err := f.WritePart(&out, r, "ar"); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(out.Bytes(), []byte(`"model.layers.0.mlp.down_proj.lora_A"`)) || bytes.Contains(out.Bytes(), []byte(`lora_a`)) {
+		t.Fatalf("改名不对：%q", out.Bytes())
 	}
 }

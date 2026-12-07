@@ -56,11 +56,51 @@ func ShiftVocalABC(text string, octaves int) (string, error) {
 	return s.rewrite(text, [2][]ABCNote{vocal, s.Ins().Notes})
 }
 
-// TransposeABC 把整首谱移 semitones 个半音（-12 到 12）：两个声部的音、和弦与调一起移，速度与节奏不变。
+// KeyOption 是整首可以移到的另一个调：Name 是调名（如 "Eb major"），Shift 是要移的半音数。
+type KeyOption struct {
+	Name  string `json:"name"`
+	Shift int    `json:"shift"`
+}
+
+// KeyOptions 列出同调式的另外 11 个调，按要移的半音数排好。每个调往上或往下移都能到，
+// 取让人声中位音落在 C4–A#5 的方向；两个方向都行或都不行时，取离这个范围近、移得少的方向。
+func (s *ABCScore) KeyOptions() []KeyOption {
+	middle, sung := s.VocalMiddle()
+	out := make([]KeyOption, 0, 11)
+	for up := 1; up < 12; up++ {
+		shift := up
+		if keyShiftBetter(up-12, up, middle, sung) {
+			shift = up - 12
+		}
+		out = append(out, KeyOption{Name: abcKeyName(transposeKey(s.Key, shift)), Shift: shift})
+	}
+	slices.SortFunc(out, func(a, b KeyOption) int { return a.Shift - b.Shift })
+	return out
+}
+
+// keyShiftBetter 判断移 a 个半音是否比移 b 个更合适：先看人声中位音离常用音区多远，再看移得多少，最后看离音区中间多远。
+func keyShiftBetter(a, b, middle int, sung bool) bool {
+	if sung {
+		if da, db := registerDistance(middle+a), registerDistance(middle+b); da != db {
+			return da < db
+		}
+	}
+	if abs(a) != abs(b) {
+		return abs(a) < abs(b)
+	}
+	center := (VocalLow + VocalHigh) / 2
+	return sung && abs(middle+a-center) < abs(middle+b-center)
+}
+
+func registerDistance(pitch int) int {
+	return max(VocalLow-pitch, pitch-VocalHigh, 0)
+}
+
+// TransposeABC 把整首谱移 semitones 个半音（-24 到 24）：两个声部的音、和弦与调一起移，速度与节奏不变。
 // 新调取升降号最少的写法，六个升降号时取降号（YuE2 会把 E#、B# 读成 E、B）。
 func TransposeABC(text string, semitones int) (string, error) {
-	if semitones == 0 || semitones < -12 || semitones > 12 {
-		return "", issue("shift", 0, "transpose by -12 to 12 semitones")
+	if semitones == 0 || semitones < -24 || semitones > 24 {
+		return "", issue("shift", 0, "transpose by -24 to 24 semitones")
 	}
 	s, e := ParseABC(text)
 	if e != nil {

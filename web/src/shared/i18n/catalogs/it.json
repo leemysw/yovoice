@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "spostando le note uscirebbero dall'estensione."
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "nessuna sezione inizia in quella battuta; le sezioni vengono da commenti come % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Log"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "Porta una melodia dal registro femminile a quello maschile. Scrivere solo \"male vocal\" nello stile non cambia la voce."
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "Tutta la canzone un semitono sopra"
+  "@yovoice.melody.key": {
+    "defaultMessage": "Tonalità"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "Tutta la canzone un semitono sotto"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Uniforma gli accordi delle sezioni ripetute"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "I ritornelli successivi e le altre sezioni ripetute prendono gli accordi della loro prima comparsa. La melodia resta uguale."
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "La linea vocale è bassa (nota centrale {note}). YuE2 tiene le proprie linee vocali tra C4 e A#5; fuori da lì il canto può peggiorare."
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "Pacchetti di stile"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Parola chiave: {word}. Applicando il pacchetto viene aggiunta all’inizio dello stile."
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "Musica strumentale senza voce. Nel testo lascia solo i tag di sezione, oppure attiva Strumentale."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Mantiene gli strumentali senza canto: nel test alla cieca dell’autore i brani con voce sono scesi dal 56% allo 0%. È più vicino al suo test quando il brano ha già uno spartito. L’intensità 2 corrisponde alla sua impostazione."
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "Fa suonare la fase di timbro più simile a una registrazione reale. Va bene con ogni stile."
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "Orienta la fase di composizione verso una voce solista femminile adulta. La voce segue comunque lo spartito: con una melodia in registro maschile, alza anche la voce di un'ottava."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "Voce femminile rock e soul, roca e potente. Cambia composizione e timbro. Scrivi il testo in inglese e genera dallo spartito."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Scarica"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "La nuova ripresa è troppo diversa dall’originale per unirla bene. Rigenera l’intero brano o prova un altro seed."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Rifai il rendering del timbro"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Rendering rifatto"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Nuovo rendering della stessa composizione"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Si possono rifare solo le versioni YuE2 create con questa versione dell'app. Genera prima di nuovo il brano."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Canticchia"

@@ -3344,6 +3344,9 @@
   "@yovoice.melody.issue.range": {
     "defaultMessage": "dịch chuyển sẽ đưa các nốt ra khỏi âm vực."
   },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "không có đoạn nào bắt đầu ở ô nhịp đó; các đoạn lấy từ chú thích như % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Nhật ký"
   },
@@ -4019,11 +4022,14 @@
   "@yovoice.melody.octaveDownHint": {
     "defaultMessage": "Chuyển giai điệu từ âm vực nữ sang âm vực nam. Chỉ ghi \"male vocal\" trong phong cách sẽ không đổi giọng."
   },
-  "@yovoice.melody.transposeUp": {
-    "defaultMessage": "Cả bài lên nửa cung"
+  "@yovoice.melody.key": {
+    "defaultMessage": "Giọng"
   },
-  "@yovoice.melody.transposeDown": {
-    "defaultMessage": "Cả bài xuống nửa cung"
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Đồng bộ hợp âm các đoạn lặp lại"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "Các điệp khúc sau và những đoạn lặp lại khác dùng hợp âm của lần xuất hiện đầu tiên. Giai điệu giữ nguyên."
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "Dòng giọng hát nằm thấp (nốt giữa {note}). YuE2 tự viết giọng hát trong khoảng C4 đến A#5; ra ngoài khoảng đó giọng hát có thể kém đi."
@@ -4667,8 +4673,14 @@
   "@yovoice.lora.packs": {
     "defaultMessage": "Gói phong cách"
   },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Từ kích hoạt: {word}. Khi áp dụng gói, từ này được thêm vào đầu phong cách."
+  },
   "@yovoice.lora.pack.instrumental": {
     "defaultMessage": "Nhạc không lời. Chỉ để thẻ đoạn trong lời bài hát, hoặc bật Không lời."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Giữ nhạc không lời không có tiếng hát: trong thử nghiệm nghe mù của tác giả, tỷ lệ bài có giọng giảm từ 56% xuống 0%. Gần với điều kiện thử của tác giả nhất khi bài đã có bản nhạc. Cường độ 2 là thiết lập của tác giả."
   },
   "@yovoice.lora.pack.realAudio": {
     "defaultMessage": "Giúp giai đoạn âm sắc nghe giống bản thu thật hơn. Dùng được với mọi phong cách."
@@ -4681,6 +4693,9 @@
   },
   "@yovoice.lora.pack.femaleVoice": {
     "defaultMessage": "Đẩy giai đoạn sáng tác về phía một giọng nữ trưởng thành hát chính. Giọng vẫn theo bản nhạc: với giai điệu ở âm vực nam, hãy nâng giọng hát lên một quãng tám."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "Giọng nữ rock và soul khàn, mạnh. Thay đổi cả phần sáng tác lẫn âm sắc. Viết lời bằng tiếng Anh và tạo theo bản nhạc."
   },
   "@yovoice.lora.download": {
     "defaultMessage": "Tải xuống"
@@ -4726,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "Bản hát mới khác bản gốc quá nhiều nên không nối được. Hãy tạo lại cả bài hoặc thử hạt giống khác."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Kết xuất lại âm sắc"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Kết xuất lại"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Đang kết xuất lại với cùng phần sáng tác"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Chỉ các phiên bản YuE2 tạo bằng phiên bản ứng dụng này mới kết xuất lại được. Hãy tạo lại bài hát trước."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Ngân nga giai điệu"

@@ -25,7 +25,8 @@ YuE2 renders a song from a style prompt, lyrics and, optionally, a two-voice mel
 | Skip the score | `update_work` settings `{"modelOptions":{"yue2":{"cot":"off"}}}`; the take then has no editable score. `"auto"` goes back to score-based generation. |
 | Keep the melody, let YuE2 re-arrange | `transform_melody` {"op":"stripChords"}. Change the tempo with {"op":"tempo","tempo":96}. |
 | Male ↔ female voice | The voice follows the vocal's register, not the style word. Change the style's voice and `transform_melody` {"op":"octave","shift":-1} (to male) or 1 (to female). |
-| Change key (换调) | `transform_melody` {"op":"transpose","shift":-12..12} moves notes, chords and key together; editing `K:` alone changes the melody. |
+| Change key (换调) | `transform_melody` {"op":"transpose","shift":-24..24} moves notes, chords and key together; editing `K:` alone changes the melody. The melody summary's `keys` lists each other key of the mode with the shift that keeps the vocal in range; use it when the user names a key. |
+| Repeated sections with different chords (副歌和弦不一致) | `transform_melody` {"op":"syncChords"} gives later sections of the same kind the chords of their first appearance (`"shift"`: a section's start bar to use it as the source). Only when the summary's `repeatedSections` is true. |
 | Change harmony, style, lyrics or structure | Read [references/editing.md](references/editing.md) first. |
 | Write or fix notation | Read [references/abc-dialect.md](references/abc-dialect.md) before writing any ABC. |
 
