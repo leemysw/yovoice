@@ -6343,5 +6343,26 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Âm lượng"
+  },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "Quản lý"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "Chưa tải gói phong cách nào."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "Tải gói"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "LoRA đã nhập"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "Chưa nhập LoRA nào."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "Xóa"
   }
 }

@@ -746,3 +746,26 @@ test('YuE2 歌曲展开里的长标签不撑出右侧检查器：按钮最宽到
   expect(box!.x + box!.width).toBeLessThanOrEqual(frame!.x + frame!.width);
   await panel.screenshot({ path: testInfo.outputPath('yue-arrangement-tags.png') });
 });
+
+test('YuE2 LoRA：检查器只选用，下载风格包与导入在设置 › 模型 › LoRA', async ({ page }, testInfo) => {
+  const draft = { ...createMusicDraft('zh-CN'), id: 'e'.repeat(32), modelId: 'yue2-3b-q8', instrumental: false };
+  const state = emptyState();
+  state.drafts = [draft];
+  state.models = [{ id: 'yue2-3b-q8', path: 'Yue2-3B-GGUF', managed: true }];
+  await seedState(page, state);
+  await page.goto('/');
+  await page.locator('details.advanced > summary').click();
+  // 检查器里没有下载和导入按钮，没有风格包时给出去设置下载的入口。
+  const adapters = page.locator('.yue-adapters');
+  await expect(adapters.getByText('还没有下载风格包。')).toBeVisible();
+  await expect(adapters.getByRole('button', { name: '下载', exact: true })).toHaveCount(0);
+  await expect(adapters.getByRole('button', { name: '导入 LoRA…' })).toHaveCount(0);
+  await adapters.getByRole('button', { name: '去下载', exact: true }).click();
+  await expect(page.getByRole('tab', { name: 'LoRA', exact: true, selected: true })).toBeVisible();
+  const panel = page.getByRole('tabpanel', { name: 'LoRA' });
+  await expect(panel.locator('[data-pack-id]')).toHaveCount(7);
+  await expect(panel.locator('[data-pack-id="yue2-grvl"]')).toContainText('触发词：grvl');
+  await expect(panel.getByText('还没有导入 LoRA。')).toBeVisible();
+  await expect(panel.getByRole('button', { name: '导入 LoRA…' })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('settings-lora.png'), fullPage: true });
+});

@@ -6343,5 +6343,26 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "音量"
+  },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "管理"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "还没有下载风格包。"
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "去下载"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "导入的 LoRA"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "还没有导入 LoRA。"
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "删除"
   }
 }

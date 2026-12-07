@@ -6343,5 +6343,26 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Volume"
+  },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "Gestisci"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "Nessun pacchetto di stile scaricato."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "Scarica pacchetti"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "LoRA importati"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "Nessun LoRA importato."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "Elimina"
   }
 }
