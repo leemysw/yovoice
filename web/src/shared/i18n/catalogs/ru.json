@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "у вокальной строки и аккомпанемента разные размеры или единицы длительности."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "в партитуре нет нот для обработки."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "слишком большой сдвиг."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "после сдвига ноты выйдут за пределы диапазона."
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "в этом такте не начинается часть; части задаются комментариями вроде % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Журнал"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Передать мелодию инструментам"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Вокал на октаву выше"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Вокал на октаву ниже"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Переносит мелодию из мужского регистра в женский. Если только написать «female vocal» в стиле, голос не изменится."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Переносит мелодию из женского регистра в мужской. Если только написать «male vocal» в стиле, голос не изменится."
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "Тональность"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Выровнять аккорды повторов"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "Следующие припевы и другие повторяющиеся части получают аккорды из своего первого появления. Мелодия не меняется."
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "Вокальная линия лежит низко (средняя нота {note}). YuE2 сам пишет вокал в пределах C4–A#5; за этими пределами пение может страдать."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "Вокальная линия лежит высоко (средняя нота {note}). YuE2 сам пишет вокал в пределах C4–A#5; за этими пределами пение может страдать."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Температура партитуры"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Это не корректный файл safetensors. Выберите файл LoRA для YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Эта LoRA меняет слои, которых нет в YuE2 ({detail}). LoRA для узлов YuE в ComfyUI здесь не работают; выберите обученную для этапа композиции или тембра YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "В этом файле веса для обоих этапов: композиции и тембра. Используйте LoRA для одного этапа."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Эта LoRA для другого этапа. Выберите её в другом списке."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Разделяет песню на ударные, бас, вокал, гитару, фортепиано и прочее · 44,1 кГц, стерео"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "Импортировать LoRA…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Удалить эту LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "При импорте yovoice определяет, для какого этапа LoRA, и помещает её в список «Композиция» или «Тембр». Файл с обоими этапами, например LoRA для ComfyUI, разделяется на оба списка."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Стилевые пакеты"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Слово-триггер: {word}. При применении пакета оно добавляется в начало стиля."
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Инструментальная музыка без вокала. Оставьте в тексте только метки разделов или включите «Инструментал»."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Убирает пение из инструментала: в слепом тесте автора доля треков с голосом упала с 56% до 0%. Ближе всего к его тесту, когда у песни уже есть партитура. Сила 2 соответствует настройке автора."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Делает звук этапа тембра ближе к настоящей записи. Подходит для любого стиля."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Стили эфиопской музыки для этапа композиции."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Склоняет этап композиции к одному взрослому мужскому ведущему голосу. Голос всё равно следует партитуре: для мелодии в женском регистре ещё опустите вокал на октаву."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Склоняет этап композиции к одному взрослому женскому ведущему голосу. Голос всё равно следует партитуре: для мелодии в мужском регистре ещё поднимите вокал на октаву."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "Хриплый мощный женский вокал в роке и соуле. Меняет и композицию, и тембр. Пишите текст на английском и создавайте по партитуре."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Скачать"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Загрузка стилевого пакета"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Использовать"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "Используется"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Стилевые пакеты созданы сообществом, у каждого указана лицензия. CC BY-NC — только некоммерческое использование."
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "Варианты"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "Новый дубль слишком отличается от оригинала, чтобы его склеить. Сгенерируйте песню целиком или попробуйте другое зерно."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Перерендерить тембр"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Перерендерено"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Перерендеринг той же композиции"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Перерендерить можно только версии YuE2, созданные этой версией приложения. Сначала сгенерируйте песню заново."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Напеть мелодию"

@@ -33,8 +33,8 @@ export function previewInspectMelody(abc: string): MelodyInspection {
 // 预览端的 ABC 改写只做文本替换：去和弦、改速度；op 或 tempo 不合法时按请求无效报错。
 export function previewTransformMelody(abc: string, op: string, tempo: number): string {
   if (op === 'stripChords') return abc.split('\n').map(line => /^[A-Za-z]:|^%/.test(line) ? line : line.replace(/"[^"]*"/g, '')).join('\n');
-  // 转器乐谱的事件级改写只在 Go 中；预览原样返回。
-  if (op === 'instrumental') return abc;
+  // 转器乐谱、移八度、移调与和弦同步的事件级改写只在 Go 中；预览原样返回。
+  if (op === 'instrumental' || op === 'octave' || op === 'transpose' || op === 'syncChords') return abc;
   if (op === 'tempo' && tempo >= 30 && tempo <= 300) return abc.replace(/^Q:.*$/m, `Q:1/4=${tempo}`);
   throw new CallError('@yovoice.error.requestInvalid');
 }

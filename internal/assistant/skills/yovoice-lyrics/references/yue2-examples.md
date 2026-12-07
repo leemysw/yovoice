@@ -1,4 +1,4 @@
-# YuE2 in practice: what the official demos and paper show
+# YuE2 in practice: what the official demos, the paper and community tests show
 
 A study sheet distilled from the YuE2 paper (arXiv 2609.33757), the 65 score-planned demos on https://map-yue2.github.io and its agentic-editing walkthrough. Read it for ideas when writing or revising a YuE2 song. These are patterns that worked, not templates: combine them, bend them to the user's idea, and never copy the demo lyrics.
 
@@ -67,6 +67,41 @@ One Mandarin song, revised step by step with an agent; each step kept the previo
 7. Refine: English lyrics fitted to the notes (syllables, stress, open vowels on held notes), chord clashes under long notes repaired, then two phrasing passes. The researcher picked the final take by ear.
 
 Lessons: change one thing at a time and keep a comparison; the style always restates what the score does; the user's ear decides.
+
+## What community tests found
+
+Side-by-side runs by community LoRA authors (dozens of songs per claim) and the official docs agree on these; follow them when writing for YuE2:
+
+- **One genre, one voice, three or four instruments.** Clashing genres pull against each other. Describe the voice's texture (`breathy alto`, `gritty male lead`), name concrete instruments with the lead first (`Rhodes piano, upright bass, brushed drums` beats `jazzy`), and describe sounds, never artist names.
+- **A key in the style does nothing.** `A minor` changed the key in 0 of 18 runs. The key comes from the notes in the score, so changing it means rewriting the notes; tempo is the score's `Q:`, and the style's BPM should match it.
+- **You cannot assign voices per section.** `[Chorus - male rap vocal]` or roles in the style placed no voice in 12 of 12 songs; two voices in the style only means both may appear.
+- **`instrumental` or `no vocals` in the style does not stop singing** (6 of 6 songs sang). Use the instrumental switch; the steadiest route is the YuE2 Instrumental style pack (below). `a cappella` kept a pad under the voice in 61 of 72 songs; `no guitars`-style exclusions are a lean, not a rule.
+- **Match syllables to notes.** YuE2 sings one syllable per note: when a line has as many syllables as its phrase has notes, 84-92% of words land on their note; with more syllables it drops to 65%, with fewer to 57%, and overflow spills into the next line. Keep repeated sections (especially the chorus) at the same syllable count, and write every repeat out in full, never `(repeat chorus)` or `[Chorus x2]`.
+- **Keep sections short.** Four to eight lines each. The length of the song follows the lyrics.
+- **Openings.** A sung `[Intro]` is unstable; start on `[Verse]` or `[Chorus]`, and leave `[Intro]` or `[Interlude]` empty for an instrumental passage. A tag may name instruments, such as `[Intro: Piano & Flute]`, as a lean.
+- **Capitals are not stress marks.** A capital inside a word splits it into different tokens, so the whole song changes. To move stress, move the syllable onto a strong beat in the score.
+- **The voice follows the score's register, not the style's gender word.** `male vocal` over a score whose vocal sits in a woman's range still comes out female or as a strained high male voice, and the reverse. YuE2's own scores keep the vocal's middle note between C4 and A#5 as written (it sings an octave lower). To switch between a man's and a woman's voice, move the vocal line an octave (`transform_melody` {"op":"octave"}) as well as changing the style.
+- **A key change means moving the notes.** Editing `K:` only re-reads the same letters in the new key, which changes the melody. Transpose the whole score instead (`transform_melody` {"op":"transpose","shift":-24..24}; the melody summary lists `keys`, the other keys of the mode with the shift that keeps the vocal in range). Avoid keys spelled with E# or B# (A#m, D#): YuE2 reads them as E and B.
+- **Repeated choruses should share chords.** YuE2 often writes different chords for the second chorus. Once the first one is right, `transform_melody` {"op":"syncChords"} gives every later section of the same kind (from `% chorus`-style comments, trailing numbers ignored) the chords of its first appearance; `"shift"` set to a section's start bar uses that section as the source instead. Sections with a different bar count or bar lengths are left alone. The melody summary's `repeatedSections` says whether there is anything to match.
+- **Put the genre word first.** A controlled 2×2 community test (genre word on/off × LoRA on/off, fixed seed) found that a leading genre word such as `eurodisco` alone moved the whole song to that genre, because the composition stage writes the score from it, while a timbre-only LoRA made no audible difference either way. Change genre with the first word of the style; timbre-only "style" LoRAs mostly do nothing.
+- **Kanji get misread.** In Japanese, a line that keeps coming out wrong usually has a kanji sung with another reading; rewrite that line in kana. Do the same for hard-to-pronounce foreign words.
+- **Check the words by transcription.** Transcribing the sung vocal and comparing it with the lyrics finds wrong or skipped lines faster than listening; reseed the takes that do not match.
+- **Same seed, same song only with identical settings.** Change one thing at a time and compare against the previous take.
+
+## Style packs (LoRA)
+
+YuE2 has two stages, each with an optional LoRA: composition (`ar_lora`, writes and performs the score) and timbre (`nar_lora`, turns the performance into sound). The user downloads or imports them under Music › Advanced › LoRA; you cannot attach one, but suggest a pack when style words are known not to work:
+
+- **YuE2 Instrumental** (composition): no vocals in 17 of 17 test songs at strength 1 with full planning and bare lowercase section tags (`[intro]`, `[verse]`, `[chorus]`, `[bridge]`, `[outro]`) as lyrics. Melody planning, words in the lyrics or strength 0.5 bring the voice back.
+- **YuE2 Real Audio** (timbre): a sound closer to a real recording; combines with any composition LoRA.
+- **Ethio-Music-YuE2** (composition): Ethiopian styles.
+- **YuE2 Instrumental KTO** (composition): preference-trained on YuE2's own instrumentals; tracks with a voice fell from 56% to 0% in the author's blind test, with slightly simpler arrangements. Strength 2 is the author's setting. The author enables it only while the score is performed, so it is closest to that test when the score is written and approved first.
+- **GRVL Thunder** (both stages, one file): a raspy, powerful female rock and soul voice. The style must start with the trigger word `grvl` (the app's *Use* adds it), English lyrics, score-based generation, strength 1 on both stages.
+- **YuE2 Male Voice / YuE2 Female Voice** (composition): voice sliders that lean the lead toward one adult man or woman, strength 0 to 1. They do not overrule the score's register: pair the male pack with a vocal an octave down when the score sits in a woman's range, and the reverse.
+
+All of these are CC BY-NC 4.0: say so when you suggest one, since the music is then for non-commercial use only.
+
+To compare LoRAs, keep the score and the seed and change only the LoRA: the beat and the melody mostly stay, though the voice may enter a line early or late or drop a chorus tail. Songs with a clear beat and a melody that moves little survive a genre swap best. A file with both stages, such as a ComfyUI YuE LoRA, is split into both lists on import. A pack with a trigger word needs that word at the start of the style; without it the LoRA barely acts. Do not suggest LoRAs trained on other artists' recordings for anything the user will publish.
 
 ## Using this
 

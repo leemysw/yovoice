@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "人聲與伴奏兩行的拍號或時值單位不一致。"
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "譜裡沒有可處理的音符。"
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "移動幅度太大。"
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "移動後音符會超出音域。"
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "這個小節不是段落開頭；段落來自譜裡 % chorus 這類註解。"
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "日誌"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "人聲旋律轉給樂器"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "人聲升八度"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "人聲降八度"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "把男聲音域的旋律移到女聲音域。只在風格裡寫女聲不會換嗓音。"
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "把女聲音域的旋律移到男聲音域。只在風格裡寫男聲不會換嗓音。"
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "調"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "統一重複段落的和弦"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "後面的副歌等重複段落改用第一次出現時的和弦，旋律不變。"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "人聲線偏低（中位音 {note}）。YuE2 自己寫的譜把人聲放在 C4 到 A#5 之間，超出時可能唱不好。"
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "人聲線偏高（中位音 {note}）。YuE2 自己寫的譜把人聲放在 C4 到 A#5 之間，超出時可能唱不好。"
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "寫譜溫度"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "這不是有效的 safetensors 檔案，請選擇 YuE2 的 LoRA 檔案。"
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "這個 LoRA 改的是 YuE2 沒有的層（{detail}）。為 ComfyUI 的 YuE 節點做的 LoRA 不能在這裡用，請選擇為 YuE2 作曲或音色階段訓練的 LoRA。"
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "這個檔案同時包含作曲和音色兩個階段的權重。請使用只針對一個階段的 LoRA。"
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "這個 LoRA 屬於另一個階段，請在另一個清單裡選擇。"
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "把一首歌分成鼓、貝斯、人聲、吉他、鋼琴和其他六軌 · 44.1 kHz 立體聲"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "匯入 LoRA…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "刪除這個 LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "匯入時會辨識 LoRA 作用的階段，放進作曲或音色清單。兩個階段裝在一個檔案裡的（例如 ComfyUI 的 LoRA）會拆開放進兩個清單。"
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "風格包"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "觸發詞：{word}，套用時補到風格開頭。"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "沒有人聲的純音樂。歌詞只寫段落標記，或開啟「純音樂」。"
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "讓純音樂不出人聲：作者盲聽測試裡有人聲的比例從 56% 降到 0%。已有旋律譜時最接近作者的測試條件。強度 2 對應作者的設定。"
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "讓音色階段的聲音更像真實錄音，適用於任何風格。"
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "作曲階段的衣索比亞音樂風格。"
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "讓作曲階段偏向一位成年男聲。嗓音仍跟著譜走：女聲音域的旋律還要把人聲降一個八度。"
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "讓作曲階段偏向一位成年女聲。嗓音仍跟著譜走：男聲音域的旋律還要把人聲升一個八度。"
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "沙啞有力的女聲搖滾與靈魂樂，作曲和音色一起改。歌詞用英文，按旋律譜生成。"
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "下載"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "正在下載風格包"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "使用"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "使用中"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "風格包由社群製作，各自標有授權。CC BY-NC 表示只能用於非商業用途。"
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "候選數"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "新唱的和原版差別太大，接不上。請整首重新生成，或換個種子再試。"
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "換個音色重新渲染"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "重新渲染"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "正在按原作曲重新渲染"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "只有用目前版本應用程式生成的 YuE2 版本才能重新渲染，請先重新生成一次。"
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "哼一段"

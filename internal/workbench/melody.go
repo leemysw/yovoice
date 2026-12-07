@@ -32,7 +32,14 @@ type MelodyInspection struct {
 	Bars    int             `json:"bars,omitempty"`
 	Seconds float64         `json:"seconds,omitempty"`
 	Chords  bool            `json:"chords,omitempty"`
-	Score   *schema.Score   `json:"score,omitempty"`
+	// VocalMiddle 是人声线按时长取的中位音高（MIDI，谱面写法）；Register 在它低于 C4 时为 low、高于 A#5 时为 high。
+	VocalMiddle int    `json:"vocalMiddle,omitempty"`
+	Register    string `json:"register,omitempty"`
+	// Keys 是整首可以移到的同调式的其他调，各带要移的半音数（方向按人声音区选好）。
+	Keys []score.KeyOption `json:"keys,omitempty"`
+	// Repeats 表示谱里有重复出现的同名段落，可以同步它们的和弦。
+	Repeats bool          `json:"repeats,omitempty"`
+	Score   *schema.Score `json:"score,omitempty"`
 }
 
 // InspectMelody 校验并概括旋律谱；谱面有误时只返回问题。
@@ -46,20 +53,37 @@ func InspectMelody(text string) MelodyInspection {
 		return MelodyInspection{Issue: issue}
 	}
 	converted := s.Score()
-	return MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Score: &converted}
+	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Score: &converted}
+	if middle, ok := s.VocalMiddle(); ok {
+		out.VocalMiddle = middle
+		if middle < score.VocalLow {
+			out.Register = "low"
+		} else if middle > score.VocalHigh {
+			out.Register = "high"
+		}
+	}
+	return out
 }
 
-// TransformMelody 是不需要模型的快捷改谱：stripChords 去掉和弦，tempo 改速度，instrumental 把人声旋律移到器乐声部。
-func TransformMelody(text, op string, tempo int) (string, error) {
+// TransformMelody 是不需要模型的快捷改谱：stripChords 去掉和弦，tempo 改速度（value 为 BPM），instrumental 把人声旋律移到器乐声部，
+// octave 把人声移 value 个八度（嗓音跟着音区走），transpose 把整首移 value 个半音，
+// syncChords 让重复的同名段落用同一套和弦（value 是作为准的段落开始的小节，0 为每类第一次出现）。
+func TransformMelody(text, op string, value int) (string, error) {
 	var out string
 	var e error
 	switch op {
 	case "stripChords":
 		out, e = score.StripABCChords(text)
 	case "tempo":
-		out, e = score.SetABCTempo(text, tempo)
+		out, e = score.SetABCTempo(text, value)
 	case "instrumental":
 		out, _, e = score.InstrumentalABC(text)
+	case "octave":
+		out, e = score.ShiftVocalABC(text, value)
+	case "transpose":
+		out, e = score.TransposeABC(text, value)
+	case "syncChords":
+		out, _, e = score.SyncChordsABC(text, value)
 	default:
 		return "", msg.Err(msg.ErrRequestInvalid, nil)
 	}

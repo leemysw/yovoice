@@ -220,6 +220,9 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   // 局部重唱：按当前作品的谱和歌词，只重唱这一版里改动的小节，其余部分保持原样。
   const canResing = (item: Generation) => music && isYuE(draft.modelId) && isYuE(item.settings.modelId) && item.settings.id === draft.id && !item.stemOf && !item.segment && !!item.settings.abc?.trim() && !!draft.abc?.trim();
   const resing = (item: Generation) => run(async () => { await persistDraft(draft); await call('generation.resing', { id: item.id, draft }); });
+  // 精确复现：作曲与唱法不变，只用新的种子重新渲染音色；步数取作品当前设置，先 8 步定稿、再调高步数出最终版。
+  const canReplay = (item: Generation) => music && !!item.semantic && isYuE(item.settings.modelId) && !item.stemOf;
+  const replay = (item: Generation) => run(() => call('generation.replay', { id: item.id, steps: Number(draft.modelOptions?.yue2?.num_inference_steps) || 0 }));
   const midiImport = state.midiImport;
   useEffect(() => {
     if (!midiImport) return;
@@ -311,6 +314,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
       { label: t('@yovoice.app.exportVersion'), endContent: versionHotkeys.on && exportKeys ? exportKeys : undefined, isDisabled: busy, onClick: () => exportVersion(currentVersion) },
       ...(music && !currentVersion.stemOf && !state.history.some(item => item.stemOf === currentVersion.id) ? [{ label: t('@yovoice.stems.separate'), endContent: songEditing && stemsKeys ? stemsKeys : undefined, isDisabled: busy, onClick: () => separateStems(currentVersion) }] : []),
       ...(canResing(currentVersion) ? [{ label: t('@yovoice.resing.action'), isDisabled: busy, onClick: () => resing(currentVersion) }] : []),
+      ...(canReplay(currentVersion) ? [{ label: t('@yovoice.replay.action'), isDisabled: busy, onClick: () => replay(currentVersion) }] : []),
       ...(music && (currentVersion.stemOf || state.history.some(item => item.stemOf === currentVersion.id)) ? [{ label: t('@yovoice.stems.open'), endContent: songEditing && stemsKeys ? stemsKeys : undefined, onClick: () => openStems(currentVersion) }] : []),
       ...(music && !currentVersion.stemOf && state.history.some(item => item.stemOf === currentVersion.id) ? [{ label: t('@yovoice.stems.resplit'), isDisabled: busy, onClick: () => separateStems(currentVersion, true) }] : []),
       ...(music ? [{ label: t('@yovoice.stems.toMidi'), isDisabled: busy, onClick: () => transcribeMidi(currentVersion) }] : []),
@@ -370,7 +374,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
               query={destination === 'voices' ? voiceQuery : historyQuery} onQueryChange={destination === 'voices' ? setVoiceQuery : setHistoryQuery}
               track={page === destination ? previewTrack : null} audition={audition} stop={() => setPreviewTrack(null)} suspended={page !== destination || voicePicker !== null || !!voiceEditor || !!nowPlaying}
               addVoice={() => setVoicePicker('add')} editVoice={setVoiceEditor} exportCaptions={setCaptionTarget} saveCharacter={characterFromGeneration} onError={onError}
-              reuse={reuseGeneration} exportItem={exportVersion} share={setShareTarget} play={setNowPlaying} separate={separateStems} transcribe={transcribeMidi} openStems={openStems} resing={item => canResing(item) ? () => resing(item) : undefined} />
+              reuse={reuseGeneration} exportItem={exportVersion} share={setShareTarget} play={setNowPlaying} separate={separateStems} transcribe={transcribeMidi} openStems={openStems} resing={item => canResing(item) ? () => resing(item) : undefined} replay={item => canReplay(item) ? () => replay(item) : undefined} />
           </PageBoundary></VStack>)}
         </>}
 
