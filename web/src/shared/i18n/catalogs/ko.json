@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "보컬 줄과 반주 줄의 박자나 단위 음표가 다릅니다."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "악보에 처리할 음표가 없습니다."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "이동 폭이 너무 큽니다."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "이동하면 음표가 음역을 벗어납니다."
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "그 마디는 구간의 시작이 아닙니다. 구간은 악보의 % chorus 같은 주석으로 정해집니다."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "로그"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "멜로디를 악기로 옮기기"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "보컬 한 옥타브 올리기"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "보컬 한 옥타브 내리기"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "남성 음역의 멜로디를 여성 음역으로 옮깁니다. 스타일에 \"female vocal\"만 써서는 목소리가 바뀌지 않습니다."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "여성 음역의 멜로디를 남성 음역으로 옮깁니다. 스타일에 \"male vocal\"만 써서는 목소리가 바뀌지 않습니다."
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "조"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "반복 구간의 코드 맞추기"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "두 번째 후렴 등 반복되는 구간의 코드를 처음 나온 구간의 코드로 맞춥니다. 멜로디는 그대로입니다."
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "보컬 라인이 낮습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "보컬 라인이 높습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "악보 온도"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "올바른 safetensors 파일이 아닙니다. YuE2 LoRA 파일을 선택하세요."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "이 LoRA는 YuE2에 없는 층을 바꿉니다({detail}). ComfyUI YuE 노드용 LoRA는 여기서 쓸 수 없습니다. YuE2 작곡 또는 음색 단계용으로 학습된 LoRA를 선택하세요."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "이 파일에는 작곡과 음색 두 단계의 가중치가 모두 들어 있습니다. 한 단계용 LoRA를 사용하세요."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "이 LoRA는 다른 단계용입니다. 다른 목록에서 선택하세요."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "곡을 드럼, 베이스, 보컬, 기타, 피아노, 기타 악기 6트랙으로 분리 · 44.1 kHz 스테레오"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "LoRA 가져오기…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "이 LoRA 삭제"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "가져올 때 LoRA가 어느 단계용인지 확인해 작곡 또는 음색 목록에 넣습니다. ComfyUI LoRA처럼 두 단계가 한 파일에 있으면 나눠서 두 목록에 넣습니다."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "스타일 팩"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "트리거 단어: {word}. 적용하면 스타일 맨 앞에 추가합니다."
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "보컬 없는 연주곡. 가사는 구간 태그만 적거나 '연주곡'을 켜세요."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "연주곡에 노래가 섞이지 않게 합니다. 작성자의 블라인드 테스트에서 목소리가 들어간 비율이 56%에서 0%로 줄었습니다. 멜로디 악보가 있을 때 작성자의 테스트 조건에 가장 가깝고, 강도 2가 작성자의 설정입니다."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "음색 단계의 소리를 실제 녹음에 가깝게 만듭니다. 어떤 스타일에도 쓸 수 있습니다."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "작곡 단계용 에티오피아 음악 스타일."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "작곡 단계를 성인 남성 리드 보컬 쪽으로 기울입니다. 목소리는 여전히 악보 음역을 따르므로, 여성 음역 멜로디라면 보컬도 한 옥타브 내리세요."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "작곡 단계를 성인 여성 리드 보컬 쪽으로 기울입니다. 목소리는 여전히 악보 음역을 따르므로, 남성 음역 멜로디라면 보컬도 한 옥타브 올리세요."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "거칠고 힘 있는 여성 록·소울 보컬. 작곡과 음색을 함께 바꿉니다. 가사는 영어로 쓰고 멜로디 악보로 생성하세요."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "다운로드"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "스타일 팩 다운로드 중"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "사용"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "사용 중"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "스타일 팩은 커뮤니티가 만들었으며 각각 라이선스가 표시됩니다. CC BY-NC는 비상업적 용도로만 쓸 수 있습니다."
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "후보 수"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "새 테이크가 원본과 너무 달라 자연스럽게 이을 수 없습니다. 곡 전체를 다시 생성하거나 다른 시드로 시도하세요."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "음색만 다시 렌더링"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "다시 렌더링"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "같은 작곡으로 다시 렌더링하는 중"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "이 버전의 앱으로 생성한 YuE2 버전만 다시 렌더링할 수 있습니다. 먼저 한 번 더 생성하세요."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "허밍으로 입력"

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"yovoice/internal/catalog"
 	"yovoice/internal/schema"
@@ -18,7 +19,7 @@ import (
 func (w *Workbench) registerMusicTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "plan_melody", Description: "让 YuE2 按音乐作品当前的风格与歌词写出旋律谱（只出谱、不生成音频），立即返回。完成后用 get_generation_status 读取 melody.abc，确认后用 update_work 的 abc 填入作品。纯音乐作品可以不填歌词。"}, w.planMelodyTool)
 	mcp.AddTool(server, &mcp.Tool{Name: "cover_melody", Description: "用 SheetSage2 从本地歌曲文件扒出旋律谱（去掉原曲和弦），用于翻唱或纯音乐改编，立即返回；需要已安装 SheetSage2。完成后用 get_generation_status 读取 melody.abc，再用 update_work 的 abc 填入作品。"}, w.coverMelodyTool)
-	mcp.AddTool(server, &mcp.Tool{Name: "transform_melody", Description: "对音乐作品当前的旋律谱做不需要模型的改写并直接保存：stripChords 去掉和弦（按谱生成时伴奏自由编配）；tempo 改速度；instrumental 把人声旋律移到器乐声部（纯音乐用，和弦、速度、调不变）。返回改后的概要与按小节的改动。"}, w.transformMelodyTool)
+	mcp.AddTool(server, &mcp.Tool{Name: "transform_melody", Description: "对音乐作品当前的旋律谱做不需要模型的改写并直接保存：stripChords 去掉和弦（按谱生成时伴奏自由编配）；tempo 改速度；instrumental 把人声旋律移到器乐声部（纯音乐用，和弦、速度、调不变）；octave 把人声移 shift 个八度（YuE2 的嗓音跟着人声音区走，风格里写男声/女声拗不过音符：女声的谱要男声唱就降一个八度，反过来升一个八度）；transpose 把整首（音、和弦、调）移 shift 个半音（改 K: 不会移调；概要的 keys 列出每个调该移多少半音，方向已按人声音区选好）；syncChords 让重复的同名段落（% chorus 等）用同一套和弦，shift 为作为准的段落开始的小节，0 为每类段落第一次出现，旋律不变，小节数不同的段落不动。返回改后的概要（含人声中位音 vocalMiddle 与音区提示 register）与按小节的改动。"}, w.transformMelodyTool)
 }
 
 // melodyWork 取出使用 YuE2 的音乐作品。
@@ -52,8 +53,9 @@ type coverMelodyInput struct {
 
 type transformMelodyInput struct {
 	ID    string `json:"id" jsonschema:"音乐作品 ID（使用 YuE2）"`
-	Op    string `json:"op" jsonschema:"stripChords、tempo 或 instrumental"`
+	Op    string `json:"op" jsonschema:"stripChords、tempo、instrumental、octave、transpose 或 syncChords"`
 	Tempo int    `json:"tempo,omitempty" jsonschema:"改速度时的四分音符速度，30-300"`
+	Shift int    `json:"shift,omitempty" jsonschema:"octave 时为八度数（-2 到 2），transpose 时为半音数（-24 到 24）；正数向上；syncChords 时为作为准的段落开始的小节（0 为每类第一次出现）"`
 }
 
 func (w *Workbench) coverMelodyTool(ctx context.Context, req *mcp.CallToolRequest, in coverMelodyInput) (*mcp.CallToolResult, any, error) {
@@ -82,7 +84,11 @@ func (w *Workbench) transformMelodyTool(ctx context.Context, req *mcp.CallToolRe
 		return nil, nil, fmt.Errorf("作品还没有旋律谱：先用 plan_melody 出谱或 cover_melody 扒谱")
 	}
 	before, _ := score.ParseABC(d.Abc)
-	out, err := TransformMelody(d.Abc, in.Op, in.Tempo)
+	value := in.Tempo
+	if in.Op != "tempo" {
+		value = in.Shift
+	}
+	out, err := TransformMelody(d.Abc, in.Op, value)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -93,7 +99,9 @@ func (w *Workbench) transformMelodyTool(ctx context.Context, req *mcp.CallToolRe
 	if err != nil {
 		return nil, nil, err
 	}
-	label := map[string][2]string{"stripChords": {"去掉了和弦", "removed the chords"}, "tempo": {fmt.Sprintf("改为 %d BPM", in.Tempo), fmt.Sprintf("set the tempo to %d BPM", in.Tempo)}, "instrumental": {"把人声旋律转给了乐器", "gave the vocal melody to instruments"}}[in.Op]
+	label := map[string][2]string{"stripChords": {"去掉了和弦", "removed the chords"}, "tempo": {fmt.Sprintf("改为 %d BPM", in.Tempo), fmt.Sprintf("set the tempo to %d BPM", in.Tempo)}, "instrumental": {"把人声旋律转给了乐器", "gave the vocal melody to instruments"},
+		"octave": {fmt.Sprintf("人声移了 %+d 个八度", in.Shift), fmt.Sprintf("moved the vocal %+d octave(s)", in.Shift)}, "transpose": {fmt.Sprintf("整首移了 %+d 个半音", in.Shift), fmt.Sprintf("transposed %+d semitone(s)", in.Shift)},
+		"syncChords": {"让重复段落用了同一套和弦", "matched the chords of repeated sections"}}[in.Op]
 	w.chatCard("transform_melody", fmt.Sprintf("《%s》的旋律谱%s", d.Title, label[0]), fmt.Sprintf("%q score: %s", d.Title, label[1]), "done")
 	w.chatUpdate(d.ID)
 	after, _ := score.ParseABC(out)
@@ -115,5 +123,18 @@ func melodySummary(in MelodyInspection) map[string]any {
 			vocal = vocal || track.ID == "vocal"
 		}
 	}
-	return map[string]any{"key": in.Key, "tempo": in.Tempo, "meter": in.Meter, "bars": in.Bars, "seconds": in.Seconds, "chords": in.Chords, "vocalMelody": vocal}
+	out := map[string]any{"key": in.Key, "tempo": in.Tempo, "meter": in.Meter, "bars": in.Bars, "seconds": in.Seconds, "chords": in.Chords, "vocalMelody": vocal, "keys": in.Keys, "repeatedSections": in.Repeats}
+	if in.VocalMiddle > 0 {
+		// 谱面写法的音名；YuE2 实际唱低一个八度。
+		out["vocalMiddle"] = noteName(in.VocalMiddle)
+	}
+	if in.Register != "" {
+		out["register"] = map[string]string{"low": "人声中位音低于 C4，超出 YuE2 自己写谱的音区，考虑 octave +1", "high": "人声中位音高于 A#5，超出 YuE2 自己写谱的音区，考虑 octave -1"}[in.Register]
+	}
+	return out
+}
+
+// noteName 把 MIDI 音高写成音名，如 69 → A4。
+func noteName(pitch int) string {
+	return [12]string{"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}[pitch%12] + strconv.Itoa(pitch/12-1)
 }

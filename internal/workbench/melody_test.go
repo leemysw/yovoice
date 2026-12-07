@@ -3,12 +3,16 @@ package workbench
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 	"yovoice/internal/catalog"
+	"yovoice/internal/engine"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 	"yovoice/internal/score"
@@ -141,8 +145,27 @@ func TestInspectAndTransformMelody(t *testing.T) {
 	if out, err = TransformMelody(testkit.ABC, "instrumental", 0); err != nil || len(InspectMelody(out).Score.Tracks) != 3 || !strings.Contains(out, `"C"z`) {
 		t.Fatal(out, err)
 	}
-	if _, err = TransformMelody(out, "transpose", 0); err == nil {
+	if _, err = TransformMelody(out, "reverse", 0); err == nil {
 		t.Fatal("未知操作应失败")
+	}
+	// 人声降一个八度后中位音低于 C4，提示音区偏低；整首移调改调号。
+	if in.Register != "" || in.VocalMiddle == 0 {
+		t.Fatalf("原谱音区应正常：%+v", in)
+	}
+	out, err = TransformMelody(testkit.ABC, "octave", -1)
+	must(t, err)
+	if low := InspectMelody(out); low.Register != "low" || low.VocalMiddle != in.VocalMiddle-12 {
+		t.Fatalf("%+v", low)
+	}
+	// 换调选项给出到 D 大调该移的半音数，照着移就到 D 大调。
+	shift := in.Keys[slices.IndexFunc(in.Keys, func(k score.KeyOption) bool { return k.Name == "D major" })].Shift
+	out, err = TransformMelody(testkit.ABC, "transpose", shift)
+	must(t, err)
+	if moved := InspectMelody(out); len(in.Keys) != 11 || moved.Key != "D major" || moved.VocalMiddle != in.VocalMiddle+shift {
+		t.Fatalf("%+v", moved)
+	}
+	if _, err = TransformMelody(testkit.ABC, "transpose", 0); err == nil {
+		t.Fatal("移 0 个半音应拒绝")
 	}
 }
 
@@ -266,4 +289,63 @@ func TestAssistantGenerateNeedsScore(t *testing.T) {
 	_, _, err := wb.generateWorkTool(context.Background(), nil, generateWorkInput{ID: d.ID, WithoutScore: true})
 	must(t, err)
 	<-wb.Done()
+}
+
+// 精确复现：YuE2 版本旁存着语义 token 和自己规划的谱；复现交回整串 token 换种子渲染，存成新版本，删除版本时旁注一起删。
+func TestReplayGeneration(t *testing.T) {
+	wb, d := yueWorkbench(t)
+	must(t, wb.Generate(d))
+	<-wb.Done()
+	source := wb.Store.Read().History[0]
+	if !source.Semantic {
+		t.Fatalf("YuE2 版本应能复现：%+v", source)
+	}
+	path, err := wb.Store.MediaPath("outputs", source.FileName)
+	must(t, err)
+	b, err := os.ReadFile(path + engine.SemanticSuffix)
+	must(t, err)
+	var take struct {
+		Request struct {
+			Options map[string]any `json:"options"`
+		} `json:"request"`
+		Semantic []int `json:"semantic"`
+	}
+	must(t, json.Unmarshal(b, &take))
+	if !slices.Equal(take.Semantic, []int{11, 22, 33}) || take.Request.Options["abc"] != testkit.ABC || take.Request.Options["export_semantic"] != nil {
+		t.Fatalf("%s", b)
+	}
+	seed := 99
+	must(t, wb.ReplayGeneration(source.ID, &seed, 16))
+	<-wb.Done()
+	state := wb.Store.Read()
+	if state.Activity.Status != "completed" || len(state.History) != 2 {
+		t.Fatalf("%+v", state.Activity)
+	}
+	replayed := state.History[0]
+	if replayed.ReplayOf != source.ID || *replayed.Seed != 99 || !replayed.Semantic || replayed.Settings.Abc != source.Settings.Abc || replayed.Settings.ModelOptions["yue2"]["num_inference_steps"] != float64(16) {
+		t.Fatalf("%+v", replayed)
+	}
+	// 清理残留时，仍被引用的版本的旁注保留。
+	old := time.Now().Add(-48 * time.Hour)
+	must(t, os.Chtimes(path+engine.SemanticSuffix, old, old))
+	_, err = wb.CleanupResiduals()
+	must(t, err)
+	if _, err := os.Stat(path + engine.SemanticSuffix); err != nil {
+		t.Fatal("清理残留不应删掉仍被引用版本的旁注")
+	}
+	if err := wb.ReplayGeneration(source.ID, nil, replayMaxSteps+1); !isCode(err, msg.ErrMusicParams) {
+		t.Fatal(err)
+	}
+	must(t, wb.DeleteMedia("outputs", source.ID))
+	if _, err := os.Stat(path + engine.SemanticSuffix); !os.IsNotExist(err) {
+		t.Fatal("删除版本时旁注应一并删除")
+	}
+	if err := wb.ReplayGeneration(source.ID, nil, 0); !isCode(err, msg.ErrAudioMissing) {
+		t.Fatal(err)
+	}
+	// 旧版本没有旁注，不能复现。
+	must(t, wb.Store.Update(func(s *schema.State) { s.History[0].Semantic = false }, true))
+	if err := wb.ReplayGeneration(replayed.ID, nil, 0); !isCode(err, msg.ErrReplaySource) {
+		t.Fatal(err)
+	}
 }

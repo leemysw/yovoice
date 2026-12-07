@@ -8,6 +8,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 	"yovoice/internal/audio"
+	"yovoice/internal/engine"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 )
@@ -332,6 +333,7 @@ func (w *Workbench) dropOutputs(s schema.State, ids []string, also func(*schema.
 			_ = os.Rename(f.removed, f.path)
 		} else {
 			_ = os.Remove(f.removed)
+			_ = os.Remove(f.path + engine.SemanticSuffix)
 		}
 	}
 	return nil

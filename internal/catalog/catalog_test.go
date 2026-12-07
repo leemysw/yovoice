@@ -155,3 +155,44 @@ func TestModelHistoryComplete(t *testing.T) {
 		}
 	}
 }
+
+// 风格包的每个文件都要固定版本与校验值，阶段只能是 ar 或 nar，同一个包每个阶段最多一个文件。
+func TestStylePacks(t *testing.T) {
+	if len(StylePacks) == 0 {
+		t.Fatal("没有风格包")
+	}
+	seen := map[string]bool{}
+	for _, p := range StylePacks {
+		if p.ID == "" || p.Name == "" || seen[p.ID] || p.License == "" || !strings.HasPrefix(p.Link, "https://huggingface.co/") || len(p.Files) == 0 {
+			t.Errorf("风格包 %q 信息不全或重复", p.ID)
+		}
+		seen[p.ID] = true
+		parts, paths := map[string]bool{}, map[string]string{}
+		if strings.TrimSpace(p.Trigger) != p.Trigger || strings.Contains(p.Trigger, ",") {
+			t.Errorf("%s: 触发词 %q 应是一个不带逗号的词", p.ID, p.Trigger)
+		}
+		for _, f := range p.Files {
+			// 两阶段合一的文件按阶段各列一次，两条必须是同一个文件。
+			if path, ok := paths[f.SHA256]; ok && path != f.Repo+"/"+f.Path {
+				t.Errorf("%s: 校验值相同的文件路径不同", p.ID)
+			}
+			paths[f.SHA256] = f.Repo + "/" + f.Path
+			if (f.Part != "ar" && f.Part != "nar") || parts[f.Part] {
+				t.Errorf("%s: 阶段 %q 无效或重复", p.ID, f.Part)
+			}
+			parts[f.Part] = true
+			if !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(f.Revision) || !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(f.SHA256) || f.Size <= 0 || f.Scale == 0 {
+				t.Errorf("%s/%s: 版本、校验值、大小或强度无效", p.ID, f.Path)
+			}
+			for _, source := range []string{"huggingface", "modelscope", "mirror"} {
+				url, err := f.URL(source)
+				if err != nil || !strings.HasSuffix(url, "/"+f.Repo+"/resolve/"+f.Revision+"/"+f.Path) {
+					t.Errorf("%s/%s: %s 地址 %q %v", p.ID, f.Path, source, url, err)
+				}
+			}
+		}
+	}
+	if _, err := LookupStylePack("missing"); err == nil {
+		t.Error("不存在的风格包应报错")
+	}
+}

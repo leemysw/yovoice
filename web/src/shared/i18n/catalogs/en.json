@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "the vocal and accompaniment lines use different meters or note units."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "the score has no notes to work with."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "that shift is too large."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "moving the notes would take them out of range."
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "no section starts at that bar; sections come from comments such as % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Logs"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Give melody to instruments"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Vocal up an octave"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Vocal down an octave"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Moves a man's melody into a woman's range. Writing \"female vocal\" in the style alone won't change the voice."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Moves a woman's melody into a man's range. Writing \"male vocal\" in the style alone won't change the voice."
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "Key"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Match chords of repeated sections"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "Later choruses and other repeated sections take the chords of their first appearance. The melody stays the same."
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "The vocal line sits low (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "The vocal line sits high (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Score temperature"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "This isn't a valid safetensors file. Choose a YuE2 LoRA file."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "This LoRA changes layers YuE2 doesn't have ({detail}). LoRAs made for ComfyUI's YuE nodes can't be used here; choose one trained for YuE2's composition or timbre stage."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "This file has weights for both the composition and timbre stages. Use a LoRA made for one stage."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "This LoRA is for the other stage. Choose it in the other list."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Splits a song into drums, bass, vocals, guitar, piano and other · 44.1 kHz stereo"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "Import LoRA…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Delete this LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "When you import a LoRA, yovoice checks which stage it is for and lists it under Composition or Timbre. A file with both stages, such as a ComfyUI LoRA, is split into both lists."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Style packs"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Trigger word: {word}. Applying the pack adds it to the start of the style."
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Instrumental music with no vocals. Keep the lyrics to section tags only, or turn on Instrumental."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Keeps instrumentals free of singing: in the author's blind test, tracks with a voice fell from 56% to 0%. Closest to the author's test when the song already has a score. Strength 2 matches the author's setting."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Makes the timbre stage sound more like a real recording. Works with any style."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Ethiopian music styles for the composition stage."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Nudges the composition stage toward one adult male lead. The voice still follows the score: for a woman's melody, also move the vocal down an octave."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Nudges the composition stage toward one adult female lead. The voice still follows the score: for a man's melody, also move the vocal up an octave."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "A raspy, powerful female rock and soul voice. Changes both composition and timbre. Write the lyrics in English and generate from a score."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Download"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Downloading style pack"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Use"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "In use"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Style packs are made by the community; each one shows its license. CC BY-NC means non-commercial use only."
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "Candidates"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "The new take is too different from the original to join smoothly. Regenerate the whole song, or try another seed."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Re-render the timbre"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Re-rendered"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Re-rendering with the same composition"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Only YuE2 versions made with this version of the app can be re-rendered. Generate the song again first."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Hum a tune"

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 	"yovoice/internal/catalog"
+	"yovoice/internal/engine"
 	"yovoice/internal/schema"
 	"yovoice/internal/store"
 )
@@ -252,6 +253,9 @@ func (w *Workbench) deleteUnreferenced(kind string, names []string, report *Clea
 			report.CleanedCount++
 			report.FreedBytes += info.Size()
 		}
+		if kind == "outputs" {
+			_ = os.Remove(path + engine.SemanticSuffix)
+		}
 	}
 }
 
@@ -289,7 +293,10 @@ func (w *Workbench) CleanupResiduals() (CleanupReport, error) {
 	// 清理前不能先删记录来制造“无引用文件”，否则启动应用也会丢失用户的生成结果。
 	refs := w.Store.Read().MediaRefs()
 	for _, kind := range []string{"outputs", "voices"} {
-		removeStaleFiles(filepath.Join(w.Store.Root, kind), cutoff, func(name string) bool { return refs[kind][name] }, &report)
+		// 版本旁的语义 token 旁注跟着它的音频走：音频还被引用就保留。
+		removeStaleFiles(filepath.Join(w.Store.Root, kind), cutoff, func(name string) bool {
+			return refs[kind][name] || refs[kind][strings.TrimSuffix(name, engine.SemanticSuffix)]
+		}, &report)
 	}
 
 	// downloads/ 只存放临时文件与内核安装包缓存，超过 24 小时的全部回收（内核已解压到 runtime/）。

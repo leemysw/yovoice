@@ -4,6 +4,30 @@
 
 ## [Unreleased]
 
+### English
+
+- YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Music › Advanced › LoRA, then click Use to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
+- Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files it cannot map are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
+- Melody score: move the vocal up or down an octave, or transpose the whole score by a semitone (notes, chords and key together). YuE2 sings in the register the vocal is written in, so switching between a male and a female voice needs the octave move; the score warns when the vocal sits outside YuE2's usual range, and Ocho suggests the move when the style's voice and the register disagree.
+- Style packs *YuE2 Male Voice* and *YuE2 Female Voice* (composition stage, CC BY-NC 4.0) lean the lead toward one adult man or woman.
+- LoRAs that hold both stages in one file, such as those made for ComfyUI's YuE nodes, and ntc-ai's slider files now import: both-stage files are split into a composition and a timbre LoRA with the same name.
+- Melody score: pick a new key from a list instead of stepping by semitones. Each key moves up or down, whichever keeps the vocal in YuE2's usual range; transposing now reaches ±24 semitones. *Match chords of repeated sections* gives later choruses and other repeated sections the chords of their first appearance, moved to the section's key when it changed.
+- Style packs *YuE2 Instrumental KTO* (composition, keeps instrumentals free of singing) and *GRVL Thunder* (both stages, a raspy female rock and soul voice), both CC BY-NC 4.0. Packs that need a trigger word show it, and *Use* adds it to the start of the style. LoRAs whose factors are named `lora_a` / `lora_b` now import.
+- *Re-render the timbre* in a YuE2 version's menu renders the same song again with a new seed: the melody, arrangement and phrasing stay exactly as they were and only the sound changes, for a take whose composition you like but whose audio came out muddy or noisy. It works for versions generated from this release on.
+- The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
+
+### 简体中文
+
+- YuE2 风格包：在“音乐 › 高级设置 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
+- 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；无法对应的文件会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
+- 旋律谱：人声可以升降一个八度，整首可以升降半音（音、和弦、调一起移）。YuE2 按人声线所在的音区唱，换男女声要移八度；人声超出 YuE2 常用音区时旋律谱会提示，风格里的人声和音区对不上时 Ocho 会建议移八度。
+- 新增风格包 *YuE2 Male Voice*、*YuE2 Female Voice*（作曲阶段，CC BY-NC 4.0），让主唱偏向一位成年男声或女声。
+- 两个阶段装在一个文件里的 LoRA（如为 ComfyUI 的 YuE 节点做的）和 ntc-ai 的滑杆文件现在可以导入：双阶段文件会拆成同名的作曲、音色两个 LoRA。
+- 旋律谱：换调改成从列表里选调，不用再一个半音一个半音地点。每个调往上还是往下移，取让人声留在 YuE2 常用音区的方向；移调范围扩到 ±24 半音。新增“统一重复段落的和弦”：后面的副歌等重复段落改用第一次出现时的和弦，段落换了调时按调移过去。
+- 新增风格包 *YuE2 Instrumental KTO*（作曲阶段，让纯音乐不出人声）和 *GRVL Thunder*（两个阶段，沙哑有力的女声摇滚与灵魂乐），都是 CC BY-NC 4.0。需要触发词的包会显示触发词，点“使用”时补到风格开头。因子名写成 `lora_a` / `lora_b` 的 LoRA 现在可以导入。
+- YuE2 版本菜单里新增“换个音色重新渲染”：用新的种子把同一首歌再渲染一遍，旋律、编曲和唱法完全不变，只换声音。适合作曲满意、但声音发糊或有杂音的版本。从这个版本起生成的歌曲可以使用。
+- yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
+
 ## [0.10.0] - 2026-12-01
 
 ### English

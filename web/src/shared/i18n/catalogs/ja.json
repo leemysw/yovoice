@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "ボーカル行と伴奏行の拍子または単位音価が異なります。"
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "譜面に扱える音符がありません。"
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "移動量が大きすぎます。"
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "移動すると音符が音域外になります。"
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "その小節はセクションの始まりではありません。セクションは譜面の % chorus のようなコメントで決まります。"
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "ログ"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "旋律を楽器に移す"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "ボーカルを1オクターブ上げる"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "ボーカルを1オクターブ下げる"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "男性の音域のメロディを女性の音域に移します。スタイルに「female vocal」と書くだけでは声は変わりません。"
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "女性の音域のメロディを男性の音域に移します。スタイルに「male vocal」と書くだけでは声は変わりません。"
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "キー"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "繰り返しセクションのコードを揃える"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "2回目以降のサビなど、繰り返すセクションのコードを最初に出てきたときのものに揃えます。メロディは変わりません。"
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "ボーカルラインが低めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "ボーカルラインが高めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "譜面の温度"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "有効な safetensors ファイルではありません。YuE2 の LoRA ファイルを選んでください。"
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "この LoRA は YuE2 にない層を変更します（{detail}）。ComfyUI の YuE ノード用の LoRA はここでは使えません。YuE2 の作曲または音色の段階用に学習された LoRA を選んでください。"
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "このファイルには作曲と音色の両方の段階の重みが入っています。どちらか一方の段階用の LoRA を使ってください。"
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "この LoRA はもう一方の段階用です。もう一方のリストで選んでください。"
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "曲をドラム、ベース、ボーカル、ギター、ピアノ、その他の 6 トラックに分離 · 44.1 kHz ステレオ"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "LoRA を読み込む…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "この LoRA を削除"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "読み込むときに LoRA がどの段階用かを判別し、作曲または音色のリストに入れます。ComfyUI の LoRA など両方の段階を含むファイルは分けて両方のリストに入れます。"
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "スタイルパック"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "トリガーワード：{word}。適用するとスタイルの先頭に追加します。"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "ボーカルのないインストゥルメンタル。歌詞はセクションタグだけにするか、「インスト」をオンにしてください。"
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "インストを歌なしに保ちます。作者のブラインドテストでは声が入る割合が 56% から 0% に下がりました。旋律譜があるときが作者のテスト条件に最も近く、強さ 2 が作者の設定です。"
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "音色の段階の音を実際の録音に近づけます。どのスタイルにも使えます。"
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "作曲の段階向けのエチオピア音楽スタイル。"
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "作曲段階を成人男性のリードボーカル寄りにします。声は譜面の音域に従うので、女性の音域のメロディはボーカルを1オクターブ下げてください。"
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "作曲段階を成人女性のリードボーカル寄りにします。声は譜面の音域に従うので、男性の音域のメロディはボーカルを1オクターブ上げてください。"
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "しゃがれた力強い女性のロック／ソウルボーカル。作曲と音色の両方が変わります。歌詞は英語で、旋律譜から生成してください。"
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "ダウンロード"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "スタイルパックをダウンロード中"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "使う"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "使用中"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "スタイルパックはコミュニティが作ったもので、それぞれにライセンスが表示されています。CC BY-NC は非商用に限ります。"
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "候補数"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "新しいテイクが元と違いすぎてつなげません。曲全体を生成し直すか、別のシードで試してください。"
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "音色だけ描き直す"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "再レンダリング"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "同じ作曲で再レンダリング中"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "このバージョンのアプリで生成した YuE2 のテイクだけが再レンダリングできます。先にもう一度生成してください。"
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "鼻歌で入力"

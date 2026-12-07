@@ -3335,6 +3335,18 @@
   "@yovoice.melody.issue.grid": {
     "defaultMessage": "las líneas de voz y acompañamiento usan compases o unidades de nota distintos."
   },
+  "@yovoice.melody.issue.empty": {
+    "defaultMessage": "la partitura no tiene notas con las que trabajar."
+  },
+  "@yovoice.melody.issue.shift": {
+    "defaultMessage": "el desplazamiento es demasiado grande."
+  },
+  "@yovoice.melody.issue.range": {
+    "defaultMessage": "al mover las notas quedarían fuera de rango."
+  },
+  "@yovoice.melody.issue.sections": {
+    "defaultMessage": "ninguna sección empieza en ese compás; las secciones salen de comentarios como % chorus."
+  },
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Registros"
   },
@@ -3998,6 +4010,33 @@
   "@yovoice.melody.toInstrumental": {
     "defaultMessage": "Pasar la melodía a instrumentos"
   },
+  "@yovoice.melody.octaveUp": {
+    "defaultMessage": "Voz una octava arriba"
+  },
+  "@yovoice.melody.octaveDown": {
+    "defaultMessage": "Voz una octava abajo"
+  },
+  "@yovoice.melody.octaveUpHint": {
+    "defaultMessage": "Lleva una melodía del registro masculino al femenino. Escribir solo \"female vocal\" en el estilo no cambia la voz."
+  },
+  "@yovoice.melody.octaveDownHint": {
+    "defaultMessage": "Lleva una melodía del registro femenino al masculino. Escribir solo \"male vocal\" en el estilo no cambia la voz."
+  },
+  "@yovoice.melody.key": {
+    "defaultMessage": "Tonalidad"
+  },
+  "@yovoice.melody.syncChords": {
+    "defaultMessage": "Igualar acordes de secciones repetidas"
+  },
+  "@yovoice.melody.syncChordsHint": {
+    "defaultMessage": "Los estribillos posteriores y otras secciones repetidas toman los acordes de su primera aparición. La melodía no cambia."
+  },
+  "@yovoice.melody.register.low": {
+    "defaultMessage": "La línea vocal está grave (nota central {note}). YuE2 mantiene sus propias líneas vocales entre C4 y A#5; fuera de ese rango el canto puede empeorar."
+  },
+  "@yovoice.melody.register.high": {
+    "defaultMessage": "La línea vocal está aguda (nota central {note}). YuE2 mantiene sus propias líneas vocales entre C4 y A#5; fuera de ese rango el canto puede empeorar."
+  },
   "@yovoice.options.abc_temperature": {
     "defaultMessage": "Temperatura de partitura"
   },
@@ -4511,6 +4550,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "No es un archivo safetensors válido. Elige un archivo LoRA de YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Esta LoRA cambia capas que YuE2 no tiene ({detail}). Las LoRA hechas para los nodos YuE de ComfyUI no sirven aquí; elige una entrenada para la etapa de composición o de timbre de YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "Este archivo tiene pesos de las etapas de composición y de timbre. Usa una LoRA hecha para una sola etapa."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Esta LoRA es de la otra etapa. Elígela en la otra lista."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Separa una canción en batería, bajo, voz, guitarra, piano y otros · 44,1 kHz estéreo"
   },
@@ -4616,6 +4664,54 @@
   "@yovoice.lora.import": {
     "defaultMessage": "Importar LoRA…"
   },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Eliminar esta LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "Al importar una LoRA, yovoice detecta su etapa y la pone en Composición o en Timbre. Un archivo con las dos etapas, como una LoRA de ComfyUI, se divide en las dos listas."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Paquetes de estilo"
+  },
+  "@yovoice.lora.trigger": {
+    "defaultMessage": "Palabra clave: {word}. Al aplicar el paquete se añade al inicio del estilo."
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Música instrumental sin voz. Deja en la letra solo las etiquetas de sección o activa Instrumental."
+  },
+  "@yovoice.lora.pack.instrumentalKto": {
+    "defaultMessage": "Mantiene los instrumentales sin canto: en la prueba a ciegas del autor, las pistas con voz bajaron del 56 % al 0 %. Se acerca más a su prueba cuando la canción ya tiene partitura. La intensidad 2 corresponde a su ajuste."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Hace que la etapa de timbre suene más como una grabación real. Sirve para cualquier estilo."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Estilos de música etíope para la etapa de composición."
+  },
+  "@yovoice.lora.pack.maleVoice": {
+    "defaultMessage": "Inclina la etapa de composición hacia una voz principal masculina adulta. La voz sigue la partitura: con una melodía de registro femenino, baja también la voz una octava."
+  },
+  "@yovoice.lora.pack.femaleVoice": {
+    "defaultMessage": "Inclina la etapa de composición hacia una voz principal femenina adulta. La voz sigue la partitura: con una melodía de registro masculino, sube también la voz una octava."
+  },
+  "@yovoice.lora.pack.grvl": {
+    "defaultMessage": "Voz femenina de rock y soul, rasposa y potente. Cambia la composición y el timbre. Escribe la letra en inglés y genera desde partitura."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Descargar"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Descargando paquete de estilo"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Usar"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "En uso"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Los paquetes de estilo los hace la comunidad y cada uno indica su licencia. CC BY-NC significa solo uso no comercial."
+  },
   "@yovoice.options.candidates": {
     "defaultMessage": "Candidatos"
   },
@@ -4645,6 +4741,18 @@
   },
   "@yovoice.error.resingAlign": {
     "defaultMessage": "La nueva toma es demasiado distinta del original para unirla bien. Genera la canción completa o prueba otra semilla."
+  },
+  "@yovoice.replay.action": {
+    "defaultMessage": "Volver a renderizar el timbre"
+  },
+  "@yovoice.replay.label": {
+    "defaultMessage": "Re-renderizada"
+  },
+  "@yovoice.activity.replay": {
+    "defaultMessage": "Re-renderizando con la misma composición"
+  },
+  "@yovoice.error.replaySource": {
+    "defaultMessage": "Solo se pueden re-renderizar las versiones de YuE2 creadas con esta versión de la app. Genera la canción de nuevo primero."
   },
   "@yovoice.melody.hum": {
     "defaultMessage": "Tararear"

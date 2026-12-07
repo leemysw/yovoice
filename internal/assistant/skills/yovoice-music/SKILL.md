@@ -24,14 +24,19 @@ YuE2 renders a song from a style prompt, lyrics and, optionally, a two-voice mel
 | Instrumental (纯音乐) | `update_work` {"instrumental": true}; lyrics optional (section tags only). Write and review the score first as in the first row; generating moves the vocal melody to Ins and plays it. `transform_melody` {"op":"instrumental"} converts the stored score in place. |
 | Skip the score | `update_work` settings `{"modelOptions":{"yue2":{"cot":"off"}}}`; the take then has no editable score. `"auto"` goes back to score-based generation. |
 | Keep the melody, let YuE2 re-arrange | `transform_melody` {"op":"stripChords"}. Change the tempo with {"op":"tempo","tempo":96}. |
+| Male ↔ female voice | The voice follows the vocal's register, not the style word. Change the style's voice and `transform_melody` {"op":"octave","shift":-1} (to male) or 1 (to female). |
+| Change key (换调) | `transform_melody` {"op":"transpose","shift":-24..24} moves notes, chords and key together; editing `K:` alone changes the melody. The melody summary's `keys` lists each other key of the mode with the shift that keeps the vocal in range; use it when the user names a key. |
+| Repeated sections with different chords (副歌和弦不一致) | `transform_melody` {"op":"syncChords"} gives later sections of the same kind the chords of their first appearance (`"shift"`: a section's start bar to use it as the source). Only when the summary's `repeatedSections` is true. |
 | Change harmony, style, lyrics or structure | Read [references/editing.md](references/editing.md) first. |
 | Write or fix notation | Read [references/abc-dialect.md](references/abc-dialect.md) before writing any ABC. |
+
+When `get_generation_status` returns a planned or covered `melody`, and after every `transform_melody`, read `vocalMiddle` and `register`: `low` or `high` means the vocal's middle note is outside YuE2's usual C4–A#5. When the register and the voice in the style disagree (a male voice over a high vocal, a female voice over a low one), propose the octave move before generating, and say why.
 
 Reference files are in this skill's folder (from the workspace: `.agents/skills/yovoice-music/references/`); read only the one the task needs.
 
 ## Settings
 
-`modelOptions.yue2`: `cot` (`auto` | `full` | `melody` | `off`; auto picks full with chords, melody without), `candidates` 1-4 (1; how many takes one generate makes, each with the next seed), `num_inference_steps` 1-64 (8; the official baseline is 32, which can sound cleaner but takes longer), `abc_temperature` 0.05-2 (0.7, score writing), `abc_top_p` 0.01-1 (0.9), `abc_top_k` 1-500 (30), `abc_repetition_penalty` 0.5-3 (1.005; keep it near 1, a score repeats bars and motifs by design), `semantic_temperature` 0.05-2 (1.0), `semantic_top_p` 0.01-1 (0.95), `semantic_top_k` 1-500 (100), `semantic_repetition_penalty` 0.5-3 (1.2), `ar_lora` / `nar_lora` (an imported adapter ID or empty; set in the app, not by you), `ar_lora_scale` / `nar_lora_scale` -10..10 (1). Change them only when asked; the defaults are the tuned route.
+`modelOptions.yue2`: `cot` (`auto` | `full` | `melody` | `off`; auto picks full with chords, melody without), `candidates` 1-4 (1; how many takes one generate makes, each with the next seed), `num_inference_steps` 1-64 (8; the official baseline is 32, which can sound cleaner but takes longer), `abc_temperature` 0.05-2 (0.7, score writing), `abc_top_p` 0.01-1 (0.9), `abc_top_k` 1-500 (30), `abc_repetition_penalty` 0.5-3 (1.005; keep it near 1, a score repeats bars and motifs by design), `semantic_temperature` 0.05-2 (1.0), `semantic_top_p` 0.01-1 (0.95), `semantic_top_k` 1-500 (100), `semantic_repetition_penalty` 0.5-3 (1.2), `ar_lora` / `nar_lora` (an imported or style-pack adapter ID or empty; set in the app, not by you; when style words cannot get what the user wants, such as no vocals, suggest a style pack from the yovoice-lyrics yue2-examples reference), `ar_lora_scale` / `nar_lora_scale` -10..10 (1). Change them only when asked; the defaults are the tuned route.
 
 ## Stable Audio sound effects
 
