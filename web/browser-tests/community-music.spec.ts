@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 // 社区音乐页：侧栏进入，唱片架列出社区里的歌，点封套在唱机上放，歌词跟着走；可以喜欢、排序、按标签和歌名筛选，登录后只看自己的分享。
 
 test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page }, testInfo) => {
+  // 唱机用 WebGL 画，CI 上是软件渲染，整条流程（含等社区登录）比别的用例慢。
+  test.setTimeout(60_000);
   await page.goto('/');
   await page.getByTestId('nav-community-music').click();
   const view = page.getByTestId('community-music');
@@ -30,6 +32,9 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   // 点歌词里的一句，从那句开始放。
   await lyrics.getByRole('listitem').nth(2).click();
   await expect(lyrics.getByRole('listitem').nth(2)).toHaveAttribute('data-current');
+  // 先停下：试听只有 12 秒，放完会自动接下一首。
+  await liner.getByRole('button', { name: '暂停', exact: true }).click();
+  await expect(liner.getByRole('button', { name: '播放', exact: true })).toBeVisible();
 
   // 喜欢：数字加一，再点取消。
   const like = liner.getByRole('button', { name: '喜欢' });
@@ -70,7 +75,7 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await page.getByTestId('nav-settings').click();
   await page.getByRole('tab', { name: '社区' }).click();
   await page.getByRole('button', { name: '登录' }).click();
-  await expect(page.getByText('Preview', { exact: true }).first()).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: '退出登录' })).toBeVisible({ timeout: 10_000 });
   await page.getByTestId('nav-community-music').click();
   await mine.click();
   await expect(mine).toHaveAttribute('aria-pressed', 'true');

@@ -19,6 +19,43 @@ const GROOVE_COLS = 256;
 // 唱针离开唱片时抬起的高度（米）。
 const LIFTED = 0.007;
 const CAMERA = { az: -0.5, el: 0.6 };
+const AT: [number, number, number] = [0.042, 0, -0.015];
+// 和渲染器一致的视角（30°）。
+const HALF_FOV = Math.tan(15 * Math.PI / 180);
+// 唱机的外框：底座的八个角，加上唱臂立柱和配重的顶（唱机上最高的地方）。
+const HULL: [number, number, number][] = [];
+for (const x of [-0.185, 0.27]) for (const y of [-0.19, 0.19]) for (const z of [-0.07, -0.022]) HULL.push([x, y, z]);
+for (const x of [PIVOT_X - 0.03, PIVOT_X + 0.03]) for (const y of [PIVOT_Y - 0.03, PIVOT_Y + 0.07]) HULL.push([x, y, 0.05]);
+// 外框离画布边留的空（裁剪坐标，画布宽或高的一半为 1）。
+const MARGIN = 0.03;
+
+// 正面视角下外框在画面上占的范围（裁剪坐标）。
+function bounds(aspect: number, dist: number) {
+  const ce = Math.cos(CAMERA.el);
+  const eye = [AT[0] + dist * ce * Math.sin(CAMERA.az), AT[1] - dist * ce * Math.cos(CAMERA.az), AT[2] + dist * Math.sin(CAMERA.el)];
+  const unit = (v: number[]) => { const l = Math.hypot(v[0], v[1], v[2]); return v.map(x => x / l); };
+  const fwd = unit(AT.map((v, i) => v - eye[i])), right = unit([fwd[1], -fwd[0], 0]);
+  const up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0]];
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let left = Infinity, rightEdge = -Infinity, bottom = Infinity, top = -Infinity;
+  for (const point of HULL) {
+    const d = point.map((v, i) => v - eye[i]), depth = dot(d, fwd);
+    const x = dot(d, right) / depth / (HALF_FOV * aspect), y = dot(d, up) / depth / HALF_FOV;
+    left = Math.min(left, x); rightEdge = Math.max(rightEdge, x); bottom = Math.min(bottom, y); top = Math.max(top, y);
+  }
+  return { left, right: rightEdge, bottom, top };
+}
+
+// 镜头距离：外框刚好装进画布；画面平移：外框贴左上角。
+function framing(aspect: number): Pick<DeckView, 'dist' | 'at' | 'shift'> {
+  let dist = 1;
+  for (let i = 0; i < 4; i++) {
+    const box = bounds(aspect, dist);
+    dist /= Math.min((2 - 2 * MARGIN) / (box.right - box.left), (2 - 2 * MARGIN) / (box.top - box.bottom));
+  }
+  const box = bounds(aspect, dist);
+  return { dist, at: AT, shift: [-1 + MARGIN - box.left, 1 - MARGIN - box.top] };
+}
 // 新唱片从拿起到放稳的秒数。
 const DROP_SECONDS = 1.1;
 
@@ -137,7 +174,7 @@ export interface Deck {
 export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): Deck {
   const renderer = new Renderer(canvas);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const view: DeckView = { thp: 0, al: ALPHA_REST, zt: LIFTED, zoom: 0, ...CAMERA, motor: false, rpm: 100 / 3, empty: true, bare: true, lift: 0, at: [0, 0, 0], dist: 1 };
+  const view: DeckView = { thp: 0, al: ALPHA_REST, zt: LIFTED, zoom: 0, ...CAMERA, motor: false, rpm: 100 / 3, empty: true, bare: true, lift: 0, at: AT, dist: 1 };
   const want = { playing: false, progress: 0, onRecord: false };
   type Drag = { orbit: true; x: number; y: number } | { arm: true; offset: number; alpha: number; from: number } | { angle: number; moved: number; scratching: boolean };
   let speed = 0, frame = 0, last = 0, record: Cut | null = null, seed = '', drag: Drag | null = null, drop = 0;
@@ -145,13 +182,17 @@ export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): D
   const musicEnd = () => record?.end ?? R_PROGRAM - 100 * PITCH;
   const radiusAt = (progress: number) => R_PROGRAM - clamp(progress, 0, 1) * (R_PROGRAM - musicEnd());
 
-  // 唱机居中：窄高的画布把镜头拉远，整台唱机都在画面里。
+  // 取景：按正面视角下唱机的外框，镜头推到刚好装下，再把画面挪到左上角，和页面标题、右边的说明对齐。
+  // 转着看时沿用这一次的距离和位置，不跟着忽大忽小。
+  let framed = '';
   function aim() {
-    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const width = canvas.clientWidth, height = canvas.clientHeight, size = `${width}x${height}`;
+    if (size !== framed && width && height) {
+      framed = size;
+      Object.assign(view, framing(width / height));
+    }
     view.az = CAMERA.az + orbitAz;
     view.el = clamp(CAMERA.el + orbitEl, 0.08, 1.45);
-    view.dist = Math.max(0.98, 1.36 / aspect);
-    view.at = [0.042, 0, -0.015];
   }
 
   function step(now: number) {

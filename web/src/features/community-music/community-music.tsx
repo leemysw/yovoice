@@ -344,7 +344,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
           </HStack>
           {current.description ? <p className="community-music-desc">{current.description}</p> : null}
           <HStack gap={2} vAlign="center" className="community-music-transport">
-            <Button isIconOnly variant="primary" icon={buffering && playing ? <LoaderCircle className="generation-spinner" /> : playing ? <Pause /> : <Play />} label={t(playing ? '@yovoice.communityMusic.pause' : '@yovoice.communityMusic.play')} aria-pressed={playing} onClick={toggle} />
+            <Button isIconOnly size="sm" variant="primary" className="community-music-play" icon={buffering && playing ? <LoaderCircle className="generation-spinner" /> : playing ? <Pause /> : <Play fill="currentColor" />} label={t(playing ? '@yovoice.communityMusic.pause' : '@yovoice.communityMusic.play')} aria-pressed={playing} onClick={toggle} />
             <input type="range" className="community-music-seek grow" min={0} max={1000} value={length ? Math.round(Math.min(1, time / length) * 1000) : 0} aria-label={t('@yovoice.communityMusic.seek')}
               style={{ '--community-music-progress': `${length ? Math.min(100, time / length * 100) : 0}%` } as CSSProperties}
               onChange={event => { const element = audio.current; if (element && length) { element.currentTime = Number(event.target.value) / 1000 * length; setTime(element.currentTime); } }} />

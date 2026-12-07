@@ -1,6 +1,7 @@
 // From https://github.com/rauchg/vinyl (MIT, see LICENSE in this folder).
 // Changed for yovoice: the label artwork is passed in as a canvas, the disc can be held off the
 // platter (st.lift, st.slide, st.tilt) or left off the deck (st.empty), and project() maps a world point to the page.
+// st.shift moves the picture on screen (lens shift, in clip units) so the page can frame the deck off-centre.
 // In the app the bare deck clears to transparent (alpha: true) so the page theme shows through.
 // WebGL2 scene: a dark direct-drive style deck, the disc (drawn from the cut geometry) and the tonearm.
 // World = physics world: origin at the spindle, +x right, +y away from the viewer, +z up, metres.
@@ -118,8 +119,9 @@ export class Renderer {
     const at = st.at || [lerp(0.042, sx, zi), lerp(0, sy, zi), lerp(-0.015, 0, zi)], base = Math.max(0.95, 0.95 * 1.5 / asp);
     const dist = st.dist || (z >= 0 ? lerp(base, 0.06, z) : base * Math.exp(-0.9 * z)), ce = Math.cos(st.el);   // z < 0 pulls back
     const eye = [at[0] + dist * ce * Math.sin(st.az), at[1] - dist * ce * Math.cos(st.az), at[2] + dist * Math.sin(st.el)];
-    const v = G.lookAt(eye, at);
-    this.cam = { eye, asp, ...v, vp: G.mul(G.perspective(FOV, asp, lerp(0.05, 0.004, zi), 150), v.m) };
+    const v = G.lookAt(eye, at), shift = st.shift || [0, 0], lens = G.ident();
+    lens[12] = shift[0]; lens[13] = shift[1];
+    this.cam = { eye, asp, shift, ...v, vp: G.chain(lens, G.perspective(FOV, asp, lerp(0.05, 0.004, zi), 150), v.m) };
     return this.cam;
   }
 
@@ -127,7 +129,7 @@ export class Renderer {
   pick(clientX, clientY, z = 0) {
     const cam = this.cam; if (!cam) return null;
     const b = this.canvas.getBoundingClientRect(), t = Math.tan(FOV / 2);
-    const nx = ((clientX - b.left) / b.width * 2 - 1) * t * cam.asp, ny = (1 - (clientY - b.top) / b.height * 2) * t;
+    const nx = ((clientX - b.left) / b.width * 2 - 1 - cam.shift[0]) * t * cam.asp, ny = (1 - (clientY - b.top) / b.height * 2 - cam.shift[1]) * t;
     const d = [0, 1, 2].map((i) => cam.fwd[i] + nx * cam.right[i] + ny * cam.up[i]);
     if (d[2] >= -1e-6) return null;
     const k = (z - cam.eye[2]) / d[2];

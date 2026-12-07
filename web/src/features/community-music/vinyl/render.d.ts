@@ -1,7 +1,7 @@
 // render.js 的类型声明：WebGL2 唱机场景，只声明页面用到的部分。
 export interface DeckView {
   thp: number; al: number; zt: number; zoom: number; az: number; el: number; motor: boolean; rpm: number;
-  empty?: boolean; bare?: boolean; lift?: number; slide?: [number, number]; tilt?: number; at?: [number, number, number]; dist?: number;
+  empty?: boolean; bare?: boolean; lift?: number; slide?: [number, number]; tilt?: number; at?: [number, number, number]; dist?: number; shift?: [number, number];
 }
 export interface RecordCut {
   rTab: Float64Array; thetaEnd: number; warp?: { k: number; amp: number; ph: number }[];
