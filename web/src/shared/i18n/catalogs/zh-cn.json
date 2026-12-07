@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "这不是有效的 safetensors 文件，请选择 YuE2 的 LoRA 文件。"
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "这个 LoRA 改的是 YuE2 没有的层（{detail}）。为 ComfyUI 的 YuE 节点做的 LoRA 不能在这里用，请选择为 YuE2 作曲或音色阶段训练的 LoRA。"
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "这个文件同时包含作曲和音色两个阶段的权重。请使用只针对一个阶段的 LoRA。"
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "这个 LoRA 属于另一个阶段，请在另一个列表里选择。"
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "把一首歌分成鼓、贝斯、人声、吉他、钢琴和其他六轨 · 44.1 kHz 立体声"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "导入 LoRA…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "删除这个 LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "导入时会识别 LoRA 作用的阶段，放进作曲或音色列表。"
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "风格包"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "没有人声的纯音乐。歌词只写段落标记，或打开“纯音乐”。"
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "让音色阶段的声音更像真实录音，适用于任何风格。"
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "作曲阶段的埃塞俄比亚音乐风格。"
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "下载"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "正在下载风格包"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "使用"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "使用中"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "风格包由社区制作，各自标有许可。CC BY-NC 表示只能用于非商业用途。"
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "候选数"

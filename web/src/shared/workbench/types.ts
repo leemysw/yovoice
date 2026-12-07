@@ -146,8 +146,8 @@ export interface State {
 // 引擎写出的旋律谱，与 Go 的 schema.MelodyResult 一致：plan 为按歌词出谱，cover 为从歌曲扒谱；只在本次会话有效。
 /** 从版本扒出 MIDI 后新建的编曲作品，界面打开后清除。 */
 export interface MidiImport { id: string; projectId: string; sourceId: string }
-/** 导入的 YuE2 LoRA 适配器，由 adapter.list 返回，不属于作品状态。 */
-export interface Adapter { id: string; name: string; size: number; createdAt: string }
+/** 导入或从风格包下载的 YuE2 LoRA 适配器，由 adapter.list 返回，不属于作品状态；part 是它作用的阶段（ar 作曲 / nar 音色），pack 是来源风格包的 ID。 */
+export interface Adapter { id: string; name: string; size: number; part: 'ar' | 'nar'; pack?: string; createdAt: string }
 export interface MelodyResult { id: string; projectId: string; source: 'plan' | 'cover'; abc: string; truncated?: boolean; createdAt: string }
 // 识别声音样本得到的文字，与 Go 的 schema.TranscriptResult 一致，只在本次会话有效，由发起识别的输入框填入后清除。
 export interface TranscriptResult { id: string; voiceId: string; text: string; language?: string; createdAt: string }

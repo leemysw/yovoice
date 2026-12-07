@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Это не корректный файл safetensors. Выберите файл LoRA для YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Эта LoRA меняет слои, которых нет в YuE2 ({detail}). LoRA для узлов YuE в ComfyUI здесь не работают; выберите обученную для этапа композиции или тембра YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "В этом файле веса для обоих этапов: композиции и тембра. Используйте LoRA для одного этапа."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Эта LoRA для другого этапа. Выберите её в другом списке."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Разделяет песню на ударные, бас, вокал, гитару, фортепиано и прочее · 44,1 кГц, стерео"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "Импортировать LoRA…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Удалить эту LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "При импорте yovoice определяет, для какого этапа LoRA, и помещает её в список «Композиция» или «Тембр»."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Стилевые пакеты"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Инструментальная музыка без вокала. Оставьте в тексте только метки разделов или включите «Инструментал»."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Делает звук этапа тембра ближе к настоящей записи. Подходит для любого стиля."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Стили эфиопской музыки для этапа композиции."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Скачать"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Загрузка стилевого пакета"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Использовать"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "Используется"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Стилевые пакеты созданы сообществом, у каждого указана лицензия. CC BY-NC — только некоммерческое использование."
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "Варианты"

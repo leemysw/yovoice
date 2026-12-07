@@ -199,7 +199,7 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
         <ModelOptions draft={draft} family="stable_audio" change={change} omit={['duration_seconds', 'edit', 'init_noise_level', 'inpaint_start', 'inpaint_end']} />
         </> : yue ? <>
         <ModelOptions draft={draft} family="yue2" change={change} omit={['cot', 'ar_lora', 'ar_lora_scale', 'nar_lora', 'nar_lora_scale']} />
-        <YueAdapters draft={draft} change={change} disabled={busy} />
+        <YueAdapters draft={draft} change={change} disabled={busy} activity={state.modelActivity} />
         </> : <>
         <label className="number-field">{t('@yovoice.music.duration')}<input type="number" min={0} max={300} step={1} value={duration || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('duration_seconds', event.target.value ? Number(event.target.value) : 0)} /></label>
         <label className="number-field">{t('@yovoice.music.bpm')}<input type="number" min={30} max={300} step={1} value={Number(option('bpm', 0)) || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('bpm', event.target.value ? Number(event.target.value) : 0)} /></label>

@@ -202,6 +202,9 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.midiEmpty` 没有从这段音频里识别出音符。
 - `error.adapterMissing` 这个作品用的 LoRA 已被删除，请重新选择或导入。
 - `error.adapterInvalid` 这不是有效的 safetensors 文件，请选择 YuE2 的 LoRA 文件。
+- `error.adapterUnsupported` 这个 LoRA 改的是 YuE2 没有的层（{detail}）。为 ComfyUI 的 YuE 节点做的 LoRA 不能在这里用，请选择为 YuE2 作曲或音色阶段训练的 LoRA。
+- `error.adapterMixed` 这个文件同时包含作曲和音色两个阶段的权重。请使用只针对一个阶段的 LoRA。
+- `error.adapterWrongPart` 这个 LoRA 属于另一个阶段，请在另一个列表里选择。
 - `error.resingSource` 只有 YuE2 按旋律谱生成的版本能局部重唱，而且当前作品也要有旋律谱。
 - `error.resingWhole` 速度、调、小节数或段落数改了，没法只换一段，请整首重新生成。
 - `error.resingNoChange` 谱和歌词都和这一版一样，没有要重唱的地方。

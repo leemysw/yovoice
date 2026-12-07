@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+### English
+
+- YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Music › Advanced › LoRA, then click Use to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
+- Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files made for other layouts, such as ComfyUI's YuE nodes, are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
+- The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
+
+### 简体中文
+
+- YuE2 风格包：在“音乐 › 高级设置 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
+- 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；为其他结构做的文件（如 ComfyUI 的 YuE 节点）会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
+- yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
+
 ## [0.10.0] - 2026-12-01
 
 ### English

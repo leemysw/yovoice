@@ -1,4 +1,4 @@
-# YuE2 in practice: what the official demos and paper show
+# YuE2 in practice: what the official demos, the paper and community tests show
 
 A study sheet distilled from the YuE2 paper (arXiv 2609.33757), the 65 score-planned demos on https://map-yue2.github.io and its agentic-editing walkthrough. Read it for ideas when writing or revising a YuE2 song. These are patterns that worked, not templates: combine them, bend them to the user's idea, and never copy the demo lyrics.
 
@@ -67,6 +67,30 @@ One Mandarin song, revised step by step with an agent; each step kept the previo
 7. Refine: English lyrics fitted to the notes (syllables, stress, open vowels on held notes), chord clashes under long notes repaired, then two phrasing passes. The researcher picked the final take by ear.
 
 Lessons: change one thing at a time and keep a comparison; the style always restates what the score does; the user's ear decides.
+
+## What community tests found
+
+Side-by-side runs by community LoRA authors (dozens of songs per claim) and the official docs agree on these; follow them when writing for YuE2:
+
+- **One genre, one voice, three or four instruments.** Clashing genres pull against each other. Describe the voice's texture (`breathy alto`, `gritty male lead`), name concrete instruments with the lead first (`Rhodes piano, upright bass, brushed drums` beats `jazzy`), and describe sounds, never artist names.
+- **A key in the style does nothing.** `A minor` changed the key in 0 of 18 runs. The key comes from the notes in the score, so changing it means rewriting the notes; tempo is the score's `Q:`, and the style's BPM should match it.
+- **You cannot assign voices per section.** `[Chorus - male rap vocal]` or roles in the style placed no voice in 12 of 12 songs; two voices in the style only means both may appear.
+- **`instrumental` or `no vocals` in the style does not stop singing** (6 of 6 songs sang). Use the instrumental switch; the steadiest route is the YuE2 Instrumental style pack (below). `a cappella` kept a pad under the voice in 61 of 72 songs; `no guitars`-style exclusions are a lean, not a rule.
+- **Match syllables to notes.** YuE2 sings one syllable per note: when a line has as many syllables as its phrase has notes, 84-92% of words land on their note; with more syllables it drops to 65%, with fewer to 57%, and overflow spills into the next line. Keep repeated sections (especially the chorus) at the same syllable count, and write every repeat out in full, never `(repeat chorus)` or `[Chorus x2]`.
+- **Keep sections short.** Four to eight lines each. The length of the song follows the lyrics.
+- **Openings.** A sung `[Intro]` is unstable; start on `[Verse]` or `[Chorus]`, and leave `[Intro]` or `[Interlude]` empty for an instrumental passage. A tag may name instruments, such as `[Intro: Piano & Flute]`, as a lean.
+- **Capitals are not stress marks.** A capital inside a word splits it into different tokens, so the whole song changes. To move stress, move the syllable onto a strong beat in the score.
+- **Same seed, same song only with identical settings.** Change one thing at a time and compare against the previous take.
+
+## Style packs (LoRA)
+
+YuE2 has two stages, each with an optional LoRA: composition (`ar_lora`, writes and performs the score) and timbre (`nar_lora`, turns the performance into sound). The user downloads or imports them under Music › Advanced › LoRA; you cannot attach one, but suggest a pack when style words are known not to work:
+
+- **YuE2 Instrumental** (composition): no vocals in 17 of 17 test songs at strength 1 with full planning and bare lowercase section tags (`[intro]`, `[verse]`, `[chorus]`, `[bridge]`, `[outro]`) as lyrics. Melody planning, words in the lyrics or strength 0.5 bring the voice back.
+- **YuE2 Real Audio** (timbre): a sound closer to a real recording; combines with any composition LoRA.
+- **Ethio-Music-YuE2** (composition): Ethiopian styles.
+
+All three are CC BY-NC 4.0: say so when you suggest one, since the music is then for non-commercial use only.
 
 ## Using this
 

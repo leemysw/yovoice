@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Das ist keine gültige safetensors-Datei. Wähle eine YuE2-LoRA-Datei."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Diese LoRA ändert Schichten, die YuE2 nicht hat ({detail}). LoRAs für die YuE-Knoten in ComfyUI funktionieren hier nicht; wähle eine, die für die Kompositions- oder Klangfarben-Stufe von YuE2 trainiert wurde."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "Diese Datei enthält Gewichte für die Kompositions- und die Klangfarben-Stufe. Verwende eine LoRA für nur eine Stufe."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Diese LoRA gehört zur anderen Stufe. Wähle sie in der anderen Liste."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Trennt einen Song in Schlagzeug, Bass, Gesang, Gitarre, Klavier und Sonstiges · 44,1 kHz Stereo"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "LoRA importieren…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Diese LoRA löschen"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "Beim Import erkennt yovoice, für welche Stufe die LoRA ist, und ordnet sie unter Komposition oder Klangfarbe ein."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Stilpakete"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Instrumentalmusik ohne Gesang. Schreib in den Text nur Abschnittsmarken oder schalte „Instrumental“ ein."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Lässt die Klangfarben-Stufe mehr wie eine echte Aufnahme klingen. Passt zu jedem Stil."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Äthiopische Musikstile für die Kompositions-Stufe."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Herunterladen"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Stilpaket wird heruntergeladen"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Verwenden"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "In Verwendung"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Stilpakete stammen aus der Community; bei jedem steht die Lizenz. CC BY-NC heißt: nur nicht kommerzielle Nutzung."
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "Kandidaten"

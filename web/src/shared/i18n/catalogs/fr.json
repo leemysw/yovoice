@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Ce n’est pas un fichier safetensors valide. Choisissez un fichier LoRA YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Cette LoRA modifie des couches que YuE2 n'a pas ({detail}). Les LoRA faites pour les nœuds YuE de ComfyUI ne fonctionnent pas ici ; choisissez-en une entraînée pour l'étape de composition ou de timbre de YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "Ce fichier contient des poids pour les étapes de composition et de timbre. Utilisez une LoRA faite pour une seule étape."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Cette LoRA est pour l'autre étape. Choisissez-la dans l'autre liste."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Sépare une chanson en batterie, basse, voix, guitare, piano et autres · 44,1 kHz stéréo"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "Importer un LoRA…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Supprimer cette LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "À l'import, yovoice détecte l'étape de la LoRA et la range sous Composition ou Timbre."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Packs de style"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Musique instrumentale sans voix. Ne mettez que des balises de section dans les paroles, ou activez Instrumental."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Donne à l'étape de timbre un son plus proche d'un vrai enregistrement. Fonctionne avec tous les styles."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Styles de musique éthiopienne pour l'étape de composition."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Télécharger"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Téléchargement du pack de style"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Utiliser"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "Utilisé"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Les packs de style sont faits par la communauté ; chacun indique sa licence. CC BY-NC signifie usage non commercial uniquement."
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "Candidats"

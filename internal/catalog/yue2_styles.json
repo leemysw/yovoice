@@ -1,0 +1,59 @@
+{
+  "packs": [
+    {
+      "id": "yue2-instrumental",
+      "name": "YuE2 Instrumental",
+      "author": "Mothersuperior",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras",
+      "lyrics": "[intro]\n\n[verse]\n\n[chorus]\n\n[verse]\n\n[chorus]\n\n[bridge]\n\n[outro]\n",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "Mothersuperior/YuE2-instrumental-cot-full-loras",
+          "revision": "947f2f4b28978b2b6c3e316e6a87925c76bf3c4b",
+          "path": "ar_lora_inst_v3abc.bf16.safetensors",
+          "size": 139502088,
+          "sha256": "e408fd3148b75b1165f7ddbf63db575d83bb6402a0b5f876fcb767dbcb2c5414",
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "yue2-real-audio",
+      "name": "YuE2 Real Audio",
+      "author": "Mothersuperior",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+      "files": [
+        {
+          "part": "nar",
+          "repo": "Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+          "revision": "e2e63d859f3af879baf1b4d4e9f22d1eeda6fde5",
+          "path": "nar_lora_joint_v9.bf16.safetensors",
+          "size": 70301896,
+          "sha256": "ce57f98e9e0e65c724c2a00aa23dea2568952590504a428c588d82f00bc61c55",
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "yue2-ethio",
+      "name": "Ethio-Music-YuE2",
+      "author": "Behailut",
+      "license": "CC BY-NC 4.0",
+      "link": "https://huggingface.co/Behailut/Ethio-Music-YuE2",
+      "files": [
+        {
+          "part": "ar",
+          "repo": "Behailut/Ethio-Music-YuE2",
+          "revision": "941d9d0da9a59dc6d2896f5b1aadddabec37d2ee",
+          "path": "ethio-music-yue2-ar-lora-r64.safetensors",
+          "size": 278962344,
+          "sha256": "039d5cf3281af1d86232c09d00b3642fa03ef21a1fd3394e3eab7380687bb8b2",
+          "scale": 1
+        }
+      ]
+    }
+  ]
+}

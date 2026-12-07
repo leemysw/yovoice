@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Đây không phải tệp safetensors hợp lệ. Hãy chọn tệp LoRA của YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "LoRA này thay đổi các lớp mà YuE2 không có ({detail}). LoRA làm cho các nút YuE của ComfyUI không dùng được ở đây; hãy chọn LoRA được huấn luyện cho giai đoạn sáng tác hoặc âm sắc của YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "Tệp này chứa trọng số cho cả giai đoạn sáng tác và âm sắc. Hãy dùng LoRA dành cho một giai đoạn."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "LoRA này thuộc giai đoạn còn lại. Hãy chọn nó trong danh sách kia."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Tách bài hát thành trống, bass, giọng hát, guitar, piano và phần còn lại · 44,1 kHz stereo"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "Nhập LoRA…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Xóa LoRA này"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "Khi nhập, yovoice nhận biết LoRA dành cho giai đoạn nào và xếp vào Sáng tác hoặc Âm sắc."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Gói phong cách"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Nhạc không lời. Chỉ để thẻ đoạn trong lời bài hát, hoặc bật Không lời."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Giúp giai đoạn âm sắc nghe giống bản thu thật hơn. Dùng được với mọi phong cách."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Phong cách nhạc Ethiopia cho giai đoạn sáng tác."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Tải xuống"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Đang tải gói phong cách"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Dùng"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "Đang dùng"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "Gói phong cách do cộng đồng làm, mỗi gói ghi rõ giấy phép. CC BY-NC nghĩa là chỉ dùng phi thương mại."
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "Số phương án"

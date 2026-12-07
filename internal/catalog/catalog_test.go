@@ -155,3 +155,36 @@ func TestModelHistoryComplete(t *testing.T) {
 		}
 	}
 }
+
+// 风格包的每个文件都要固定版本与校验值，阶段只能是 ar 或 nar，同一个包每个阶段最多一个文件。
+func TestStylePacks(t *testing.T) {
+	if len(StylePacks) == 0 {
+		t.Fatal("没有风格包")
+	}
+	seen := map[string]bool{}
+	for _, p := range StylePacks {
+		if p.ID == "" || p.Name == "" || seen[p.ID] || p.License == "" || !strings.HasPrefix(p.Link, "https://huggingface.co/") || len(p.Files) == 0 {
+			t.Errorf("风格包 %q 信息不全或重复", p.ID)
+		}
+		seen[p.ID] = true
+		parts := map[string]bool{}
+		for _, f := range p.Files {
+			if (f.Part != "ar" && f.Part != "nar") || parts[f.Part] {
+				t.Errorf("%s: 阶段 %q 无效或重复", p.ID, f.Part)
+			}
+			parts[f.Part] = true
+			if !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(f.Revision) || !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(f.SHA256) || f.Size <= 0 || f.Scale == 0 {
+				t.Errorf("%s/%s: 版本、校验值、大小或强度无效", p.ID, f.Path)
+			}
+			for _, source := range []string{"huggingface", "modelscope", "mirror"} {
+				url, err := f.URL(source)
+				if err != nil || !strings.HasSuffix(url, "/"+f.Repo+"/resolve/"+f.Revision+"/"+f.Path) {
+					t.Errorf("%s/%s: %s 地址 %q %v", p.ID, f.Path, source, url, err)
+				}
+			}
+		}
+	}
+	if _, err := LookupStylePack("missing"); err == nil {
+		t.Error("不存在的风格包应报错")
+	}
+}

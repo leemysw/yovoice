@@ -4511,6 +4511,15 @@
   "@yovoice.error.adapterInvalid": {
     "defaultMessage": "Non è un file safetensors valido. Scegli un file LoRA di YuE2."
   },
+  "@yovoice.error.adapterUnsupported": {
+    "defaultMessage": "Questa LoRA modifica livelli che YuE2 non ha ({detail}). Le LoRA fatte per i nodi YuE di ComfyUI non funzionano qui; scegline una addestrata per la fase di composizione o di timbro di YuE2."
+  },
+  "@yovoice.error.adapterMixed": {
+    "defaultMessage": "Questo file contiene pesi per le fasi di composizione e di timbro. Usa una LoRA fatta per una sola fase."
+  },
+  "@yovoice.error.adapterWrongPart": {
+    "defaultMessage": "Questa LoRA è per l'altra fase. Sceglila nell'altro elenco."
+  },
   "@yovoice.settings.modelDesc.stems": {
     "defaultMessage": "Separa un brano in batteria, basso, voce, chitarra, pianoforte e altro · 44,1 kHz stereo"
   },
@@ -4615,6 +4624,39 @@
   },
   "@yovoice.lora.import": {
     "defaultMessage": "Importa LoRA…"
+  },
+  "@yovoice.lora.delete": {
+    "defaultMessage": "Elimina questa LoRA"
+  },
+  "@yovoice.lora.importHint": {
+    "defaultMessage": "All'importazione yovoice riconosce la fase della LoRA e la mette in Composizione o Timbro."
+  },
+  "@yovoice.lora.packs": {
+    "defaultMessage": "Pacchetti di stile"
+  },
+  "@yovoice.lora.pack.instrumental": {
+    "defaultMessage": "Musica strumentale senza voce. Nel testo lascia solo i tag di sezione, oppure attiva Strumentale."
+  },
+  "@yovoice.lora.pack.realAudio": {
+    "defaultMessage": "Fa suonare la fase di timbro più simile a una registrazione reale. Va bene con ogni stile."
+  },
+  "@yovoice.lora.pack.ethio": {
+    "defaultMessage": "Stili di musica etiope per la fase di composizione."
+  },
+  "@yovoice.lora.download": {
+    "defaultMessage": "Scarica"
+  },
+  "@yovoice.lora.downloading": {
+    "defaultMessage": "Download del pacchetto di stile"
+  },
+  "@yovoice.lora.apply": {
+    "defaultMessage": "Usa"
+  },
+  "@yovoice.lora.applied": {
+    "defaultMessage": "In uso"
+  },
+  "@yovoice.lora.license": {
+    "defaultMessage": "I pacchetti di stile sono fatti dalla community e ognuno indica la sua licenza. CC BY-NC significa solo uso non commerciale."
   },
   "@yovoice.options.candidates": {
     "defaultMessage": "Candidati"
