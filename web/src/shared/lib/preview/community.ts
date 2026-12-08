@@ -43,6 +43,18 @@ const songs: CommunitySong[] = [
   song(4, 'Lo-fi Morning', ['lo-fi', 'piano'], 210, 18, author('preview', 'Preview')),
   song(5, '旧唱片', ['jazz'], 97, 9, author('u2', 'Kai')),
   song(6, 'Summer Line', ['city pop'], 15, 1, author('preview', 'Preview')),
+  // 再补一些别人的歌，凑满一页（服务端每页 24 首），唱片架看起来和真的一样。
+  ...([
+    ['雨后的公交站', ['indie'], 88, 7, author('u4', '青柠')], ['Paper Planes', ['pop'], 156, 14, author('u5', 'Mio')],
+    ['外婆的厨房', ['folk'], 43, 5, author('u3', '阿禾')], ['Midnight Drive', ['synthwave'], 274, 22, author('u2', 'Kai')],
+    ['海盐汽水', ['city pop'], 131, 11, author('u1', '小满')], ['Slow Tide', ['ambient'], 37, 2, author('u6', 'Noa')],
+    ['十七岁的夏天', ['pop', 'guitar'], 189, 16, author('u4', '青柠')], ['Cassette Heart', ['lo-fi'], 102, 8, author('u5', 'Mio')],
+    ['北方的雪', ['ballad'], 64, 4, author('u7', '老周')], ['Golden Hour', ['jazz'], 118, 10, author('u6', 'Noa')],
+    ['猫在打盹', ['lo-fi'], 75, 6, author('u1', '小满')], ['Satellite', ['electronic'], 221, 19, author('u8', 'Rin')],
+    ['渡口', ['folk'], 29, 2, author('u7', '老周')], ['Velvet Night', ['r&b'], 143, 12, author('u8', 'Rin')],
+    ['晴天便利店', ['indie', 'guitar'], 52, 3, author('u4', '青柠')], ['Echoes', ['ambient'], 21, 1, author('u6', 'Noa')],
+    ['小城故事多', ['ballad'], 69, 5, author('u7', '老周')], ['Blue Hour', ['jazz', 'r&b'], 94, 7, author('u5', 'Mio')],
+  ] as const).map(([title, tags, plays, likes, who], index) => song(7 + index, title, [...tags], plays, likes, who)),
 ];
 const liked = new Set<string>();
 

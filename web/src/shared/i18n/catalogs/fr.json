@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Cliquez sur le disque ou le bras pour lire ou mettre en pause. Faites glisser le bras pour vous déplacer, tournez le disque pour scratcher, faites glisser le fond pour pivoter la vue."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Relevés du diamant"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Les flancs du sillon sous le diamant"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "vitesse"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "sillon"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "rayon"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "niveau"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "temps"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "réf."
   }
 }

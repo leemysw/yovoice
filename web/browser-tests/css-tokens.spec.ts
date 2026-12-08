@@ -10,8 +10,8 @@ test('样式表只引用已定义的 CSS 变量', () => {
   const defined = new Set<string>();
   const sources = [...files('node_modules/@astryxdesign/core/dist', /\.css$/), ...files('node_modules/@astryxdesign/theme-neutral', /\.css$/), ...files('src', /\.css$/)];
   for (const file of sources) for (const [, name] of readFileSync(file, 'utf8').matchAll(/(--[\w-]+)\s*:/g)) defined.add(name);
-  // 组件通过 style 属性或 style.setProperty 设置的变量。
-  for (const file of files('src', /\.tsx?$/)) for (const [, name] of readFileSync(file, 'utf8').matchAll(/['"](--[\w-]+)['"]\s*[:,]/g)) defined.add(name);
+  // 组件通过 style 属性设置的变量。
+  for (const file of files('src', /\.tsx?$/)) for (const [, name] of readFileSync(file, 'utf8').matchAll(/['"](--[\w-]+)['"]\s*:/g)) defined.add(name);
   const missing = files('src', /\.css$/).flatMap(file => readFileSync(file, 'utf8').split('\n').flatMap((line, index) =>
     [...line.matchAll(/var\((--[\w-]+)/g)].filter(([, name]) => !defined.has(name)).map(([, name]) => `${file}:${index + 1} ${name}`)));
   expect(missing).toEqual([]);

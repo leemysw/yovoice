@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Click the record or tonearm to play or pause. Drag the tonearm to seek, spin the record to scratch, drag empty space to turn the view."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Stylus readout"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "The groove walls passing under the stylus"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "speed"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "groove"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "radius"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "level"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "time"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "cat."
   }
 }

@@ -11,7 +11,8 @@ import { Selector } from '../../shared/selector';
 import { formatTime, type CommunitySong, type CommunitySongPage, type State } from '../../shared/workbench';
 import { coverArt } from '../music/cover-art';
 import { CoverCanvas } from '../music/song-cover';
-import { createDeck, type Deck } from './deck';
+import { createDeck, type Deck, type DeckFrame } from './deck';
+import { Readout, type ReadoutUpdate } from './readout';
 import { createScratch, type Sound } from './scratch';
 
 // 社区音乐：上面是唱机和这首歌的说明（封套、作者、喜欢、歌词），下面是唱片架。
@@ -92,6 +93,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   const canvas = useRef<HTMLCanvasElement>(null);
   const lyricBox = useRef<HTMLOListElement>(null);
   const deck = useRef<Deck | null>(null);
+  const readout = useRef<ReadoutUpdate | null>(null);
   const scratch = useMemo(createScratch, []);
   const sound = useRef<Sound | null>(null);
   const counted = useRef(new Set<string>());
@@ -221,11 +223,16 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   }, [lyricIndex, lyrics]);
 
   // 唱机：画不出来（没有 WebGL2）时只放封面。鼠标在唱机上的操作经 handlers 交回页面，始终用最新的状态。
-  const handlers = useRef({ toggle, seek: (_: number | null) => {}, scratch: (_phase: 'start' | 'move' | 'end', _seconds?: number) => {} });
+  const handlers = useRef({ toggle, seek: (_: number | null) => {}, scratch: (_phase: 'start' | 'move' | 'end', _seconds?: number) => {}, frame: (_: DeckFrame) => {} });
   const scratchState = useRef({ resume: false, at: 0 });
   useLayoutEffect(() => {
     handlers.current = {
       toggle,
+      // 唱机每画一帧，读数跟着更新：时间取 <audio> 当下的位置，波形用解码好的这首歌。
+      frame(frame) {
+        readout.current?.({ frame, time: audio.current?.currentTime ?? 0, duration: duration || current?.duration || 0,
+          sound: sound.current?.id === current?.id ? sound.current : null, id: current?.id ?? '' });
+      },
       seek(progress) {
         const element = audio.current;
         if (!element) return;
@@ -265,6 +272,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
         onSeek: progress => handlers.current.seek(progress),
         onScratch: (phase, seconds) => handlers.current.scratch(phase, seconds),
         onOrbit: setOrbited,
+        onFrame: frame => handlers.current.frame(frame),
       });
     } catch {
       setNoDeck(true);
@@ -280,30 +288,6 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   }, [playing, current, time, duration, ended]);
   // 离开这一页就停下。
   useEffect(() => { if (!active) audio.current?.pause(); }, [active]);
-
-  // 首屏：宽屏时唱机区按窗口高度伸缩，让唱片架一整排贴着底边露出来，往上滑再看其余的。
-  // 窗口太矮时保持原样往下滚；离底边留 scroll-padding-bottom 那么多。
-  const stage = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const box = stage.current, view = box?.parentElement, crate = box?.nextElementSibling;
-    if (!box || !view || !crate) return;
-    const wide = matchMedia('(min-width: 961px)');
-    const clear = () => { delete view.dataset.fold; view.style.removeProperty('--community-music-stage'); };
-    const fit = () => {
-      const row = crate.querySelector<HTMLElement>('.community-music-sleeve');
-      if (!row || !wide.matches) { clear(); return; }
-      // 用 offsetTop 量（相对这一页，不受切换页面时的过渡变换影响）。
-      const room = box.offsetHeight + view.clientHeight - parseFloat(getComputedStyle(view).scrollPaddingBottom) - row.offsetTop - row.offsetHeight;
-      // 只往高里长：最矮是唱机本来的 7:5（右边说明区放得下），最高是整行宽的 0.7 倍，再高就让第二排也露出来。
-      const natural = (box.firstElementChild as HTMLElement).offsetWidth * 5 / 7;
-      view.dataset.fold = '';
-      view.style.setProperty('--community-music-stage', `${Math.round(Math.max(natural, Math.min(box.offsetWidth * 0.7, room)))}px`);
-    };
-    const watch = new ResizeObserver(fit);
-    // 页面、唱机区和唱片架任何一个变了尺寸（窗口缩放、字体载入、唱片到了）都重算一次；结果是定值，算到稳定为止。
-    for (const target of [view, box, crate]) watch.observe(target);
-    return () => { watch.disconnect(); clear(); };
-  }, []);
 
   const next = () => {
     if (!current || mode === 'repeat') return;
@@ -344,11 +328,14 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   const filtered = !!(tag || search);
   const isLiked = !!current && liked.has(current.id);
   return <VStack className="community-music" gap={0} data-testid="community-music" data-playing={playing || undefined}>
-    <section ref={stage} className="community-music-stage" aria-label={t('@yovoice.communityMusic.deck')}>
-      <VStack className="community-music-deck" gap={0} hAlign="center" vAlign="center" data-no-deck={noDeck || undefined}>
-        <canvas ref={canvas} className="community-music-canvas" title={noDeck ? undefined : t('@yovoice.communityMusic.deckHint')} aria-hidden="true" />
-        {noDeck && current ? <HStack className="community-music-disc" gap={0} onClick={toggle}><SongArt song={current} size={480} /></HStack> : null}
-        {orbited ? <Button className="community-music-reset" size="sm" variant="ghost" isIconOnly icon={<RotateCcw />} label={t('@yovoice.communityMusic.resetView')} onClick={() => deck.current?.resetView()} /> : null}
+    <section className="community-music-stage" aria-label={t('@yovoice.communityMusic.deck')}>
+      <VStack className="community-music-player" gap={3}>
+        <VStack className="community-music-deck" gap={0} hAlign="center" vAlign="center" data-no-deck={noDeck || undefined}>
+          <canvas ref={canvas} className="community-music-canvas" title={noDeck ? undefined : t('@yovoice.communityMusic.deckHint')} aria-hidden="true" />
+          {noDeck && current ? <HStack className="community-music-disc" gap={0} onClick={toggle}><SongArt song={current} size={480} /></HStack> : null}
+          {orbited ? <Button className="community-music-reset" size="sm" variant="ghost" isIconOnly icon={<RotateCcw />} label={t('@yovoice.communityMusic.resetView')} onClick={() => deck.current?.resetView()} /> : null}
+        </VStack>
+        {noDeck ? null : <Readout bind={readout} />}
       </VStack>
       <VStack className="community-music-liner" gap={3} aria-live="polite">
         {current ? <>

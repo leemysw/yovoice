@@ -161,7 +161,11 @@ export interface DeckHandlers {
   onScratch: (phase: 'start' | 'move' | 'end', seconds?: number) => void;
   // 镜头是否转离了原来的角度。
   onOrbit: (moved: boolean) => void;
+  // 每画一帧报一次唱盘和唱针的状态，给唱机下面的读数用。
+  onFrame?: (frame: DeckFrame) => void;
 }
+// 唱盘转速（rpm）、角速度（rad/s），唱针离圆心的距离（米，不在唱片上方时是 null），唱针是否落下。
+export interface DeckFrame { rpm: number; speed: number; radius: number | null; down: boolean }
 export interface Deck {
   setRecord: (item: DeckRecord, options?: { drop?: boolean }) => void;
   setSound: (id: string, samples: Float32Array) => void;
@@ -233,6 +237,8 @@ export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): D
     if (moved !== orbited) { orbited = moved; handlers.onOrbit(moved); }
     aim();
     renderer.draw(view);
+    const [sx, sy] = stylusXY(view.al), radius = Math.hypot(sx, sy);
+    handlers.onFrame?.({ rpm: speed * 60 / TAU, speed, radius: !view.empty && radius < R_DISC ? radius : null, down: view.zt < LIFTED * 0.1 });
     const settled = Math.abs(speed) < 0.002 && near && Math.abs(height - view.zt) < 1e-4 && drop === 0 && !drag && !resetting;
     if (!settled || want.playing) frame = requestAnimationFrame(step);
   }

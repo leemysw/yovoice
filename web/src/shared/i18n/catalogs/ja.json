@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "レコードかトーンアームをクリックで再生・一時停止。アームをドラッグで頭出し、レコードを回すとスクラッチ、空いた所をドラッグで視点を回転。"
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "針の読み取り値"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "針の下を通る溝"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "回転数"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "線速度"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "半径"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "レベル"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "時間"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "品番"
   }
 }

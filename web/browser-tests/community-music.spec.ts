@@ -12,10 +12,8 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
 
   // 唱片架按新到排列；第一首先放到唱机上，但不自动播放。
   const sleeves = view.locator('.community-music-sleeve');
-  await expect(sleeves).toHaveCount(6);
+  await expect(sleeves).toHaveCount(24);
   await expect(sleeves.first()).toHaveAttribute('aria-current', 'true');
-  // 首屏底部露出一整排唱片。
-  await expect(sleeves.first()).toBeInViewport({ ratio: 1 });
   const liner = view.locator('.community-music-liner');
   await expect(liner.getByRole('heading', { level: 2 })).toHaveText('晚风停在窗台');
   await expect(liner.getByRole('button', { name: '播放', exact: true })).toBeVisible();
@@ -29,6 +27,10 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await expect(liner.getByRole('button', { name: '暂停', exact: true })).toBeVisible();
   await expect(liner.locator('.community-music-time')).not.toHaveText(/^00:00 \//);
   await expect(lyrics.locator('li[data-current]')).toHaveCount(1);
+  // 唱机下面的读数：唱片编号，时间跟着播放走。
+  const readout = view.getByRole('group', { name: '唱针读数' });
+  await expect(readout).toContainText('YV-00001');
+  await expect(readout).not.toContainText('00:00 /');
   await page.screenshot({ path: testInfo.outputPath('playing.png') });
 
   // 点歌词里的一句，从那句开始放。

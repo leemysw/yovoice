@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Clique no disco ou no braço para tocar ou pausar. Arraste o braço para pular, gire o disco para fazer scratch e arraste o fundo para girar a vista."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Leitura da agulha"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "As paredes do sulco sob a agulha"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "velocidade"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "sulco"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "raio"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "nível"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "tempo"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "cat."
   }
 }

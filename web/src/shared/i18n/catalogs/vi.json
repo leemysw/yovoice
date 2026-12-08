@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Bấm vào đĩa hoặc cần đĩa để phát hay tạm dừng. Kéo cần đĩa để tua, xoay đĩa để scratch, kéo chỗ trống để xoay góc nhìn."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Thông số kim"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Thành rãnh đang chạy dưới kim"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "tốc độ"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "rãnh"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "bán kính"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "mức"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "thời gian"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "mã"
   }
 }

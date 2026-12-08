@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Platte oder Tonarm anklicken für Wiedergabe/Pause. Tonarm ziehen zum Springen, Platte drehen zum Scratchen, freie Fläche ziehen zum Drehen der Ansicht."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Nadelanzeige"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Die Rillenwände unter der Nadel"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "Drehzahl"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "Rille"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "Radius"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "Pegel"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "Zeit"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "Kat.-Nr."
   }
 }

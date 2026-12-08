@@ -45,4 +45,4 @@
 
 ## 社区音乐
 
-- [vinyl](https://github.com/rauchg/vinyl)：MIT，Copyright (c) Guillermo Rauch。社区音乐页的 3D 唱机渲染（WebGL2 着色器、几何与绘制），改为透明背景以跟随应用主题；许可原文在 `web/src/features/community-music/vinyl/LICENSE`。
+- [vinyl](https://github.com/rauchg/vinyl)：MIT，Copyright (c) Guillermo Rauch。社区音乐页的 3D 唱机渲染（WebGL2 着色器、几何与绘制），改为透明背景以跟随应用主题；唱机下面的唱针读数参照它的 HUD 重写；许可原文在 `web/src/features/community-music/vinyl/LICENSE`。

@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "点唱片或唱臂播放、暂停；拖动唱臂定位，按住唱片转动可以搓碟，拖动空白处转动视角。"
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "唱针读数"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "唱针下正经过的纹路"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "转速"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "线速度"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "半径"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "电平"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "时间"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "编号"
   }
 }

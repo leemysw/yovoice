@@ -6445,5 +6445,29 @@
   },
   "@yovoice.communityMusic.deckHint": {
     "defaultMessage": "Fai clic sul disco o sul braccio per riprodurre o mettere in pausa. Trascina il braccio per spostarti, gira il disco per lo scratch, trascina lo sfondo per ruotare la vista."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Letture della puntina"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Le pareti del solco sotto la puntina"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "velocità"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "solco"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "raggio"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "livello"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "tempo"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "cat."
   }
 }

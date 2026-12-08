@@ -1,18 +1,15 @@
 /* 社区音乐：上面唱机与说明（封套、作者、喜欢、歌词），下面唱片架。颜色全部跟随应用主题，唱机画布背景透明。 */
 
 @layer app {
-  .community-music { position: relative; flex: 1; width: 100%; max-width: calc(var(--spacing-10) * 24); min-height: 0; margin-inline: auto; overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: var(--spacing-4);
+  .community-music { flex: 1; width: 100%; max-width: calc(var(--spacing-10) * 24); min-height: 0; margin-inline: auto; overflow-y: auto; overscroll-behavior: contain;
     padding: var(--spacing-5) var(--spacing-10) var(--spacing-10); }
   .community-music > * { flex-shrink: 0; }
 
   /* ===== 唱机与说明：宽屏左右两栏，窄屏上下排。 ===== */
-  /* 这一行的高度由唱机的宽高比定；宽屏时组件按窗口高度给出这一行的高度（data-fold 与 --community-music-stage），让唱片架一整排贴着底边露出来。
-     说明区不撑高这一行（contain: size），和唱机一样高，歌词在里面滚。 */
+  /* 这一行的高度由唱机的宽高比定，唱片架紧跟在下面，首屏能多看几排；说明区不撑高这一行（contain: size），和唱机一样高，歌词在里面滚。 */
   .community-music-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--spacing-6); align-items: stretch; }
+  .community-music-player { min-width: 0; }
   .community-music-deck { position: relative; min-width: 0; min-height: 0; aspect-ratio: 7 / 5; }
-  .community-music[data-fold] .community-music-stage { height: var(--community-music-stage); }
-  /* 唱机区按自己的宽高比贴在这一行顶上，多出的高度留给右边的歌词。 */
-  .community-music[data-fold] .community-music-deck { align-self: start; }
   .community-music-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   .community-music-canvas[data-grab="grab"] { cursor: grab; }
   .community-music-canvas[data-grab="grabbing"] { cursor: grabbing; }
@@ -25,6 +22,22 @@
   .community-music[data-playing] .community-music-disc { animation: community-music-spin 1.8s linear infinite; }
   @keyframes community-music-spin { to { transform: rotate(1turn); } }
   @media (prefers-reduced-motion: reduce) { .community-music[data-playing] .community-music-disc { animation: none; } }
+
+  /* 唱针读数：纹路是一条深色的槽（深浅主题下都像唱片），两道浅色槽壁随声波摆，两头淡出；圆点是唱针。数字用等宽字，两列。 */
+  /* 和唱机本身一样宽：左边空 3%，占八成多（见 deck.ts 的 MARGIN、FILL）。 */
+  .community-music-readout { width: 82%; margin-inline-start: 3%; font-family: var(--app-mono); font-size: var(--app-small-font); }
+  .community-music-scope { position: relative; height: calc(var(--spacing-12) * 1.25); mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
+  .community-music-scope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .community-music-scope-band { fill: light-dark(color-mix(in srgb, var(--app-ink) 88%, var(--app-paper)), var(--color-overlay)); }
+  .community-music-scope-wall { fill: none; stroke: color-mix(in srgb, var(--color-on-dark) 70%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .community-music-scope-line { position: absolute; inset-block: 0; inset-inline-start: 50%; width: var(--border-width); background: color-mix(in srgb, var(--app-accent) 45%, transparent); }
+  .community-music-scope-tip { position: absolute; inset-inline-start: 50%; top: 50%; width: var(--spacing-3); height: var(--spacing-3); border-radius: var(--radius-full); background: var(--app-accent); transform: translate(-50%, -50%);
+    transition: opacity var(--duration-fast) var(--ease-standard); }
+  .community-music-scope[data-lifted] .community-music-scope-tip { opacity: .3; }
+  .community-music-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-1) var(--spacing-6); margin: 0; }
+  .community-music-gauges div { display: flex; justify-content: space-between; gap: var(--spacing-2); min-width: 0; }
+  .community-music-gauges dt { color: var(--app-muted); white-space: nowrap; }
+  .community-music-gauges dd { margin: 0; color: var(--app-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .community-music-liner { min-width: 0; min-height: 0; contain: size; }
   .community-music-liner > :not(.community-music-lyrics) { flex-shrink: 0; }
