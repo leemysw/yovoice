@@ -9,18 +9,15 @@ import { useTranslator } from '@astryxdesign/core/i18n';
 import { ArrowUpRight, Check, LogIn, Play, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { ConfirmDelete } from '../../shared/ui/app-dialog';
 import { Selector } from '../../shared/selector';
-import { SettingsGroup, SettingsRow } from '../../shared/ui/settings-group';
 import { OrcaConnect } from '../../shared/ui/orca-connect';
 import { call, CallError, isDesktop } from '../../shared/lib/client';
 import { formatCallError } from '../../shared/i18n/format';
 import aiPresets from '@internal/llm/presets.json';
-import { aiTimeoutDefault, type AIProvider, type AITest, type CodexInfo, type State } from '../../shared/workbench';
+import { type AIProvider, type AITest, type CodexInfo, type State } from '../../shared/workbench';
 
 export interface AIPreset { key: string; name: string; format: string; baseURL: string; modelsPath: string; keyURL?: string; endpoint: string; plan?: string; icon?: string }
 export const presets = aiPresets as AIPreset[];
 const formats = ['chat_completions', 'responses', 'anthropic_messages'];
-// AI 请求超时的可选值（秒），与后端 AITimeoutMin / AITimeoutMax 一致。
-const timeouts = [300, 600, 1200, 1800];
 
 type Editing = AIProvider & { key: string };
 const fresh = (p: AIPreset): Editing => ({ id: '', preset: p.key, name: '', format: p.format, baseURL: p.baseURL, modelsPath: p.modelsPath, model: '', key: '' });
@@ -202,7 +199,6 @@ export function AISettings({ state, run, focus }: {
   const addable = presets.filter(p => p.key === 'custom' || !providers.some(x => x.preset === p.key));
   const presetName = (p: AIPreset) => p.key === 'custom' ? t('@yovoice.ai.customProvider') : p.name;
   const presetOf = (p: AIProvider) => presets.find(x => x.key === p.preset);
-  const timeout = state.preferences.aiTimeout || aiTimeoutDefault;
   // 参照 nexus：按量 API 与编程套餐地址、密钥都不同，分组单独成行；本地与自定义服务放在最后。
   const groups = [
     { key: 'api', items: addable.filter(p => p.endpoint === 'fixed' && p.plan !== 'coding') },
@@ -224,12 +220,5 @@ export function AISettings({ state, run, focus }: {
       <ProviderDetail key={connected ? `${selection.nonce}:connected` : selection.nonce} provider={provider} preset={preset} run={run}
         saved={id => setSelection(s => ({ ...s, value: id }))} removed={() => select(providers.find(p => p.id !== provider?.id)?.id ?? `preset:${preset.key}`)} />
     </HStack>
-    <SettingsGroup>
-      <SettingsRow label={t('@yovoice.settings.aiTimeout')} hint={t('@yovoice.settings.aiTimeoutHint')}>
-        <Selector size="sm" label={t('@yovoice.settings.aiTimeout')} isLabelHidden value={String(timeout)}
-          options={[...new Set([...timeouts, timeout])].sort((a, b) => a - b).map(seconds => ({ value: String(seconds), label: t('@yovoice.settings.aiTimeoutMinutes', { minutes: Math.round(seconds / 6) / 10 }) }))}
-          onChange={value => run(() => call('preferences.save', { ...state.preferences, aiTimeout: Number(value) }))} width="calc(var(--spacing-10) * 4)" />
-      </SettingsRow>
-    </SettingsGroup>
   </VStack>;
 }

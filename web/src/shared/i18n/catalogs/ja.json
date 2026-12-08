@@ -2364,7 +2364,7 @@
     "defaultMessage": "作品を開く"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。設定 › AI サービス で AI リクエストのタイムアウトを延ばすか、より速いモデルを選んでください。"
+    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。"
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "歌詞モード"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "生成の完了・失敗やモデルのダウンロード終了時に、Ocho が右下で提案します。"
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "AI リクエストのタイムアウト"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "執筆と画像生成で、各リクエストを待つ最長時間です。Ocho との対話にはタイムアウトがないので、止まったときは手動で停止してください。"
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} 分"
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "覚えている好み"

@@ -340,44 +340,6 @@ func waitChatIdle(t *testing.T, w *Workbench) []schema.AssistantMessage {
 	}
 }
 
-// 超时按设置计时，失败原因带上秒数，界面据此提示去设置里延长。
-func TestAITaskTimeout(t *testing.T) {
-	release := make(chan struct{})
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodGet {
-			_, _ = w.Write([]byte(`{"data":[{"id":"m"}]}`))
-			return
-		}
-		select {
-		case <-release:
-		case <-r.Context().Done():
-		}
-	}))
-	defer server.Close()
-	defer close(release)
-	w := aiWorkbench(t, server)
-	_, err := w.AIModels(context.Background(), "")
-	must(t, err)
-	p := w.Store.Read().Preferences
-	p.AITimeout = 1
-	if err = w.SavePreferences(p); err == nil {
-		t.Fatal("超时低于下限应拒绝")
-	}
-	p.AITimeout = schema.AITimeoutMin
-	must(t, w.SavePreferences(p))
-	if aiTimeout(w.Store.Read().Preferences) != time.Duration(schema.AITimeoutMin)*time.Second {
-		t.Fatal("应使用设置的超时")
-	}
-	// 测试里不等 30 秒：直接用很短的超时验证错误转换。
-	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
-	defer cancel()
-	_, err = w.complete(ctx, llm.Request{System: "s", Messages: []llm.Message{{Role: "user", Content: "x"}}})
-	var ce *msg.CallError
-	if !errors.As(err, &ce) || ce.Code != msg.ErrAINetwork && ce.Code != msg.ErrAITimeout {
-		t.Fatal("超时应返回可读的错误", err)
-	}
-}
-
 // 取消会中止正在进行的任务，且同一时间只允许一个 AI 任务。
 func TestCancelAI(t *testing.T) {
 	release := make(chan struct{})

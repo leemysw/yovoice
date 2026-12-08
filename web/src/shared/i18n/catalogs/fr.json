@@ -2364,7 +2364,7 @@
     "defaultMessage": "Ouvrir le projet"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Le service d’IA n’a pas terminé en {seconds} secondes. Augmentez le délai d’expiration des requêtes d’IA dans Paramètres › Services d’IA, ou choisissez un modèle plus rapide."
+    "defaultMessage": "Le service d’IA n’a pas terminé en {seconds} secondes."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Mode des paroles"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Quand une génération se termine ou échoue, ou qu'un téléchargement s'achève, Ocho propose une suggestion dans le coin."
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "Délai des requêtes IA"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "Durée maximale d’une requête d’écriture ou d’image. Les conversations avec Ocho n’ont pas de délai ; arrêtez-en une vous-même si elle bloque."
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} min"
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Préférences mémorisées"

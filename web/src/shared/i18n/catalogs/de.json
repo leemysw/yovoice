@@ -2364,7 +2364,7 @@
     "defaultMessage": "Projekt öffnen"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Der KI-Dienst ist nicht innerhalb von {seconds} Sekunden fertig geworden. Erhöhen Sie das KI-Zeitlimit unter Einstellungen › KI-Dienste oder wählen Sie ein schnelleres Modell."
+    "defaultMessage": "Der KI-Dienst ist nicht innerhalb von {seconds} Sekunden fertig geworden."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Textmodus"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Wenn eine Erzeugung fertig ist oder fehlschlägt oder ein Download endet, macht Ocho unten rechts einen Vorschlag."
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "Zeitlimit für KI-Anfragen"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "So lange darf eine Schreib- oder Bildanfrage dauern. Gespräche mit Ocho haben kein Zeitlimit; hängt eines, brich es selbst ab."
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} Min."
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Gemerkte Vorlieben"

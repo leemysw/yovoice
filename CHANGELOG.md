@@ -19,7 +19,7 @@
 - The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
 - *Community Music* in the sidebar (below My Voices) lists songs shared to the yovoice community. Click a sleeve to play it on a 3D turntable: drag the tonearm to seek, hold the record to scratch, and drag the background to look around. A readout under the deck shows the groove passing under the stylus, with speed, radius, level and time. Aligned lyrics follow the song word by word, and clicking a line plays from there. Sort by newest or most played, filter by tag or title, like songs, and after signing in under Settings › Community show only your own shares.
 - Community Music keeps the songs you've played on this computer, so playing one again, seeking or switching back starts right away without downloading it again. The cache stays under 512 MB, removes the songs not played for the longest first, and counts as Cache under Settings › General › Storage.
-- Chats with Ocho no longer have a timeout, so a long task with many steps is no longer cut off at the AI request timeout; stop a chat yourself if it gets stuck. The timeout for writing and image requests can now be set under Settings › AI Services (5–30 minutes), where the timeout message already pointed.
+- AI requests no longer time out: a long chat with Ocho that takes many steps, or a slow writing or image request, is no longer cut off after 10 minutes. Stop one yourself if it gets stuck.
 
 ### 简体中文
 
@@ -36,7 +36,7 @@
 - yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
 - 侧栏“我的声音”下面新增“社区音乐”，列出分享到 yovoice 社区的歌。点封套在 3D 唱机上播放：拖唱臂跳到别处，按住唱片可以搓碟，拖空白处转视角。唱机下面的读数显示唱针下正经过的纹路，以及转速、半径、电平和时间。对齐过的歌词逐字跟着走，点一句从那里放。可以按新到或热门排序，按标签和歌名筛选，喜欢一首歌；在“设置 › 社区”登录后可以只看自己的分享。
 - 社区音乐会把放过的歌存在本机：再放、拖动或切回来都能马上放，不用重新下载。缓存最多占 512 MB，超出时先删最久没放的，算在“设置 › 常规 › 存储”的“缓存”里。
-- 和 Ocho 对话不再设超时，步骤多的长任务不会因为到了 AI 请求超时被打断；卡住时可以手动停止。写作和生成图片的请求超时现在可以在“设置 › AI 服务”里调整（5–30 分钟），超时提示里提到的设置项之前并不存在。
+- AI 请求不再设超时：和 Ocho 对话时步骤多的长任务、较慢的写作或生成图片请求，不会再到 10 分钟就被打断。卡住时可以手动停止。
 
 ## [0.10.0] - 2026-12-01
 

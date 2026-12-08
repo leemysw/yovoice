@@ -2364,7 +2364,7 @@
     "defaultMessage": "Открыть проект"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "ИИ-сервис не ответил за {seconds} с. Увеличьте тайм-аут запросов ИИ в разделе «Настройки › ИИ-сервисы» или выберите более быструю модель."
+    "defaultMessage": "ИИ-сервис не ответил за {seconds} с."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Режим текста"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Когда генерация завершается или не удаётся, а также после загрузки модели Ocho предлагает подсказку в углу."
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "Тайм-аут запросов к ИИ"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "Сколько может длиться запрос на написание текста или создание изображения. У диалогов с Ocho нет тайм-аута: если диалог завис, остановите его сами."
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} мин"
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Запомненные предпочтения"

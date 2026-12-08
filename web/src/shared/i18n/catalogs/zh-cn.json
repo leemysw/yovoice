@@ -2364,7 +2364,7 @@
     "defaultMessage": "打开作品"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "AI 服务在 {seconds} 秒内没有写完。可以在“设置 › AI 服务”里延长 AI 请求超时，或换一个更快的模型。"
+    "defaultMessage": "AI 服务在 {seconds} 秒内没有写完。"
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "歌词模式"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "生成完成或失败、模型下载结束时，Ocho 在右下角给出建议。"
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "AI 请求超时"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "写作和生成图片时，每次请求最多等这么久。和 Ocho 对话不设超时，卡住时可以手动停止。"
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} 分钟"
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "记住的偏好"

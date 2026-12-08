@@ -260,16 +260,7 @@ func (w *Workbench) TestAIProvider(ctx context.Context, id string) (schema.AITes
 	return result, w.updateAIProvider(p.ID, func(p *schema.AIProvider) { p.LastTest = &result })
 }
 
-// aiTimeout 返回单次 AI 请求的超时，未设置时用默认值。
-func aiTimeout(p schema.Preferences) time.Duration {
-	seconds := p.AITimeout
-	if seconds < schema.AITimeoutMin || seconds > schema.AITimeoutMax {
-		seconds = schema.AITimeoutDefault
-	}
-	return time.Duration(seconds) * time.Second
-}
-
-// complete 用当前服务完成一次 AI 请求，每次请求按设置单独计时；任务级的取消由 startAI 管理。
+// complete 用当前服务完成一次 AI 请求；不设超时，任务级的取消由 startAI 管理。
 func (w *Workbench) complete(ctx context.Context, request llm.Request) (llm.Result, error) {
 	p, c, e := w.aiConfig("")
 	if e != nil {
@@ -278,20 +269,14 @@ func (w *Workbench) complete(ctx context.Context, request llm.Request) (llm.Resu
 	if c.Model == "" && c.Format != llm.FormatCodex {
 		return llm.Result{}, msg.Err(msg.ErrAINotConfigured, nil)
 	}
-	timeout := aiTimeout(w.Store.Read().Preferences)
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
 	host := ""
 	if u, e := url.Parse(c.BaseURL); e == nil {
 		host = u.Host
 	}
-	fields := []any{"provider_id", p.ID, "preset", p.Preset, "format", c.Format, "host", host, "model", c.Model, "turns", len(request.Messages), "max_tokens", request.MaxTokens, "timeout_s", int(timeout.Seconds())}
+	fields := []any{"provider_id", p.ID, "preset", p.Preset, "format", c.Format, "host", host, "model", c.Model, "turns", len(request.Messages), "max_tokens", request.MaxTokens}
 	diag.Log(w.Store.Root, "ai.request", fields...)
 	started := time.Now()
 	result, e := llm.Complete(ctx, w.client, c, request)
-	if e != nil && errors.Is(ctx.Err(), context.DeadlineExceeded) {
-		e = msg.Err(msg.ErrAITimeout, msg.Params{"seconds": int(timeout.Seconds())})
-	}
 	diag.Log(w.Store.Root, "ai.response", append(fields, "elapsed_ms", time.Since(started).Milliseconds(), "chars", len(result.Text), "truncated", result.Truncated, "error", diag.Error(e))...)
 	return result, e
 }
@@ -408,14 +393,13 @@ func (w *Workbench) runAI(task schema.AITask, providerID string, work func(conte
 	}
 	kind := task.Kind
 	task.ID, task.Status, task.StartedAt = schema.NewID(), "running", time.Now().UTC()
-	task.Timeout = int(aiTimeout(w.Store.Read().Preferences).Seconds())
 	if e := w.Store.Update(func(s *schema.State) { s.AITask = &task }, false); e != nil {
 		return schema.AITask{}, e
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan struct{})
 	w.ai.cancel, w.ai.task, w.ai.done = cancel, task.ID, done
-	diag.Log(w.Store.Root, "ai.task_started", "task_id", task.ID, "kind", kind, "project_id", task.ProjectID, "provider_id", providerID, "model", task.Model, "timeout_s", task.Timeout)
+	diag.Log(w.Store.Root, "ai.task_started", "task_id", task.ID, "kind", kind, "project_id", task.ProjectID, "provider_id", providerID, "model", task.Model)
 	go func() {
 		defer close(done)
 		defer cancel()

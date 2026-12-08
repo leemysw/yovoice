@@ -2364,7 +2364,7 @@
     "defaultMessage": "Apri progetto"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Il servizio IA non ha terminato entro {seconds} secondi. Aumenta il timeout delle richieste IA in Impostazioni › Servizi IA o scegli un modello più veloce."
+    "defaultMessage": "Il servizio IA non ha terminato entro {seconds} secondi."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Modalità testo"
@@ -3970,15 +3970,6 @@
   },
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Quando una generazione termina o fallisce, o finisce un download, Ocho offre un suggerimento nell'angolo."
-  },
-  "@yovoice.settings.aiTimeout": {
-    "defaultMessage": "Timeout delle richieste IA"
-  },
-  "@yovoice.settings.aiTimeoutHint": {
-    "defaultMessage": "Quanto può durare una richiesta di scrittura o di immagine. Le conversazioni con Ocho non hanno timeout; se una si blocca, fermala tu."
-  },
-  "@yovoice.settings.aiTimeoutMinutes": {
-    "defaultMessage": "{minutes} min"
   },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Preferenze ricordate"
