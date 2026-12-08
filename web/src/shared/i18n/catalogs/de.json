@@ -2364,7 +2364,7 @@
     "defaultMessage": "Projekt öffnen"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Der KI-Dienst ist nicht innerhalb von {seconds} Sekunden fertig geworden. Erhöhen Sie das KI-Zeitlimit unter Einstellungen › KI-Dienste oder wählen Sie ein schnelleres Modell."
+    "defaultMessage": "Der KI-Dienst ist nicht innerhalb von {seconds} Sekunden fertig geworden."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Textmodus"

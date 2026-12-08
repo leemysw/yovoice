@@ -2364,7 +2364,7 @@
     "defaultMessage": "開啟作品"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "AI 服務在 {seconds} 秒內沒有寫完。可以在「設定 › AI 服務」裡延長 AI 請求逾時，或換一個更快的模型。"
+    "defaultMessage": "AI 服務在 {seconds} 秒內沒有寫完。"
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "歌詞模式"

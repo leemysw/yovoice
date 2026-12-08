@@ -2364,7 +2364,7 @@
     "defaultMessage": "Abrir proyecto"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "El servicio de IA no terminó en {seconds} segundos. Aumenta el tiempo de espera de las solicitudes de IA en Ajustes › Servicios de IA o elige un modelo más rápido."
+    "defaultMessage": "El servicio de IA no terminó en {seconds} segundos."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Modo de letra"

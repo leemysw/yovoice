@@ -31,13 +31,6 @@ type AITest struct {
 
 const AIProviderLimit = 16
 
-// AI 请求（写作任务与助手对话一轮）的默认与允许的超时（秒），每次请求单独计时。
-const (
-	AITimeoutDefault = 600
-	AITimeoutMin     = 30
-	AITimeoutMax     = 1800
-)
-
 // AITask 是后台运行的 AI 写作任务：关闭对话框后仍在进行，结束后结果留在状态里等界面取用。
 // 只在内存中有效，重启后清除。Status 为 running、completed、failed 或 cancelled。
 type AITask struct {
@@ -52,7 +45,6 @@ type AITask struct {
 	Total       int             `json:"total,omitempty"`
 	Provider    string          `json:"provider"`
 	Model       string          `json:"model"`
-	Timeout     int             `json:"timeout"`
 	StartedAt   time.Time       `json:"startedAt"`
 	FinishedAt  *time.Time      `json:"finishedAt,omitempty"`
 	Result      json.RawMessage `json:"result,omitempty"`

@@ -221,7 +221,8 @@ const (
 	ErrAIResponse        Code = "@yovoice.error.aiResponse"
 	ErrAIModelsPath      Code = "@yovoice.error.aiModelsPath"
 	ErrAIResultInvalid   Code = "@yovoice.error.aiResultInvalid"
-	ErrAITimeout         Code = "@yovoice.error.aiTimeout"
+	// ErrAITimeout 已不再产生（AI 请求不设超时），保留给旧版本写入历史对话的失败消息显示文案。
+	ErrAITimeout Code = "@yovoice.error.aiTimeout"
 	// 内置助手（ocho 运行时）缺失：安装包未随附且未通过 YOVOICE_OCHO_PATH 指定。
 	ErrAssistantMissing Code = "@yovoice.error.assistantMissing"
 	// 当前 AI 服务无法供内置助手使用（如经 Codex CLI 的 ChatGPT 订阅）。

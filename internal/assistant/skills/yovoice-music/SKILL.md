@@ -29,6 +29,8 @@ YuE2 renders a song from a style prompt, lyrics and, optionally, a two-voice mel
 | Repeated sections with different chords (副歌和弦不一致) | `transform_melody` {"op":"syncChords"} gives later sections of the same kind the chords of their first appearance (`"shift"`: a section's start bar to use it as the source). Only when the summary's `repeatedSections` is true. |
 | Change harmony, style, lyrics or structure | Read [references/editing.md](references/editing.md) first. |
 | Write or fix notation | Read [references/abc-dialect.md](references/abc-dialect.md) before writing any ABC. |
+| Choose chords, shape a melody, fit Mandarin tones, plan a key change, or the user names a progression (4536251, 1645) | Read [references/theory.md](references/theory.md). |
+| A Mandopop song, or a request "like" a 2000s Mandarin singer (周杰伦、王力宏、陶喆、林俊杰、孙燕姿…) | Read [references/mandopop.md](references/mandopop.md): use the musical traits, never the artist's name, voice, melody or lyrics. |
 
 When `get_generation_status` returns a planned or covered `melody`, and after every `transform_melody`, read `vocalMiddle` and `register`: `low` or `high` means the vocal's middle note is outside YuE2's usual C4–A#5. When the register and the voice in the style disagree (a male voice over a high vocal, a female voice over a low one), propose the octave move before generating, and say why.
 

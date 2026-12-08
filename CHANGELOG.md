@@ -19,6 +19,8 @@
 - The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
 - *Community Music* in the sidebar (below My Voices) lists songs shared to the yovoice community. Click a sleeve to play it on a 3D turntable: drag the tonearm to seek, hold the record to scratch, and drag the background to look around. A readout under the deck shows the groove passing under the stylus, with speed, radius, level and time. Aligned lyrics follow the song word by word, and clicking a line plays from there. Sort by newest or most played, filter by tag or title, like songs, and after signing in under Settings › Community show only your own shares.
 - Community Music keeps the songs you've played on this computer, so playing one again, seeking or switching back starts right away without downloading it again. The cache stays under 512 MB, removes the songs not played for the longest first, and counts as Cache under Settings › General › Storage.
+- Ocho and the yovoice skill know more music theory for melody scores: chords in each key, common pop progressions (including the 4536251 and canon progressions), colour chords, melody shape, a last-chorus key lift, and how to fit Mandarin tones to the melody so words stay clear. Ocho can also write in the manner of 2000s Mandopop (China-wind pop, piano R&B, soulful R&B, opera-fused hip-hop, soaring ballads, clear-voiced band pop) from those styles' musical traits, without naming or imitating any singer.
+- AI requests no longer time out: a long chat with Ocho that takes many steps, or a slow writing or image request, is no longer cut off after 10 minutes. Stop one yourself if it gets stuck.
 
 ### 简体中文
 
@@ -35,6 +37,8 @@
 - yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
 - 侧栏“我的声音”下面新增“社区音乐”，列出分享到 yovoice 社区的歌。点封套在 3D 唱机上播放：拖唱臂跳到别处，按住唱片可以搓碟，拖空白处转视角。唱机下面的读数显示唱针下正经过的纹路，以及转速、半径、电平和时间。对齐过的歌词逐字跟着走，点一句从那里放。可以按新到或热门排序，按标签和歌名筛选，喜欢一首歌；在“设置 › 社区”登录后可以只看自己的分享。
 - 社区音乐会把放过的歌存在本机：再放、拖动或切回来都能马上放，不用重新下载。缓存最多占 512 MB，超出时先删最久没放的，算在“设置 › 常规 › 存储”的“缓存”里。
+- Ocho 和 yovoice skill 写旋律谱时懂更多乐理：各调的和弦、常用流行进行（含 4536251、卡农进行）、离调与借用和弦、旋律走向、最后一遍副歌升调，以及怎样让旋律顺着普通话声调走、不倒字。也能按 2000 年代华语流行的做法写歌（中国风、钢琴 R&B、灵魂 R&B、融合京剧的嘻哈、高音域抒情、清亮乐队流行），只借音乐手法，不写歌手名、不模仿嗓音。
+- AI 请求不再设超时：和 Ocho 对话时步骤多的长任务、较慢的写作或生成图片请求，不会再到 10 分钟就被打断。卡住时可以手动停止。
 
 ## [0.10.0] - 2026-12-01
 

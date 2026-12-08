@@ -2364,7 +2364,7 @@
     "defaultMessage": "Mở dự án"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Dịch vụ AI không hoàn tất trong {seconds} giây. Hãy tăng thời gian chờ yêu cầu AI trong Cài đặt › Dịch vụ AI, hoặc chọn mô hình nhanh hơn."
+    "defaultMessage": "Dịch vụ AI không hoàn tất trong {seconds} giây."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Chế độ lời"

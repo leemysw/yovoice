@@ -2364,7 +2364,7 @@
     "defaultMessage": "Открыть проект"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "ИИ-сервис не ответил за {seconds} с. Увеличьте тайм-аут запросов ИИ в разделе «Настройки › ИИ-сервисы» или выберите более быструю модель."
+    "defaultMessage": "ИИ-сервис не ответил за {seconds} с."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Режим текста"

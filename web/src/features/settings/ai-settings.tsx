@@ -18,7 +18,6 @@ import { type AIProvider, type AITest, type CodexInfo, type State } from '../../
 export interface AIPreset { key: string; name: string; format: string; baseURL: string; modelsPath: string; keyURL?: string; endpoint: string; plan?: string; icon?: string }
 export const presets = aiPresets as AIPreset[];
 const formats = ['chat_completions', 'responses', 'anthropic_messages'];
-// AI 请求超时的可选值（秒）。
 
 type Editing = AIProvider & { key: string };
 const fresh = (p: AIPreset): Editing => ({ id: '', preset: p.key, name: '', format: p.format, baseURL: p.baseURL, modelsPath: p.modelsPath, model: '', key: '' });

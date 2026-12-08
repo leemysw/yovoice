@@ -2364,7 +2364,7 @@
     "defaultMessage": "Open project"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "The AI service didn't finish within {seconds} seconds. Increase the AI request timeout in Settings › AI services, or pick a faster model."
+    "defaultMessage": "The AI service didn't finish within {seconds} seconds."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Lyrics mode"
