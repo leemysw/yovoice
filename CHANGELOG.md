@@ -17,6 +17,7 @@
 - *Re-render the timbre* in a YuE2 version's menu renders the same song again with a new seed: the melody, arrangement and phrasing stay exactly as they were and only the sound changes, for a take whose composition you like but whose audio came out muddy or noisy. It works for versions generated from this release on.
 - The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
 - *Community Music* in the sidebar (below My Voices) lists songs shared to the yovoice community. Click a sleeve to play it on a 3D turntable: drag the tonearm to seek, hold the record to scratch, and drag the background to look around. A readout under the deck shows the groove passing under the stylus, with speed, radius, level and time. Aligned lyrics follow the song word by word, and clicking a line plays from there. Sort by newest or most played, filter by tag or title, like songs, and after signing in under Settings › Community show only your own shares.
+- Community Music keeps the songs you've played on this computer, so playing one again, seeking or switching back starts right away without downloading it again. The cache stays under 512 MB, removes the songs not played for the longest first, and counts as Cache under Settings › General › Storage.
 
 ### 简体中文
 
@@ -31,6 +32,7 @@
 - YuE2 版本菜单里新增“换个音色重新渲染”：用新的种子把同一首歌再渲染一遍，旋律、编曲和唱法完全不变，只换声音。适合作曲满意、但声音发糊或有杂音的版本。从这个版本起生成的歌曲可以使用。
 - yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
 - 侧栏“我的声音”下面新增“社区音乐”，列出分享到 yovoice 社区的歌。点封套在 3D 唱机上播放：拖唱臂跳到别处，按住唱片可以搓碟，拖空白处转视角。唱机下面的读数显示唱针下正经过的纹路，以及转速、半径、电平和时间。对齐过的歌词逐字跟着走，点一句从那里放。可以按新到或热门排序，按标签和歌名筛选，喜欢一首歌；在“设置 › 社区”登录后可以只看自己的分享。
+- 社区音乐会把放过的歌存在本机：再放、拖动或切回来都能马上放，不用重新下载。缓存最多占 512 MB，超出时先删最久没放的，算在“设置 › 常规 › 存储”的“缓存”里。
 
 ## [0.10.0] - 2026-12-01
 

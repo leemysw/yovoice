@@ -16,7 +16,7 @@ import { Readout, type ReadoutUpdate } from './readout';
 import { createScratch, type Sound } from './scratch';
 
 // 社区音乐：上面是唱机和这首歌的说明（封套、作者、喜欢、歌词），下面是唱片架。
-// 歌从社区接口来，试听经本机服务代理（地址在 song.audio）；喜欢和播放计数用本机的访客标识，不需要登录。
+// 歌从社区接口来，试听经本机服务代理（地址在 song.audio），听过的歌存在本机缓存；喜欢和播放计数用本机的访客标识，不需要登录。
 // 「我的分享」只看自己公开的歌，要先在设置里登录社区。
 
 type Sort = 'new' | 'hot';
@@ -138,13 +138,15 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   }, []);
 
   // 声音解码出来以后唱片按真实的响度刻纹，搓碟也要用；只在开始放的时候取，光放上唱机不下载整首。
+  // 这次整首请求同时让本机服务把歌存进缓存，下次再放、拖动都读本机文件；没有唱机或歌太长时只存不解码。
   const decoding = useRef('');
   const decodeSound = useCallback((song: CommunitySong) => {
-    if (noDeck || song.duration > 900 || decoding.current === song.id || sound.current?.id === song.id) return;
+    if (decoding.current === song.id || sound.current?.id === song.id) return;
     decoding.current = song.id;
     void (async () => {
       const response = await fetch(song.audio);
       if (!response.ok) return;
+      if (noDeck || song.duration > 900) { await response.body?.cancel(); return; }
       const decoded = await new OfflineAudioContext(1, 1, 22050).decodeAudioData(await response.arrayBuffer());
       const samples = decoded.getChannelData(0);
       sound.current = { id: song.id, samples, rate: decoded.sampleRate };
