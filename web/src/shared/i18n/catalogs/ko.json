@@ -6344,6 +6344,27 @@
   "@yovoice.options.volume": {
     "defaultMessage": "음량"
   },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "관리"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "아직 다운로드한 스타일 팩이 없습니다."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "다운로드하기"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "가져온 LoRA"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "아직 가져온 LoRA가 없습니다."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "삭제"
+  },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "커뮤니티 음악"
   },

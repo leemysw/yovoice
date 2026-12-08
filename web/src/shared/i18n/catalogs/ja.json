@@ -6344,6 +6344,27 @@
   "@yovoice.options.volume": {
     "defaultMessage": "音量"
   },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "管理"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "スタイルパックはまだダウンロードされていません。"
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "ダウンロードへ"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "インポートした LoRA"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "LoRA はまだインポートされていません。"
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "削除"
+  },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "コミュニティの曲"
   },

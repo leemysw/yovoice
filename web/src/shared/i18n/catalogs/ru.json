@@ -6344,6 +6344,27 @@
   "@yovoice.options.volume": {
     "defaultMessage": "Громкость"
   },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "Управление"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "Пакеты стилей ещё не загружены."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "Загрузить"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "Импортированные LoRA"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "LoRA ещё не импортированы."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "Удалить"
+  },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Музыка сообщества"
   },

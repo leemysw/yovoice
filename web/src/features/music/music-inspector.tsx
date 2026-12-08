@@ -22,9 +22,9 @@ import { MorphFrame } from '../../shared/ui/morph-frame';
 const optionValues = (key: string) => definitions.ace_step.find(spec => spec.key === key)?.values ?? [];
 
 // 音乐检查器：常用的时长、演唱语言与风格预设放在右侧面板中，参照情绪预设的层级结构。
-export function MusicInspector({ draft, state, catalog, change, generate, cancel, settings, upgradeEngine, advanced, setAdvanced, header, soundEffects = false }: {
+export function MusicInspector({ draft, state, catalog, change, generate, cancel, settings, upgradeEngine, manageLora, advanced, setAdvanced, header, soundEffects = false }: {
   draft: Draft; state: State; catalog: ModelPackage[]; change: (patch: Partial<Draft>) => void; header?: ReactNode;
-  generate: () => void; cancel: () => void; settings: () => void; upgradeEngine: () => void; close?: () => void; advanced: boolean; setAdvanced: (value: boolean) => void; soundEffects?: boolean;
+  generate: () => void; cancel: () => void; settings: () => void; upgradeEngine: () => void; manageLora: () => void; close?: () => void; advanced: boolean; setAdvanced: (value: boolean) => void; soundEffects?: boolean;
 }) {
   const t = useTranslator();
   const busy = state.activity?.status === 'running';
@@ -199,7 +199,7 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
         <ModelOptions draft={draft} family="stable_audio" change={change} omit={['duration_seconds', 'edit', 'init_noise_level', 'inpaint_start', 'inpaint_end']} />
         </> : yue ? <>
         <ModelOptions draft={draft} family="yue2" change={change} omit={['cot', 'ar_lora', 'ar_lora_scale', 'nar_lora', 'nar_lora_scale']} />
-        <YueAdapters draft={draft} change={change} disabled={busy} activity={state.modelActivity} />
+        <YueAdapters draft={draft} change={change} disabled={busy} activity={state.modelActivity} manage={manageLora} />
         </> : <>
         <label className="number-field">{t('@yovoice.music.duration')}<input type="number" min={0} max={300} step={1} value={duration || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('duration_seconds', event.target.value ? Number(event.target.value) : 0)} /></label>
         <label className="number-field">{t('@yovoice.music.bpm')}<input type="number" min={30} max={300} step={1} value={Number(option('bpm', 0)) || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('bpm', event.target.value ? Number(event.target.value) : 0)} /></label>

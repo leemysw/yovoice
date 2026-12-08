@@ -6344,6 +6344,27 @@
   "@yovoice.options.volume": {
     "defaultMessage": "Volume"
   },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "Gerenciar"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "Nenhum pacote de estilo baixado ainda."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "Obter pacotes"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "LoRAs importados"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "Nenhum LoRA importado ainda."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "Excluir"
+  },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Músicas da comunidade"
   },

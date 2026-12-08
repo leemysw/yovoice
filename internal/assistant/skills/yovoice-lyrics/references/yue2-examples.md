@@ -90,7 +90,7 @@ Side-by-side runs by community LoRA authors (dozens of songs per claim) and the 
 
 ## Style packs (LoRA)
 
-YuE2 has two stages, each with an optional LoRA: composition (`ar_lora`, writes and performs the score) and timbre (`nar_lora`, turns the performance into sound). The user downloads or imports them under Music › Advanced › LoRA; you cannot attach one, but suggest a pack when style words are known not to work:
+YuE2 has two stages, each with an optional LoRA: composition (`ar_lora`, writes and performs the score) and timbre (`nar_lora`, turns the performance into sound). The user downloads or imports them under Settings › Models › LoRA and picks them under Music › Advanced › LoRA; you cannot attach one, but suggest a pack when style words are known not to work:
 
 - **YuE2 Instrumental** (composition): no vocals in 17 of 17 test songs at strength 1 with full planning and bare lowercase section tags (`[intro]`, `[verse]`, `[chorus]`, `[bridge]`, `[outro]`) as lyrics. Melody planning, words in the lyrics or strength 0.5 bring the voice back.
 - **YuE2 Real Audio** (timbre): a sound closer to a real recording; combines with any composition LoRA.
