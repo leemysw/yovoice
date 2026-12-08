@@ -6343,5 +6343,131 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "音量"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "社区音乐"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "挑一张，放上唱机"
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "这些歌都是大家用 yovoice 在自己的电脑上做出来的。"
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "唱机"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "唱片架"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "排序"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "新到"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "热门"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "全部"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "按标签筛选"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "搜索歌名"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "没有找到这样的唱片"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "暂无歌词"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "这首歌没有可显示的歌词。"
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "还原视角"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "喜欢"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "播放次数"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "正在加载唱片…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "顺序播放"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "随机播放"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "单曲循环"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "播放"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "暂停"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "播放进度（拖动唱臂）"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "唱片架还是空的"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "社区暂时连不上，请稍后再来。"
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "这张唱片暂时放不出来。"
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "做好一首歌后，在播放栏点「分享到社区」，它就会出现在这里。"
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "我的分享"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "登录社区后可以只看自己的分享（设置 › 社区）"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "你还没有公开的歌。分享的歌通过审核后会出现在这里。"
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "重试"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "再翻一些"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "点唱片或唱臂播放、暂停；拖动唱臂定位，按住唱片转动可以搓碟，拖动空白处转动视角。"
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "唱针读数"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "唱针下正经过的纹路"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "转速"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "线速度"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "半径"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "电平"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "时间"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "编号"
   }
 }

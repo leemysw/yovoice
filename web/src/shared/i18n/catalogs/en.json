@@ -6343,5 +6343,131 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Volume"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Community music"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Pick a record. Drop the needle."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Every song here was made with yovoice, on someone's own computer."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Turntable"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Record crate"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Sort"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "New arrivals"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Most played"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "All"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Filter by tag"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Search titles"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "No records match"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "No Lyrics Available"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "There aren't any lyrics available for this song."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Reset view"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "Like"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Plays"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Loading the record…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "Play in order"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Shuffle"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Repeat this song"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Play"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Pause"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Playback position (drag the tonearm)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "The crate is still empty"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "The community can't be reached right now. Please come back later."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "This record won't play right now."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Finish a song, choose “Share to community” in the player bar, and it will show up here."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "My shares"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Sign in to the community to see only your shares (Settings › Community)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "You have no public songs yet. Songs you share show up here once they pass review."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Try again"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Load more"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Click the record or tonearm to play or pause. Drag the tonearm to seek, spin the record to scratch, drag empty space to turn the view."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Stylus readout"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "The groove walls passing under the stylus"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "speed"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "groove"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "radius"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "level"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "time"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "cat."
   }
 }

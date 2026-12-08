@@ -32,6 +32,8 @@ type communityState struct {
 	shareCancel context.CancelFunc
 	shareID     string
 	wait        sync.WaitGroup
+	// previews 记着最近列出的作品的试听地址，本机服务按作品 ID 代理播放时取用。
+	previews map[string]string
 }
 
 // CommunityShareRequest 是界面填写的分享信息；分享的是一首歌的某个版本。

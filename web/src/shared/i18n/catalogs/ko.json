@@ -6343,5 +6343,131 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "음량"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "커뮤니티 음악"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "한 장 골라 바늘을 올리세요"
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "여기 있는 노래는 모두 누군가 자기 컴퓨터의 yovoice로 만든 것입니다."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "턴테이블"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "레코드 상자"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "정렬"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "새로 들어온"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "인기"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "전체"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "태그로 필터"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "제목 검색"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "맞는 레코드가 없습니다"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "가사 없음"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "이 노래에는 표시할 가사가 없습니다."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "시점 초기화"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "좋아요"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "재생 수"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "레코드를 불러오는 중…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "순서대로 재생"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "무작위 재생"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "한 곡 반복"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "재생"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "일시정지"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "재생 위치(톤암을 드래그)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "상자가 아직 비어 있어요"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "지금은 커뮤니티에 연결할 수 없습니다. 나중에 다시 방문해 주세요."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "이 레코드는 지금 재생할 수 없습니다."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "노래를 완성한 뒤 재생 바에서 '커뮤니티에 공유'를 누르면 여기에 나타납니다."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "내 공유"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "커뮤니티에 로그인하면 내 공유만 볼 수 있습니다(설정 › 커뮤니티)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "아직 공개된 노래가 없습니다. 공유한 노래는 검토를 통과하면 여기에 표시됩니다."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "다시 시도"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "더 보기"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "레코드나 톤암을 눌러 재생·일시정지합니다. 톤암을 끌어 위치를 옮기고, 레코드를 돌려 스크래치하고, 빈 곳을 끌어 시점을 돌립니다."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "바늘 판독값"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "바늘 아래를 지나는 홈"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "회전수"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "선속도"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "반경"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "레벨"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "시간"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "번호"
   }
 }

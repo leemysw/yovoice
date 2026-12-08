@@ -1,0 +1,25 @@
+// geometry.js 的类型声明：唱片、刻纹和唱臂的物理常数（SI 单位），供 TS 引用。
+export const RPM33: number;
+export const W33: number;
+export const REV_SECONDS: number;
+export const R_DISC: number;
+export const R_LEADIN: number;
+export const R_PROGRAM: number;
+export const R_PROGRAM_MIN: number;
+export const R_LOCK: number;
+export const R_LABEL: number;
+export const GROOVE_W: number;
+export const LAND_MIN: number;
+export const TAB_PER_REV: number;
+export const ARM_LE: number;
+export const ARM_D: number;
+export const ARM_BETA: number;
+export const PIVOT_ANG: number;
+export const PIVOT_X: number;
+export const PIVOT_Y: number;
+export const ALPHA_REST: number;
+export const ALPHA_MIN: number;
+export function alphaForRadius(radius: number): number;
+export function stylusXY(alpha: number): [number, number];
+export function grooveRadius(rTab: Float64Array, theta: number): number;
+export function thetaForRadius(rTab: Float64Array, radius: number): number;

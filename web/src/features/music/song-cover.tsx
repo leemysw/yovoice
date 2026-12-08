@@ -21,11 +21,12 @@ export function askGene(item: CoverSource) {
   void call('generation.gene', { id: item.id }).catch(() => undefined);
 }
 
-function coverImage(item: CoverSource) {
+function svgImage(svg: string) {
   const image = new Image();
-  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(coverArt(item.id, item.duration, item.gene).svg)}`;
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   return image.decode().then(() => image);
 }
+const coverImage = (item: CoverSource) => svgImage(coverArt(item.id, item.duration, item.gene).svg);
 
 // 在画布上画封面：图案铺满，再压一层从右上方来的光和固定位置的颗粒，像印出来、被灯照着的封套。
 function paint(canvas: HTMLCanvasElement, image: HTMLImageElement, seed: string) {
@@ -46,14 +47,19 @@ function paint(canvas: HTMLCanvasElement, image: HTMLImageElement, seed: string)
 }
 
 export function SongCover({ item, size = 320 }: { item: CoverSource; size?: number }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
   const { id, duration, gene } = item;
+  useEffect(() => askGene({ id, duration, gene }), [id, duration, gene]);
+  return <CoverCanvas seed={id} duration={duration} gene={gene} size={size} />;
+}
+
+// 只画封面、不请求响度起伏：社区作品的响度已随作品带来，版本编号也不在本机。mood 见 coverArt。
+export function CoverCanvas({ seed, duration, gene, mood, size = 320 }: { seed: string; duration: number; gene?: string; mood?: string; size?: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    askGene({ id, duration, gene });
     let live = true;
-    void coverImage({ id, duration, gene }).then(image => { if (live && canvas.current) paint(canvas.current, image, id); }).catch(() => undefined);
+    void svgImage(coverArt(seed, duration, gene, mood).svg).then(image => { if (live && canvas.current) paint(canvas.current, image, seed); }).catch(() => undefined);
     return () => { live = false; };
-  }, [id, duration, gene]);
+  }, [seed, duration, gene, mood]);
   return <canvas ref={canvas} className="song-cover" width={size} height={size} aria-hidden="true" />;
 }
 

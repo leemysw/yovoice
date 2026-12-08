@@ -6343,5 +6343,131 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Âm lượng"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Nhạc cộng đồng"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Chọn một đĩa. Hạ kim xuống."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Mỗi bài hát ở đây đều được tạo bằng yovoice, ngay trên máy tính của ai đó."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Mâm đĩa"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Thùng đĩa"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Sắp xếp"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "Mới về"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Nghe nhiều"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "Tất cả"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Lọc theo thẻ"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Tìm theo tên"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "Không có đĩa nào phù hợp"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "Chưa có lời bài hát"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "Bài hát này chưa có lời để hiển thị."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Đặt lại góc nhìn"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "Thích"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Lượt nghe"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Đang tải đĩa…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "Phát theo thứ tự"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Phát ngẫu nhiên"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Lặp lại bài này"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Phát"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Tạm dừng"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Vị trí phát (kéo cần đĩa)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "Thùng đĩa vẫn còn trống"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "Hiện không kết nối được với cộng đồng. Hãy quay lại sau."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "Hiện chưa phát được đĩa này."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Khi xong một bài hát, chọn “Chia sẻ lên cộng đồng” trên thanh phát, bài sẽ xuất hiện ở đây."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "Bài tôi chia sẻ"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Đăng nhập cộng đồng để chỉ xem bài bạn chia sẻ (Cài đặt › Cộng đồng)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "Bạn chưa có bài hát công khai nào. Bài bạn chia sẻ sẽ hiện ở đây sau khi được duyệt."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Thử lại"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Tải thêm"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Bấm vào đĩa hoặc cần đĩa để phát hay tạm dừng. Kéo cần đĩa để tua, xoay đĩa để scratch, kéo chỗ trống để xoay góc nhìn."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Thông số kim"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Thành rãnh đang chạy dưới kim"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "tốc độ"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "rãnh"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "bán kính"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "mức"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "thời gian"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "mã"
   }
 }

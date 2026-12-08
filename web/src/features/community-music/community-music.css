@@ -1,0 +1,107 @@
+/* 社区音乐：上面唱机与说明（封套、作者、喜欢、歌词），下面唱片架。颜色全部跟随应用主题，唱机画布背景透明。 */
+
+@layer app {
+  .community-music { flex: 1; width: 100%; max-width: calc(var(--spacing-10) * 24); min-height: 0; margin-inline: auto; overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--spacing-5) var(--spacing-10) var(--spacing-10); }
+  .community-music > * { flex-shrink: 0; }
+
+  /* ===== 唱机与说明：宽屏左右两栏，窄屏上下排。 ===== */
+  /* 这一行的高度由唱机的宽高比定，唱片架紧跟在下面，首屏能多看几排；说明区不撑高这一行（contain: size），和唱机一样高，歌词在里面滚。 */
+  .community-music-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--spacing-6); align-items: stretch; }
+  .community-music-player { min-width: 0; }
+  .community-music-deck { position: relative; min-width: 0; min-height: 0; aspect-ratio: 7 / 5; }
+  .community-music-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .community-music-canvas[data-grab="grab"] { cursor: grab; }
+  .community-music-canvas[data-grab="grabbing"] { cursor: grabbing; }
+  .community-music-deck[data-no-deck] .community-music-canvas { display: none; }
+  .community-music-reset { position: absolute; inset-block-start: var(--spacing-2); inset-inline-end: var(--spacing-2); }
+  /* 画不出唱机时：封面裁成一张唱片，放歌时慢慢转。 */
+  .community-music-disc { width: min(70%, 60vh); aspect-ratio: 1; border-radius: var(--radius-full); overflow: hidden; cursor: pointer;
+    box-shadow: 0 0 0 calc(var(--spacing-6) + var(--spacing-1)) color-mix(in srgb, var(--app-ink) 88%, var(--app-paper)), var(--shadow-high); }
+  .community-music-disc .song-cover { border-radius: var(--radius-full); }
+  .community-music[data-playing] .community-music-disc { animation: community-music-spin 1.8s linear infinite; }
+  @keyframes community-music-spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .community-music[data-playing] .community-music-disc { animation: none; } }
+
+  /* 唱针读数：纹路是一条深色的槽（深浅主题下都像唱片），两道浅色槽壁随声波摆，两头淡出；圆点是唱针。数字用等宽字，两列。 */
+  /* 和唱机本身一样宽：左边空 3%，占八成多（见 deck.ts 的 MARGIN、FILL）。 */
+  .community-music-readout { width: 82%; margin-inline-start: 3%; font-family: var(--app-mono); font-size: var(--app-small-font); }
+  .community-music-scope { position: relative; height: calc(var(--spacing-12) * 1.25); mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
+  .community-music-scope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .community-music-scope-band { fill: light-dark(color-mix(in srgb, var(--app-ink) 88%, var(--app-paper)), var(--color-overlay)); }
+  .community-music-scope-wall { fill: none; stroke: color-mix(in srgb, var(--color-on-dark) 70%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .community-music-scope-line { position: absolute; inset-block: 0; inset-inline-start: 50%; width: var(--border-width); background: color-mix(in srgb, var(--app-accent) 45%, transparent); }
+  .community-music-scope-tip { position: absolute; inset-inline-start: 50%; top: 50%; width: var(--spacing-3); height: var(--spacing-3); border-radius: var(--radius-full); background: var(--app-accent); transform: translate(-50%, -50%);
+    transition: opacity var(--duration-fast) var(--ease-standard); }
+  .community-music-scope[data-lifted] .community-music-scope-tip { opacity: .3; }
+  .community-music-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-1) var(--spacing-6); margin: 0; }
+  .community-music-gauges div { display: flex; justify-content: space-between; gap: var(--spacing-2); min-width: 0; }
+  .community-music-gauges dt { color: var(--app-muted); white-space: nowrap; }
+  .community-music-gauges dd { margin: 0; color: var(--app-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .community-music-liner { min-width: 0; min-height: 0; contain: size; }
+  .community-music-liner > :not(.community-music-lyrics) { flex-shrink: 0; }
+  .community-music-cover { flex: none; width: calc(var(--spacing-12) * 2.2); }
+  .community-music-cover .song-cover { border-radius: var(--radius-element); box-shadow: var(--shadow-med); }
+  .community-music-id { min-width: 0; }
+  .community-music-id h2 { margin: 0; font-size: var(--font-size-xl); line-height: 1.3; overflow-wrap: anywhere; }
+  .community-music-author { display: flex; align-items: center; gap: var(--spacing-1); margin: 0; color: var(--app-muted); font-size: var(--app-small-font); }
+  .community-music-stats { color: var(--app-muted); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
+  .community-music-like[aria-pressed="true"] { color: var(--color-icon-pink); }
+  .community-music-plays { display: inline-flex; align-items: center; gap: var(--spacing-1); }
+  .community-music-tags span { padding: var(--spacing-0-5) var(--spacing-2); border-radius: var(--radius-full); background: var(--app-surface); color: var(--app-muted); font-size: var(--font-size-xs); }
+  .community-music-desc { margin: 0; color: var(--app-muted); font-size: var(--app-small-font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* 播放键和底部播放栏的一样：小号圆形。 */
+  .community-music-play { flex: none; min-width: var(--spacing-8); min-height: var(--spacing-8); border-radius: var(--radius-full); color: var(--color-on-accent); }
+  .community-music-time { color: var(--app-muted); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 进度条：细线，已播放部分用强调色。 */
+  .community-music-seek { min-width: 0; height: var(--spacing-1); appearance: none; border-radius: var(--radius-full); cursor: pointer;
+    background: linear-gradient(to right, var(--app-accent) var(--community-music-progress), var(--app-line) 0); }
+  .community-music-seek::-webkit-slider-thumb { appearance: none; width: var(--spacing-3); height: var(--spacing-3); border-radius: var(--radius-full); background: var(--app-accent); }
+  .community-music-seek::-moz-range-thumb { width: var(--spacing-3); height: var(--spacing-3); border: 0; border-radius: var(--radius-full); background: var(--app-accent); }
+  .community-music-status { margin: 0; color: var(--app-muted); font-size: var(--app-small-font); }
+
+  /* 歌词：跟着播放滚动，当前句最亮，离得越远越淡；有逐字时间时字从左往右亮起来。点一句从那里放。 */
+  .community-music-lyrics { position: relative; flex: 1; min-height: 0; margin: 0; padding: var(--spacing-4) 0 40%; list-style: none; overflow-y: auto; scrollbar-width: none;
+    mask-image: linear-gradient(to bottom, transparent, black var(--spacing-4), black 70%, transparent); }
+  .community-music-lyrics li { padding-block: var(--spacing-1); color: color-mix(in srgb, var(--app-ink) 42%, transparent); font-size: var(--font-size-lg); line-height: 1.45; cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard); }
+  .community-music-lyrics li:hover { color: color-mix(in srgb, var(--app-ink) 72%, transparent); }
+  .community-music-lyrics li[data-current] { color: var(--app-ink); font-weight: var(--font-weight-medium); }
+  .community-music-lyrics li[data-current]:has(.community-music-word) { color: color-mix(in srgb, var(--app-ink) 42%, transparent); }
+  .community-music-word { color: transparent; -webkit-background-clip: text; background-clip: text; background-size: 200% 100%;
+    background-image: linear-gradient(90deg, var(--app-ink) 50%, color-mix(in srgb, var(--app-ink) 42%, transparent) 50%);
+    background-position: calc(100% - var(--community-music-fill) * 100%) 0; }
+  .community-music-lyrics li:not([data-current]) .community-music-word { color: inherit; background: none; }
+  .community-music-nolyrics { color: var(--app-muted); font-size: var(--app-small-font); }
+  .community-music-nolyrics strong { color: var(--app-ink); font-weight: var(--font-weight-medium); }
+  .community-music-welcome { margin-block: auto; }
+  .community-music-welcome h2 { margin: 0; font-size: var(--font-size-xl); }
+  .community-music-welcome p { margin: 0; color: var(--app-muted); }
+
+  /* ===== 唱片架：一排排封套，正在放的那张描一圈强调色。 ===== */
+  .community-music-crate { display: flex; flex-direction: column; gap: var(--spacing-4); margin-top: var(--spacing-6); padding-top: var(--spacing-5); border-top: var(--border-width) solid var(--app-line); }
+  .community-music-tools > .astryx-segmented-control { width: auto; flex: none; }
+  .community-music-hint { color: var(--app-muted); font-size: var(--font-size-xs); }
+  .community-music-sleeves { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing-12) * 2.4), 1fr)); gap: var(--spacing-5) var(--spacing-4); margin: 0; padding: 0; list-style: none; }
+  .community-music-sleeves[aria-busy="true"] { opacity: .7; }
+  .community-music-sleeve { display: flex; flex-direction: column; gap: var(--spacing-1); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .community-music-sleeve .song-cover { border-radius: var(--radius-element); box-shadow: var(--shadow-low); transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); }
+  .community-music-sleeve:hover .song-cover { transform: translateY(calc(var(--spacing-1) * -1)); box-shadow: var(--shadow-med); }
+  .community-music-sleeve:focus-visible { outline: none; }
+  .community-music-sleeve:focus-visible .song-cover { outline: calc(var(--border-width) * 2) solid var(--app-accent); outline-offset: var(--spacing-0-5); }
+  .community-music-sleeve[aria-current="true"] .song-cover { outline: calc(var(--border-width) * 2) solid var(--app-accent); outline-offset: var(--spacing-1); }
+  .community-music-sleeve-title { overflow: hidden; font-size: var(--app-small-font); font-weight: var(--font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
+  .community-music-sleeve small { overflow: hidden; color: var(--app-muted); font-size: var(--font-size-xs); white-space: nowrap; text-overflow: ellipsis; }
+  .community-music-empty { padding-block: var(--spacing-10); color: var(--app-muted); text-align: center; }
+  .community-music-empty p { margin: 0; }
+  .community-music-empty strong { color: var(--app-ink); }
+
+  @media (max-width: 960px) {
+    .community-music { padding: var(--spacing-5) var(--spacing-6) var(--spacing-6); }
+    .community-music-stage { grid-template-columns: minmax(0, 1fr); }
+    .community-music-deck { aspect-ratio: auto; height: clamp(calc(var(--spacing-12) * 5), 42vh, calc(var(--spacing-12) * 7)); }
+    .community-music-liner { contain: none; }
+    .community-music-lyrics { max-height: calc(var(--spacing-12) * 4); }
+  }
+}
