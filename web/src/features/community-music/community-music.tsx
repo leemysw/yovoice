@@ -281,6 +281,30 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   // 离开这一页就停下。
   useEffect(() => { if (!active) audio.current?.pause(); }, [active]);
 
+  // 首屏：宽屏时唱机区按窗口高度伸缩，让唱片架一整排贴着底边露出来，往上滑再看其余的。
+  // 窗口太矮时保持原样往下滚；离底边留 scroll-padding-bottom 那么多。
+  const stage = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const box = stage.current, view = box?.parentElement, crate = box?.nextElementSibling;
+    if (!box || !view || !crate) return;
+    const wide = matchMedia('(min-width: 961px)');
+    const clear = () => { delete view.dataset.fold; view.style.removeProperty('--community-music-stage'); };
+    const fit = () => {
+      const row = crate.querySelector<HTMLElement>('.community-music-sleeve');
+      if (!row || !wide.matches) { clear(); return; }
+      // 用 offsetTop 量（相对这一页，不受切换页面时的过渡变换影响）。
+      const room = box.offsetHeight + view.clientHeight - parseFloat(getComputedStyle(view).scrollPaddingBottom) - row.offsetTop - row.offsetHeight;
+      // 只往高里长：最矮是唱机本来的 7:5（右边说明区放得下），最高是整行宽的 0.62 倍，再高就让第二排也露出来。
+      const natural = (box.firstElementChild as HTMLElement).offsetWidth * 5 / 7;
+      view.dataset.fold = '';
+      view.style.setProperty('--community-music-stage', `${Math.round(Math.max(natural, Math.min(box.offsetWidth * 0.62, room)))}px`);
+    };
+    const watch = new ResizeObserver(fit);
+    // 页面、唱机区和唱片架任何一个变了尺寸（窗口缩放、字体载入、唱片到了）都重算一次；结果是定值，算到稳定为止。
+    for (const target of [view, box, crate]) watch.observe(target);
+    return () => { watch.disconnect(); clear(); };
+  }, []);
+
   const next = () => {
     if (!current || mode === 'repeat') return;
     const others = list.items.filter(item => item.id !== current.id);
@@ -321,7 +345,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   const isLiked = !!current && liked.has(current.id);
   return <VStack className="community-music" gap={0} data-testid="community-music" data-playing={playing || undefined}>
     <h1 className="community-music-heading">{t('@yovoice.nav.communityMusic')}</h1>
-    <section className="community-music-stage" aria-label={t('@yovoice.communityMusic.deck')}>
+    <section ref={stage} className="community-music-stage" aria-label={t('@yovoice.communityMusic.deck')}>
       <VStack className="community-music-deck" gap={0} hAlign="center" vAlign="center" data-no-deck={noDeck || undefined}>
         <canvas ref={canvas} className="community-music-canvas" title={noDeck ? undefined : t('@yovoice.communityMusic.deckHint')} aria-hidden="true" />
         {noDeck && current ? <HStack className="community-music-disc" gap={0} onClick={toggle}><SongArt song={current} size={480} /></HStack> : null}

@@ -14,6 +14,8 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   const sleeves = view.locator('.community-music-sleeve');
   await expect(sleeves).toHaveCount(6);
   await expect(sleeves.first()).toHaveAttribute('aria-current', 'true');
+  // 首屏底部露出一整排唱片。
+  await expect(sleeves.first()).toBeInViewport({ ratio: 1 });
   const liner = view.locator('.community-music-liner');
   await expect(liner.getByRole('heading', { level: 2 })).toHaveText('晚风停在窗台');
   await expect(liner.getByRole('button', { name: '播放', exact: true })).toBeVisible();
