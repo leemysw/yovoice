@@ -457,6 +457,8 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		return true, w.DeleteAdapter(p.ID)
 	case "adapter.downloadPack":
 		return true, w.DownloadStylePack(p.ID)
+	case "adapter.unqueuePack":
+		return true, w.UnqueueStylePack(p.ID)
 	case "melody.inspect", "melody.transform":
 		var input struct {
 			Abc   string `json:"abc"`

@@ -19,8 +19,8 @@ export function LoraLibrary({ state }: { state: State }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const { adapters, refresh, downloading } = useAdapters(state.modelActivity, e => setError(formatCallError(t, e)));
-  // 风格包下载占用模型下载的位置，别的模型在下载或导入时不能开始。
-  const modelBusy = state.modelActivity?.status === 'running';
+  // 风格包和模型共用下载队列：别的模型或风格包在下载时排队，等前面的下完自动开始；导入模型时不能开始。
+  const queueBlocked = state.modelActivity?.status === 'running' && state.modelActivity.kind !== 'download';
   const act = (action: () => Promise<unknown>) => {
     setBusy(true); setError('');
     void action().then(refresh).catch(e => setError(formatCallError(t, e))).finally(() => setBusy(false));
@@ -32,6 +32,7 @@ export function LoraLibrary({ state }: { state: State }) {
     const owned = files.flatMap(item => item.adapter ? [item.adapter] : []);
     const ready = files.every(item => item.adapter);
     const active = downloading === pack.id;
+    const queued = state.queuedPacks?.includes(pack.id) ?? false;
     const activity = state.modelActivity;
     return <VStack className="model-row settings-row" data-pack-id={pack.id} data-installed={ready} key={pack.id} gap={3}>
       <HStack className="model-summary" gap={4} vAlign="center" wrap="wrap">
@@ -48,7 +49,10 @@ export function LoraLibrary({ state }: { state: State }) {
         <HStack gap={2} vAlign="center">
           {/* 下载到一半（只有一个阶段的文件）时也可以删掉已有的部分重来。 */}
           {owned.length ? <Button size="sm" variant="ghost" label={t('@yovoice.lora.deletePack')} icon={<Trash2 size={16} />} isDisabled={busy || active} onClick={() => removeAll(owned)} /> : null}
-          {ready ? null : <Button size="sm" label={t('@yovoice.lora.download')} icon={<Download size={16} />} isDisabled={busy || modelBusy} onClick={() => act(() => call('adapter.downloadPack', { id: pack.id }))} />}
+          {queued ? <>
+            <small>{t('@yovoice.settings.download.queued')}</small>
+            <Button size="sm" variant="secondary" label={t('@yovoice.settings.cancelDownload')} isDisabled={busy} onClick={() => act(() => call('adapter.unqueuePack', { id: pack.id }))} />
+          </> : ready || active ? null : <Button size="sm" label={t('@yovoice.lora.download')} icon={<Download size={16} />} isDisabled={busy || queueBlocked} onClick={() => act(() => call('adapter.downloadPack', { id: pack.id }))} />}
         </HStack>
       </HStack>
       {active ? <VStack className="model-download" gap={2} role="status" aria-label={t('@yovoice.lora.downloading')}>

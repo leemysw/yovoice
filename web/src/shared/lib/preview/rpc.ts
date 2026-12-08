@@ -511,7 +511,21 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
   if (method === 'assistant.delete') return assistantDelete(state, data) as T;
   // 分轨、转为 MIDI 与导入 LoRA 需要本地模型和文件选择框，预览里只给出空列表。
   if (method === 'adapter.list') return [] as T;
-  if (method === 'adapter.downloadPack') return true as T;
+  if (method === 'adapter.downloadPack') {
+    // 别的下载在进行时和桌面版一样排队，演示排队状态。
+    const { id } = data as { id: string };
+    if (state.modelActivity?.kind === 'download' && state.modelActivity.status === 'running' && !state.queuedPacks?.includes(id)) {
+      state.queuedPacks = [...state.queuedPacks ?? [], id];
+      publish();
+    }
+    return true as T;
+  }
+  if (method === 'adapter.unqueuePack') {
+    const { id } = data as { id: string };
+    state.queuedPacks = state.queuedPacks?.filter(queued => queued !== id);
+    publish();
+    return true as T;
+  }
   if (method === 'midi.dismiss') { delete state.midiImport; publish(); return true as T; }
   if (method === 'model.cancel') {
     const { id } = data as { id: string };

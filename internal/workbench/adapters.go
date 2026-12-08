@@ -177,17 +177,63 @@ func adapterFilePart(path string) string {
 }
 
 // DownloadStylePack 下载风格包里还没有的文件，按包与阶段登记成适配器。它占用模型下载的位置，
-// 进度显示在模型活动里；别的模型正在下载时返回忙。中断后再下载从断点续传。
+// 进度显示在模型活动里；别的模型或风格包正在下载时和模型一样排队，等前面的下完自动开始。中断后再下载从断点续传。
 func (w *Workbench) DownloadStylePack(id string) error {
 	pack, err := catalog.LookupStylePack(id)
 	if err != nil {
 		return err
 	}
-	source := w.Store.Read().Preferences.DownloadSource
-	_, err = w.start("download", msg.ActivityDownload, msg.Params{"name": pack.Name}, ptr(pack.ID), func(ctx context.Context) error {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	s := w.Store.Read()
+	source := s.Preferences.DownloadSource
+	if w.installCancel != nil {
+		// 只有别的下载在进行时才能排队；同一个包正在下载，或模型槽被导入等操作占用时仍然拒绝。
+		a := s.ModelActivity
+		if w.closed || a == nil || a.Kind != "download" || a.ModelID == nil || *a.ModelID == id {
+			return msg.Err(msg.ErrBusy, nil)
+		}
+		if slices.Contains(s.QueuedPacks, id) {
+			return nil
+		}
+		if err = w.Store.Update(func(s *schema.State) { s.QueuedPacks = append(s.QueuedPacks, id) }, false); err != nil {
+			return err
+		}
+		w.downloadQueue = append(w.downloadQueue, queuedDownload{source: source, pack: &pack})
+		return nil
+	}
+	return w.startPackLocked(pack, source)
+}
+
+func (w *Workbench) startPackLocked(pack catalog.StylePack, source string) error {
+	_, err := w.startLocked("download", msg.ActivityDownload, msg.Params{"name": pack.Name}, ptr(pack.ID), func(ctx context.Context) error {
 		return w.downloadStylePack(ctx, pack, source)
-	})
+	}, nil)
 	return err
+}
+
+// startQueuedPackLocked 开始排到的风格包；排队期间取消了的跳过。调用方须持有 mu。
+func (w *Workbench) startQueuedPackLocked(pack catalog.StylePack, source string) {
+	if !slices.Contains(w.Store.Read().QueuedPacks, pack.ID) {
+		return
+	}
+	if err := w.Store.Update(func(s *schema.State) {
+		s.QueuedPacks = slices.DeleteFunc(s.QueuedPacks, func(id string) bool { return id == pack.ID })
+	}, false); err != nil {
+		return
+	}
+	if err := w.startPackLocked(pack, source); err != nil {
+		diag.Log(w.Store.Root, "adapter.queue_start_failed", "pack", pack.ID, "error", diag.Error(err))
+	}
+}
+
+// UnqueueStylePack 把排队的风格包移出队列；已经开始下载的不受影响。
+func (w *Workbench) UnqueueStylePack(id string) error {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.Store.Update(func(s *schema.State) {
+		s.QueuedPacks = slices.DeleteFunc(s.QueuedPacks, func(queued string) bool { return queued == id })
+	}, false)
 }
 
 func (w *Workbench) downloadStylePack(ctx context.Context, pack catalog.StylePack, source string) error {

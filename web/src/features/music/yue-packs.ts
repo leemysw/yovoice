@@ -31,7 +31,7 @@ export function hasTrigger(style: string, trigger: string) {
 // downloadingPack 是正在下载的风格包 ID：风格包下载占用模型下载的位置。
 export const downloadingPack = (activity?: Activity | null) => activity?.kind === 'download' && activity.status === 'running' ? activity.modelId ?? '' : '';
 
-// useAdapters 读取已导入的适配器列表；风格包下载结束后自动刷新。读取失败交给 onError。
+// useAdapters 读取已导入的适配器列表；风格包下载结束后（包括紧接着开始排队的下一个时）自动刷新。读取失败交给 onError。
 export function useAdapters(activity: Activity | null | undefined, onError: (error: unknown) => void) {
   const [adapters, setAdapters] = useState<Adapter[]>([]);
   const report = useRef(onError);
@@ -41,7 +41,7 @@ export function useAdapters(activity: Activity | null | undefined, onError: (err
   const downloading = downloadingPack(activity);
   const previous = useRef(downloading);
   useEffect(() => {
-    if (previous.current && !downloading) void refresh();
+    if (previous.current && previous.current !== downloading) void refresh();
     previous.current = downloading;
   }, [downloading, refresh]);
   return { adapters, refresh, downloading };
