@@ -3971,6 +3971,15 @@
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Khi tạo xong hoặc bị lỗi, hay khi tải mô hình xong, Ocho sẽ đưa gợi ý ở góc màn hình."
   },
+  "@yovoice.settings.aiTimeout": {
+    "defaultMessage": "Thời gian chờ yêu cầu AI"
+  },
+  "@yovoice.settings.aiTimeoutHint": {
+    "defaultMessage": "Thời gian tối đa cho mỗi yêu cầu viết hoặc tạo ảnh. Trò chuyện với Ocho không giới hạn thời gian; nếu bị treo, hãy tự dừng."
+  },
+  "@yovoice.settings.aiTimeoutMinutes": {
+    "defaultMessage": "{minutes} phút"
+  },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Sở thích đã ghi nhớ"
   },

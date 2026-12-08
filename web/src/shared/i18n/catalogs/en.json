@@ -3971,6 +3971,15 @@
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "When a generation finishes or fails, or a model download ends, Ocho offers a suggestion in the corner."
   },
+  "@yovoice.settings.aiTimeout": {
+    "defaultMessage": "AI request timeout"
+  },
+  "@yovoice.settings.aiTimeoutHint": {
+    "defaultMessage": "How long writing and image requests may take. Chats with Ocho have no timeout; stop one yourself if it gets stuck."
+  },
+  "@yovoice.settings.aiTimeoutMinutes": {
+    "defaultMessage": "{minutes} min"
+  },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Remembered preferences"
   },

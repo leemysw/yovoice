@@ -31,7 +31,7 @@ type AITest struct {
 
 const AIProviderLimit = 16
 
-// AI 请求（写作任务与助手对话一轮）的默认与允许的超时（秒），每次请求单独计时。
+// AI 请求的默认与允许的超时（秒）：写作任务与图片生成每次请求单独计时；助手对话不设超时。
 const (
 	AITimeoutDefault = 600
 	AITimeoutMin     = 30

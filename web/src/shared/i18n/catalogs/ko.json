@@ -3971,6 +3971,15 @@
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "생성이 끝나거나 실패했을 때, 모델 다운로드가 끝났을 때 Ocho가 오른쪽 아래에서 제안합니다."
   },
+  "@yovoice.settings.aiTimeout": {
+    "defaultMessage": "AI 요청 시간 제한"
+  },
+  "@yovoice.settings.aiTimeoutHint": {
+    "defaultMessage": "글쓰기와 이미지 생성에서 요청마다 기다리는 최대 시간입니다. Ocho와의 대화에는 시간 제한이 없으니, 멈춘 것 같으면 직접 중지하세요."
+  },
+  "@yovoice.settings.aiTimeoutMinutes": {
+    "defaultMessage": "{minutes}분"
+  },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "기억한 취향"
   },

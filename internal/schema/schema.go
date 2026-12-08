@@ -342,7 +342,7 @@ type Preferences struct {
 	PerformanceFirst bool     `json:"performanceFirst,omitempty"`
 	ModelDirectory   *string  `json:"modelDirectory"`
 	UiLocale         UiLocale `json:"uiLocale"`
-	// AITimeout 是单次 AI 请求的超时秒数，0 表示默认值。
+	// AITimeout 是写作任务与图片生成单次请求的超时秒数，0 表示默认值；助手对话不设超时。
 	AITimeout int `json:"aiTimeout,omitempty"`
 	// IntroSeen 表示已看过首次启动的开场画面，之后启动只显示简短的加载动画。
 	IntroSeen bool `json:"introSeen,omitempty"`

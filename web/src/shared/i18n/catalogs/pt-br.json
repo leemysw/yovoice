@@ -3971,6 +3971,15 @@
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Quando uma geração termina ou falha, ou um download acaba, o Ocho oferece uma sugestão no canto."
   },
+  "@yovoice.settings.aiTimeout": {
+    "defaultMessage": "Tempo limite das solicitações de IA"
+  },
+  "@yovoice.settings.aiTimeoutHint": {
+    "defaultMessage": "Quanto uma solicitação de escrita ou de imagem pode levar. Conversas com o Ocho não têm tempo limite; se uma travar, pare-a você mesmo."
+  },
+  "@yovoice.settings.aiTimeoutMinutes": {
+    "defaultMessage": "{minutes} min"
+  },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Preferências lembradas"
   },

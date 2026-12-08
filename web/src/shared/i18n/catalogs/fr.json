@@ -3971,6 +3971,15 @@
   "@yovoice.settings.assistantNudgesHint": {
     "defaultMessage": "Quand une génération se termine ou échoue, ou qu'un téléchargement s'achève, Ocho propose une suggestion dans le coin."
   },
+  "@yovoice.settings.aiTimeout": {
+    "defaultMessage": "Délai des requêtes IA"
+  },
+  "@yovoice.settings.aiTimeoutHint": {
+    "defaultMessage": "Durée maximale d’une requête d’écriture ou d’image. Les conversations avec Ocho n’ont pas de délai ; arrêtez-en une vous-même si elle bloque."
+  },
+  "@yovoice.settings.aiTimeoutMinutes": {
+    "defaultMessage": "{minutes} min"
+  },
   "@yovoice.settings.assistantMemory": {
     "defaultMessage": "Préférences mémorisées"
   },
