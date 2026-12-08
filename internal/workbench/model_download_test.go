@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -589,5 +590,64 @@ func TestModelDownloadsQueueBehindActiveDownload(t *testing.T) {
 	defer mu.Unlock()
 	if strings.Join(order, ",") != "first,second" {
 		t.Fatal(order)
+	}
+}
+
+// 风格包和模型共用下载队列：别的下载进行时排队，取消排队的不再开始。
+func TestStylePacksQueueBehindModelDownload(t *testing.T) {
+	w, err := New(t.TempDir())
+	must(t, err)
+	defer w.Close()
+	data := []byte("queued model weights")
+	file := modelTestFile("a.gguf", data)
+	model := catalog.ModelPackage{ID: "first", RemotePath: "first.gguf", SHA256: file.SHA256, Size: file.Size, Revision: "latest"}
+	release, started := make(chan struct{}), make(chan struct{})
+	var requested []string
+	var mu sync.Mutex
+	server := httptest.NewServer(http.HandlerFunc(func(out http.ResponseWriter, req *http.Request) {
+		mu.Lock()
+		requested = append(requested, req.URL.Path)
+		mu.Unlock()
+		if strings.HasSuffix(req.URL.Path, "/first.gguf") {
+			close(started)
+			<-release
+		}
+		_, _ = out.Write(data)
+	}))
+	defer server.Close()
+	useModelTestServer(t, w, server)
+	if len(catalog.StylePacks) < 2 {
+		t.Skip("目录里的风格包不足两个")
+	}
+	kept, dropped := catalog.StylePacks[0], catalog.StylePacks[1]
+	must(t, w.downloadCatalogModel(model, ""))
+	<-started
+	must(t, w.DownloadStylePack(kept.ID))
+	must(t, w.DownloadStylePack(dropped.ID))
+	must(t, w.DownloadStylePack(kept.ID))
+	if queued := w.Store.Read().QueuedPacks; strings.Join(queued, ",") != kept.ID+","+dropped.ID {
+		t.Fatal("排队的风格包不对：", queued)
+	}
+	must(t, w.UnqueueStylePack(dropped.ID))
+	close(release)
+	// 模型下完以后排到的风格包开始下载（测试服务器给的内容校验不过，只看它开始了）。
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		if a := w.Store.Read().ModelActivity; a != nil && a.ModelID != nil && *a.ModelID == kept.ID && a.Status != "running" {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	<-w.ModelDone()
+	if queued := w.Store.Read().QueuedPacks; len(queued) != 0 {
+		t.Fatal("队列应已清空：", queued)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	hits := func(pack catalog.StylePack) bool {
+		return slices.ContainsFunc(requested, func(path string) bool { return strings.HasSuffix(path, "/"+pack.Files[0].Path) })
+	}
+	if !hits(kept) || hits(dropped) {
+		t.Fatal("应只下载排队中的风格包：", requested)
 	}
 }

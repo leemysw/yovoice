@@ -130,6 +130,8 @@ export interface State {
   characters: Character[]; previews: CharacterPreview[]; drafts: Draft[]; voices: Voice[]; models: InstalledModel[]; history: Generation[];
   preferences: Preferences; runtimePath: string | null; runtimeBackend: string | null; runtimeVersion: string | null; runtimes?: Record<string, { path: string; version: string }>; activity: Activity | null; modelActivity?: Activity | null;
   modelDownloads?: Record<string, { version: string; received: number; total: number; status: string }>;
+  // 排队等下载的风格包，按加入顺序。
+  queuedPacks?: string[];
   aiProviders?: AIProvider[]; aiProviderID?: string; aiTask?: AITask;
   melody?: MelodyResult;
   midiImport?: MidiImport;

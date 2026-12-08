@@ -16,10 +16,11 @@ import (
 	"yovoice/internal/store"
 )
 
-// queuedDownload 记住排队任务开始时要用的目录定义、版本和下载来源。
+// queuedDownload 记住排队任务开始时要用的目录定义、版本和下载来源；pack 不为空时是风格包。
 type queuedDownload struct {
 	definition      catalog.ModelPackage
 	version, source string
+	pack            *catalog.StylePack
 }
 
 var modelTransferDirectory = regexp.MustCompile(`^\.yovoice-model-[0-9a-f]{32}$`)
@@ -141,7 +142,7 @@ func (w *Workbench) downloadCatalogModelLocked(definition catalog.ModelPackage, 
 		}, true); err != nil {
 			return err
 		}
-		w.downloadQueue = append(w.downloadQueue, queuedDownload{definition, version, source})
+		w.downloadQueue = append(w.downloadQueue, queuedDownload{definition: definition, version: version, source: source})
 		return nil
 	}
 	job.Status = "running"
@@ -288,6 +289,10 @@ func (w *Workbench) startQueuedDownloadLocked() {
 	for !w.closed && w.installCancel == nil && len(w.downloadQueue) > 0 {
 		next := w.downloadQueue[0]
 		w.downloadQueue = w.downloadQueue[1:]
+		if next.pack != nil {
+			w.startQueuedPackLocked(*next.pack, next.source)
+			continue
+		}
 		id := next.definition.ID
 		// 排队期间被暂停或取消的任务已不在队列状态，跳过。
 		job, ok := w.Store.Read().ModelDownloads[id]
