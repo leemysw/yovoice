@@ -6364,5 +6364,131 @@
   },
   "@yovoice.lora.deletePack": {
     "defaultMessage": "Löschen"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Community-Musik"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Such dir eine Platte aus. Nadel drauf."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Jeder Song hier wurde mit yovoice gemacht, auf dem eigenen Rechner."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Plattenspieler"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Plattenkiste"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Sortierung"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "Neu eingetroffen"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Meistgespielt"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "Alle"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Nach Tag filtern"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Titel suchen"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "Keine passende Platte"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "Kein Liedtext verfügbar"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "Für diesen Song ist kein Liedtext verfügbar."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Ansicht zurücksetzen"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "Gefällt mir"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Wiedergaben"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Platte wird geladen…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "Der Reihe nach"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Zufällige Wiedergabe"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Song wiederholen"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Abspielen"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Pause"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Wiedergabeposition (Tonarm ziehen)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "Die Kiste ist noch leer"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "Die Community ist gerade nicht erreichbar. Schau später wieder vorbei."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "Diese Platte lässt sich gerade nicht abspielen."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Ist ein Song fertig, wähle in der Wiedergabeleiste „In der Community teilen“ – dann erscheint er hier."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "Meine Beiträge"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Melde dich bei der Community an, um nur deine Beiträge zu sehen (Einstellungen › Community)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "Du hast noch keine öffentlichen Songs. Geteilte Songs erscheinen hier, sobald sie geprüft sind."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Erneut versuchen"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Mehr laden"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Platte oder Tonarm anklicken für Wiedergabe/Pause. Tonarm ziehen zum Springen, Platte drehen zum Scratchen, freie Fläche ziehen zum Drehen der Ansicht."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Nadelanzeige"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Die Rillenwände unter der Nadel"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "Drehzahl"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "Rille"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "Radius"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "Pegel"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "Zeit"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "Kat.-Nr."
   }
 }

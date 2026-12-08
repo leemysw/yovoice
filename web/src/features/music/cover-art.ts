@@ -8,7 +8,7 @@ const TAU = Math.PI * 2;
 const GENE_LENGTH = 96;
 
 // 由字符串得到可重复的随机数序列（FNV-1a 取种子，mulberry32 出数）。
-function seeded(text: string) {
+export function seeded(text: string) {
   let seed = 2166136261;
   for (let i = 0; i < text.length; i++) seed = Math.imul(seed ^ text.charCodeAt(i), 16777619);
   return () => {
@@ -39,8 +39,9 @@ const hsl = (h: number, s: number, l: number) => `hsl(${Math.round(((h % 360) + 
 interface Colors { paper: string; a: string; b: string; ink: string; glow: string; hue: number; accent: number }
 
 // 三种底色：夜色、浓色、纸色。hue、accent 是主色和对比色的色相，播放页背景沿用。
-function palette(random: Random): Colors {
-  const hue = random() * 360 + (random() - 0.5) * 36;
+// mood 是社区作品的第一个标签：没有版本编号的作品按它定色相，标签相同的歌颜色接近，和落地页一致。
+function palette(random: Random, mood = ''): Colors {
+  const hue = (mood ? seeded(mood)() * 360 : random() * 360) + (random() - 0.5) * 36;
   const other = hue + (random() < 0.5 ? 1 : -1) * (40 + random() * 130);
   const pick = random(), tones = { hue: ((hue % 360) + 360) % 360, accent: ((other % 360) + 360) % 360 };
   if (pick < 0.42) return { paper: hsl(hue, 30, 10), a: hsl(hue, 72, 64), b: hsl(other, 82, 68), ink: '#f4f1e8', glow: hsl(hue, 72, 58), ...tones };
@@ -100,9 +101,10 @@ const forms: Form[] = [
 export type CoverArt = Colors & { svg: string };
 
 // seed 是版本编号；gene 是 96 个十六进制字符的响度起伏，没有时按身份推一条。返回颜色和整张封面的 SVG（不含文字）。
-export function coverArt(seed: string, duration: number, gene?: string): CoverArt {
+// mood 只给没有版本编号的社区作品用（见 palette）。
+export function coverArt(seed: string, duration: number, gene?: string, mood?: string): CoverArt {
   const random = seeded(`${seed}|${Math.round(duration || 0)}`);
-  const colors = palette(random), form = forms[Math.floor(random() * forms.length)];
+  const colors = palette(random, mood?.trim().toLowerCase()), form = forms[Math.floor(random() * forms.length)];
   const contour = gene?.length === GENE_LENGTH ? [...gene].map(char => 0.05 + parseInt(char, 16) / 15 * 0.95) : guessedContour(seeded(`${seed}~`));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="${colors.paper}"/>${form(contour, random, colors)}</svg>`;
   return { ...colors, svg };

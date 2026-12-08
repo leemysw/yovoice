@@ -57,6 +57,8 @@ const TimelineEditor = lazy(() => import('../features/media/timeline-editor').th
 const TranscribePage = lazy(() => import('../features/transcribe/transcribe-page').then(module => ({ default: module.TranscribePage })));
 // 分轨工作台（分轨与转 MIDI 的结果）按需加载。
 const StemStudio = lazy(() => import('../features/music/stem-studio').then(module => ({ default: module.StemStudio })));
+// 社区音乐带唱机渲染器，打开时再加载。
+const CommunityMusic = lazy(() => import('../features/community-music/community-music').then(module => ({ default: module.CommunityMusic })));
 const BookImport = lazy(() => import('../features/library/book-import').then(module => ({ default: module.BookImport })));
 
 // 工作台界面：导航、页面切换与各页面之间的协作；作品保存由 useDraftSession 负责。
@@ -362,6 +364,9 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
           </PageBoundary></VStack> : null}
           {visited.has('transcribe') ? <VStack id="transcribe-panel" className="page-panel" gap={0} style={{ display: page === 'transcribe' ? 'flex' : 'none' }}><PageBoundary name="transcribe">
             <Suspense fallback={<p className="loading" role="status">{t('@yovoice.app.loading')}</p>}><TranscribePage state={state} active={page === 'transcribe'} openSettings={() => openSettings('qwen3-asr-0.6b-q8')} /></Suspense>
+          </PageBoundary></VStack> : null}
+          {visited.has('community-music') ? <VStack id="community-music-panel" className="page-panel" gap={0} style={{ display: page === 'community-music' ? 'flex' : 'none' }}><PageBoundary name="community-music">
+            <Suspense fallback={<p className="loading" role="status">{t('@yovoice.app.loading')}</p>}><CommunityMusic state={state} active={page === 'community-music'} /></Suspense>
           </PageBoundary></VStack> : null}
           {visited.has('settings') ? <VStack className="page-panel" gap={0} style={{ display: page === 'settings' ? 'flex' : 'none' }}>
             <PageBoundary name="settings"><Suspense fallback={<p role="status">{t('@yovoice.app.loadingSettings')}</p>}><Settings focus={settingsFocus} state={state} catalog={catalog} engine={engine} draft={draft} run={run} active={page === 'settings'} onError={onError}
