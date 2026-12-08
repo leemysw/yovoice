@@ -28,7 +28,7 @@ for (const x of [-0.185, 0.27]) for (const y of [-0.19, 0.19]) for (const z of [
 for (const x of [PIVOT_X - 0.03, PIVOT_X + 0.03]) for (const y of [PIVOT_Y - 0.03, PIVOT_Y + 0.07]) HULL.push([x, y, 0.05]);
 // 外框离画布边留的空（裁剪坐标，画布宽或高的一半为 1）。
 const MARGIN = 0.03;
-// 唱机只占画布的这么大：左边贴齐标题，上下居中，和右边说明区之间留出呼吸。
+// 唱机只占画布的这么大：左边贴齐页面内容的左边，上下居中，和右边说明区之间留出呼吸。
 const FILL = 0.85;
 
 // 正面视角下外框在画面上占的范围（裁剪坐标）。
@@ -184,7 +184,7 @@ export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): D
   const musicEnd = () => record?.end ?? R_PROGRAM - 100 * PITCH;
   const radiusAt = (progress: number) => R_PROGRAM - clamp(progress, 0, 1) * (R_PROGRAM - musicEnd());
 
-  // 取景：按正面视角下唱机的外框，镜头推到装下并留出余地，再把画面挪到靠左、上下居中，和页面标题、右边的说明对齐。
+  // 取景：按正面视角下唱机的外框，镜头推到装下并留出余地，再把画面挪到靠左、上下居中，和下面的唱片架左对齐、和右边的说明上下呼应。
   // 转着看时沿用这一次的距离和位置，不跟着忽大忽小。
   let framed = '';
   function aim() {

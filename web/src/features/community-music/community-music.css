@@ -4,7 +4,6 @@
   .community-music { position: relative; flex: 1; width: 100%; max-width: calc(var(--spacing-10) * 24); min-height: 0; margin-inline: auto; overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: var(--spacing-4);
     padding: var(--spacing-5) var(--spacing-10) var(--spacing-10); }
   .community-music > * { flex-shrink: 0; }
-  .community-music-heading { margin: 0 0 var(--spacing-3); font-size: var(--font-size-2xl); }
 
   /* ===== 唱机与说明：宽屏左右两栏，窄屏上下排。 ===== */
   /* 这一行的高度由唱机的宽高比定；宽屏时组件按窗口高度给出这一行的高度（data-fold 与 --community-music-stage），让唱片架一整排贴着底边露出来。

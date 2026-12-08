@@ -8,7 +8,7 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await page.goto('/');
   await page.getByTestId('nav-community-music').click();
   const view = page.getByTestId('community-music');
-  await expect(view.getByRole('heading', { level: 1 })).toHaveText('社区音乐');
+  await expect(view).toBeVisible();
 
   // 唱片架按新到排列；第一首先放到唱机上，但不自动播放。
   const sleeves = view.locator('.community-music-sleeve');
