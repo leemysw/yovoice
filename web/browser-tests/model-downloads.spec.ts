@@ -110,3 +110,22 @@ test('切换模型目录后能看到校验进度并取消', async ({ page }) => 
   await expect(activity).toHaveCount(0);
   await expect(changeDirectory).toBeEnabled();
 });
+
+test('已有模型在下载时，LoRA 风格包也进入队列，可以取消', async ({ page }) => {
+  const state = emptyState();
+  state.modelDownloads = { [id]: { version: '1'.repeat(64), received: 120, total: 240, status: 'running' } };
+  state.modelActivity = {
+    modelId: id, kind: 'download', status: 'running', code: '@yovoice.activity.download', params: null,
+    received: 120, total: 240, errorCode: null, errorParams: null,
+  };
+  await seedState(page, state);
+  await page.goto('/');
+  await page.getByRole('button', { name: '设置', exact: true }).click();
+  await page.getByRole('tab', { name: '模型', exact: true }).click(); await page.getByRole('tab', { name: 'LoRA', exact: true }).click();
+  const pack = page.locator('[data-pack-id="yue2-grvl"]');
+  await pack.getByRole('button', { name: '下载', exact: true }).click();
+  await expect(pack.getByText('排队中', { exact: true })).toBeVisible();
+  await expect(pack.getByRole('button', { name: '下载', exact: true })).toHaveCount(0);
+  await pack.getByRole('button', { name: '取消下载', exact: true }).click();
+  await expect(pack.getByRole('button', { name: '下载', exact: true })).toBeEnabled();
+});

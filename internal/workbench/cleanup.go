@@ -43,6 +43,8 @@ func (w *Workbench) removeStale() {
 		return (e.IsDir() && strings.HasPrefix(name, "audio-")) ||
 			(!e.IsDir() && (strings.HasPrefix(name, "upload-") || strings.HasPrefix(name, "api-upload-") || strings.HasPrefix(name, exportPrefix) || temporaryWav.MatchString(name)))
 	})
+	// 社区试听缓存下到一半退出时遗留的临时文件。
+	remove(filepath.Join(root, "downloads", communityAudioDir), func(e os.DirEntry) bool { return strings.HasPrefix(e.Name(), ".tmp-") })
 	// Kokoro 发音库安装中途退出时遗留的临时目录。
 	remove(filepath.Join(root, "runtime"), func(e os.DirEntry) bool { return e.IsDir() && strings.HasPrefix(e.Name(), "kokoro-") })
 	w.removeStaleRuntimes()

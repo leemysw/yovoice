@@ -394,6 +394,8 @@ type State struct {
 	// ModelActivity 是模型下载或导入：不占用推理引擎，与 Activity 中的生成等操作同时进行。
 	ModelActivity  *Activity                `json:"modelActivity"`
 	ModelDownloads map[string]ModelDownload `json:"modelDownloads,omitempty"`
+	// QueuedPacks 是排队等下载的风格包，按加入顺序；只在本次运行里有效，不写入数据库。
+	QueuedPacks []string `json:"queuedPacks,omitempty"`
 	// AIProviders 为可选的大模型服务，AIProviderID 指向当前使用的服务。
 	AIProviders  []AIProvider `json:"aiProviders,omitempty"`
 	AIProviderID string       `json:"aiProviderID,omitempty"`

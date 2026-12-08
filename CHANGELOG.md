@@ -8,7 +8,8 @@
 
 - YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Settings › Models › LoRA, then click Use in Music › Advanced › LoRA to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
 - Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files it cannot map are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
-- Downloading style packs, importing and deleting LoRAs moved to a new LoRA tab under Settings › Models. The music inspector keeps only picking the LoRA, its strength and the downloaded packs; *Manage* opens the tab.
+- Downloading style packs, importing and deleting LoRAs moved to a new LoRA tab under Settings › Models. The music inspector keeps only the composition and timbre LoRA pickers and their strengths; *Manage* opens the tab. Downloaded packs are listed in the pickers, and picking one applies its recommended strength and trigger word (and its other stage, if that stage has no LoRA yet).
+- Style packs share the download queue with models: while another model or pack is downloading, a pack you download shows Queued and starts once the ones ahead finish. You can also cancel it while it waits.
 - Melody score: move the vocal up or down an octave, or transpose the whole score by a semitone (notes, chords and key together). YuE2 sings in the register the vocal is written in, so switching between a male and a female voice needs the octave move; the score warns when the vocal sits outside YuE2's usual range, and Ocho suggests the move when the style's voice and the register disagree.
 - Style packs *YuE2 Male Voice* and *YuE2 Female Voice* (composition stage, CC BY-NC 4.0) lean the lead toward one adult man or woman.
 - LoRAs that hold both stages in one file, such as those made for ComfyUI's YuE nodes, and ntc-ai's slider files now import: both-stage files are split into a composition and a timbre LoRA with the same name.
@@ -17,12 +18,14 @@
 - *Re-render the timbre* in a YuE2 version's menu renders the same song again with a new seed: the melody, arrangement and phrasing stay exactly as they were and only the sound changes, for a take whose composition you like but whose audio came out muddy or noisy. It works for versions generated from this release on.
 - The yovoice skill has YuE2 tips from official docs and community tests: what style tags actually change, why `instrumental` in the style doesn't stop the vocals, matching syllables to notes, and when to use a LoRA.
 - *Community Music* in the sidebar (below My Voices) lists songs shared to the yovoice community. Click a sleeve to play it on a 3D turntable: drag the tonearm to seek, hold the record to scratch, and drag the background to look around. A readout under the deck shows the groove passing under the stylus, with speed, radius, level and time. Aligned lyrics follow the song word by word, and clicking a line plays from there. Sort by newest or most played, filter by tag or title, like songs, and after signing in under Settings › Community show only your own shares.
+- Community Music keeps the songs you've played on this computer, so playing one again, seeking or switching back starts right away without downloading it again. The cache stays under 512 MB, removes the songs not played for the longest first, and counts as Cache under Settings › General › Storage.
 
 ### 简体中文
 
 - YuE2 风格包：在“设置 › 模型 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），再在“音乐 › 高级设置 › LoRA”点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
 - 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；无法对应的文件会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
-- 下载风格包、导入和删除 LoRA 移到“设置 › 模型”新增的 LoRA 标签页。音乐检查器里只留选用：选 LoRA、调强度、使用已下载的风格包，点“管理”打开这个标签页。
+- 下载风格包、导入和删除 LoRA 移到“设置 › 模型”新增的 LoRA 标签页。音乐检查器里只留作曲和音色两个 LoRA 下拉框和强度，点“管理”打开这个标签页。已下载的风格包直接在下拉框里选，选中时套用包的推荐强度和触发词（包里另一个阶段还没选时一起选上）。
+- 风格包和模型共用一个下载队列：别的模型或风格包在下载时，点下载的风格包会显示“排队中”，等前面的下完自动开始，也可以取消排队。
 - 旋律谱：人声可以升降一个八度，整首可以升降半音（音、和弦、调一起移）。YuE2 按人声线所在的音区唱，换男女声要移八度；人声超出 YuE2 常用音区时旋律谱会提示，风格里的人声和音区对不上时 Ocho 会建议移八度。
 - 新增风格包 *YuE2 Male Voice*、*YuE2 Female Voice*（作曲阶段，CC BY-NC 4.0），让主唱偏向一位成年男声或女声。
 - 两个阶段装在一个文件里的 LoRA（如为 ComfyUI 的 YuE 节点做的）和 ntc-ai 的滑杆文件现在可以导入：双阶段文件会拆成同名的作曲、音色两个 LoRA。
@@ -31,6 +34,7 @@
 - YuE2 版本菜单里新增“换个音色重新渲染”：用新的种子把同一首歌再渲染一遍，旋律、编曲和唱法完全不变，只换声音。适合作曲满意、但声音发糊或有杂音的版本。从这个版本起生成的歌曲可以使用。
 - yovoice skill 补充了来自官方文档和社区对照测试的 YuE2 经验：哪些风格词真正起作用、为什么风格里写 `instrumental` 挡不住人声、字数与音符对齐、什么时候该用 LoRA。
 - 侧栏“我的声音”下面新增“社区音乐”，列出分享到 yovoice 社区的歌。点封套在 3D 唱机上播放：拖唱臂跳到别处，按住唱片可以搓碟，拖空白处转视角。唱机下面的读数显示唱针下正经过的纹路，以及转速、半径、电平和时间。对齐过的歌词逐字跟着走，点一句从那里放。可以按新到或热门排序，按标签和歌名筛选，喜欢一首歌；在“设置 › 社区”登录后可以只看自己的分享。
+- 社区音乐会把放过的歌存在本机：再放、拖动或切回来都能马上放，不用重新下载。缓存最多占 512 MB，超出时先删最久没放的，算在“设置 › 常规 › 存储”的“缓存”里。
 
 ## [0.10.0] - 2026-12-01
 

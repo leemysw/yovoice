@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "Descargando paquete de estilo"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "Usar"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "En uso"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "Los paquetes de estilo los hace la comunidad y cada uno indica su licencia. CC BY-NC significa solo uso no comercial."
   },

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"path/filepath"
 	"runtime/debug"
 	"strconv"
@@ -286,7 +287,24 @@ func mediaType(name string) string {
 var communityAudioHeaders = []string{"Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "Last-Modified", "ETag"}
 
 // serveCommunityAudio 代理社区歌曲的试听文件：页面的 CSP 只允许本机来源的媒体，签名地址也不交给页面。
+// 缓存过的歌直接读本机文件。不带 Range 的整首请求（唱机解码时发）先把整首存进缓存再读；
+// <audio> 边播边要的 Range 请求在没缓存时照常转发，不等整首下完。
 func (s *Server) serveCommunityAudio(w http.ResponseWriter, r *http.Request, id string) {
+	path, ok := s.Workbench.CachedCommunityAudio(id)
+	if !ok && r.Header.Get("Range") == "" && r.Method == "GET" {
+		var e error
+		path, e = s.Workbench.CacheCommunityAudio(r.Context(), id)
+		ok = e == nil
+	}
+	if ok {
+		if file, e := os.Open(path); e == nil {
+			defer file.Close()
+			w.Header().Set("Content-Type", "audio/mp4")
+			w.Header().Set("Cache-Control", "no-store")
+			http.ServeContent(w, r, "", time.Time{}, file)
+			return
+		}
+	}
 	resp, e := s.Workbench.CommunityAudio(r.Context(), id, r.Header.Get("Range"))
 	if e != nil {
 		http.Error(w, "试听文件不可用", http.StatusBadGateway)

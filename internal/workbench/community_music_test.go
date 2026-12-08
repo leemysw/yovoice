@@ -7,6 +7,8 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -22,6 +24,8 @@ type fakeSongs struct {
 	plays    int
 	query    string
 	sign     int
+	// fetched 是试听文件被完整下载（没带 Range）的次数。
+	fetched int
 }
 
 const songID = "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b"
@@ -76,6 +80,9 @@ func (f *fakeSongs) serve(t *testing.T) *httptest.Server {
 			if r.URL.Query().Get("v") != string(rune('0'+f.sign)) {
 				w.WriteHeader(http.StatusForbidden)
 				return
+			}
+			if r.Header.Get("Range") == "" {
+				f.fetched++
 			}
 			w.Header().Set("Content-Type", "audio/mp4")
 			http.ServeContent(w, r, "preview.m4a", time.Time{}, bytes.NewReader(audio))
@@ -146,5 +153,86 @@ func TestCommunitySongs(t *testing.T) {
 	// 只看自己的分享要先登录。
 	if _, err = w.CommunitySongs(ctx, CommunitySongsRequest{Mine: true}); err == nil {
 		t.Fatal("没登录时不能看自己的分享")
+	}
+}
+
+func TestCommunityAudioCache(t *testing.T) {
+	fake := &fakeSongs{visitors: map[string]bool{}, likes: map[string]bool{}}
+	t.Setenv("YOVOICE_COMMUNITY_API", fake.serve(t).URL)
+	w, err := New(t.TempDir())
+	must(t, err)
+	ctx := context.Background()
+
+	// 没列出过的歌不读缓存。
+	if _, ok := w.CachedCommunityAudio(songID); ok {
+		t.Fatal("还没缓存就命中了")
+	}
+	_, err = w.CommunitySongs(ctx, CommunitySongsRequest{})
+	must(t, err)
+
+	// 同一首歌同时要几次，只下载一次；之后再要直接读本机文件。
+	var wg sync.WaitGroup
+	paths, errs := make([]string, 3), make([]error, 3)
+	for i := range paths {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			paths[i], errs[i] = w.CacheCommunityAudio(ctx, songID)
+		}()
+	}
+	wg.Wait()
+	for _, err := range errs {
+		must(t, err)
+	}
+	if paths[0] == "" || paths[0] != paths[1] || paths[1] != paths[2] {
+		t.Fatal("缓存路径不一致：", paths)
+	}
+	body, err := os.ReadFile(paths[0])
+	must(t, err)
+	if string(body) != strings.Repeat("0123456789", 100) {
+		t.Fatal("缓存的内容不对：", len(body))
+	}
+	if path, ok := w.CachedCommunityAudio(songID); !ok || path != paths[0] {
+		t.Fatal("缓存没有命中")
+	}
+	if _, err = w.CacheCommunityAudio(ctx, songID); err != nil {
+		t.Fatal(err)
+	}
+	fake.mu.Lock()
+	fetched := fake.fetched
+	fake.mu.Unlock()
+	if fetched != 1 {
+		t.Fatal("应该只下载一次，实际：", fetched)
+	}
+
+	// 下载在请求取消后照样完成。
+	must(t, os.Remove(paths[0]))
+	cancelled, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, err = w.CacheCommunityAudio(cancelled, songID); err == nil {
+		t.Fatal("取消的请求应该立刻返回")
+	}
+	if _, err = w.CacheCommunityAudio(ctx, songID); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := w.CachedCommunityAudio(songID); !ok {
+		t.Fatal("重新下载后应该命中")
+	}
+}
+
+func TestPruneCommunityAudio(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Now()
+	for i, name := range []string{"old", "mid", "new", ".tmp-1"} {
+		path := filepath.Join(dir, name)
+		must(t, os.WriteFile(path, make([]byte, 100), 0o644))
+		must(t, os.Chtimes(path, now, now.Add(time.Duration(i)*time.Minute)))
+	}
+	// 超过上限时从最久没播放的删起，下载中的临时文件不动。
+	pruneCommunityAudio(dir, 250)
+	for name, want := range map[string]bool{"old": false, "mid": true, "new": true, ".tmp-1": true} {
+		if _, err := os.Stat(filepath.Join(dir, name)); (err == nil) != want {
+			t.Fatalf("%s 保留应为 %v", name, want)
+		}
 	}
 }
