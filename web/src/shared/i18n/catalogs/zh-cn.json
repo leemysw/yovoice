@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "正在下载风格包"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "使用"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "使用中"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "风格包由社区制作，各自标有许可。CC BY-NC 表示只能用于非商业用途。"
   },

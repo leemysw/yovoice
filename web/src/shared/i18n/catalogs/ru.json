@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "Загрузка стилевого пакета"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "Использовать"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "Используется"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "Стилевые пакеты созданы сообществом, у каждого указана лицензия. CC BY-NC — только некоммерческое использование."
   },
