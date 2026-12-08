@@ -2,7 +2,6 @@ package workbench
 
 import (
 	"context"
-	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -47,9 +46,6 @@ func (w *Workbench) StartImage(in ImageBrief) (schema.AITask, error) {
 	}
 	task := schema.AITask{Kind: "image", ProjectID: in.ProjectID, Brief: in.Prompt, Stage: "writing", Provider: "ChatGPT (Codex)"}
 	return w.runAI(task, "", func(ctx context.Context) (any, error) {
-		timeout := aiTimeout(w.Store.Read().Preferences)
-		ctx, cancel := context.WithTimeout(ctx, timeout)
-		defer cancel()
 		dir := filepath.Join(w.Store.Root, "images")
 		if e := os.MkdirAll(dir, 0700); e != nil {
 			return nil, e
@@ -57,9 +53,6 @@ func (w *Workbench) StartImage(in ImageBrief) (schema.AITask, error) {
 		id := schema.NewID()
 		started := time.Now()
 		path, e := llm.CodexImage(ctx, in.Prompt, in.Size, filepath.Join(dir, id))
-		if e != nil && errors.Is(ctx.Err(), context.DeadlineExceeded) {
-			e = msg.Err(msg.ErrAITimeout, msg.Params{"seconds": int(timeout.Seconds())})
-		}
 		diag.Log(w.Store.Root, "ai.image", "size", in.Size, "chars", len(in.Prompt), "elapsed_ms", time.Since(started).Milliseconds(), "error", diag.Error(e))
 		if e != nil {
 			return nil, e

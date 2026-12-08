@@ -2364,7 +2364,7 @@
     "defaultMessage": "作品を開く"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。設定 › AI サービス で AI リクエストのタイムアウトを延ばすか、より速いモデルを選んでください。"
+    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。"
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "歌詞モード"
@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "スタイルパックをダウンロード中"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "使う"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "使用中"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "スタイルパックはコミュニティが作ったもので、それぞれにライセンスが表示されています。CC BY-NC は非商用に限ります。"
   },
@@ -6343,5 +6337,152 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "音量"
+  },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "管理"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "スタイルパックはまだダウンロードされていません。"
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "ダウンロードへ"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "インポートした LoRA"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "LoRA はまだインポートされていません。"
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "削除"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "コミュニティの曲"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "一枚選んで、針を落とす"
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "ここにある曲はすべて、誰かが自分のパソコンの yovoice で作ったものです。"
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "ターンテーブル"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "レコード棚"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "並び順"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "新着"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "人気"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "すべて"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "タグで絞り込む"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "曲名で検索"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "該当するレコードがありません"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "歌詞はありません"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "この曲には表示できる歌詞がありません。"
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "視点をリセット"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "いいね"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "再生回数"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "レコードを読み込んでいます…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "順番に再生"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "シャッフル"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "1曲リピート"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "再生"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "一時停止"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "再生位置（トーンアームをドラッグ）"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "棚はまだ空っぽです"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "いまコミュニティに接続できません。しばらくしてからお越しください。"
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "このレコードはいま再生できません。"
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "曲ができたら、再生バーの「コミュニティに共有」を選ぶとここに並びます。"
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "自分の共有"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "コミュニティにログインすると自分の共有だけを表示できます（設定 › コミュニティ）"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "公開中の曲はまだありません。共有した曲は審査を通ると表示されます。"
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "再試行"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "もっと見る"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "レコードかトーンアームをクリックで再生・一時停止。アームをドラッグで頭出し、レコードを回すとスクラッチ、空いた所をドラッグで視点を回転。"
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "針の読み取り値"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "針の下を通る溝"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "回転数"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "線速度"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "半径"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "レベル"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "時間"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "品番"
   }
 }

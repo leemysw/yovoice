@@ -189,7 +189,7 @@ func (w *Workbench) chatLoop() {
 }
 
 // runTurn 跑一轮：启动该会话的助手、实时广播、结束时把助手消息写回该会话。
-func (w *Workbench) runTurn(parent context.Context, next chatMessage) {
+func (w *Workbench) runTurn(ctx context.Context, next chatMessage) {
 	cfg, err := w.assistantConfig(next.sessionID)
 	if err != nil {
 		var ce *msg.CallError
@@ -200,9 +200,7 @@ func (w *Workbench) runTurn(parent context.Context, next chatMessage) {
 		w.appendChat(next.sessionID, schema.AssistantMessage{ID: schema.NewID(), Role: "assistant", Status: "failed", ErrorCode: code, ErrorParams: params, CreatedAt: time.Now().UTC()})
 		return
 	}
-	timeout := aiTimeout(w.Store.Read().Preferences)
-	ctx, cancel := context.WithTimeout(parent, timeout)
-	defer cancel()
+	// 一轮可能连续调用几十次工具，不设超时；卡住时由用户在界面上停止（CancelAssistant）。
 	turn := &chatTurn{model: cfg.Model, startedAt: time.Now().UTC(), locale: next.context.Locale}
 	w.chat.mu.Lock()
 	w.chat.turn = turn
@@ -248,11 +246,8 @@ func (w *Workbench) runTurn(parent context.Context, next chatMessage) {
 	switch {
 	case err == nil:
 		reply.Status = "completed"
-	case errors.Is(parent.Err(), context.Canceled):
+	case errors.Is(ctx.Err(), context.Canceled):
 		reply.Status = "cancelled"
-	case errors.Is(ctx.Err(), context.DeadlineExceeded):
-		reply.Status = "failed"
-		reply.ErrorCode, reply.ErrorParams = msg.ErrAITimeout, msg.Params{"seconds": int(timeout.Seconds())}
 	default:
 		reply.Status = "failed"
 		var ce *msg.CallError

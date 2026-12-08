@@ -17,6 +17,7 @@ import { AISettings } from './ai-settings';
 import { LocalModelSources } from './local-model-sources';
 import { ModelGroups } from './model-list';
 import { DefaultModels } from './default-models';
+import { LoraLibrary } from './lora-library';
 import { SettingsGroup, SettingsRow } from '../../shared/ui/settings-group';
 import { overflowTitle } from '../../shared/ui/overflow-title';
 import { UpdateSettings } from '../update/update-settings';
@@ -49,8 +50,10 @@ export function Settings({ state, catalog, engine, draft, run, focus, active, on
     if (modelTabs.includes(focus.tab)) { setTab('models'); setKind(focus.tab as ModelKind); } else setTab(focus.tab);
   }, [focus]);
   const musicHidden = featureHidden(state.preferences, 'music');
-  const shownKind: ModelKind = musicHidden && (kind === 'music-models' || kind === 'soundfonts') ? 'voice-models' : kind;
-  const kindLabel: Record<ModelKind, string> = { 'default-models': t('@yovoice.settings.tabDefaultModels'), 'voice-models': t('@yovoice.settings.tabModels'), 'music-models': t('@yovoice.settings.tabMusicModels'), soundfonts: t('@yovoice.settings.tabSoundfonts'), 'asr-models': t('@yovoice.settings.tabAsrModels') };
+  // 音乐类的子页（音乐模型、编曲音色、LoRA）随音乐功能一起隐藏。
+  const musicKinds: ModelKind[] = ['music-models', 'soundfonts', 'lora-models'];
+  const shownKind: ModelKind = musicHidden && musicKinds.includes(kind) ? 'voice-models' : kind;
+  const kindLabel: Record<ModelKind, string> = { 'default-models': t('@yovoice.settings.tabDefaultModels'), 'voice-models': t('@yovoice.settings.tabModels'), 'music-models': t('@yovoice.settings.tabMusicModels'), soundfonts: t('@yovoice.settings.tabSoundfonts'), 'lora-models': t('@yovoice.settings.tabLora'), 'asr-models': t('@yovoice.settings.tabAsrModels') };
   useEffect(() => {
     if (!focus || tab !== 'models') return;
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-model-ids]')).find(row => row.dataset.modelIds?.split(' ').includes(focus.modelId));
@@ -130,14 +133,15 @@ export function Settings({ state, catalog, engine, draft, run, focus, active, on
         </SettingsRow>
       </SettingsGroup>
       <TabList className="model-kinds" size="sm" value={shownKind} onChange={value => setKind(value as ModelKind)} role="tablist">
-        {(['default-models', 'voice-models', 'music-models', 'soundfonts', 'asr-models'] as const).filter(value => !musicHidden || (value !== 'music-models' && value !== 'soundfonts'))
+        {(['default-models', 'voice-models', 'music-models', 'soundfonts', 'lora-models', 'asr-models'] as const).filter(value => !musicHidden || !musicKinds.includes(value))
           .map(value => <Tab key={value} value={value} label={kindLabel[value]} panelId={`${value}-panel`} />)}
       </TabList>
       <VStack gap={6} id={`${shownKind}-panel`} role="tabpanel" aria-label={kindLabel[shownKind]}>
         {shownKind === 'default-models' ? <DefaultModels state={state} catalog={catalog} musicHidden={musicHidden} run={run} open={setKind} />
+          : shownKind === 'lora-models' ? <LoraLibrary state={state} />
           : <ModelGroups key={shownKind} models={catalog.filter(model => modelTab(model.family) === shownKind)} state={state} draft={draft} run={run} focus={focus?.modelId} />}
       </VStack>
-      {shownKind === 'soundfonts' || shownKind === 'default-models' ? null : <HStack className="settings-footnote" gap={3} vAlign="center" wrap="wrap"><small>{t('@yovoice.settings.licenseBlurb')}</small><Button size="sm" label={t('@yovoice.settings.licenseButton')} variant="ghost" onClick={() => run(async () => { const response = await fetch('./model-license.txt'); if (!response.ok) throw new CallError('@yovoice.error.licenseReadFailed'); setLicense(await response.text()); })} /></HStack>}
+      {shownKind === 'soundfonts' || shownKind === 'default-models' || shownKind === 'lora-models' ? null : <HStack className="settings-footnote" gap={3} vAlign="center" wrap="wrap"><small>{t('@yovoice.settings.licenseBlurb')}</small><Button size="sm" label={t('@yovoice.settings.licenseButton')} variant="ghost" onClick={() => run(async () => { const response = await fetch('./model-license.txt'); if (!response.ok) throw new CallError('@yovoice.error.licenseReadFailed'); setLicense(await response.text()); })} /></HStack>}
     </VStack> : tab === 'hotkeys' ? <HotkeySettings state={state} run={run} active={active} /> : tab === 'ai' ? <AISettings state={state} run={run} focus={focus} /> : tab === 'assistant' ? <AssistantSettings state={state} run={run} /> : tab === 'community' ? <CommunitySettings state={state} run={run} /> : tab === 'assets'
       ? <Suspense fallback={<p role="status">{t('@yovoice.app.loading')}</p>}><AssetsPage state={state} active={active} run={run} onError={onError} openProject={openProject} /></Suspense> : tab === 'logs' ? <LogViewer run={run} /> : <VStack className="settings-panel engine-settings" gap={6} id="engine-panel" role="tabpanel" aria-label={t('@yovoice.settings.tabEngine')}>
       <SettingsGroup title={<>audio.cpp{runtimeVersion ? <small className="model-size">{runtimeVersion}</small> : null}</>}>

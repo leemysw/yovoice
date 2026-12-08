@@ -2364,7 +2364,7 @@
     "defaultMessage": "Ouvrir le projet"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "Le service d’IA n’a pas terminé en {seconds} secondes. Augmentez le délai d’expiration des requêtes d’IA dans Paramètres › Services d’IA, ou choisissez un modèle plus rapide."
+    "defaultMessage": "Le service d’IA n’a pas terminé en {seconds} secondes."
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "Mode des paroles"
@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "Téléchargement du pack de style"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "Utiliser"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "Utilisé"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "Les packs de style sont faits par la communauté ; chacun indique sa licence. CC BY-NC signifie usage non commercial uniquement."
   },
@@ -6343,5 +6337,152 @@
   },
   "@yovoice.options.volume": {
     "defaultMessage": "Volume"
+  },
+  "@yovoice.settings.tabLora": {
+    "defaultMessage": "LoRA"
+  },
+  "@yovoice.lora.manage": {
+    "defaultMessage": "Gérer"
+  },
+  "@yovoice.lora.packsEmpty": {
+    "defaultMessage": "Aucun pack de style téléchargé pour l’instant."
+  },
+  "@yovoice.lora.getPacks": {
+    "defaultMessage": "Obtenir des packs"
+  },
+  "@yovoice.lora.imported": {
+    "defaultMessage": "LoRA importés"
+  },
+  "@yovoice.lora.importedEmpty": {
+    "defaultMessage": "Aucun LoRA importé pour l’instant."
+  },
+  "@yovoice.lora.deletePack": {
+    "defaultMessage": "Supprimer"
+  },
+  "@yovoice.nav.communityMusic": {
+    "defaultMessage": "Musique de la communauté"
+  },
+  "@yovoice.communityMusic.pick": {
+    "defaultMessage": "Choisissez un disque. Posez l'aiguille."
+  },
+  "@yovoice.communityMusic.lead": {
+    "defaultMessage": "Chaque morceau a été créé avec yovoice, sur l'ordinateur de quelqu'un."
+  },
+  "@yovoice.communityMusic.deck": {
+    "defaultMessage": "Platine"
+  },
+  "@yovoice.communityMusic.crate": {
+    "defaultMessage": "Bac à disques"
+  },
+  "@yovoice.communityMusic.sort": {
+    "defaultMessage": "Tri"
+  },
+  "@yovoice.communityMusic.sortNew": {
+    "defaultMessage": "Nouveautés"
+  },
+  "@yovoice.communityMusic.sortHot": {
+    "defaultMessage": "Les plus joués"
+  },
+  "@yovoice.communityMusic.allTags": {
+    "defaultMessage": "Tout"
+  },
+  "@yovoice.communityMusic.filter": {
+    "defaultMessage": "Filtrer par tag"
+  },
+  "@yovoice.communityMusic.search": {
+    "defaultMessage": "Rechercher un titre"
+  },
+  "@yovoice.communityMusic.noMatch": {
+    "defaultMessage": "Aucun disque ne correspond"
+  },
+  "@yovoice.communityMusic.noLyrics": {
+    "defaultMessage": "Paroles indisponibles"
+  },
+  "@yovoice.communityMusic.noLyricsLead": {
+    "defaultMessage": "Aucune parole n'est disponible pour ce morceau."
+  },
+  "@yovoice.communityMusic.resetView": {
+    "defaultMessage": "Réinitialiser la vue"
+  },
+  "@yovoice.communityMusic.like": {
+    "defaultMessage": "J'aime"
+  },
+  "@yovoice.communityMusic.plays": {
+    "defaultMessage": "Écoutes"
+  },
+  "@yovoice.communityMusic.loading": {
+    "defaultMessage": "Chargement du disque…"
+  },
+  "@yovoice.communityMusic.modeOrder": {
+    "defaultMessage": "Lecture dans l'ordre"
+  },
+  "@yovoice.communityMusic.modeShuffle": {
+    "defaultMessage": "Lecture aléatoire"
+  },
+  "@yovoice.communityMusic.modeRepeat": {
+    "defaultMessage": "Répéter ce morceau"
+  },
+  "@yovoice.communityMusic.play": {
+    "defaultMessage": "Lire"
+  },
+  "@yovoice.communityMusic.pause": {
+    "defaultMessage": "Pause"
+  },
+  "@yovoice.communityMusic.seek": {
+    "defaultMessage": "Position de lecture (faites glisser le bras)"
+  },
+  "@yovoice.communityMusic.empty": {
+    "defaultMessage": "Le bac est encore vide"
+  },
+  "@yovoice.communityMusic.error": {
+    "defaultMessage": "La communauté est injoignable pour le moment. Revenez plus tard."
+  },
+  "@yovoice.communityMusic.audioError": {
+    "defaultMessage": "Ce disque ne peut pas être lu pour le moment."
+  },
+  "@yovoice.communityMusic.emptyLead": {
+    "defaultMessage": "Une fois un morceau terminé, choisissez « Partager avec la communauté » dans la barre de lecture : il apparaîtra ici."
+  },
+  "@yovoice.communityMusic.mine": {
+    "defaultMessage": "Mes partages"
+  },
+  "@yovoice.communityMusic.mineLogin": {
+    "defaultMessage": "Connectez-vous à la communauté pour ne voir que vos partages (Réglages › Communauté)"
+  },
+  "@yovoice.communityMusic.emptyMine": {
+    "defaultMessage": "Vous n'avez pas encore de morceau public. Ceux que vous partagez apparaissent ici une fois validés."
+  },
+  "@yovoice.communityMusic.retry": {
+    "defaultMessage": "Réessayer"
+  },
+  "@yovoice.communityMusic.loadMore": {
+    "defaultMessage": "Afficher plus"
+  },
+  "@yovoice.communityMusic.deckHint": {
+    "defaultMessage": "Cliquez sur le disque ou le bras pour lire ou mettre en pause. Faites glisser le bras pour vous déplacer, tournez le disque pour scratcher, faites glisser le fond pour pivoter la vue."
+  },
+  "@yovoice.communityMusic.readout": {
+    "defaultMessage": "Relevés du diamant"
+  },
+  "@yovoice.communityMusic.readoutScope": {
+    "defaultMessage": "Les flancs du sillon sous le diamant"
+  },
+  "@yovoice.communityMusic.readoutSpeed": {
+    "defaultMessage": "vitesse"
+  },
+  "@yovoice.communityMusic.readoutGroove": {
+    "defaultMessage": "sillon"
+  },
+  "@yovoice.communityMusic.readoutRadius": {
+    "defaultMessage": "rayon"
+  },
+  "@yovoice.communityMusic.readoutLevel": {
+    "defaultMessage": "niveau"
+  },
+  "@yovoice.communityMusic.readoutTime": {
+    "defaultMessage": "temps"
+  },
+  "@yovoice.communityMusic.readoutCat": {
+    "defaultMessage": "réf."
   }
 }

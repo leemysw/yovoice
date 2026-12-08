@@ -69,7 +69,7 @@ ACE-Step has a set duration instead: fit the lyrics to it.
 - Keep a steady syllable count within a section so the melody can repeat; vary it between sections for contrast (short punchy chorus lines after longer verse lines, or the reverse).
 - Put stressed syllables and important words where the beat falls; end lines on open vowels when they will be held.
 - Avoid clusters of consonants on fast lines. Leave breathing room: not every line needs to be full.
-- Chinese: rhyme the line endings (押韵) in each section, keep tones natural, 7–10 characters per line is typical for pop, shorter for rap hooks.
+- Chinese: rhyme the line endings (押韵) in each section, keep tones natural, 7–10 characters per line is typical for pop, shorter for rap hooks. When the words go onto an existing score, fit the tones of key words to the melody (倒字); the rules are in the yovoice-music skill's `references/theory.md`, and 2000s Mandopop craft is in its `references/mandopop.md`.
 - English: use concrete images and one central metaphor; avoid filler words added only to fit the meter.
 
 ## Keep songs different from each other

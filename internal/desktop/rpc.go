@@ -457,6 +457,8 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		return true, w.DeleteAdapter(p.ID)
 	case "adapter.downloadPack":
 		return true, w.DownloadStylePack(p.ID)
+	case "adapter.unqueuePack":
+		return true, w.UnqueueStylePack(p.ID)
 	case "melody.inspect", "melody.transform":
 		var input struct {
 			Abc   string `json:"abc"`
@@ -548,6 +550,20 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		return w.CommunityMine(ctx)
 	case "community.delete":
 		return true, w.CommunityDelete(ctx, p.ID)
+	case "community.songs":
+		var input workbench.CommunitySongsRequest
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return w.CommunitySongs(ctx, input)
+	case "community.song":
+		return w.CommunitySong(ctx, p.ID)
+	case "community.played":
+		return true, w.CommunityPlayed(ctx, p.ID)
+	case "community.like", "community.unlike":
+		return w.CommunityLike(ctx, p.ID, method == "community.like")
+	case "community.likes":
+		return w.CommunityLikes(ctx)
 	case "ai.dismiss":
 		return true, w.DismissAI(p.ID)
 	case "operation.cancel":

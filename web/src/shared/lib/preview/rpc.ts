@@ -1,13 +1,14 @@
 import catalogFile from '@internal/catalog/catalog.json';
 import aiPresets from '@internal/llm/presets.json';
 import audited from '@internal/desktop/audited.json';
-import { performanceSettings, newId, isRecognizer, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, aiTimeoutDefault, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type CommunityItem } from '../../workbench';
+import { performanceSettings, newId, isRecognizer, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type CommunityItem } from '../../workbench';
 import { download } from '../client';
 import { CallError } from '../call-error';
 import { encodeError, previewExportLogs, previewLog, previewQueryLogs } from '../preview-logs';
 import { preview, publish } from './store';
 import { blobDelete, blobStore } from './blobs';
 import { previewImportVoice } from './media';
+import { previewCommunityLike, previewCommunityLikes, previewCommunityPlayed, previewCommunitySong, previewCommunitySongs } from './community';
 import { decodeAudio, encodeWav } from '../sound';
 import { previewInspectMelody, previewTransformMelody } from './melody';
 import { assistantCancel, assistantDelete, assistantForget, assistantNew, assistantOpen, assistantProposal, assistantSend } from './assistant';
@@ -442,7 +443,7 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     const provider = state.aiProviders?.find(p => p.id === state.aiProviderID);
     if (!provider?.model) throw new CallError('@yovoice.error.aiNotConfigured');
     if (state.aiTask?.status === 'running') throw new CallError('@yovoice.error.busy');
-    const task: AITask = { id: newId(), kind: 'cast', projectId: input.projectId, brief: input.brief, status: 'running', stage: 'writing', provider: provider.name, model: provider.model, timeout: state.preferences.aiTimeout || aiTimeoutDefault, startedAt: new Date().toISOString() };
+    const task: AITask = { id: newId(), kind: 'cast', projectId: input.projectId, brief: input.brief, status: 'running', stage: 'writing', provider: provider.name, model: provider.model, startedAt: new Date().toISOString() };
     state.aiTask = task; publish();
     setTimeout(() => {
       if (state.aiTask?.id !== task.id || state.aiTask.status !== 'running') return;
@@ -481,6 +482,11 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     return true as T;
   }
   if (method === 'community.mine') return [...communityItems] as T;
+  if (method === 'community.songs') return previewCommunitySongs(data as Parameters<typeof previewCommunitySongs>[0]) as T;
+  if (method === 'community.song') return previewCommunitySong((data as { id: string }).id) as T;
+  if (method === 'community.like' || method === 'community.unlike') return previewCommunityLike((data as { id: string }).id, method === 'community.like') as T;
+  if (method === 'community.likes') return previewCommunityLikes() as T;
+  if (method === 'community.played') return previewCommunityPlayed((data as { id: string }).id) as T;
   if (method === 'community.delete') { const index = communityItems.findIndex(item => item.id === (data as { id: string }).id); if (index >= 0) communityItems.splice(index, 1); return true as T; }
   // 预览没有真正运行的任务：取消只把进行中的活动标成已取消，演示停止按钮。
   if (method === 'operation.cancel') {
@@ -505,7 +511,21 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
   if (method === 'assistant.delete') return assistantDelete(state, data) as T;
   // 分轨、转为 MIDI 与导入 LoRA 需要本地模型和文件选择框，预览里只给出空列表。
   if (method === 'adapter.list') return [] as T;
-  if (method === 'adapter.downloadPack') return true as T;
+  if (method === 'adapter.downloadPack') {
+    // 别的下载在进行时和桌面版一样排队，演示排队状态。
+    const { id } = data as { id: string };
+    if (state.modelActivity?.kind === 'download' && state.modelActivity.status === 'running' && !state.queuedPacks?.includes(id)) {
+      state.queuedPacks = [...state.queuedPacks ?? [], id];
+      publish();
+    }
+    return true as T;
+  }
+  if (method === 'adapter.unqueuePack') {
+    const { id } = data as { id: string };
+    state.queuedPacks = state.queuedPacks?.filter(queued => queued !== id);
+    publish();
+    return true as T;
+  }
   if (method === 'midi.dismiss') { delete state.midiImport; publish(); return true as T; }
   if (method === 'model.cancel') {
     const { id } = data as { id: string };

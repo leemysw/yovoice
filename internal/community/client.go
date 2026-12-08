@@ -25,10 +25,12 @@ func Base() string {
 }
 
 // Client 以某个账号的身份访问社区服务；Token 为空时只能调用登录和公开接口。
+// Visitor 是本机的访客标识，喜欢和播放计数按它去重，不需要登录。
 type Client struct {
-	Base  string
-	Token string
-	HTTP  *http.Client
+	Base    string
+	Token   string
+	Visitor string
+	HTTP    *http.Client
 }
 
 // Account 是登录后展示的账号信息。
@@ -150,6 +152,9 @@ func (c *Client) call(ctx context.Context, method, path string, in, out any) (in
 	if c.Token != "" {
 		req.Header.Set("Authorization", "Bearer "+c.Token)
 	}
+	if c.Visitor != "" {
+		req.Header.Set("X-Visitor", c.Visitor)
+	}
 	resp, e := c.HTTP.Do(req)
 	if e != nil {
 		if ctx.Err() != nil {
@@ -226,28 +231,28 @@ func (c *Client) Submit(ctx context.Context, id string) error {
 	return e
 }
 
-// Mine 列出自己的分享。
+// Mine 列出自己的分享（包括还在审核和被退回的）。
 func (c *Client) Mine(ctx context.Context) ([]Item, error) {
+	works, e := c.MyWorks(ctx)
+	if e != nil {
+		return nil, e
+	}
+	items := make([]Item, 0, len(works))
+	for _, w := range works {
+		items = append(items, Item{ID: w.ID, Kind: w.Kind, Status: w.Status, Title: w.Title, ReviewNote: w.ReviewNote, LikeCount: w.LikeCount, UseCount: w.UseCount, CreatedAt: w.CreatedAt})
+	}
+	return items, nil
+}
+
+// MyWorks 列出自己的分享，字段和公开列表一样完整。
+func (c *Client) MyWorks(ctx context.Context) ([]Work, error) {
 	var reply struct {
-		Items []struct {
-			ID         string    `json:"id"`
-			Kind       string    `json:"kind"`
-			Status     string    `json:"status"`
-			Title      string    `json:"title"`
-			ReviewNote string    `json:"review_note"`
-			LikeCount  int64     `json:"like_count"`
-			UseCount   int64     `json:"use_count"`
-			CreatedAt  time.Time `json:"created_at"`
-		} `json:"items"`
+		Items []Work `json:"items"`
 	}
 	if _, e := c.call(ctx, http.MethodGet, "/community/me/items", nil, &reply); e != nil {
 		return nil, e
 	}
-	items := make([]Item, 0, len(reply.Items))
-	for _, i := range reply.Items {
-		items = append(items, Item{ID: i.ID, Kind: i.Kind, Status: i.Status, Title: i.Title, ReviewNote: i.ReviewNote, LikeCount: i.LikeCount, UseCount: i.UseCount, CreatedAt: i.CreatedAt})
-	}
-	return items, nil
+	return reply.Items, nil
 }
 
 // Delete 删除自己的一个分享。

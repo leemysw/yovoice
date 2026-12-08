@@ -222,7 +222,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.aiResponse` AI 服务返回错误（HTTP {status}）：{detail}
 - `error.aiModelsPath` 这个服务没有模型列表，请直接填写模型名。
 - `error.aiResultInvalid` AI 的结果无法使用：{detail}。请重试或换个说法。
-- `error.aiTimeout` AI 服务在 {seconds} 秒内没有写完。可以在“设置 › AI 服务”里延长 AI 请求超时，或换一个更快的模型。
+- `error.aiTimeout` AI 服务在 {seconds} 秒内没有写完。
 - `error.assistantMissing` 当前安装包未包含 AI 助手运行时，AI 写谱与写词暂不可用。
 - `error.assistantProvider` 当前 AI 服务（ChatGPT 订阅）不能用于助手，请在设置里换用接口类服务。
 - `error.codexMissing` 未找到 Codex CLI。请先安装 Codex（npm i -g @openai/codex 或 brew install codex），再点“检测”。
