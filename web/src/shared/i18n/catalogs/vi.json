@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "Đang tải gói phong cách"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "Dùng"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "Đang dùng"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "Gói phong cách do cộng đồng làm, mỗi gói ghi rõ giấy phép. CC BY-NC nghĩa là chỉ dùng phi thương mại."
   },

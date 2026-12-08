@@ -4703,12 +4703,6 @@
   "@yovoice.lora.downloading": {
     "defaultMessage": "スタイルパックをダウンロード中"
   },
-  "@yovoice.lora.apply": {
-    "defaultMessage": "使う"
-  },
-  "@yovoice.lora.applied": {
-    "defaultMessage": "使用中"
-  },
   "@yovoice.lora.license": {
     "defaultMessage": "スタイルパックはコミュニティが作ったもので、それぞれにライセンスが表示されています。CC BY-NC は非商用に限ります。"
   },
