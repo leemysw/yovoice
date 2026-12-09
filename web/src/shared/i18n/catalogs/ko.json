@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "다운로드가 완료되지 않았습니다. 이어서 받을 수 있습니다."
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "{host}에 연결할 수 없습니다: {detail}. 네트워크, 프록시 또는 hosts 설정을 확인한 뒤 다시 시도하세요."
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "다운로드한 파일이 명시된 크기를 초과합니다."
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice가 지난번에 정상적으로 종료되지 않았습니다."
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice가 지난번에 정상적으로 종료되지 않았고 충돌 기록도 없습니다. 강제 종료, 시스템 재시작 또는 전원 차단일 가능성이 큽니다."
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "추론 엔진이 예기치 않게 종료되었습니다."

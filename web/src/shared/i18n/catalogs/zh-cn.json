@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "下载未完成，可重试续传。"
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "连不上 {host}：{detail}。请检查网络、代理或 hosts 设置后重试。"
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "下载文件超出声明大小。"
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice 上次没有正常退出。"
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice 上次没有正常退出，也没有崩溃记录，多半是被强制结束、系统重启或断电。"
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "推理引擎意外退出了。"

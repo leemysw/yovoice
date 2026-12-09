@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "下載未完成，可重試續傳。"
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "無法連線到 {host}：{detail}。請檢查網路、代理或 hosts 設定後重試。"
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "下載檔案超出宣告大小。"
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice 上次沒有正常結束。"
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice 上次沒有正常結束，也沒有當機紀錄，多半是被強制結束、系統重新啟動或斷電。"
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "推論引擎意外結束了。"

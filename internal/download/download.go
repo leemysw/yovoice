@@ -9,9 +9,11 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -164,6 +166,16 @@ func File(ctx context.Context, client *http.Client, url, destination, hash strin
 	}
 }
 
+// networkErr 把连不上下载源的错误（连接被拒、域名解析失败、TLS 握手失败等）标成网络错误，
+// 让用户看到是哪个地址连不上；取消与停滞已由 transient 归类，原样返回。detail 去掉 url.Error 里重复的完整地址。
+func networkErr(req *http.Request, e error) error {
+	var failure *url.Error
+	if !errors.As(e, &failure) {
+		return e
+	}
+	return msg.Err(msg.ErrDownloadNetwork, msg.Params{"host": req.URL.Host, "detail": failure.Err.Error()})
+}
+
 // attempt 完成一次“发请求→写 .part→校验→改名”的尝试。retry 为真表示错误是临时的，File 会退避后再试。
 func attempt(ctx context.Context, client *http.Client, url, destination, partial, hash string, expected int64, progress func(int64, int64)) (retry bool, err error) {
 	offset := FileSize(partial)
@@ -238,7 +250,8 @@ func attempt(ctx context.Context, client *http.Client, url, destination, partial
 	}
 	res, e := client.Do(req)
 	if e != nil {
-		return transient(e)
+		retry, e = transient(e)
+		return retry, networkErr(req, e)
 	}
 	defer res.Body.Close()
 	watchdog.Reset(stallTimeout)

@@ -81,7 +81,8 @@ func trimCrashLog(path string) {
 	_ = os.WriteFile(path, content[len(content)-crashLogLimit/2:], 0600)
 }
 
-// Crash 是最近一次异常退出：kind 为 service（应用服务没有正常退出）或 engine（推理引擎意外退出）。
+// Crash 是最近一次异常退出：kind 为 service（应用服务没有正常退出且留下了崩溃输出，或旧版本日志分不清原因）、
+// ended（应用服务没有正常退出，也没有崩溃输出：多半被强制结束、系统重启或断电）或 engine（推理引擎意外退出）。
 type Crash struct {
 	Time   time.Time `json:"time"`
 	Kind   string    `json:"kind"`
@@ -124,7 +125,11 @@ func Summarize(root string, env Environment, now time.Time) (Report, error) {
 		switch entry.Event {
 		case "service.crashed":
 			if report.Crash == nil {
-				report.Crash = &Crash{Time: entry.Time, Kind: "service"}
+				kind := "service"
+				if entry.Fields["crash_log"] == "no" {
+					kind = "ended"
+				}
+				report.Crash = &Crash{Time: entry.Time, Kind: kind}
 			}
 			continue
 		case "engine.exited":
@@ -162,14 +167,17 @@ func issueURL(env Environment, report Report) string {
 	fmt.Fprintf(&body, "- yovoice: %s\n- OS: %s %s\n", orUnknown(env.Version), runtime.GOOS, runtime.GOARCH)
 	fmt.Fprintf(&body, "- Engine: audio.cpp %s (%s)\n", orUnknown(env.Engine), orUnknown(env.Backend))
 	if report.Crash != nil {
-		kind := "app service did not exit normally"
-		if report.Crash.Kind == "engine" {
+		label, kind := "Last crash", "app service did not exit normally"
+		switch report.Crash.Kind {
+		case "engine":
 			kind = "inference engine exited unexpectedly"
 			if report.Crash.Family != "" {
 				kind += " (" + report.Crash.Family + ")"
 			}
+		case "ended":
+			label, kind = "Last unclean exit", "app service was ended without crash output (force quit, system restart or power loss)"
 		}
-		fmt.Fprintf(&body, "- Last crash: %s, %s\n", report.Crash.Time.UTC().Format(time.RFC3339), kind)
+		fmt.Fprintf(&body, "- %s: %s, %s\n", label, report.Crash.Time.UTC().Format(time.RFC3339), kind)
 	}
 	if len(report.Problems) > 0 {
 		body.WriteString("\n### Recent errors / 最近的错误\n\n")
@@ -181,8 +189,9 @@ func issueURL(env Environment, report Report) string {
 			fmt.Fprintf(&body, "- `%s`\n", line)
 		}
 	}
+	// 被强制结束不是程序缺陷，标题不标 Crash，免得把它当崩溃排查。
 	title := "[Bug] "
-	if report.Crash != nil {
+	if report.Crash != nil && report.Crash.Kind != "ended" {
 		title = "[Crash] "
 	}
 	query := url.Values{"title": {title}, "body": {body.String()}, "labels": {"bug"}}

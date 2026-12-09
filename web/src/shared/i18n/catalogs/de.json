@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "Download unvollständig. Sie können ihn fortsetzen."
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "Keine Verbindung zu {host}: {detail}. Prüfe Netzwerk, Proxy oder hosts-Datei und versuche es erneut."
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "Die heruntergeladene Datei überschreitet die angegebene Größe."
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice wurde beim letzten Mal nicht normal beendet."
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice wurde beim letzten Mal nicht normal beendet und hat keinen Absturzbericht hinterlassen. Vermutlich wurde es zwangsweise beendet oder der Computer neu gestartet bzw. vom Strom getrennt."
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "Die Inferenz-Engine wurde unerwartet beendet."

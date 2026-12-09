@@ -106,6 +106,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.downloadStale` 断点已失效，请重试下载。
 - `error.downloadChecksum` 文件校验未通过，请更换下载来源后重试。
 - `error.downloadOversized` 下载文件超出声明大小。
+- `error.downloadNetwork` 连不上 {host}：{detail}。请检查网络、代理或 hosts 设置后重试。
 - `error.generateFailed` 生成失败，请检查模型、显存和参考音频。可在设置中打开日志。
 - `error.paramsOutOfRange` 生成参数超出范围。
 - `error.stateSaveFailed` 状态保存失败。
