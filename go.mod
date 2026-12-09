@@ -5,6 +5,7 @@ go 1.26.0
 require (
 	github.com/google/jsonschema-go v0.4.3
 	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/mozillazg/go-pinyin v0.21.0
 	github.com/sinshu/go-meltysynth v0.0.0-20230205031334-05d311382fc4
 	golang.org/x/sys v0.48.0
 	modernc.org/sqlite v1.60.1
