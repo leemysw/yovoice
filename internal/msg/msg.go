@@ -95,6 +95,7 @@ const (
 	ErrDownloadStale         Code = "@yovoice.error.downloadStale"
 	ErrDownloadChecksum      Code = "@yovoice.error.downloadChecksum"
 	ErrDownloadOversized     Code = "@yovoice.error.downloadOversized"
+	ErrDownloadNetwork       Code = "@yovoice.error.downloadNetwork" // 连不上下载源（连接被拒、域名解析失败等），host 是域名，detail 是底层错误
 	ErrGenerateFailed        Code = "@yovoice.error.generateFailed"
 	ErrParamsOutOfRange      Code = "@yovoice.error.paramsOutOfRange"
 	ErrStateSaveFailed       Code = "@yovoice.error.stateSaveFailed"
@@ -300,7 +301,7 @@ func All() []Code {
 		ActivityCompleted, ActivityCancelled, ActivityPaused, ActivityFailed, ActivityInterrupted, ActivityRelocate, ActivityPlanMelody, ActivityTranscribe, ActivitySeparateVocals, ActivityAlignLyrics, ActivityRecognize, ActivityTranscribeSpeech, ActivityAlignText, ActivitySeparateStems, ActivityTranscribeMIDI, ActivityResing, ActivityReplay,
 		ErrBusy, ErrProxyURL, ErrModelDirAbsolute, ErrModelDirSpace,
 		ErrDownloadHTTP, ErrDownloadRange, ErrDownloadSize, ErrDownloadIncomplete,
-		ErrDownloadStale, ErrDownloadChecksum, ErrDownloadOversized,
+		ErrDownloadStale, ErrDownloadChecksum, ErrDownloadOversized, ErrDownloadNetwork,
 		ErrGenerateFailed, ErrParamsOutOfRange, ErrStateSaveFailed, ErrStateCorrupt,
 		ErrAudioPathInvalid, ErrAudioPathSymlink, ErrAudioMissing, ErrAudioKindInvalid, ErrAudioIDInvalid,
 		ErrAudioTooLarge, ErrAudioDuration, ErrAudioFormat, ErrAudioDecode, ErrAudioEncode, ErrAudioConverterMissing,

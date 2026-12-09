@@ -11,7 +11,8 @@ import { FeedbackDialog } from './feedback-dialog';
 
 const seenKey = 'yovoice-crash-seen';
 
-// 启动后查一次诊断摘要：上次没有正常退出或推理引擎意外退出时提示一次，可直接反馈问题；关掉后同一次异常不再提示。
+// 启动后查一次诊断摘要：上次崩溃或推理引擎意外退出时提示一次，可直接反馈问题；关掉后同一次异常不再提示。
+// 被强制结束、系统重启或断电（ended）不是程序缺陷，不提示反馈。
 export function CrashNotice() {
   const t = useTranslator();
   const version = useAppUpdate()?.current ?? '';
@@ -25,7 +26,7 @@ export function CrashNotice() {
     return () => { alive = false; };
   }, [version]);
   const crash = report?.crash;
-  if (!crash || hidden || readLocal(seenKey) === crash.time) return open && report ? <FeedbackDialog report={report} close={() => setOpen(false)} /> : null;
+  if (!crash || crash.kind === 'ended' || hidden || readLocal(seenKey) === crash.time) return open && report ? <FeedbackDialog report={report} close={() => setOpen(false)} /> : null;
   const dismiss = () => { writeLocal(seenKey, crash.time); setHidden(true); };
   return <>
     <HStack className="notice" role="status" gap={3} hAlign="between" vAlign="center" data-testid="crash-notice">

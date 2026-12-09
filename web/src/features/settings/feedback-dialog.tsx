@@ -10,6 +10,8 @@ import { AppDialog } from '../../shared/ui/app-dialog';
 import type { DiagnosticReport } from '../../shared/workbench';
 import { useAppUpdate } from '../update/app-update';
 
+const crashTitle = { service: '@yovoice.feedback.serviceCrashed', ended: '@yovoice.feedback.serviceEnded', engine: '@yovoice.feedback.engineCrashed' } as const;
+
 // 反馈问题：先导出诊断包（日志、推理引擎错误输出与系统崩溃报告，主目录已替换为 ~），再打开预填了版本、
 // 系统、内核与最近错误码的 GitHub issue，用户把诊断包拖进描述框即可。GitHub 不支持通过地址附带文件，只能手动拖入。
 export function FeedbackDialog({ report, close }: { report?: DiagnosticReport | null; close: () => void }) {
@@ -34,7 +36,7 @@ export function FeedbackDialog({ report, close }: { report?: DiagnosticReport | 
   // 第一步导出、第二步打开 issue、第三步在浏览器里完成；每一步的按钮放在步骤里，顺序一眼可见。
   const step = opened ? 2 : exported ? 1 : 0;
   return <AppDialog title={t('@yovoice.feedback.title')} width={480} busy={busy} error={error} onClose={close}>
-    {summary?.crash ? <Banner status="warning" title={t(summary.crash.kind === 'engine' ? '@yovoice.feedback.engineCrashed' : '@yovoice.feedback.serviceCrashed')} /> : null}
+    {summary?.crash ? <Banner status="warning" title={t(crashTitle[summary.crash.kind])} /> : null}
     <Stepper className="feedback-steps" orientation="vertical" activeStep={step} label={t('@yovoice.feedback.title')}>
       <Step step={0} label={t('@yovoice.feedback.export')} description={t('@yovoice.feedback.stepExport')}>
         <Button size="sm" label={t(exported ? '@yovoice.feedback.exportAgain' : '@yovoice.feedback.save')} variant={exported ? 'secondary' : 'primary'} isLoading={busy} onClick={() => void exportBundle()} />

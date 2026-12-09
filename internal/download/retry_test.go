@@ -259,6 +259,23 @@ func TestFileStallReturnsIncomplete(t *testing.T) {
 	}
 }
 
+// 连不上下载源（如域名被指到本机、端口没有服务）时重试后报网络错误，并带上是哪个地址。
+func TestFileUnreachableReturnsNetworkError(t *testing.T) {
+	quick(t, time.Second)
+	server := httptest.NewServer(http.NotFoundHandler())
+	address := server.URL
+	server.Close()
+	host := strings.TrimPrefix(address, "http://")
+	e := File(context.Background(), http.DefaultClient, address+"/engine.zip", filepath.Join(t.TempDir(), "file"), digest(payload()), 0, noProgress)
+	var call *msg.CallError
+	if !errors.As(e, &call) || call.Code != msg.ErrDownloadNetwork || call.Params["host"] != host {
+		t.Fatalf("连不上时应报网络错误并带上地址: %#v", e)
+	}
+	if detail, _ := call.Params["detail"].(string); detail == "" || strings.Contains(detail, "/engine.zip") {
+		t.Fatalf("detail 应只保留底层原因: %q", detail)
+	}
+}
+
 // 哈希不符不重试，并删除 .part 与 .meta。
 func TestFileChecksumMismatchNoRetry(t *testing.T) {
 	quick(t, time.Second)
