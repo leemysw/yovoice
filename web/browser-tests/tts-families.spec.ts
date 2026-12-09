@@ -36,13 +36,14 @@ test('Plapre 在内置音色和克隆之间切换', async ({ page }) => {
   await expect(speaker).toContainText('ida');
 });
 
-test('XTTS 提供 17 种语言且缺少参考音频时先打开选择器', async ({ page }) => {
+test('XTTS 提供 15 种语言（不含日语、韩语）且缺少参考音频时先打开选择器', async ({ page }) => {
   // 从其他模型切换过来时语言为 auto，XTTS 按简体中文显示。
   await openModel(page, 'xtts-v2-q8', { synthesisLanguage: 'auto' });
   const language = page.getByRole('combobox', { name: '语言', exact: true });
   await expect(language).toContainText('简体中文');
   await language.click();
-  await expect(page.getByRole('option')).toHaveCount(17);
+  await expect(page.getByRole('option')).toHaveCount(15);
+  await expect(page.getByRole('option', { name: '日语', exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: '生成语音', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: '选择参考音频', exact: true })).toBeVisible();

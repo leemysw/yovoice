@@ -234,6 +234,9 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		if auto {
 			r["language"] = "zh-cn"
 		}
+		if r["language"] == "zh-cn" {
+			r["text"] = xttsChinese(r["text"].(string))
+		}
 	case "cosyvoice3":
 		// CosyVoice 3 总要参考音频，模板按填写内容选：有演绎指导用 instruct（不看原文），
 		// 有原文用 zero_shot；都没有用 cross_lingual，只取音色，不会把空原文当成提示续写。
