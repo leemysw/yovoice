@@ -732,6 +732,24 @@ func TestPlapreRequest(t *testing.T) {
 	}
 }
 
+func TestXTTSChinese(t *testing.T) {
+	for in, want := range map[string]string{
+		"清晨的阳光，照在湖面上。":      "qing1chen2de5yang2guang1,zhao4zai4hu2mian4shang4.",
+		"第 1024 页，涨了 3.5%！": "di4 yi1qian1ling2er4shi2si4 ye4,zhang3le5 bai3fen1zhi1san1dian3wu3!",
+		"编号 007，共 10 万人":    "bian1hao4 ling2ling2qi1,gong4 shi2 wan4ren2",
+		"《你好》OK":            "ni3hao3OK",
+	} {
+		if got := xttsChinese(in); got != want {
+			t.Errorf("%s: got %q want %q", in, got, want)
+		}
+	}
+	for in, want := range map[string]string{"0": "零", "10": "十", "20": "二十", "105": "一百零五", "10010": "一万零一十", "100000000": "一亿", "1000100": "一百万零一百", "100010": "十万零一十"} {
+		if got := readInteger(in); got != want {
+			t.Errorf("%s: got %q want %q", in, got, want)
+		}
+	}
+}
+
 func TestXTTSRequest(t *testing.T) {
 	d := schema.DefaultDraft()
 	d.ModelID = "xtts-v2-q8"
@@ -746,21 +764,29 @@ func TestXTTSRequest(t *testing.T) {
 	must(t, err)
 	r := p["request"].(map[string]any)
 	o := r["options"].(map[string]any)
-	if r["text"] != "你好。" || r["voice_ref"] != "voice.wav" || r["language"] != "zh-cn" || o["temperature"] != 0.8 || o["top_k"] != float64(40) || o["top_p"] != 0.9 || o["repetition_penalty"] != 8.0 || o["text_chunk_size"] != float64(200) || o["seed"] != seed {
+	if r["text"] != "ni3hao3." || r["voice_ref"] != "voice.wav" || r["language"] != "zh-cn" || o["temperature"] != 0.8 || o["top_k"] != float64(40) || o["top_p"] != 0.9 || o["repetition_penalty"] != 8.0 || o["text_chunk_size"] != float64(200) || o["seed"] != seed {
 		t.Fatal(r)
 	}
-	d.SynthesisLanguage = "ja"
+	d.SynthesisLanguage = "en"
+	d.Text = "Hello, 2 cats."
 	p, err = BuildRequest(d, "voice.wav", "")
 	must(t, err)
-	if p["request"].(map[string]any)["language"] != "ja" {
-		t.Fatal(p)
+	if r := p["request"].(map[string]any); r["language"] != "en" || r["text"] != "Hello, 2 cats." {
+		t.Fatal("非中文不转拼音", r)
 	}
 	if _, err = BuildRequest(d, "", ""); err == nil {
 		t.Fatal("缺少参考音频时应报错")
 	}
-	for _, language := range []string{"en", "es", "fr", "de", "it", "pt", "pl", "tr", "ru", "nl", "cs", "ar", "zh-cn", "hu", "ko", "ja", "hi"} {
+	for _, language := range []string{"en", "es", "fr", "de", "it", "pt", "pl", "tr", "ru", "nl", "cs", "ar", "zh-cn", "hu", "hi"} {
 		d.SynthesisLanguage = language
 		must(t, schema.Validate(d))
+	}
+	// audio.cpp 的 XTTS 没有日文、韩文的转写，生成出来念不对，不再提供。
+	for _, language := range []string{"ja", "ko"} {
+		d.SynthesisLanguage = language
+		if schema.Validate(d) == nil {
+			t.Fatal("应拒绝 XTTS 念不对的语言", language)
+		}
 	}
 	d.SynthesisLanguage = "auto"
 	p, err = BuildRequest(d, "voice.wav", "")

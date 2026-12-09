@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "Download incomplete. You can resume."
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "Couldn't connect to {host}: {detail}. Check your network, proxy or hosts file and try again."
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "Downloaded file exceeds the declared size."
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice did not close normally last time."
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice didn't close normally last time and left no crash record. It was most likely force-quit, or the computer restarted or lost power."
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "The inference engine stopped unexpectedly."

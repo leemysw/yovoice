@@ -116,7 +116,7 @@ func Validate(d Draft) error {
 		return nil
 	}
 	if m.Family == "xtts_v2" {
-		if !slices.Contains([]string{"", "auto", "en", "es", "fr", "de", "it", "pt", "pl", "tr", "ru", "nl", "cs", "ar", "zh-cn", "hu", "ko", "ja", "hi"}, d.SynthesisLanguage) {
+		if !slices.Contains([]string{"", "auto", "en", "es", "fr", "de", "it", "pt", "pl", "tr", "ru", "nl", "cs", "ar", "zh-cn", "hu", "hi"}, d.SynthesisLanguage) {
 			return msg.Err(msg.ErrLanguageUnsupported, nil)
 		}
 		if d.Seed != nil && (*d.Seed < 0 || int64(*d.Seed) > 4294967295) {

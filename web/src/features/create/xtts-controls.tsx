@@ -4,7 +4,7 @@ import type { Draft, State, Track } from '../../shared/workbench';
 import { AdvancedSettings, ReferenceVoice, SeedInput } from './shared-controls';
 import { ModelOptions } from './model-options';
 
-const languages = ['en', 'es', 'fr', 'de', 'it', 'pt', 'pl', 'tr', 'ru', 'nl', 'cs', 'ar', 'zh-cn', 'hu', 'ko', 'ja', 'hi'];
+const languages = ['en', 'es', 'fr', 'de', 'it', 'pt', 'pl', 'tr', 'ru', 'nl', 'cs', 'ar', 'zh-cn', 'hu', 'hi'];
 
 export function XTTSControls({ draft, state, change, chooseVoice, play, advanced, setAdvanced }: { draft: Draft; state: State; change: (patch: Partial<Draft>) => void; chooseVoice: () => void; play: (track: Track) => void; advanced: boolean; setAdvanced: (open: boolean) => void }) {
   const t = useTranslator();

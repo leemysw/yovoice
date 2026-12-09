@@ -106,6 +106,37 @@ func TestSummarizeReportsCrashAndErrorCodesOnly(t *testing.T) {
 	}
 }
 
+func TestSummarizeSeparatesForcedExitFromCrash(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "logs"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	// 上次运行没有崩溃输出：被强制结束、系统重启或断电，不算程序崩溃。
+	Log(root, "service.crashed", "previous_start", "2026-12-03T03:46:20Z", "crash_log", "no")
+	report, err := Summarize(root, Environment{Version: "0.10.0"}, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.Crash == nil || report.Crash.Kind != "ended" {
+		t.Fatalf("没有崩溃输出时应记为被结束: %+v", report.Crash)
+	}
+	link, err := url.Parse(report.IssueURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if title := link.Query().Get("title"); !strings.HasPrefix(title, "[Bug]") {
+		t.Fatalf("被强制结束不应标记 Crash: %s", title)
+	}
+	if body := link.Query().Get("body"); !strings.Contains(body, "Last unclean exit") || strings.Contains(body, "Last crash") {
+		t.Fatalf("issue 正文应写明是没有正常退出而非崩溃:\n%s", body)
+	}
+
+	Log(root, "service.crashed", "previous_start", "2026-12-04T03:46:20Z", "crash_log", "yes")
+	if report, err = Summarize(root, Environment{Version: "0.10.0"}, time.Now()); err != nil || report.Crash == nil || report.Crash.Kind != "service" {
+		t.Fatalf("有崩溃输出时应记为崩溃: %+v err=%v", report.Crash, err)
+	}
+}
+
 func TestBundleKeepsEngineLogTail(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "logs")

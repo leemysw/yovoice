@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "Загрузка не завершена. Её можно продолжить."
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "Не удалось подключиться к {host}: {detail}. Проверьте сеть, прокси или файл hosts и повторите попытку."
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "Скачанный файл превышает заявленный размер."
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "В прошлый раз yovoice завершился некорректно."
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "В прошлый раз yovoice завершился некорректно, но записи о сбое нет. Скорее всего, его принудительно закрыли, компьютер перезагрузился или отключилось питание."
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "Движок вывода неожиданно завершил работу."

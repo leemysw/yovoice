@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "Descarga incompleta. Puedes reanudarla."
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "No se pudo conectar con {host}: {detail}. Revisa la red, el proxy o el archivo hosts y vuelve a intentarlo."
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "El archivo descargado supera el tamaño declarado."
   },
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice no se cerró correctamente la última vez."
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice no se cerró correctamente la última vez y no dejó registro de fallo. Lo más probable es que se forzara su cierre, o que el equipo se reiniciara o se quedara sin corriente."
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "El motor de inferencia se detuvo inesperadamente."
