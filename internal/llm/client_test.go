@@ -188,6 +188,39 @@ func TestModelsFilterByAPI(t *testing.T) {
 	}
 }
 
+func TestNodecodePreset(t *testing.T) {
+	p, ok := LookupPreset("nodecode")
+	if !ok {
+		t.Fatal("未找到 nodecode 预设")
+	}
+	if p.Name != "Nodecode" || p.Format != FormatChat || p.BaseURL != "https://api.nodecode.ai/v1" || p.ModelsPath != "/models" || p.KeyURL != "https://nodecode.ai/account/keys" || p.Endpoint != "fixed" || p.Plan != "" {
+		t.Fatalf("nodecode 预设字段不符合预期：%+v", p)
+	}
+	if got := Join(p.BaseURL, p.ModelsPath); got != "https://api.nodecode.ai/v1/models" {
+		t.Fatalf("模型列表地址不对：%s", got)
+	}
+	if got := endpoint(Config{Format: p.Format, BaseURL: p.BaseURL}); got != "https://api.nodecode.ai/v1/chat/completions" {
+		t.Fatalf("对话接口地址不对：%s", got)
+	}
+}
+
+// 服务给模型标了类型（如 Nodecode 的 kind 字段）时，跳过图像、音频等非对话模型；未标类型的照常保留。
+func TestModelsFilterByKind(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"data":[
+			{"id":"nodecode-cyber-v1","kind":"chat"},
+			{"id":"nodecode-image-v1","kind":"image"},
+			{"id":"embed-v1","kind":"embedding"},
+			{"id":"tts-v1","kind":"audio"},
+			{"id":"plain-model"}]}`))
+	}))
+	defer server.Close()
+	models, err := Models(context.Background(), server.Client(), Config{Format: FormatChat, BaseURL: server.URL, ModelsPath: "/models"})
+	if err != nil || strings.Join(models, ",") != "nodecode-cyber-v1,plain-model" {
+		t.Fatalf("按 kind 过滤模型失败：%v %v", models, err)
+	}
+}
+
 func TestMaskAndExtract(t *testing.T) {
 	if Mask("sk-abcdefghijklmnop") != "sk-a••••••••mnop" || Mask("short") != "•••••" || Mask("") != "" {
 		t.Fatal(Mask("sk-abcdefghijklmnop"))
