@@ -1,7 +1,7 @@
 import { createDraft, type Draft, type UiLocale } from '../../shared/workbench';
 import { seedLocale, type SeedLocale } from '../../shared/i18n/locale';
 
-export const musicModelId = 'ace-step-1.5-turbo-bf16';
+export const musicModelId = 'ace-step-1.5-turbo-q8';
 
 // 风格标签按“流派、情绪、乐器、人声”分组，值直接写入风格描述，ACE-Step 对中英文描述都能理解。
 export const styleTags = {

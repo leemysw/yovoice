@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Đã cài đặt"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Có thể không đủ bộ nhớ GPU"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Mô hình này nặng {model}, GPU của bạn có {vram}. Khi tạo còn cần chỗ cho bộ nhớ đệm và kết quả trung gian; nếu không đủ, một lần tạo có thể mất hàng giờ hoặc lỗi giữa chừng. Hãy chọn độ chính xác nhỏ hơn."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Thêm mẫu cảm xúc"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Cấu hình tạo âm thanh"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Giọng tham chiếu: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Xuất cấu hình"

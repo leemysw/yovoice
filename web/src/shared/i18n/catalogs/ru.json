@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Установлена"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Может не хватить видеопамяти"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Модель занимает {model}, а у видеокарты {vram}. При генерации нужно место ещё для кэшей и промежуточных результатов; если всё не помещается, дубль может идти часами или оборваться. Выберите точность поменьше."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Другие пресеты эмоций"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Настройки генерации"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Опорный голос: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Экспорт настроек"

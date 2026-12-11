@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "インストール済み"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "VRAM が足りない可能性があります"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "このモデルは {model}、GPU の VRAM は {vram} です。生成時はモデル本体に加えてキャッシュや中間結果も必要で、収まらないと数時間かかったり途中で失敗したりします。より小さい精度に切り替えてください。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "その他の感情プリセット"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "生成設定"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "参照ボイス：{name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "設定をエクスポート"

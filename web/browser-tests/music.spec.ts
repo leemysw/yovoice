@@ -47,7 +47,7 @@ test('新建音乐作品：示例、风格标签、段落标记、纯音乐与�
   await expect(page.locator('.saved')).toContainText('已保存');
   await page.reload();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).drafts.find((d: { kind?: string }) => d.kind === 'music'));
-  expect(saved).toMatchObject({ kind: 'music', modelId: 'ace-step-1.5-turbo-bf16', instrumental: true, synthesisLanguage: 'yue', modelOptions: { ace_step: { duration_seconds: 120 } } });
+  expect(saved).toMatchObject({ kind: 'music', modelId: 'ace-step-1.5-turbo-q8', instrumental: true, synthesisLanguage: 'yue', modelOptions: { ace_step: { duration_seconds: 120 } } });
   expect(saved.lyrics).toContain('[Bridge]');
   await expect(page.getByRole('radio', { name: '纯音乐' })).toBeChecked();
 
@@ -768,4 +768,18 @@ test('YuE2 LoRA：检查器只选用，下载风格包与导入在设置 › 模
   await expect(panel.getByText('还没有导入 LoRA。')).toBeVisible();
   await expect(panel.getByRole('button', { name: '导入 LoRA…' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('settings-lora.png'), fullPage: true });
+});
+
+test('显存装不下所选精度时在模型下方提醒，换成小的精度后提醒消失', async ({ page }) => {
+  const state = emptyState();
+  state.preferences.backend = 'cuda';
+  state.gpu = { backend: 'cuda', device: 0, bytes: 10239 * 2 ** 20 };
+  state.drafts = [{ ...createMusicDraft('zh-CN'), id: 'b'.repeat(32), modelId: 'ace-step-1.5-turbo-bf16' }];
+  state.models = [{ id: 'ace-step-1.5-turbo-bf16', path: 'bf16', managed: true }, { id: 'ace-step-1.5-turbo-q8', path: 'q8', managed: true }];
+  await seedState(page, state);
+  await page.goto('/');
+  const warning = page.getByRole('alert').filter({ hasText: '显存可能不够' });
+  await expect(warning).toContainText('显卡显存 10.00 GB');
+  await page.getByRole('radiogroup', { name: '精度' }).getByRole('radio', { name: 'Q8' }).click();
+  await expect(warning).toHaveCount(0);
 });

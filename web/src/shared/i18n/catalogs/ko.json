@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "설치됨"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "VRAM이 부족할 수 있습니다"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "이 모델은 {model}, GPU VRAM은 {vram}입니다. 생성할 때는 모델 외에도 캐시와 중간 결과를 둘 공간이 필요하며, 부족하면 몇 시간이 걸리거나 도중에 실패할 수 있습니다. 더 작은 정밀도로 바꾸세요."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "감정 프리셋 더 보기"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "생성 설정"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "참조 음색: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "설정 내보내기"
