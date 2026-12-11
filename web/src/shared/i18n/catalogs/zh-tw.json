@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "已安裝"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "顯示記憶體可能不夠"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "這個模型 {model}，顯示卡記憶體 {vram}。除了模型本身，生成時還要放快取和中間結果；裝不下時會慢到幾個小時，甚至中途失敗。建議換體積更小的精度。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "更多情緒預設"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "生成設定"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "參考音色：{name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "匯出生成設定"

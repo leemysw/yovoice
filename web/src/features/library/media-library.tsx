@@ -7,7 +7,7 @@ import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { HStack } from '@astryxdesign/core/Layout';
 import { useLocale, useTranslator } from '@astryxdesign/core/i18n';
 import { Clock3, Disc3, ListChecks, Mic, Plus, Trash2, MoreHorizontal, Info } from 'lucide-react';
-import { formatTime, projectKind, type Draft, type Generation, type State, type Track, type Voice } from '../../shared/workbench';
+import { formatTime, generationVoiceName, projectKind, type Draft, type Generation, type State, type Track, type Voice } from '../../shared/workbench';
 import { MediaActions } from '../media/media-actions';
 import { call, CallError } from '../../shared/lib/client';
 import { ConfirmDelete } from '../../shared/ui/app-dialog';
@@ -125,7 +125,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
       : filteredHistory.slice(0, shownCount).map((item, index) => {
         const name = heading(item), selected = track?.id === item.id;
         const version = t('@yovoice.app.historyVersion', { n: versions.get(item.id) ?? 0 }) + (item.stem ? ` · ${t(`@yovoice.stems.name.${item.stem}`)}` : '') + (item.patchBars?.length === 2 ? ` · ${t('@yovoice.resing.label', { from: item.patchBars[0], to: item.patchBars[1] })}` : '') + (item.replayOf ? ` · ${t('@yovoice.replay.label')}` : '');
-        const date = formatDateTime(item.createdAt, locale, 'log');
+        const date = formatDateTime(item.createdAt, locale, 'log'), voiceName = generationVoiceName(state.voices, item);
         const listen = () => audition({ id: item.id, name: item.title, fileName: item.fileName, kind: 'outputs', subtitle: t('@yovoice.app.subtitleOutput') });
         const firstLyric = item.settings.lyrics?.split('\n').map(line => line.trim()).find(line => line && !/^\[[^\]]*\]$/.test(line));
         const excerpt = kind === 'music' ? (item.settings.instrumental ? t('@yovoice.music.instrumental') : firstLyric) : name !== item.settings.text.trim() ? item.settings.text.trim() : undefined;
@@ -133,7 +133,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
           cover={quick ? <TapeCover seed={item.id} title={name} />
             : kind === 'sfx' ? <WaveRing seed={item.id} duration={item.duration}><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></WaveRing>
             : <RecordCover seed={item.id} interactive><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></RecordCover>}
-          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{quick ? null : <b>{version}</b>}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} /></HStack>}
+          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{quick ? null : <b>{version}</b>}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
           title={<h3 onPointerEnter={overflowTitle} data-full-text={item.settings.text}>{name}</h3>} excerpt={excerpt}
           stub={<TicketStamp value={formatTime(item.duration)} unit={t('@yovoice.library.duration')} />}
           actions={<>

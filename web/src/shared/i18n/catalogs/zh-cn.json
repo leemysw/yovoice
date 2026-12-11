@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "已安装"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "显存可能不够"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "这个模型 {model}，显卡显存 {vram}。除了模型本身，生成时还要放缓存和中间结果；装不下时会慢到几个小时，甚至中途失败。建议换体积更小的精度。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "更多情绪预设"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "生成配置"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "参考音色：{name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "导出生成配置"

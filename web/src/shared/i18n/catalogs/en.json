@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Installed"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Not enough GPU memory"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "This model is {model} and your GPU has {vram}. Generation also needs room for caches and intermediate results; when it doesn't fit, a take can take hours or fail midway. Pick a smaller precision."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "More emotion presets"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Generation configuration"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Reference voice: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Export configuration"

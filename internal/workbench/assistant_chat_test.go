@@ -581,7 +581,7 @@ func TestPreferredModel(t *testing.T) {
 			t.Errorf("%s 默认模型 = %s，应为 %s", kind, got, want)
 		}
 	}
-	if got := preferredModel(schema.State{}, "music", ""); got != "ace-step-1.5-turbo-bf16" {
+	if got := preferredModel(schema.State{}, "music", ""); got != "ace-step-1.5-turbo-q8" {
 		t.Errorf("没有已安装模型时音乐默认 = %s", got)
 	}
 }

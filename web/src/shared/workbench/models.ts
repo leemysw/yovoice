@@ -1,5 +1,5 @@
 // 模型包的判断：按模型 id 识别家族与用途、设置页分组、新作品的默认模型，以及是否需要参考音色。
-import type { Draft, ModelFile, ModelPackage, ModelVersion, State } from './types';
+import type { Draft, Generation, ModelFile, ModelPackage, ModelVersion, State, Voice } from './types';
 
 export const modelMainFile = (model: ModelPackage): ModelFile => model.files?.find(file => file.path === model.remotePath) ?? { path: model.remotePath, size: model.size, sha256: model.sha256 };
 export const modelUpdateAvailable = (state: Pick<State, 'models' | 'modelDownloads' | 'modelActivity'>, model: ModelPackage) => {
@@ -68,3 +68,5 @@ export const isDramaModel = (id: string) => id.startsWith('fish-drama3-');
 export const isAudio8Model = (id: string) => id.startsWith('audio8-tts-');
 export const isCosyVoiceModel = (id: string) => id.startsWith('cosyvoice3-');
 export const requiresVoice = (draft: Draft) => isKokoroModel(draft.modelId) || isVoxtralModel(draft.modelId) || isGradiumModel(draft.modelId) || !isVoiceModel(draft.modelId) ? false : draft.modelId.startsWith('qwen3-tts-') ? !/customvoice|voicedesign/.test(draft.modelId) : draft.modelId.startsWith('omnivoice-') || isBreezeModel(draft.modelId) || isMingModel(draft.modelId) || isPlapreModel(draft.modelId) || isDramaModel(draft.modelId) || isAudio8Model(draft.modelId) ? draft.voiceMode === 'clone' : !isVoxModel(draft.modelId) || ['clone', 'continuation'].includes(draft.voxMode ?? 'design');
+/** 这一版实际用到的参考音色名：模型不用参考音色时为空；音色删除后历史里的引用会被清掉，也为空。 */
+export const generationVoiceName = (voices: Voice[], item: Generation) => requiresVoice(item.settings) && item.settings.voiceId ? voices.find(voice => voice.id === item.settings.voiceId)?.name ?? '' : '';

@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Instalado"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Puede que falte memoria de GPU"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Este modelo ocupa {model} y tu GPU tiene {vram}. Al generar también necesita espacio para cachés y resultados intermedios; si no cabe, una toma puede tardar horas o fallar a medias. Elige una precisión más pequeña."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Más emociones predefinidas"
   },
@@ -6226,6 +6232,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Configuración de generación"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Voz de referencia: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Exportar configuración"

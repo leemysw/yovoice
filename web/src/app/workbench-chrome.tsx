@@ -20,7 +20,7 @@ import { Player } from '../features/media/player';
 import { call, exportOutput, isDesktop } from '../shared/lib/client';
 import { noticeMessage } from '../shared/lib/call-error';
 import { formatActivity } from '../shared/i18n/format';
-import { isAligner, isYuE, projectKind, createDraft, requiresVoice, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, preferredModel, newId } from '../shared/workbench';
+import { isAligner, isYuE, projectKind, createDraft, requiresVoice, generationVoiceName, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, preferredModel, newId } from '../shared/workbench';
 // 助手（含形象与点阵动画）首屏后再加载，不占主包。
 const AssistantDock = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantDock })));
 const AssistantTitleButton = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantTitleButton })));
@@ -196,8 +196,10 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   });
   // 导出名称：新版本的文件名已带时间与内容摘要，旧的哈希文件名改用音频标题。
   const versionName = (item: Generation) => { const stem = item.fileName.replace(/\.wav$/, ''); return /^[0-9a-f]{32}$/.test(stem) ? item.title : stem; };
+  // 导出的默认文件名再带上所用的参考音色，存到别处也分得清是哪个音色。
+  const exportFileName = (item: Generation) => [versionName(item), generationVoiceName(state.voices, item)].filter(Boolean).join('_');
   // 导出音频：桌面端先选格式与响度，浏览器预览直接下载 WAV。
-  const exportVersion = (item: Generation) => { if (isDesktop) setExportTarget(item); else run(() => exportOutput(item.id, item.fileName, versionName(item))); };
+  const exportVersion = (item: Generation) => { if (isDesktop) setExportTarget(item); else run(() => exportOutput(item.id, item.fileName, exportFileName(item))); };
   // 分轨与转为 MIDI 在后台运行，进度在活动栏；分轨结果作为版本出现在版本记录里，扒出的 MIDI 新建编曲作品后自动打开。
   // 重新分离时记下旧分轨，等新分轨换上来再打开工作台。
   const separateStems = (item: Generation, replace = false) => run(async () => {
@@ -387,7 +389,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     </VStack></AppShell>
     {ready && !assistantHidden ? <PageBoundary name="assistant"><Suspense fallback={null}><AssistantDock state={state} open={assistantOpen} setOpen={setAssistantOpen} context={{ ...assistantContext, page: assistantContext.page === 'create' ? 'text' : assistantContext.page }} expanded={assistantExpanded} quickActions={quickActions(t, assistantPage === 'create' ? 'text' : assistantPage)} onToggleExpand={() => setAssistantExpanded(expanded => !expanded)} actions={askAssistantPanel} launcherHidden={launcherHidden} showLauncher={showLauncher} nudge={nudge} onNudge={actOnNudge} dismissNudge={dismissNudge} /></Suspense></PageBoundary> : null}
     {shareTarget ? <PageBoundary name="community-share"><ShareDialog generation={shareTarget} name={shareTarget.settings.title.trim() || versionName(shareTarget)} community={state.community} onClose={() => setShareTarget(null)} /></PageBoundary> : null}
-    {exportTarget ? <PageBoundary name="version-export"><VersionExportDialog generation={exportTarget} name={versionName(exportTarget)} tags={exportTags(exportTarget)} onClose={() => setExportTarget(null)} /></PageBoundary> : null}
+    {exportTarget ? <PageBoundary name="version-export"><VersionExportDialog generation={exportTarget} name={exportFileName(exportTarget)} tags={exportTags(exportTarget)} onClose={() => setExportTarget(null)} /></PageBoundary> : null}
     {studio ? <PageBoundary name="stem-studio"><Suspense fallback={null}><StemStudio target={studio} history={state.history} project={studio.kind === 'midi' ? (studio.projectId === draft.id ? draft : state.drafts.find(item => item.id === studio.projectId)) : undefined}
       onClose={() => setStudio(null)} onExport={exportStems} onResplit={source => separateStems(source, true)} onDeleteStems={deleteStems} busy={busy} openSoundFonts={() => { setStudio(null); openSettings('musescore-general-sf2'); }} /></Suspense></PageBoundary> : null}
     {captionTarget ? <PageBoundary name="caption-export"><CaptionDialog state={state} generation={captionTarget} name={versionName(captionTarget)} onClose={() => setCaptionTarget(null)} /></PageBoundary> : null}

@@ -59,10 +59,12 @@ func runtimeCapabilities(executable string) (map[string][]string, map[string][]s
 	return requests, sessions, modes
 }
 
-// RefreshRuntimeCapabilities 在宿主选定内核后重新读取临时能力信息。
+// RefreshRuntimeCapabilities 在宿主选定内核后重新读取临时能力信息与上次记录的显存。
 func (w *Workbench) RefreshRuntimeCapabilities() error {
+	gpu := w.engine.GPU()
 	return w.Store.Update(func(s *schema.State) {
 		s.RuntimeOptions, s.RuntimeSessionOptions, s.RuntimeModes = runtimeCapabilities(schema.Deref(s.RuntimePath))
+		s.GPU = gpu
 	}, false)
 }
 
