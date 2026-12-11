@@ -4310,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 langues · Voix par défaut et clonage · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ langues · indications de jeu entre crochets · Voix par défaut et clonage · 44,1 kHz · 12 Go+ de VRAM recommandés. La licence du modèle n’autorise que la recherche et l’usage non commercial."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilingue et dialectes · Clonage de voix et instructions · 24 kHz"
   },
@@ -4342,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Le clonage exige la transcription exacte de l’audio de référence."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Écrivez des indications entre crochets dans le texte, comme [whispering], [laughing] ou [warm and happy] ; toute formulation fonctionne."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 exige 6 à 30 secondes d’audio de référence."

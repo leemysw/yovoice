@@ -651,6 +651,30 @@
       ]
     },
     {
+      "id": "fish-s2-pro-q8",
+      "name": "Fish Audio S2 Pro",
+      "family": "fish_audio",
+      "version": "S2 Pro",
+      "task": "tts",
+      "engineMinimum": "v0.9.7",
+      "precision": "Q8",
+      "remotePath": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-q8_0.gguf",
+      "size": 6317915552,
+      "sha256": "4f051347079cfb61f9ef2996f67057229e486fefce31374721b5690940dfc34a"
+    },
+    {
+      "id": "fish-s2-pro-bf16",
+      "name": "Fish Audio S2 Pro",
+      "family": "fish_audio",
+      "version": "S2 Pro",
+      "task": "tts",
+      "engineMinimum": "v0.9.7",
+      "precision": "BF16",
+      "remotePath": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-bf16.gguf",
+      "size": 10229282400,
+      "sha256": "b938ecf9968fc0a432c04d2b05cc6f729663017d1b1c0a079c90e3c504750447"
+    },
+    {
       "id": "fish-drama3-small-iq3",
       "name": "Drama3-small",
       "family": "fish_drama3",

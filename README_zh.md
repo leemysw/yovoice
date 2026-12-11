@@ -82,14 +82,14 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 | --- | --- |
 | 音色克隆与情绪控制 | IndexTTS 2.0 / 2.5、Qwen3-TTS Base |
 | 声音设计与克隆 | VoxCPM2、OmniVoice、Qwen3-TTS VoiceDesign、Breeze TTS 2、Ming 3.0 TTS |
-| 更多音色克隆 | XTTS v2（17 种语言）、Plapre 3（丹麦语）、Fish Audio Drama 3（说话人与事件标签）、Audio8 TTS Realistic（11 种语言）、CosyVoice 3（演绎指令与中文方言） |
+| 更多音色克隆 | XTTS v2（17 种语言）、Plapre 3（丹麦语）、Fish Audio Drama 3（说话人与事件标签）、Audio8 TTS Realistic（11 种语言）、Fish Audio S2 Pro（方括号语气指令）、CosyVoice 3（演绎指令与中文方言） |
 | 内置音色 | Kokoro-82M、Qwen3-TTS CustomVoice、Voxtral 4B TTS、Gradium Phonon |
 | 歌曲与纯音乐 | ACE-Step 1.5 Turbo / XL Turbo、YuE2 3B |
 | 纯音乐与音效 | Stable Audio 3 Small Music / Small SFX / Medium |
 | 语音识别与字幕 | Qwen3 ASR 0.6B / 1.7B、Confucius4-R2T2、Parakeet TDT 0.6B v3 |
 | 分轨、MIDI 与歌词对齐 | HTDemucs 6 轨、BS-RoFormer、MuScriptor、歌词对齐、SheetSage2 |
 
-所有模型都在 App 内或通过 CLI 下载。文件大小、硬件要求、输入要求与示例见[模型选择](docs/models_zh.md)。OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS 和 MuScriptor 的权重仅限非商业用途；XTTS v2 和 Drama 3 分别采用 Coqui 与 Fish Audio 的许可；Stable Audio 3 采用 Stability AI 社区许可，年收入低于 100 万美元可免费使用。
+所有模型都在 App 内或通过 CLI 下载。文件大小、硬件要求、输入要求与示例见[模型选择](docs/models_zh.md)。OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS、Fish Audio S2 Pro 和 MuScriptor 的权重仅限非商业用途；XTTS v2 和 Drama 3 分别采用 Coqui 与 Fish Audio 的许可；Stable Audio 3 采用 Stability AI 社区许可，年收入低于 100 万美元可免费使用。
 
 ---
 

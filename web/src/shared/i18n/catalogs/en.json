@@ -4310,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 languages · Default voice and cloning · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ languages · bracketed delivery directions · Default voice and cloning · 44.1 kHz · 12 GB+ VRAM recommended. Model license allows research and non-commercial use only."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilingual and dialects · Voice cloning and instructions · 24 kHz"
   },
@@ -4342,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Cloning requires the exact transcript of the reference audio."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Write directions in square brackets in the text, such as [whispering], [laughing] or [warm and happy]; any wording works."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 requires 6–30 seconds of reference audio."

@@ -23,6 +23,7 @@ Fields, ranges, voice-source modes and `modelOptions` differ per model. Read onl
 | `gradium-phonon-` | `gradium_phonon` |
 | `fish-drama3-` | `fish_drama3` |
 | `audio8-tts-` | `audio8_tts` |
+| `fish-s2-pro-` | `fish_audio` |
 | `cosyvoice3-` | `cosyvoice3` |
 | `kokoro-` | `kokoro` |
 
