@@ -4310,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 Sprachen · Standardstimme und Klonen · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ Sprachen · Regieanweisungen in eckigen Klammern · Standardstimme und Klonen · 44,1 kHz · 12 GB+ VRAM empfohlen. Die Modelllizenz erlaubt nur Forschung und nicht-kommerzielle Nutzung."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Mehrsprachig und Dialekte · Stimmklonen und Anweisungen · 24 kHz"
   },
@@ -4342,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Zum Klonen ist das genaue Transkript des Referenzaudios erforderlich."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Regieanweisungen in eckigen Klammern in den Text schreiben, etwa [whispering], [laughing] oder [warm and happy]; jede Formulierung ist möglich."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 benötigt 6–30 Sekunden Referenzaudio."

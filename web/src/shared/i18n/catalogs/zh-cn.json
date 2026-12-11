@@ -4310,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 种语言 · 默认音色与音色克隆 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 种语言 · 方括号语气指令 · 默认音色与音色克隆 · 44.1 kHz · 建议 12 GB 以上显存。模型许可仅限研究与非商业用途。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多语言与方言 · 音色克隆与演绎指令 · 24 kHz"
   },
@@ -4342,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "克隆时必须填写参考音频的逐字原文。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "正文里可以用方括号写语气，如 [whispering]、[laughing]、[warm and happy]，不限固定列表。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 需要 6–30 秒的参考音频。"

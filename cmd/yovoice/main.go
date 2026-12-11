@@ -56,6 +56,7 @@ Ming 3.0 TTS：--voice-mode design|clone、--voice-description TEXT（仅设计�
   emotion 配 --option 'emotion="happy"'，dialect 配 'dialect="cantonese|chuanyu"'，basic 配 speed / pitch / volume，
   freeform 把 --voice-description 作为自由指令；正文里可插入 [Laughter] 等副语言标签。
 Audio8 TTS：--voice-mode design|clone（design 为默认音色），克隆需 --reference-text TEXT，语言自动识别。
+Fish Audio S2 Pro：同 Audio8 TTS；正文可写 [whispering]、[laughing] 等方括号指令，长文默认每段 120 字。
 CosyVoice 3：必须有参考音频，--reference-text TEXT 可选（填写更像原声），--voice-description TEXT
   为演绎指导（如“请用广东话表达。”，此时不用原文），语言自动识别，语速用 --option speed=1.2。
 Qwen3-TTS Base：需要参考音频，--reference-text TEXT 可选；不提供原文时仅克隆音色。
@@ -280,8 +281,9 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			gradium := strings.HasPrefix(d.ModelID, "gradium-phonon-")
 			drama := strings.HasPrefix(d.ModelID, "fish-drama3-")
 			audio8 := strings.HasPrefix(d.ModelID, "audio8-tts-")
+			fish := strings.HasPrefix(d.ModelID, "fish-s2-pro-")
 			cosy := strings.HasPrefix(d.ModelID, "cosyvoice3-")
-			native := vox || omni || qwen || kokoro || breeze || ming || voxtral || plapre || xtts || gradium || drama || audio8 || cosy
+			native := vox || omni || qwen || kokoro || breeze || ming || voxtral || plapre || xtts || gradium || drama || audio8 || fish || cosy
 			var unsupported string
 			fs.Visit(func(f *flag.Flag) {
 				if f.Name == "lyrics" || f.Name == "lyrics-file" || f.Name == "instrumental" || f.Name == "abc-file" {
@@ -293,12 +295,12 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 						unsupported = f.Name
 					}
 				}
-				if (vox || kokoro || breeze || voxtral || plapre || drama || audio8 || cosy) && f.Name == "language" || native && !omni && f.Name == "speed" || native && f.Name == "emotion-text" ||
+				if (vox || kokoro || breeze || voxtral || plapre || drama || audio8 || fish || cosy) && f.Name == "language" || native && !omni && f.Name == "speed" || native && f.Name == "emotion-text" ||
 					!vox && f.Name == "vox-mode" || !(vox || omni) && (f.Name == "guidance-scale" || f.Name == "inference-steps") ||
 					!(strings.Contains(d.ModelID, "customvoice") || kokoro || voxtral || plapre || ming) && f.Name == "speaker" ||
-					!(omni || breeze || ming || plapre || drama || audio8) && f.Name == "voice-mode" ||
+					!(omni || breeze || ming || plapre || drama || audio8 || fish) && f.Name == "voice-mode" ||
 					!(vox || omni || breeze || ming || cosy || strings.Contains(d.ModelID, "customvoice") || strings.Contains(d.ModelID, "voicedesign")) && f.Name == "voice-description" ||
-					!(vox || omni || qwen || breeze || ming || plapre || drama || audio8 || cosy) && f.Name == "reference-text" {
+					!(vox || omni || qwen || breeze || ming || plapre || drama || audio8 || fish || cosy) && f.Name == "reference-text" {
 					unsupported = f.Name
 				}
 			})
@@ -340,7 +342,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 					d.VoxMode = "continuation"
 				}
 			}
-			if (omni || breeze || ming || plapre || drama || audio8) && d.VoiceMode == "" {
+			if (omni || breeze || ming || plapre || drama || audio8 || fish) && d.VoiceMode == "" {
 				d.VoiceMode = "design"
 				if reference != "" || voice != "" {
 					d.VoiceMode = "clone"
@@ -349,7 +351,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			if omni && ((d.VoiceMode == "design" && d.ReferenceText != "") || (d.VoiceMode == "clone" && d.VoiceDescription != "")) {
 				return fmt.Errorf("OmniVoice 声音设计使用 --voice-description；克隆使用参考音频和 --reference-text")
 			}
-			if (breeze || ming || plapre || drama || audio8) && d.VoiceMode == "design" && d.ReferenceText != "" {
+			if (breeze || ming || plapre || drama || audio8 || fish) && d.VoiceMode == "design" && d.ReferenceText != "" {
 				return fmt.Errorf("%s 的 --reference-text 需要 clone 模式", model.Name)
 			}
 			if cosy && d.VoiceDescription != "" && d.ReferenceText != "" {

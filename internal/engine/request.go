@@ -58,7 +58,7 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 		return map[string]any{"model": "index", "request": map[string]any{"text": d.Text, "voice_id": d.KokoroSpeaker(m), "options": o}}, nil
 	}
 	switch m.Family {
-	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts", "cosyvoice3":
+	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts", "fish_audio", "cosyvoice3":
 		return nativeTTSRequest(d, m, voice)
 	}
 	if m.Family == "omnivoice" || m.Family == "qwen3_tts" {
@@ -237,6 +237,14 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		if r["language"] == "zh-cn" {
 			r["text"] = xttsChinese(r["text"].(string))
 		}
+	case "fish_audio":
+		// S2 Pro 按 21.5 帧/秒生成，每段解码约占 5 MiB 显存/帧，v0.9.7 内核没有分窗解码。
+		// 引擎默认每段 200 字、按空格切分：中文一段约 50 秒，既会撞上 1024 的单段上限被截断，
+		// 解码也要 5 GB 左右。默认改为每段 120 字，并按方括号切分，不把 [whispering] 这类指令切成两半念出来。
+		if _, ok := o["text_chunk_size"]; !ok {
+			o["text_chunk_size"] = 120
+		}
+		o["text_chunk_mode"] = "tag_aware"
 	case "cosyvoice3":
 		// CosyVoice 3 总要参考音频，模板按填写内容选：有演绎指导用 instruct（不看原文），
 		// 有原文用 zero_shot；都没有用 cross_lingual，只取音色，不会把空原文当成提示续写。

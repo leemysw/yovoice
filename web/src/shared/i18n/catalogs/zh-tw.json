@@ -4310,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 種語言 · 預設音色與音色複製 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 種語言 · 方括號語氣指令 · 預設音色與音色複製 · 44.1 kHz · 建議 12 GB 以上顯示記憶體。模型授權僅限研究與非商業用途。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多語言與方言 · 音色複製與演繹指令 · 24 kHz"
   },
@@ -4342,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "複製音色時必須填寫參考音訊的逐字原文。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "正文裡可以用方括號寫語氣，如 [whispering]、[laughing]、[warm and happy]，不限固定清單。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 需要 6–30 秒的參考音訊。"

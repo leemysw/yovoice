@@ -992,3 +992,41 @@ func TestCosyVoice3Request(t *testing.T) {
 		t.Fatal("演绎指导超长时应拒绝")
 	}
 }
+
+func TestFishAudioRequest(t *testing.T) {
+	d := schema.DefaultDraft()
+	d.ModelID = "fish-s2-pro-q8"
+	d.Text = " [whispering] 你好，欢迎收听。 "
+	p, err := BuildRequest(d, "ignored.wav", "")
+	must(t, err)
+	r := p["request"].(map[string]any)
+	o := r["options"].(map[string]any)
+	// 默认每段 120 字、按方括号切分，方括号指令原样交给模型。
+	if r["text"] != "[whispering] 你好，欢迎收听。" || r["voice_ref"] != nil || o["text_chunk_size"] != 120 || o["text_chunk_mode"] != "tag_aware" || d.RequiresVoice() {
+		t.Fatal(r)
+	}
+	must(t, schema.Validate(d))
+	d.ModelOptions = map[string]map[string]any{"fish_audio": {"temperature": 0.7, "top_k": float64(20), "text_chunk_size": float64(300)}}
+	d.VoiceMode = "clone"
+	d.ReferenceText = " 参考原文。 "
+	p, err = BuildRequest(d, "voice.wav", "")
+	must(t, err)
+	r = p["request"].(map[string]any)
+	o = r["options"].(map[string]any)
+	if r["voice_ref"] != "voice.wav" || o["reference_text"] != "参考原文。" || o["text_chunk_size"] != float64(300) || o["temperature"] != 0.7 || o["top_k"] != float64(20) || !d.RequiresVoice() {
+		t.Fatal(r)
+	}
+	// 引擎在克隆时要求参考原文，缺了在生成前就拒绝。
+	d.ReferenceText = ""
+	if schema.Validate(d) == nil {
+		t.Fatal("S2 Pro 克隆必须提供参考原文")
+	}
+	for _, options := range []map[string]any{{"temperature": float64(2)}, {"top_p": float64(0)}} {
+		invalid := schema.DefaultDraft()
+		invalid.ModelID = "fish-s2-pro-bf16"
+		invalid.ModelOptions = map[string]map[string]any{"fish_audio": options}
+		if _, err := BuildRequest(invalid, "", ""); err == nil {
+			t.Fatal("应拒绝超出引擎范围的参数", options)
+		}
+	}
+}
