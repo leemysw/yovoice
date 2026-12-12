@@ -19,7 +19,7 @@ yovoice runs every model locally through its inference engine. Models and the en
 | characters | 我的声音 Voice library | Saved characters: designed or cloned voices with a preview, reusable across works. |
 | voices | 参考音色 References | Uploaded reference recordings (≤ 20 MB, one clean speaker). Recordings longer than 60 s (up to 10 min) are trimmed automatically to the clearest 5–15 s; the crop dialog's Auto pick does the same for an existing reference. |
 | history | 历史 History | Every generated take; play, reuse settings, save as a voice. |
-| settings | 设置 Settings | Tabs: 常规 General (language, proxy, download source, storage location, 功能显示 Features: hide 故事配音 Story, 音乐生成 Music, 语音转写 Transcribe or Ocho), 模型 Models (one tab with sub-tabs 默认模型 Defaults (which speech recognizer is used, and whether lyric alignment separates vocals with BS-RoFormer or a downloaded HTDemucs 6-stem, which is faster), 语音模型 Voice models, 音乐模型 Music models (ACE-Step, YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2, SheetSage2, optional Lyric Aligner), 编曲音色库 SoundFonts and 语音识别模型 Speech recognition (Qwen3 ASR, Confucius4-R2T2, Parakeet); download/remove), 推理引擎 Engine (install, compute device, 运行参数 Runtime: threads, GPU device, idle unload, model session options), AI 服务 AI provider (also the model Ocho uses), 资源 Assets (files and cleanup), 日志 Logs (filter, export diagnostics), 本机接口 Local API (HTTP/MCP for other apps). |
+| settings | 设置 Settings | Tabs: 常规 General (language, proxy, download source, storage location, 功能显示 Features: hide 故事配音 Story, 音乐生成 Music, 社区音乐 Community Music (hidden with Music too; sharing still works), 语音转写 Transcribe or Ocho), 模型 Models (one tab with sub-tabs 默认模型 Defaults (which speech recognizer is used, and whether lyric alignment separates vocals with BS-RoFormer or a downloaded HTDemucs 6-stem, which is faster), 语音模型 Voice models, 音乐模型 Music models (ACE-Step, YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2, SheetSage2, optional Lyric Aligner), 编曲音色库 SoundFonts and 语音识别模型 Speech recognition (Qwen3 ASR, Confucius4-R2T2, Parakeet); download/remove), 推理引擎 Engine (install, compute device, 运行参数 Runtime: threads, GPU device, idle unload, model session options), AI 服务 AI provider (also the model Ocho uses), 资源 Assets (files and cleanup), 日志 Logs (filter, export diagnostics), 本机接口 Local API (HTTP/MCP for other apps). |
 
 The assistant opens with ⌘J / Ctrl+J, the launcher in the corner, or the title bar button.
 
@@ -50,7 +50,7 @@ Recommend in this order: what the user already has installed (list_models), then
 - MiniMax-Music3 (Q4 / Q8): sung songs from a style description + lyrics (lyrics required, no instrumentals). Duration 10–300 s is a budget; the song may end earlier. Community licence: the name MiniMax-Music3 must be shown, and published songs must be labelled as AI-generated.
 - MOSS-SoundEffect v2 (Q8 / BF16): sound effects from a Chinese or English description, 0.1–30 s. Apache-2.0.
 - SheetSage2: extracts melody and chords from a song for YuE2 covers.
-- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version.
+- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version. Without it, songs YuE2 sang from a score still get word timing from the score's notes (line starts from the detected vocals or line sync).
 - SoundFonts (MuseScore General, GeneralUser GS, SGM-V2.01) render arrangements on the score page.
 - All music models need inference engine v0.9.1 or later.
 
@@ -90,6 +90,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `community.rejected` 社区没有接受这次请求：{message}
 - `community.tooLarge` 这首歌超过了社区的大小上限（{limit} MB）。
 - `community.sourceInvalid` 只有完整的歌曲版本可以分享。
+- `community.lyricsUnaligned` 有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。
 - `community.reason.emailUnverified` 请先在 leemysw 账号里验证邮箱，再来分享。
 - `community.reason.dailyLimit` 今天的分享次数已用完，明天再来。
 - `community.reason.pendingLimit` 待审核的分享太多了，等审核完成后再提交。

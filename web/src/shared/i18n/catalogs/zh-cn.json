@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌曲、纯音乐与编曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "浏览、试听和使用社区分享的歌曲；分享作品不受影响。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "把音频或视频转成文字和字幕。"
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "会上传这一版的音频、歌词和生成设置，不包含参考音色。审核通过后公开。"
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "歌词还没对齐，社区页不会显示歌词。可以先在播放页对齐后再分享。"
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "不带歌词分享"
+    "defaultMessage": "有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。"
   },
   "@yovoice.community.terms": {
     "defaultMessage": "我有权分享这首歌，并同意社区条款"

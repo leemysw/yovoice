@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌曲、純音樂與編曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "瀏覽、試聽和使用社群分享的歌曲；分享作品不受影響。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "把音訊或影片轉成文字和字幕。"
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "會上傳這一版的音訊、歌詞和生成設定，不包含參考音色。審核通過後公開。"
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "歌詞還沒對齊，社群頁不會顯示歌詞。可以先在播放頁對齊後再分享。"
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "不帶歌詞分享"
+    "defaultMessage": "有歌詞的歌要先對齊歌詞才能分享。可以在播放頁一鍵對齊，或逐行校準。"
   },
   "@yovoice.community.terms": {
     "defaultMessage": "我有權分享這首歌，並同意社群條款"

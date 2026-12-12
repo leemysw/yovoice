@@ -8,7 +8,8 @@ test('分享歌曲到社区：先登录，填写后上传，设置里能看到�
   const draft = { ...createMusicDraft('zh-CN'), id: 'e'.repeat(32), title: '夜航', text: 'Mandarin, folk, mandarin, dreamy bamboo flute countermelody over soft rain' };
   const state = emptyState();
   state.drafts = [draft];
-  state.history = [{ id: 'song', title: draft.title, fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 4, settings: draft }];
+  // 这一版逐行校准过歌词，可以带着歌词分享。
+  state.history = [{ id: 'song', title: draft.title, fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 4, settings: draft, lyricTimes: lyricRows(draft.lyrics ?? '').map((_, i) => i * .2) }];
   // 登录会打开浏览器确认页，测试里不真的打开。
   await page.addInitScript(() => { window.open = () => null; });
   await page.goto('/');
@@ -22,14 +23,9 @@ test('分享歌曲到社区：先登录，填写后上传，设置里能看到�
   await expect(dialog.getByText(/确认码 ABCD-EFGH/)).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('login.png') });
   await expect(dialog.getByRole('textbox', { name: '标题' })).toHaveValue('夜航');
-  // 这一版的歌词还没对齐：提醒社区页不会显示歌词。
-  await expect(dialog.getByRole('note')).toContainText('歌词还没对齐');
-  // 不想对齐可以直接跳过：勾上“不带歌词分享”，提醒随之消失；取消勾选又回来。
-  const skipLyrics = dialog.getByRole('checkbox', { name: '不带歌词分享' });
-  await skipLyrics.check();
+  // 歌词对齐过：不提醒对齐，也没有“不带歌词分享”的选项。
   await expect(dialog.getByRole('note')).toHaveCount(0);
-  await skipLyrics.uncheck();
-  await expect(dialog.getByRole('note')).toContainText('歌词还没对齐');
+  await expect(dialog.getByRole('checkbox', { name: '不带歌词分享' })).toHaveCount(0);
 
   // 没同意条款不能分享；默认许可是非商用。
   const submit = dialog.getByRole('button', { name: '分享', exact: true });
@@ -66,22 +62,22 @@ test('分享歌曲到社区：先登录，填写后上传，设置里能看到�
   await page.screenshot({ path: testInfo.outputPath('empty.png') });
 });
 
-test('分享对齐过的歌曲时不再提醒对齐歌词', async ({ page }) => {
+test('有歌词的歌没对齐歌词时不能分享', async ({ page }) => {
   const draft = { ...createMusicDraft('zh-CN'), id: 'f'.repeat(32), title: '晚风', lyrics: '[verse]\n晚风吹过街角\n灯一盏盏亮起' };
   const state = emptyState();
   state.drafts = [draft];
-  const rows = lyricRows(draft.lyrics);
-  state.history = [{ id: 'song', title: draft.title, fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 8, settings: draft, lyricTimes: rows.map((_, i) => 1 + i * 3) }];
+  state.history = [{ id: 'song', title: draft.title, fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 8, settings: draft }];
   await page.addInitScript(() => { window.open = () => null; });
   await page.goto('/');
   await seedState(page, state); await page.reload();
 
-  // 分享是歌曲版本的主操作，直接放在播放栏上。
   await page.locator('.player .transport').getByRole('button', { name: '分享到社区', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: '分享到社区' });
   await dialog.getByRole('button', { name: '登录' }).click();
   await expect(dialog.getByRole('textbox', { name: '标题' })).toHaveValue('晚风');
-  await expect(dialog.getByRole('note')).toHaveCount(0);
-  // 对齐过的歌词默认随歌曲分享，也可以选择不带。
-  await expect(dialog.getByRole('checkbox', { name: '不带歌词分享' })).not.toBeChecked();
+  // 提示先去对齐歌词；不能选择不带歌词，同意条款后也不能分享。
+  await expect(dialog.getByRole('note')).toContainText('要先对齐歌词才能分享');
+  await expect(dialog.getByRole('checkbox', { name: '不带歌词分享' })).toHaveCount(0);
+  await dialog.getByRole('checkbox', { name: /同意社区条款/ }).check();
+  await expect(dialog.getByRole('button', { name: '分享', exact: true })).toBeDisabled();
 });

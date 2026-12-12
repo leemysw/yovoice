@@ -1,7 +1,9 @@
-// 偏好设置相关的判断：功能入口是否隐藏、AI 服务是否可供助手使用。
+// 偏好设置相关的判断：功能入口（含社区音乐）是否隐藏、AI 服务是否可供助手使用。
 import type { AIProvider, Feature, Preferences, TranscribeSettings } from './types';
 
 export const featureHidden = (preferences: Preferences, feature: Feature) => !!preferences.hiddenFeatures?.includes(feature);
+// 社区音乐属于音乐功能：自己的开关关闭或音乐生成隐藏时，入口都不显示。
+export const communityMusicHidden = (preferences: Preferences) => featureHidden(preferences, 'community') || featureHidden(preferences, 'music');
 // AI 服务主要供 Ocho 与音乐创作使用，两者都隐藏时 AI 服务设置与有声书的 AI 分配角色一并隐藏。
 export const aiServiceHidden = (preferences: Preferences) => featureHidden(preferences, 'assistant') && featureHidden(preferences, 'music');
 

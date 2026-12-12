@@ -4,14 +4,15 @@ import { call, isDesktop } from '../shared/lib/client';
 import { noticeMessage } from '../shared/lib/call-error';
 import { readLocal, removeLocal, writeLocal } from '../shared/lib/local-store';
 import { hasTransitionSource, withViewTransition } from '../shared/lib/view-transition';
-import { featureHidden, modelTab, type Draft, type Feature, type ModelPackage, type Preferences } from '../shared/workbench';
+import { communityMusicHidden, featureHidden, modelTab, type Draft, type Feature, type ModelPackage, type Preferences } from '../shared/workbench';
 
 /** 页面或作品类型所属的可隐藏功能：编曲、音效与社区音乐随音乐生成一起隐藏；语音生成等不能隐藏的为 null。 */
 export function kindFeature(kind: string): Feature | null {
   return kind === 'story' ? 'story' : kind === 'music' || kind === 'score' || kind === 'sfx' || kind === 'community-music' ? 'music' : kind === 'transcribe' ? 'transcribe' : null;
 }
-/** 这个页面或这类作品所属的功能在设置里被隐藏了：它的快捷键（含生成）不再响应。 */
+/** 这个页面或这类作品所属的功能在设置里被隐藏了：它的快捷键（含生成）不再响应。社区音乐另有自己的开关。 */
 export function kindHidden(preferences: Preferences, kind: string): boolean {
+  if (kind === 'community-music') return communityMusicHidden(preferences);
   const feature = kindFeature(kind);
   return !!feature && featureHidden(preferences, feature);
 }

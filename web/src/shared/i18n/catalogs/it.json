@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Canzoni, strumentali e arrangiamenti."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Sfoglia, ascolta e riutilizza i brani condivisi dalla community. La condivisione dei tuoi lavori non cambia."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Trasforma audio o video in testo e sottotitoli."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "Vengono caricati l'audio, il testo e le impostazioni di generazione di questa versione, ma non le voci di riferimento. Il brano diventa pubblico dopo la revisione."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Il testo non è ancora sincronizzato, quindi non comparirà nella pagina della community. Puoi prima sincronizzarlo nella pagina di riproduzione."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Condividi senza testo"
+    "defaultMessage": "I brani con testo si possono condividere solo dopo averne sincronizzato il testo. Sincronizzalo nella pagina di riproduzione, in automatico o riga per riga."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Ho il diritto di condividere questo brano e accetto i termini della community"
