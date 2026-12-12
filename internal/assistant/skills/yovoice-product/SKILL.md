@@ -90,6 +90,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `community.rejected` 社区没有接受这次请求：{message}
 - `community.tooLarge` 这首歌超过了社区的大小上限（{limit} MB）。
 - `community.sourceInvalid` 只有完整的歌曲版本可以分享。
+- `community.lyricsUnaligned` 有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。
 - `community.reason.emailUnverified` 请先在 leemysw 账号里验证邮箱，再来分享。
 - `community.reason.dailyLimit` 今天的分享次数已用完，明天再来。
 - `community.reason.pendingLimit` 待审核的分享太多了，等审核完成后再提交。

@@ -5130,10 +5130,7 @@
     "defaultMessage": "This version's audio, lyrics and generation settings are uploaded. Reference voices are not. The song becomes public after review."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "The lyrics aren't aligned yet, so the community page won't show them. You can align them on the player page first."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Share without lyrics"
+    "defaultMessage": "Songs with lyrics can only be shared once the lyrics are aligned. Align them on the player page with Auto-align or line by line."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "I have the right to share this song and agree to the community terms"

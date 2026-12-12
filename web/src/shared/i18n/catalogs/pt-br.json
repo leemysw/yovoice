@@ -5130,10 +5130,7 @@
     "defaultMessage": "São enviados o áudio, a letra e as configurações de geração desta versão, mas não as vozes de referência. A música fica pública após a revisão."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "A letra ainda não está sincronizada, então não aparecerá na página da comunidade. Você pode sincronizá-la antes na página de reprodução."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Compartilhar sem letra"
+    "defaultMessage": "Músicas com letra só podem ser compartilhadas depois que a letra for sincronizada. Sincronize-a na página de reprodução, automaticamente ou linha por linha."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tenho o direito de compartilhar esta música e aceito os termos da comunidade"

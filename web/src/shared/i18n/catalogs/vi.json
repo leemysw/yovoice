@@ -5130,10 +5130,7 @@
     "defaultMessage": "Âm thanh, lời bài hát và thiết lập tạo của phiên bản này sẽ được tải lên, không kèm giọng tham chiếu. Bài hát được công khai sau khi duyệt."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Lời bài hát chưa được căn thời gian nên sẽ không hiện trên trang cộng đồng. Bạn có thể căn lời trên trang phát nhạc trước."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Chia sẻ không kèm lời"
+    "defaultMessage": "Bài hát có lời chỉ chia sẻ được sau khi đã căn thời gian lời. Hãy căn lời trên trang phát nhạc, tự động hoặc từng dòng."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tôi có quyền chia sẻ bài hát này và đồng ý với điều khoản cộng đồng"
