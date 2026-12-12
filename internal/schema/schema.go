@@ -388,7 +388,9 @@ type State struct {
 	RuntimeVersion        *string             `json:"runtimeVersion"`
 	// Runtimes 按后端记录下载安装的内核，切换计算设备后再切回时直接复用。
 	Runtimes map[string]InstalledRuntime `json:"runtimes,omitempty"`
-	Activity *Activity                   `json:"activity"`
+	// GPU 是推理内核上次报告的显存，用于提醒模型装不下；运行时读取，不写入状态数据库。
+	GPU      *GPUMemory `json:"gpu,omitempty"`
+	Activity *Activity  `json:"activity"`
 	// ModelActivity 是模型下载或导入：不占用推理引擎，与 Activity 中的生成等操作同时进行。
 	ModelActivity  *Activity                `json:"modelActivity"`
 	ModelDownloads map[string]ModelDownload `json:"modelDownloads,omitempty"`
@@ -413,6 +415,13 @@ type State struct {
 	AssistantMemory []AssistantMemo `json:"assistantMemory,omitempty"`
 	// Community 是社区账号与进行中的登录、分享；只属于本次会话。
 	Community *CommunityState `json:"community,omitempty"`
+}
+
+// GPUMemory 是某个后端下一块显卡的显存字节数，目前只有 CUDA 内核会报告。
+type GPUMemory struct {
+	Backend string `json:"backend"`
+	Device  int    `json:"device"`
+	Bytes   int64  `json:"bytes"`
 }
 
 // MidiImport 记录转为 MIDI 新建的编曲作品：ProjectID 是新作品，SourceID 是来源版本。

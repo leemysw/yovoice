@@ -24,6 +24,9 @@
 - When a model or engine download can't reach its source (for example, the site is blocked or points to this computer), the error now names the address and suggests checking the network, proxy or hosts file, instead of showing an unknown error.
 - If yovoice was force-quit, or the computer restarted or lost power, the next start no longer reports it as a crash or prompts you to file one. The feedback dialog and the prefilled issue call it an unclean exit; only an exit that left crash output counts as a crash.
 - XTTS v2 now speaks Chinese: the text is converted to tone-numbered pinyin first, as the original XTTS does, and numbers are read out in Chinese. Before, it produced only a few drawn-out sounds and stopped. A character with several readings can still be misread inside a word. Japanese and Korean are no longer offered for XTTS, because their speech came out wrong.
+- The model picker warns when the chosen model is close to or larger than your GPU's memory, with the model size and the memory the engine reported. A model that doesn't fit can make a take run for hours and then fail. New music works default to ACE-Step 1.5 Turbo Q8 (6.19 GB) instead of BF16 (10.09 GB), which is too big for a 10 GB card. GPU memory is read when the engine starts on CUDA.
+- History shows the reference voice each take used, and exporting a take adds the voice name to the default file name.
+- New speech model Fish Audio S2 Pro (Q8 6.32 GB / BF16 10.23 GB): default voice and voice cloning in 80+ languages, 44.1 kHz output. Write directions such as [whispering] or [laughing] in square brackets in the text; long text is never split inside a bracket. Cloning requires the reference transcript. 12 GB+ VRAM is recommended, and the weights are for research and non-commercial use only. Built with Fish Audio.
 - AI services add AI/ML API (OpenAI-compatible). After adding a key, **Sync model list** shows only its chat models.
 
 ### 简体中文
@@ -46,6 +49,9 @@
 - 下载模型或引擎时连不上下载源（比如网站被屏蔽，或被指到了本机），现在会说清连不上哪个地址，并提示检查网络、代理或 hosts，不再显示未知错误。
 - yovoice 被强制结束、电脑重启或断电后，下次启动不再当作崩溃提示反馈。反馈窗口和预填的 issue 会写成“没有正常退出”，只有留下崩溃输出的才算崩溃。
 - XTTS v2 能念中文了：正文先按原版 XTTS 的做法转成带声调的拼音，数字读成中文。之前只会念出几个拖长的音就停下。多音字在词里仍可能读错。XTTS 不再提供日语和韩语，这两种语言念出来不对。
+- 选模型时，如果所选模型接近或超过显卡显存，模型下方会提示，并给出模型大小和推理内核报告的显存。装不下的模型可能一首歌跑好几个小时，最后还失败。新建音乐作品的默认模型从 ACE-Step 1.5 Turbo BF16（10.09 GB）改为 Q8（6.19 GB），BF16 对 10 GB 显卡太大。显存在 CUDA 推理内核启动时读取。
+- 历史记录显示每一版用的参考音色，导出时默认文件名会带上音色名。
+- 新增语音模型 Fish Audio S2 Pro（Q8 6.32 GB / BF16 10.23 GB）：80 多种语言的默认音色与音色克隆，44.1 kHz 输出。正文里可用方括号写语气，如 [whispering]、[laughing]，长文分段不会切开方括号。克隆需填写参考原文。建议 12 GB 以上显存，权重仅限研究与非商业用途。Built with Fish Audio。
 - AI 服务新增 AI/ML API（兼容 OpenAI 接口），填好密钥后“同步模型列表”只列出其对话模型。
 
 ## [0.10.0] - 2026-12-01

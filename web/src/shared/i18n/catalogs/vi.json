@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Đã cài đặt"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Có thể không đủ bộ nhớ GPU"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Mô hình này nặng {model}, GPU của bạn có {vram}. Khi tạo còn cần chỗ cho bộ nhớ đệm và kết quả trung gian; nếu không đủ, một lần tạo có thể mất hàng giờ hoặc lỗi giữa chừng. Hãy chọn độ chính xác nhỏ hơn."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Thêm mẫu cảm xúc"
   },
@@ -4304,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 ngôn ngữ · Giọng mặc định và nhân bản giọng · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ ngôn ngữ · chỉ dẫn diễn đạt trong ngoặc vuông · Giọng mặc định và nhân bản giọng · 44,1 kHz · khuyến nghị VRAM 12 GB trở lên. Giấy phép mô hình chỉ cho phép dùng cho nghiên cứu và phi thương mại."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Đa ngôn ngữ và phương ngữ · Nhân bản giọng nói và chỉ dẫn · 24 kHz"
   },
@@ -4336,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Nhân bản giọng cần bản chép chính xác của âm thanh tham chiếu."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Viết chỉ dẫn trong ngoặc vuông ngay trong văn bản, như [whispering], [laughing] hoặc [warm and happy]; diễn đạt thế nào cũng được."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 cần 6–30 giây âm thanh tham chiếu."
@@ -6226,6 +6238,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Cấu hình tạo âm thanh"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Giọng tham chiếu: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Xuất cấu hình"

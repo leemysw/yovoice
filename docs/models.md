@@ -20,6 +20,7 @@ Choose a model based on whether you have a reference recording or want a built-i
 | Gradium Phonon | Lightweight English speech | Default voice only; no reference audio or cloning; requires engine v0.9.3 |
 | Drama 3 / Drama3-small | Speaker/event tags, default voice and cloning | Cloning requires reference audio and its full transcript; Fish Audio Community License; requires engine v0.9.3 |
 | Audio8 TTS Realistic | Default voice and cloning in 11 languages | Cloning requires reference audio and its full transcript; Apache-2.0; requires engine v0.9.3 |
+| Fish Audio S2 Pro | Default voice and cloning, directions in square brackets | Cloning requires reference audio and its full transcript; 12 GB+ VRAM recommended; Fish Audio Research License (non-commercial); requires engine v0.9.7 |
 | CosyVoice 3 | Multilingual cloning with delivery instructions and Chinese dialects | Always needs reference audio; transcript and instruction are optional; Apache-2.0; requires engine v0.9.7 |
 | Kokoro | Lightweight built-in voices | Speaker ID; no reference audio |
 
@@ -60,6 +61,7 @@ YoVoice downloads and verifies the new package separately, then switches the reg
 | Breeze TTS 2 | ~3B | Q4 · 3.79 GB<br>Q8 · 5.08 GB<br>BF16 · 7.34 GB | Chinese and English voice design, cloning and voice direction; GPU recommended, requires the v0.9.1 engine |
 | Ming 3.0 TTS | 0.5B | Q8 · 1.74 GB<br>BF16 · 3.00 GB | Voice design and cloning in Chinese, English, Japanese, Korean, German, French and Spanish; 44.1 kHz output; requires engine v0.9.3 |
 | Audio8 TTS Realistic | 0.6B | Q8 · 1.43 GB<br>BF16 · 1.89 GB | Default voice and cloning with automatic language detection across Cantonese, Mandarin, English, Japanese, Korean, German, French, Spanish, Italian, Dutch and Polish; 44.1 kHz output; requires engine v0.9.3 |
+| Fish Audio S2 Pro | 4B + 0.4B | Q8 · 6.32 GB<br>BF16 · 10.23 GB | Default voice and cloning in 80+ languages with free-form directions in square brackets such as `[whispering]`; 44.1 kHz output; 12 GB+ VRAM recommended; requires engine v0.9.7 |
 | CosyVoice 3 | 0.5B | Q8 · 2.26 GB | Voice cloning in Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese with automatic language detection; delivery instructions for dialect, emotion and pace; 24 kHz output; requires engine v0.9.7 |
 | Kokoro-82M 1.0 Official | 82M | Q8 · 189.55 MB<br>BF16 · 211.95 MB | 49 built-in voices, multilingual speech excluding Japanese |
 | Kokoro-82M 1.1-zh | 82M | Q8 · 255.32 MB | 100 Chinese and 3 English voices; experimental |
@@ -110,7 +112,7 @@ Reference duration guidance varies by implementation:
 | OmniVoice | Recommends 3–10 seconds; optional Python preprocessing may trim recordings longer than 20 seconds if no transcript is supplied. [Official implementation](https://github.com/k2-fsa/OmniVoice/blob/master/omnivoice/models/omnivoice.py) |
 | Breeze TTS 2 | YoVoice suggests 5–15 seconds of clean speech with its exact transcript. The official open-weight model card does not specify a fixed duration limit. [Model card](https://huggingface.co/BreezeBlue/Breeze-TTS-2) |
 | XTTS v2 | audio.cpp recommends 6–30 seconds; the Python configuration defaults to a 10-second decoder conditioning cap. [audio.cpp guide](https://github.com/0xShug0/audio.cpp/blob/main/docs/community_models/xtts_v2.md) · [Coqui config](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/tts/configs/xtts_config.py) |
-| Ming 3.0, Plapre 3, Drama 3, Audio8 | The linked upstream cloning examples do not specify a universal fixed duration limit. [Ming 3.0](https://github.com/inclusionAI/Ming-3.0-tts) · [Plapre](https://syv.ai/produkter/plapre) · [Drama 3](https://huggingface.co/fishaudio/drama-3) · [Audio8](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b) |
+| Ming 3.0, Plapre 3, Drama 3, Audio8, Fish Audio S2 Pro | The linked upstream cloning examples do not specify a universal fixed duration limit. [Ming 3.0](https://github.com/inclusionAI/Ming-3.0-tts) · [Plapre](https://syv.ai/produkter/plapre) · [Drama 3](https://huggingface.co/fishaudio/drama-3) · [Audio8](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b) · [S2 Pro](https://huggingface.co/fishaudio/s2-pro) |
 | CosyVoice 3 | The official frontend does not extract speech tokens from reference audio longer than 30 seconds. [Official frontend](https://github.com/FunAudioLLM/CosyVoice/blob/main/cosyvoice/cli/frontend.py) |
 
 ## Voice design and built-in voices
@@ -219,6 +221,15 @@ yovoice generate --model audio8-tts-0.6b-q8 --text "Welcome back." --output audi
 yovoice generate --model audio8-tts-0.6b-q8 --reference voice.wav --reference-text "The exact reference transcript." --text "A cloned take." --output audio8-clone.wav
 ```
 
+### Fish Audio S2 Pro
+
+Q8 (6.32 GB, recommended) and BF16 (10.23 GB). The default voice needs no reference; cloning requires audio and its full transcript. Language is detected from the text. Write directions in square brackets inside the text, such as `[whispering]`, `[laughing]` or `[warm and happy]`; they are free text, and long text is never split inside a bracket. Advanced options are `temperature`, `top_p`, `top_k`, `max_tokens` and `text_chunk_size`. YoVoice splits long text into 120-character chunks by default: each chunk is decoded in one pass that needs about 5 MiB of GPU memory per audio frame, and a 200-character Chinese chunk would run close to the 1,024-step limit and need about 5 GB. Use Q8 on cards with 12 GB or less. Weights use the [Fish Audio Research License](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md) (research and non-commercial use only); Built with Fish Audio.
+
+```sh
+yovoice generate --model fish-s2-pro-q8 --text "[whispering] Welcome back." --output s2.wav
+yovoice generate --model fish-s2-pro-q8 --reference voice.wav --reference-text "The exact reference transcript." --text "A cloned take." --output s2-clone.wav
+```
+
 ### CosyVoice 3
 
 Q8 (2.26 GB) of Fun-CosyVoice3 0.5B. Every request clones a reference voice, so reference audio is always required. With the exact transcript (`--reference-text`) the result stays closer to the reference; without it only the timbre is used, which also suits text in another language. `--voice-description` is a delivery instruction such as "请用广东话表达。" (speak Cantonese) or "Speak slowly and calmly."; when it is set the transcript is not used. Language is detected from the text. Advanced options are `speed` (0.5–2), `top_k`, `num_inference_steps` and `text_chunk_size`. Weights use Apache-2.0.
@@ -302,7 +313,7 @@ Score projects and `yovoice score render` use the MuseScore General sound font (
 
 ## Licenses
 
-OmniVoice weights are licensed under CC-BY-NC and YuE2 weights under CC BY-NC 4.0, both for non-commercial use only. MuScriptor weights are CC BY-NC as well; HTDemucs is MIT. Breeze TTS 2 weights use the [BreezeBlue Research and Non-Commercial License](https://huggingface.co/BreezeBlue/Breeze-TTS-2), and generated speech is not licensed for commercial use either. IndexTTS has a separate [model license](../web/public/model-license.txt). Check the model publisher's license before using generated speech commercially.
+OmniVoice weights are licensed under CC-BY-NC and YuE2 weights under CC BY-NC 4.0, both for non-commercial use only. MuScriptor weights are CC BY-NC as well; HTDemucs is MIT. Breeze TTS 2 weights use the [BreezeBlue Research and Non-Commercial License](https://huggingface.co/BreezeBlue/Breeze-TTS-2), and generated speech is not licensed for commercial use either. Fish Audio S2 Pro weights use the [Fish Audio Research License](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md): research and non-commercial use only; commercial use needs a separate license from Fish Audio. Built with Fish Audio. IndexTTS has a separate [model license](../web/public/model-license.txt). Check the model publisher's license before using generated speech commercially.
 
 ## Runtime settings and streaming
 

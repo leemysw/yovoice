@@ -57,7 +57,7 @@ func preferredModel(s schema.State, kind, fallback string) string {
 	}
 	switch kind {
 	case "music":
-		return "ace-step-1.5-turbo-bf16"
+		return "ace-step-1.5-turbo-q8"
 	case "sfx":
 		return "stable-audio-3-small-sfx-q8"
 	case "score":

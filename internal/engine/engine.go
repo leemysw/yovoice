@@ -42,6 +42,10 @@ type Engine struct {
 	live          atomic.Pointer[liveRuntime]
 	endpoint, key string
 	client        *http.Client
+	// gpu 是内核上次报告的显存，onGPU 在显存变化时通知界面。
+	gpuMu sync.Mutex
+	gpu   *schema.GPUMemory
+	onGPU func(schema.GPUMemory)
 }
 
 func New(root string) *Engine {
@@ -242,10 +246,15 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	if err != nil {
 		return err
 	}
-	defer stderr.Close()
+	device := 0
+	if settings != nil {
+		device = settings.Device
+	}
 	c.Stdout = out
-	c.Stderr = stderr
+	// CUDA 推理时错误输出经管道转写，日志文件要等进程退出、输出写完后才能关闭。
+	c.Stderr = e.watchGPU(stderr, backend, device, definition.Size)
 	if err = c.Start(); err != nil {
+		stderr.Close()
 		return err
 	}
 	// 服务崩溃或被强制结束时不能留下推理进程：Windows 绑定作业对象，其他系统记录 PID 供下次启动清理。
@@ -270,6 +279,7 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	diag.Log(e.root, "engine.started", "family", family, "task", task, "backend", backend, "pid", pid)
 	diag.Go(e.root, "engine.wait", func() {
 		err := c.Wait()
+		stderr.Close()
 		e.live.CompareAndSwap(live, nil)
 		event := "engine.exited"
 		if stopping.Load() {

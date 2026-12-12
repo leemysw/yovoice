@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Установлена"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Может не хватить видеопамяти"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Модель занимает {model}, а у видеокарты {vram}. При генерации нужно место ещё для кэшей и промежуточных результатов; если всё не помещается, дубль может идти часами или оборваться. Выберите точность поменьше."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Другие пресеты эмоций"
   },
@@ -4304,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 языков · Голос по умолчанию и клонирование · 44,1 кГц"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ языков · указания к подаче в квадратных скобках · Голос по умолчанию и клонирование · 44,1 кГц · рекомендуется 12 ГБ+ видеопамяти. Лицензия модели разрешает только исследовательское и некоммерческое использование."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Многоязычность и диалекты · Клонирование голоса и инструкции · 24 кГц"
   },
@@ -4336,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Для клонирования нужна точная расшифровка референсного аудио."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Пишите указания в квадратных скобках прямо в тексте, например [whispering], [laughing] или [warm and happy]; формулировка может быть любой."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 требует 6–30 секунд референсного аудио."
@@ -6226,6 +6238,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Настройки генерации"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Опорный голос: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Экспорт настроек"

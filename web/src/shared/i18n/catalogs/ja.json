@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "インストール済み"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "VRAM が足りない可能性があります"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "このモデルは {model}、GPU の VRAM は {vram} です。生成時はモデル本体に加えてキャッシュや中間結果も必要で、収まらないと数時間かかったり途中で失敗したりします。より小さい精度に切り替えてください。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "その他の感情プリセット"
   },
@@ -4304,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 言語 · デフォルト音声と音声クローン · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 言語 · 角かっこで演技指示 · デフォルト音声と音声クローン · 44.1 kHz · VRAM 12 GB 以上推奨。モデルのライセンスは研究および非商用利用に限られます。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多言語・方言 · 音声クローンと演技指示 · 24 kHz"
   },
@@ -4336,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "クローンには参照音声の正確な文字起こしが必要です。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "本文に [whispering]、[laughing]、[warm and happy] のように角かっこで演技指示を書けます。決まった一覧はありません。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 には 6～30 秒の参照音声が必要です。"
@@ -6226,6 +6238,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "生成設定"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "参照ボイス：{name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "設定をエクスポート"

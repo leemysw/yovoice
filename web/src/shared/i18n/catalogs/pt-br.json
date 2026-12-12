@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Instalado"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "A memória da GPU pode não ser suficiente"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Este modelo tem {model} e sua GPU tem {vram}. Ao gerar, também é preciso espaço para caches e resultados intermediários; se não couber, uma tomada pode levar horas ou falhar no meio. Escolha uma precisão menor."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Mais predefinições de emoção"
   },
@@ -4304,6 +4310,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 idiomas · Voz padrão e clonagem · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ idiomas · indicações de interpretação entre colchetes · Voz padrão e clonagem · 44,1 kHz · 12 GB+ de VRAM recomendados. A licença do modelo permite apenas pesquisa e uso não comercial."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilíngue e dialetos · Clonagem de voz e instruções · 24 kHz"
   },
@@ -4336,6 +4345,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "A clonagem exige a transcrição exata do áudio de referência."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Escreva indicações entre colchetes no texto, como [whispering], [laughing] ou [warm and happy]; qualquer redação funciona."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "O XTTS v2 exige 6–30 segundos de áudio de referência."
@@ -6226,6 +6238,9 @@
   },
   "@yovoice.history.configuration": {
     "defaultMessage": "Configuração da geração"
+  },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Voz de referência: {name}"
   },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Exportar configuração"

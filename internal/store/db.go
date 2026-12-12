@@ -91,8 +91,8 @@ var settingFields = []setting{
 	{"assistantMemory", func(s *schema.State) any { return &s.AssistantMemory }},
 }
 
-// sessionFields 只属于本次会话，不写入数据库。
-var sessionFields = []string{"previews", "aiTask", "melody", "transcript", "assistantLive", "midiImport", "community", "runtimeOptions", "runtimeModes", "runtimeSessionOptions", "queuedPacks"}
+// sessionFields 只属于本次会话，不写入数据库（显存记录在推理引擎自己的 runtime/gpu.json）。
+var sessionFields = []string{"previews", "aiTask", "melody", "transcript", "assistantLive", "midiImport", "community", "runtimeOptions", "runtimeModes", "runtimeSessionOptions", "queuedPacks", "gpu"}
 
 var tables = []table{
 	{
