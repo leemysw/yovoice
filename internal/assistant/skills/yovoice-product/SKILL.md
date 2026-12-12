@@ -50,7 +50,7 @@ Recommend in this order: what the user already has installed (list_models), then
 - MiniMax-Music3 (Q4 / Q8): sung songs from a style description + lyrics (lyrics required, no instrumentals). Duration 10–300 s is a budget; the song may end earlier. Community licence: the name MiniMax-Music3 must be shown, and published songs must be labelled as AI-generated.
 - MOSS-SoundEffect v2 (Q8 / BF16): sound effects from a Chinese or English description, 0.1–30 s. Apache-2.0.
 - SheetSage2: extracts melody and chords from a song for YuE2 covers.
-- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version.
+- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version. Without it, songs YuE2 sang from a score still get word timing from the score's notes (line starts from the detected vocals or line sync).
 - SoundFonts (MuseScore General, GeneralUser GS, SGM-V2.01) render arrangements on the score page.
 - All music models need inference engine v0.9.1 or later.
 

@@ -32,6 +32,7 @@
 - YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
 - ACE Music V1 Flash and YuE2 RS-FTW 4.6B are prepared and will appear in Settings › Models after the next engine update.
 - Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
+- Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
 
 ### 简体中文
 
@@ -61,6 +62,7 @@
 - YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
 - ACE Music V1 Flash 和 YuE2 RS-FTW 4.6B 已准备好，下一次引擎更新后会出现在“设置 › 模型”。
 - 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
+- YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
 
 ## [0.10.0] - 2026-12-01
 

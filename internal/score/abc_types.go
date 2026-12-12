@@ -2,6 +2,7 @@ package score
 
 import (
 	"fmt"
+	"math"
 	"regexp"
 	"strings"
 )
@@ -141,4 +142,16 @@ func (s *ABCScore) BarSeconds(bar int) (start, end float64) {
 	b := s.Voices[0].Bars[bar-1]
 	scale := 60 / float64(abcQuarter) / float64(s.Tempo)
 	return float64(b.Start) * scale, float64(b.Start+b.Length) * scale
+}
+
+// VocalSeconds 是人声线每个音在谱上的起止秒数（连音线连起来的算一个音），按谱面速度换算、保留到毫秒。
+// YuE2 一个音唱一个音节，播放页据此推算逐字时间；实际演唱的速度会有出入，由调用方按音频校正。
+func (s *ABCScore) VocalSeconds() [][2]float64 {
+	scale := 60 / float64(abcQuarter) / float64(s.Tempo)
+	round := func(v float64) float64 { return math.Round(v*1000) / 1000 }
+	out := make([][2]float64, 0, len(s.Vocal().Notes))
+	for _, n := range s.Vocal().Notes {
+		out = append(out, [2]float64{round(float64(n.Start) * scale), round(float64(n.Start+n.Length) * scale)})
+	}
+	return out
 }

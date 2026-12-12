@@ -131,6 +131,9 @@ func TestInspectAndTransformMelody(t *testing.T) {
 	if in.Issue != nil || in.Tempo != 120 || in.Bars != 2 || in.Seconds != 4 || !in.Chords || in.Key != "C major" || len(in.Score.Tracks) != 3 {
 		t.Fatalf("%+v", in)
 	}
+	if want := [][2]float64{{0, .5}, {.5, 1}, {1, 2}, {2, 2.5}, {2.5, 3}, {3, 4}}; !slices.Equal(in.VocalNotes, want) {
+		t.Fatalf("vocal notes %v", in.VocalNotes)
+	}
 	if bad := InspectMelody(strings.Replace(testkit.ABC, "c16|", "c8|", 1)); bad.Issue == nil || bad.Issue.Bar != 1 || bad.Issue.Voice != "Vocal" || bad.Score != nil {
 		t.Fatalf("%+v", bad)
 	}
