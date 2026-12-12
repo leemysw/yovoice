@@ -130,7 +130,7 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	family, task := definition.Family, definition.Task
 	if performanceFirst && (backend == "cuda" || backend == "cuda13") {
 		switch family {
-		case "ace_step", "qwen3_tts", "yue2", "voxcpm2", "fish_drama3":
+		case "ace_step", "qwen3_tts", "yue2", "voxcpm2", "fish_drama3", "minimax_music3":
 			sessionOptions := make(map[string]string, len(definition.SessionOptions)+1)
 			for key, value := range definition.SessionOptions {
 				sessionOptions[key] = value

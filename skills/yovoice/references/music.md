@@ -8,8 +8,9 @@
 | --- | --- | --- |
 | 完整的歌、旋律可改 | `yue2-3b-*` | 先写旋律谱再演唱；歌词长度决定歌曲长度；非纯音乐必须有歌词 |
 | 快速出一首歌或纯音乐 | `ace-step-1.5-*` | `--option 'duration_seconds=60'` 定时长（0 交给模型），`--language zh` 指定演唱语言 |
+| 按歌词演唱的歌 | `minimax-music3-*` | 必须有歌词，不能纯音乐；`--option 'duration_seconds=60'` 是生成预算，歌可能提前结束 |
 | 短配乐、氛围、Loop | `stable-audio-3-small-music-*`、`stable-audio-3-medium-*` | 没有人声，`--option 'duration_seconds=30'` |
-| 音效 | `stable-audio-3-small-sfx-*` | 1–30 秒，`--text` 用英文写声源、动作、材质和空间 |
+| 音效 | `stable-audio-3-small-sfx-*`、`moss-soundeffect-v2-*` | 1–30 秒，`--text` 写声源、动作、材质和空间；Stable Audio 只懂英文，MOSS 也可用中文 |
 
 ```sh
 yovoice generate --model yue2-3b-q8 --text-file style.txt --lyrics-file song.txt --output song.wav --json

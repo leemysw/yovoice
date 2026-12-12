@@ -71,6 +71,8 @@ YoVoice 在独立目录下载并校验新包，再切换登记，随后删除没
 | Stable Audio 3 Small SFX | — | Q8 · 1.68 GB<br>F16 · 2.36 GB | 根据英文描述生成音效，最长 2 分钟；可改编或局部重绘已生成的版本；需要 v0.9.1 内核 |
 | Stable Audio 3 Medium | — | Q8 · 3.58 GB<br>F16 · 5.83 GB | 更大的 Stable Audio 模型，纯音乐质量更高、可生成约 6 分钟以内的长曲；需要 v0.9.1 内核 |
 | YuE2 3B | 3B | Q4 · 2.93 GB<br>Q8 · 4.53 GB<br>BF16 · 7.53 GB | 根据歌词和风格生成整首带人声歌曲，长度由歌词决定，也可按旋律谱生成纯音乐；需要 v0.9.1 内核 |
+| MiniMax-Music3 | — | Q4 · 8.45 GB<br>Q8 · 13.54 GB | 根据风格和歌词生成演唱的歌曲（必须有歌词，不做纯音乐）；MiniMax-Music3 社区许可；需要 v0.9.7 内核 |
+| MOSS-SoundEffect v2 | — | Q8 · 4.00 GB<br>BF16 · 6.63 GB | 根据中文或英文描述生成音效，最长 30 秒；48 kHz 输出；Apache-2.0；需要 v0.9.7 内核 |
 | SheetSage2 | — | F32 · 2.71 GB | 把歌曲的旋律与和弦扒成谱，配合 YuE2 做翻唱；需要 v0.9.1 内核 |
 | HTDemucs 6 轨（可选） | — | Q8 · 42 MB<br>F16 · 55 MB | 把歌曲分成鼓、贝斯、人声、吉他、钢琴和其他六轨；需要 v0.9.1 内核 |
 | BS-RoFormer（可选） | — | Q8 · 173 MB | 高质量人声分离；装好后分轨时人声由 BS-RoFormer 分出，HTDemucs 只拆伴奏。歌词对齐模型包里已带这一份。 |
@@ -270,7 +272,7 @@ Kokoro 不支持音色克隆或文字情绪控制。请保留 CLI 安装包中�
 
 ## 音乐生成
 
-桌面端的“音乐生成”作品可用 ACE-Step 1.5 Turbo 或 XL Turbo 生成歌曲与纯音乐，用 YuE2 3B 生成歌曲和按谱演奏的纯音乐，或用 Stable Audio 3 生成纯音乐；独立的“音效”标签用 Stable Audio 3 Small SFX 或 Medium 根据英文描述生成短音效，默认 5 秒，均需要 v0.9.1 及以上的推理内核。
+桌面端的“音乐生成”作品可用 ACE-Step 1.5 Turbo 或 XL Turbo 生成歌曲与纯音乐，用 YuE2 3B 生成歌曲和按谱演奏的纯音乐，用 Stable Audio 3 生成纯音乐，或用 MiniMax-Music3 生成演唱的歌曲；独立的“音效”标签用 Stable Audio 3 Small SFX 或 Medium 根据英文描述、或用 MOSS-SoundEffect v2 根据中文或英文描述生成短音效，默认 5 秒。ACE-Step、YuE2 与 Stable Audio 需要 v0.9.1 及以上的推理内核，MiniMax-Music3 与 MOSS-SoundEffect v2 需要 v0.9.7。
 
 - **风格**：一句描述加若干标签，例如 `city pop, warm synths, chill, female vocals`，最多 512 字（YuE2 最多 2000 字，可以再写几句歌曲怎样展开，例如 `piano and flute open, the vocal enters softly, drums join in the second verse, ends on a fade`）。
 - **歌词**：用 `[verse]`、`[chorus]`、`[bridge]` 等标记段落，最多 4000 字；打开“纯音乐”后只生成伴奏，歌词仍会保留。
@@ -283,6 +285,12 @@ Stable Audio 3（Small Music、Small SFX、Medium）只根据英文描述生成�
 - **局部重绘**：只重新生成选定的时间区间，其余部分保持原样。
 
 Stable Audio 3 权重采用 Stability AI 社区许可：年收入低于 100 万美元可免费使用。
+
+MiniMax-Music3 按你描述的风格演唱歌词，必须有歌词，没有纯音乐模式。时长（默认 60 秒）是给模型的生成预算，不是精确长度，歌曲可能提前一点结束。高级设置里有推理步数、引导强度、旋律引导强度和 Top K。权重采用 [MiniMax-Music3 社区许可](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)：使用处要显示 MiniMax-Music3 的名字，年收入超过 2000 万美元需书面授权，公开发布的作品要注明由 AI 生成。
+
+“音效”标签里的 MOSS-SoundEffect v2 能理解中文或英文描述，最长 30 秒、48 kHz；高级设置里有推理步数和引导强度。权重采用 Apache-2.0。
+
+ACE Music V1 Flash 与 YuE2 RS-FTW 4.6B 已经登记在模型目录里，等应用推荐的内核升级到 v0.9.8 之后的下一个 audio.cpp 版本就会出现。ACE Music 根据风格和歌词生成歌曲（歌词留空即纯音乐），最长 10 分钟、48 kHz 立体声；其社区许可要求在使用处注明 ACE Music。RS-FTW 是 YuE2 的 4.6B 扩展版，用法和 YuE2 3B 一样，但不能加载 YuE2-3B 的风格包和 LoRA，另有单独的歌词引导强度；权重为 CC BY-NC-SA 4.0。
 
 YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定。它也可以按一份可编辑的旋律谱生成：
 

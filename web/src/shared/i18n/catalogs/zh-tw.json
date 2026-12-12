@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "編號"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "根據風格和歌詞生成歌曲，歌詞留空即純音樂 · 最長 10 分鐘 · 48 kHz 立體聲 · ACE Music 社群授權，使用時需註明 ACE Music"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "根據風格和歌詞生成演唱的歌曲，必須有歌詞，不做純音樂 · MiniMax-Music3 社群授權，公開發布需註明由 AI 生成"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 的 4.6B 擴展版，按歌詞和風格生成整首歌，可先寫出旋律譜 · 不能用 YuE2-3B 的風格包 · CC BY-NC-SA 4.0，僅限非商業用途"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "根據中文或英文描述生成音效 · 最長 30 秒 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "時長（秒）"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "旋律引導強度"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "推理步數"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "採樣方式"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "循環深度（越高越細緻、越慢）"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "歌詞引導強度"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3（預設）"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

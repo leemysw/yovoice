@@ -1094,6 +1094,48 @@
       "sha256": "60ddf6d4ebec685c89fb451af8a7983aca65c58baa6aa6e5e25d168b4b7613f8"
     },
     {
+      "id": "ace-music-v1-flash-q8",
+      "name": "ACE Music V1 Flash",
+      "family": "ace_music",
+      "task": "gen",
+      "engineMinimum": "v0.9.9",
+      "version": "1",
+      "precision": "Q8",
+      "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "remotePath": "ace-music-v1-flash-q8_0.gguf",
+      "size": 6772984800,
+      "sha256": "3331d5e461c145a51485c94c44be982471baca5c672ef4914790d75a405b06ee"
+    },
+    {
+      "id": "ace-music-v1-flash-q4",
+      "name": "ACE Music V1 Flash",
+      "family": "ace_music",
+      "task": "gen",
+      "engineMinimum": "v0.9.9",
+      "version": "1",
+      "precision": "Q4",
+      "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "remotePath": "ace-music-v1-flash-q4_0.gguf",
+      "size": 4889677376,
+      "sha256": "45ee11e0a8cb5bc0a39dfdeb7da37d93a308182008040de9fc0a68f3fad5410b"
+    },
+    {
+      "id": "ace-music-v1-flash-f16",
+      "name": "ACE Music V1 Flash",
+      "family": "ace_music",
+      "task": "gen",
+      "engineMinimum": "v0.9.9",
+      "version": "1",
+      "precision": "F16",
+      "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "remotePath": "ace-music-v1-flash-f16.gguf",
+      "size": 10301627360,
+      "sha256": "788040b665aed2d27c63f080d390cde61af9987bd290ebe5d79eb24997c64c1c"
+    },
+    {
       "id": "stable-audio-3-small-music-q8",
       "name": "Stable Audio 3 Small Music",
       "family": "stable_audio",
@@ -1230,6 +1272,40 @@
           "sha256": "d701796858eb54347ade9e80240a58d4eccf1890a9ccff3ed3b0640be5273a23"
         }
       ]
+    },
+    {
+      "id": "moss-soundeffect-v2-q8",
+      "name": "MOSS-SoundEffect v2",
+      "family": "moss_soundeffect",
+      "task": "gen",
+      "variant": "sfx",
+      "maxDuration": 30,
+      "engineMinimum": "v0.9.7",
+      "version": "2",
+      "precision": "Q8",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "modelScope": "audio-cpp/audio.cpp-gguf",
+      "revision": "d10b30545a7488e023baf7e34833c26a431734d7",
+      "remotePath": "MOSS-SoundEffect-v2-GGUF/moss-soundeffect-v2-q8_0.gguf",
+      "size": 4001175520,
+      "sha256": "99feab80176e5fdd178aa005fa5e4079f8f6a8c45e576b8c4b48f26981ce63a1"
+    },
+    {
+      "id": "moss-soundeffect-v2-bf16",
+      "name": "MOSS-SoundEffect v2",
+      "family": "moss_soundeffect",
+      "task": "gen",
+      "variant": "sfx",
+      "maxDuration": 30,
+      "engineMinimum": "v0.9.7",
+      "version": "2",
+      "precision": "BF16",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "modelScope": "audio-cpp/audio.cpp-gguf",
+      "revision": "d10b30545a7488e023baf7e34833c26a431734d7",
+      "remotePath": "MOSS-SoundEffect-v2-GGUF/moss-soundeffect-v2-bf16.gguf",
+      "size": 6627551200,
+      "sha256": "28804478da9867f70ba85385580e597d2279ee4550aff0624d0032dd28dfa706"
     },
     {
       "id": "yue2-3b-q8",
@@ -1381,6 +1457,212 @@
           "path": "yue2-vae-f16.gguf",
           "size": 265218656,
           "sha256": "d4f4a05d8f291ae820cd1e43609da3fa91b56465810091a2b08c3350b751719d"
+        }
+      ]
+    },
+    {
+      "id": "yue2-rs-ftw-4.6b-q8",
+      "name": "YuE2 RS-FTW 4.6B",
+      "family": "yue2",
+      "task": "gen",
+      "engineMinimum": "v0.9.9",
+      "version": "2",
+      "precision": "Q8",
+      "repo": "audio-cpp/Yue2-3B-GGUF",
+      "modelScope": "audio-cpp/Yue2-3B-GGUF",
+      "revision": "d9585ee6abbf6cf322c75d52c3fc849a741ba67a",
+      "remotePath": "rs-ftw-4.6b/yue2-rs-ftw-4.6b-q8_0.gguf",
+      "size": 5601740512,
+      "sha256": "6971d16500864bd38d88b7dc085e7e38015498caa4d0f9cb1f1439439cf14a8e"
+    },
+    {
+      "id": "yue2-rs-ftw-4.6b-bf16",
+      "name": "YuE2 RS-FTW 4.6B",
+      "family": "yue2",
+      "task": "gen",
+      "engineMinimum": "v0.9.9",
+      "version": "2",
+      "precision": "BF16",
+      "repo": "audio-cpp/Yue2-3B-GGUF",
+      "modelScope": "audio-cpp/Yue2-3B-GGUF",
+      "revision": "d9585ee6abbf6cf322c75d52c3fc849a741ba67a",
+      "remotePath": "rs-ftw-4.6b/yue2-rs-ftw-4.6b-bf16.gguf",
+      "size": 9542747872,
+      "sha256": "03e626b9b9745cf72123cbdb1295533462685001f3896e7b8623ec3f6300f35e"
+    },
+    {
+      "id": "minimax-music3-q4",
+      "name": "MiniMax-Music3",
+      "family": "minimax_music3",
+      "task": "gen",
+      "engineMinimum": "v0.9.7",
+      "version": "3",
+      "precision": "Q4",
+      "repo": "audio-cpp/MiniMax-Music3-GGUF",
+      "modelScope": "audio-cpp/MiniMax-Music3-GGUF",
+      "revision": "46fe77f8bb395ccdbe797d784225f7b84866e7ce",
+      "sessionOptions": {
+        "minimax_music3.language_model_gguf": "language_model_q4_0.gguf",
+        "minimax_music3.rvq_depth_decoder_gguf": "rvq_depth_decoder_q8_0.gguf",
+        "minimax_music3.flow_transformer_gguf": "transformer_q4_0.gguf"
+      },
+      "directory": "MiniMax-Music3-GGUF",
+      "remotePath": "language_model_q4_0.gguf",
+      "size": 8446098960,
+      "sha256": "6f621dd636320403c03e9f755b3e2047f5754d055e0fcc6c0c444ae52ffbfa90",
+      "files": [
+        {
+          "path": "language_model_q4_0.gguf",
+          "size": 6006866496,
+          "sha256": "6f621dd636320403c03e9f755b3e2047f5754d055e0fcc6c0c444ae52ffbfa90"
+        },
+        {
+          "path": "rvq_depth_decoder_q8_0.gguf",
+          "size": 714028960,
+          "sha256": "d5b7495fb1a7845abfeab13df829510de442fd4ea0fd55467fe9895fe8ec5db6"
+        },
+        {
+          "path": "transformer_q4_0.gguf",
+          "size": 1396392768,
+          "sha256": "18d3b2461a2988f59e197ccf05dc3931663099290b42443baa2a30e4fd15e506"
+        },
+        {
+          "path": "config.json",
+          "size": 107,
+          "sha256": "1ffcff67d916d5519d1ef9a36853232ee6bcb7e14a936623c4e85559f5dce106"
+        },
+        {
+          "path": "config/language_model.json",
+          "size": 1596,
+          "sha256": "34ded58fcd5e8181557f1417e76af9f3e95109a5ce113a4771fd16f8625b53c0"
+        },
+        {
+          "path": "config/rvq_depth_decoder.json",
+          "size": 274,
+          "sha256": "b38c7f72d4b2fa8667442071f9e4a63ca5a7b5d0859e5e64ee7f79c4bc64520c"
+        },
+        {
+          "path": "config/condition_encoder.json",
+          "size": 292,
+          "sha256": "1cdea3f36506719128ae4a29cdfff74b1134e607eb4a504ce6d810568fac8263"
+        },
+        {
+          "path": "config/transformer.json",
+          "size": 294,
+          "sha256": "f60856be934127a8b8223510aff2e38a9efd8bbdbc230c3d3339b96e2cb12f00"
+        },
+        {
+          "path": "config/vocoder.json",
+          "size": 251,
+          "sha256": "4161afd07ba7d5b949e29c8a7a005592259fba73e9110b6ece9dfd38d3489eac"
+        },
+        {
+          "path": "tokenizer/tokenizer.json",
+          "size": 11423801,
+          "sha256": "b1537fa9e59a537276ecbc2e12d0438edff635a1f4a4948e679774b5feb3e610"
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size": 377,
+          "sha256": "1689852cc9c45010de040c8302a8acdc0d2c4c6c740dd7e9dd0a8c704e16eada"
+        },
+        {
+          "path": "condition_encoder.gguf",
+          "size": 100678368,
+          "sha256": "ae4be8b6154645b0717d1928f5c195359bdee8fd025099c49954ed302257cd20"
+        },
+        {
+          "path": "vocoder.gguf",
+          "size": 216705376,
+          "sha256": "5d40e6d52349d50d2aeaaaf6ba934afbf490e4cbc1ba5bb715c3133ea45cdca4"
+        }
+      ]
+    },
+    {
+      "id": "minimax-music3-q8",
+      "name": "MiniMax-Music3",
+      "family": "minimax_music3",
+      "task": "gen",
+      "engineMinimum": "v0.9.7",
+      "version": "3",
+      "precision": "Q8",
+      "repo": "audio-cpp/MiniMax-Music3-GGUF",
+      "modelScope": "audio-cpp/MiniMax-Music3-GGUF",
+      "revision": "46fe77f8bb395ccdbe797d784225f7b84866e7ce",
+      "sessionOptions": {
+        "minimax_music3.language_model_gguf": "language_model_q8_0.gguf",
+        "minimax_music3.rvq_depth_decoder_gguf": "rvq_depth_decoder_q8_0.gguf",
+        "minimax_music3.flow_transformer_gguf": "transformer_q8_0.gguf"
+      },
+      "directory": "MiniMax-Music3-GGUF",
+      "remotePath": "language_model_q8_0.gguf",
+      "size": 13539032592,
+      "sha256": "cf8a9b01bb0ea2e930f1df023e524d1ec2de595553775bcd3f9c5e5187419e72",
+      "files": [
+        {
+          "path": "language_model_q8_0.gguf",
+          "size": 9889350208,
+          "sha256": "cf8a9b01bb0ea2e930f1df023e524d1ec2de595553775bcd3f9c5e5187419e72"
+        },
+        {
+          "path": "rvq_depth_decoder_q8_0.gguf",
+          "size": 714028960,
+          "sha256": "d5b7495fb1a7845abfeab13df829510de442fd4ea0fd55467fe9895fe8ec5db6"
+        },
+        {
+          "path": "transformer_q8_0.gguf",
+          "size": 2606842688,
+          "sha256": "40ed8a14884e9ac1b40625edd0dc14138c3d3d62803e2b5903f008dec60e61ac"
+        },
+        {
+          "path": "config.json",
+          "size": 107,
+          "sha256": "1ffcff67d916d5519d1ef9a36853232ee6bcb7e14a936623c4e85559f5dce106"
+        },
+        {
+          "path": "config/language_model.json",
+          "size": 1596,
+          "sha256": "34ded58fcd5e8181557f1417e76af9f3e95109a5ce113a4771fd16f8625b53c0"
+        },
+        {
+          "path": "config/rvq_depth_decoder.json",
+          "size": 274,
+          "sha256": "b38c7f72d4b2fa8667442071f9e4a63ca5a7b5d0859e5e64ee7f79c4bc64520c"
+        },
+        {
+          "path": "config/condition_encoder.json",
+          "size": 292,
+          "sha256": "1cdea3f36506719128ae4a29cdfff74b1134e607eb4a504ce6d810568fac8263"
+        },
+        {
+          "path": "config/transformer.json",
+          "size": 294,
+          "sha256": "f60856be934127a8b8223510aff2e38a9efd8bbdbc230c3d3339b96e2cb12f00"
+        },
+        {
+          "path": "config/vocoder.json",
+          "size": 251,
+          "sha256": "4161afd07ba7d5b949e29c8a7a005592259fba73e9110b6ece9dfd38d3489eac"
+        },
+        {
+          "path": "tokenizer/tokenizer.json",
+          "size": 11423801,
+          "sha256": "b1537fa9e59a537276ecbc2e12d0438edff635a1f4a4948e679774b5feb3e610"
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size": 377,
+          "sha256": "1689852cc9c45010de040c8302a8acdc0d2c4c6c740dd7e9dd0a8c704e16eada"
+        },
+        {
+          "path": "condition_encoder.gguf",
+          "size": 100678368,
+          "sha256": "ae4be8b6154645b0717d1928f5c195359bdee8fd025099c49954ed302257cd20"
+        },
+        {
+          "path": "vocoder.gguf",
+          "size": 216705376,
+          "sha256": "5d40e6d52349d50d2aeaaaf6ba934afbf490e4cbc1ba5bb715c3133ea45cdca4"
         }
       ]
     },

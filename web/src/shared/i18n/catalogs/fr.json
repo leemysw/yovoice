@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "réf."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Chansons à partir d'un style et de paroles ; sans paroles, un instrumental · jusqu'à 10 min · 48 kHz stéréo · Licence communautaire ACE Music, mentionnez ACE Music"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Chansons chantées à partir d'un style et de paroles ; paroles obligatoires, pas d'instrumental · Licence communautaire MiniMax-Music3, signalez l'IA en public"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 étendu à 4,6 B : chansons complètes à partir des paroles et du style, avec partition d'abord · packs de style YuE2-3B incompatibles · CC BY-NC-SA 4.0, non commercial"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Effets sonores à partir de descriptions en chinois ou en anglais · jusqu'à 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Durée (secondes)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensité du guidage mélodique"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Étapes d'inférence"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Échantillonneur"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profondeur de boucle (plus haute : plus fin et plus lent)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensité du guidage des paroles"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (par défaut)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

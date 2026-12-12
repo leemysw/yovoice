@@ -15,8 +15,10 @@ func modelKind(id string) string {
 		return ""
 	}
 	switch m.Family {
-	case "ace_step", "yue2":
+	case "ace_step", "yue2", "minimax_music3", "ace_music":
 		return "music"
+	case "moss_soundeffect":
+		return "sfx"
 	case "stable_audio":
 		if m.Variant == "sfx" {
 			return "sfx"

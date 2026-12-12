@@ -165,5 +165,12 @@
     {"key": "fish_drama3.codec_encoder_bf16_compute", "type": "boolean", "default": true},
     {"key": "fish_drama3.codec_encoder_chunk_samples", "type": "number", "default": 0, "min": 0, "max": 1048576, "step": 1},
     {"key": "fish_drama3.codec_backend", "type": "select", "default": "same", "values": ["same", "cpu"]}
+  ],
+  "yue2": [],
+  "minimax_music3": [
+    {"key": "minimax_music3.mem_saver", "type": "boolean", "default": true}
+  ],
+  "ace_music": [
+    {"key": "ace_music.mem_saver", "type": "boolean", "default": false}
   ]
 }

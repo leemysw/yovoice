@@ -13,14 +13,22 @@ export const modelVersionDigest = (model: ModelPackage, version: ModelVersion) =
 export const isKokoroModel = (id: string) => id.startsWith('kokoro-');
 /** Stable Audio 3 用英文描述生成纯音乐或音效，不唱歌词；可在作品已有的版本上改编或局部重绘。 */
 export const isStableAudio = (id: string) => id.startsWith('stable-audio-');
+/** MiniMax-Music3 只能演唱，必须有歌词；ACE Music 歌词留空即纯音乐；MOSS-SoundEffect 只生成音效。 */
+export const isMinimaxMusic = (id: string) => id.startsWith('minimax-music3-');
+export const isAceMusic = (id: string) => id.startsWith('ace-music-');
+export const isMossSfx = (id: string) => id.startsWith('moss-soundeffect-');
+/** 这三个模型的设置都来自共享的生成选项（时长、步数、引导强度等），返回选项所属的模型族。 */
+export const flowMusicFamily = (id: string) => isMinimaxMusic(id) ? 'minimax_music3' as const : isAceMusic(id) ? 'ace_music' as const : isMossSfx(id) ? 'moss_soundeffect' as const : undefined;
 // 音乐模型只用于音乐作品，不出现在配音和角色的模型列表里。
-export const isMusicModel = (id: string) => id.startsWith('ace-step-') || id.startsWith('yue2-') || isStableAudio(id);
+export const isMusicModel = (id: string) => id.startsWith('ace-step-') || id.startsWith('yue2-') || isStableAudio(id) || !!flowMusicFamily(id);
 /** YuE2 由歌词或旋律谱决定长度，没有时长设置。 */
 export const isYuE = (id: string) => id.startsWith('yue2-');
+/** YuE2 RS-FTW 的层结构与 YuE2-3B 不同，不能加载为 3B 训练的风格包与 LoRA。 */
+export const isYuERSFTW = (id: string) => id.startsWith('yue2-rs-ftw-');
 /** 风格描述上限：YuE2 接受成段的编配描述（乐器怎样进入、段落怎样起落），其余音乐模型保持 512 字。与后端 schema.MusicStyleLimit 一致。 */
 export const musicStyleLimit = (id: string) => isYuE(id) ? 2000 : 512;
 // 设置 › 模型按用途分子页：语音、音乐（歌曲生成、扒谱、歌词对齐、分轨）、编曲音色库和语音识别。
-const musicFamilies = new Set(['ace_step', 'yue2', 'stable_audio', 'sheetsage2', 'lyric_align', 'htdemucs_6stems', 'bs_roformer', 'muscriptor']);
+const musicFamilies = new Set(['ace_step', 'ace_music', 'yue2', 'minimax_music3', 'stable_audio', 'moss_soundeffect', 'sheetsage2', 'lyric_align', 'htdemucs_6stems', 'bs_roformer', 'muscriptor']);
 /** 语音识别模型家族，与后端 catalog.IsRecognizer 一致。 */
 export const recognizerFamilies = new Set(['qwen3_asr', 'parakeet_tdt', 'confucius4_r2t2']);
 // default-models 是“默认模型”子页：只放各件事默认用哪个模型的选择，不列模型。
@@ -46,11 +54,12 @@ export function groupModels(models: ModelPackage[]) {
   for (const model of models) groups.set(model.name, [...(groups.get(model.name) ?? []), model]);
   return [...groups.values()];
 }
-// 音效可用专门的 SFX 模型或 Stable Audio Medium；Small Music 只用于歌曲。
-export const isSfxModel = (id: string) => isStableAudio(id) && (id.includes('-sfx-') || id.includes('-medium-'));
+// 音效可用专门的音效模型（Stable Audio SFX、MOSS-SoundEffect）或 Stable Audio Medium；Small Music 只用于歌曲。
+export const isSfxOnlyModel = (id: string) => isStableAudio(id) && id.includes('-sfx-') || isMossSfx(id);
+export const isSfxModel = (id: string) => isSfxOnlyModel(id) || isStableAudio(id) && id.includes('-medium-');
 // 新作品的默认模型：沿用最近一次同类作品用过且已安装的模型，否则取第一个已安装的同类模型，都没有时用 fallback。
 export function preferredModel(state: Pick<State, 'models' | 'drafts'>, kind: 'text' | 'story' | 'music' | 'score' | 'sfx', fallback: string) {
-  const fits = kind === 'music' ? (id: string) => isMusicModel(id) && !id.includes('-sfx-') : kind === 'sfx' ? isSfxModel : kind === 'score' ? isSoundFont : isVoiceModel;
+  const fits = kind === 'music' ? (id: string) => isMusicModel(id) && !isSfxOnlyModel(id) : kind === 'sfx' ? isSfxModel : kind === 'score' ? isSoundFont : isVoiceModel;
   const installed = new Set(state.models.map(model => model.id));
   const recent = state.drafts.filter(d => installed.has(d.modelId) && fits(d.modelId)).sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''))[0];
   return recent?.modelId ?? state.models.find(model => fits(model.id))?.id ?? fallback;

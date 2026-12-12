@@ -72,7 +72,7 @@ Failures return an error on stderr and exit code 1; Ctrl-C returns 130.
 
 ## Generate music
 
-Music models (ACE-Step, YuE2, Stable Audio 3) use the same `generate` command. `--text` is the style description; lyrics are passed separately:
+Music and sound effect models (ACE-Step, YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2) use the same `generate` command. `--text` is the style description; lyrics are passed separately:
 
 ```sh
 yovoice generate --model yue2-3b-q8 --text "Mandarin, acoustic pop, warm female vocals, piano, 96 BPM" --lyrics-file song.txt --output song.wav
@@ -83,7 +83,8 @@ yovoice generate --model stable-audio-3-small-sfx-q8 --text "door creaks open sl
 - `--lyrics TEXT` or `--lyrics-file FILE` with section tags such as `[Verse]`; `--instrumental` for no vocals. YuE2 needs lyrics unless it is instrumental.
 - YuE2 returns the score it used as `abc` in the result JSON, along with the `seed`. Edit the score and pass it back with `--abc-file FILE` to keep the melody while changing the style or one passage.
 - ACE-Step takes the singing language with `--language`; other settings, such as duration or YuE2 `cot`, use `--option`. `yovoice models list --json` lists each model's `generationOptions`.
-- The Stable Audio SFX models make sound effects; other music models make songs.
+- MiniMax-Music3 only sings: it needs lyrics and refuses `--instrumental`.
+- The Stable Audio SFX models and MOSS-SoundEffect v2 make sound effects (MOSS takes Chinese or English descriptions, up to 30 seconds); other music models make songs.
 
 ## Transcribe, separate and convert to MIDI
 

@@ -28,7 +28,7 @@
 
 官方 Qwen3-TTS 还有 0.6B CustomVoice；当前固定模型仓库未发布对应独立 GGUF，暂不列为可下载模型。Safetensors 多文件包未接入当前单文件 GGUF 管理流程。
 
-`yovoice models list --json` 里的 ACE-Step、YuE2、Stable Audio 3 是音乐模型，`generate` 用法见[音乐参考](music.md)；Stable Audio Small SFX 生成音效。`qwen3-asr-*`、`parakeet-tdt-*`、`confucius4-r2t2-q8`、`htdemucs-6stems-*`、`bs-roformer-q8`、`muscriptor-small-f32` 分别用于转写、分轨和转 MIDI，见[音频工具参考](tools.md)；SheetSage2 是翻唱用的扒谱模型，`lyric-align-q8` 是播放页逐字对齐歌词的可选模型，只在桌面端使用；`*-sf2` 是编曲音色库，见[编曲参考](score.md)。
+`yovoice models list --json` 里的 ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3 是音乐模型，`generate` 用法见[音乐参考](music.md)；Stable Audio Small SFX 与 MOSS-SoundEffect v2 生成音效。`qwen3-asr-*`、`parakeet-tdt-*`、`confucius4-r2t2-q8`、`htdemucs-6stems-*`、`bs-roformer-q8`、`muscriptor-small-f32` 分别用于转写、分轨和转 MIDI，见[音频工具参考](tools.md)；SheetSage2 是翻唱用的扒谱模型，`lyric-align-q8` 是播放页逐字对齐歌词的可选模型，只在桌面端使用；`*-sf2` 是编曲音色库，见[编曲参考](score.md)。
 
 ## 下载与精度
 
@@ -86,6 +86,8 @@ Windows/Linux 后端选择见 [引擎与模型下载](setup.md)。精度影响�
 | `stable-audio-3-small-music-q8` / `-f16` | Stable Audio 3 Small Music | Q8 / F16 | 1.68 / 2.36 GB |
 | `stable-audio-3-small-sfx-q8` / `-f16` | Stable Audio 3 Small SFX（音效） | Q8 / F16 | 1.68 / 2.36 GB |
 | `stable-audio-3-medium-q8` / `-f16` | Stable Audio 3 Medium（音乐） | Q8 / F16 | 3.58 / 5.83 GB |
+| `minimax-music3-q4` / `-q8` | MiniMax-Music3（演唱歌曲） | Q4 / Q8 | 8.45 / 13.54 GB |
+| `moss-soundeffect-v2-q8` / `-bf16` | MOSS-SoundEffect v2（音效） | Q8 / BF16 | 4.00 / 6.63 GB |
 
 ## 调用方式
 

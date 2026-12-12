@@ -72,7 +72,7 @@ yovoice voices list --json
 
 ## 生成音乐
 
-音乐模型（ACE-Step、YuE2、Stable Audio 3）同样使用 `generate`：`--text` 为风格描述，歌词单独传入：
+音乐与音效模型（ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3、MOSS-SoundEffect v2）同样使用 `generate`：`--text` 为风格描述，歌词单独传入：
 
 ```sh
 yovoice generate --model yue2-3b-q8 --text "Mandarin, acoustic pop, warm female vocals, piano, 96 BPM" --lyrics-file song.txt --output song.wav
@@ -83,7 +83,8 @@ yovoice generate --model stable-audio-3-small-sfx-q8 --text "door creaks open sl
 - 歌词使用 `--lyrics TEXT` 或 `--lyrics-file FILE`，可带 `[Verse]` 等段落标记；纯音乐使用 `--instrumental`。YuE2 不是纯音乐时必须提供歌词。
 - YuE2 的结果 JSON 带有这次所用的旋律谱 `abc` 和 `seed`。改谱后用 `--abc-file FILE` 再生成，可保留旋律、只换风格或改一段。
 - ACE-Step 用 `--language` 指定演唱语言；时长、YuE2 的 `cot` 等其他设置用 `--option`，各模型的 `generationOptions` 见 `yovoice models list --json`。
-- Stable Audio 音效款生成音效，其余音乐模型生成歌曲。
+- MiniMax-Music3 只能演唱：必须有歌词，不接受 `--instrumental`。
+- Stable Audio 音效款与 MOSS-SoundEffect v2 生成音效（MOSS 可用中文或英文描述，最长 30 秒），其余音乐模型生成歌曲。
 
 ## 转写、分轨与转 MIDI
 

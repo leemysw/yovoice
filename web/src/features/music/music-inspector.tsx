@@ -7,7 +7,7 @@ import { Check, ChevronRight, ChevronUp, LoaderCircle } from 'lucide-react';
 import { Selector } from '../../shared/selector';
 import definitions from '@internal/catalog/generation_options.json';
 import { formatActivity } from '../../shared/i18n/format';
-import { formatTime, isMusicModel, isStableAudio, isYuE, modelEngineReady, musicStyleLimit, type Draft, type ModelPackage, type State } from '../../shared/workbench';
+import { flowMusicFamily, formatTime, isMinimaxMusic, isMusicModel, isSfxModel, isSfxOnlyModel, isStableAudio, isYuE, isYuERSFTW, modelEngineReady, musicStyleLimit, type Draft, type ModelPackage, type State } from '../../shared/workbench';
 import { AdvancedSettings, SeedInput } from '../create/shared-controls';
 import { ModelSelector } from '../create/model-selector';
 import { ModelOptions } from '../create/model-options';
@@ -16,6 +16,7 @@ import { applyPresetTags, durationPresets, isPresetActive, musicLanguages, split
 import { useElapsed } from '../../shared/lib/use-elapsed';
 import { StableAudioControls, stableAudioOptions, stableAudioReady } from './stable-audio-controls';
 import { sfxDurationPresets } from '../sfx/sfx-draft';
+import { FlowMusicDuration } from './flow-music-controls';
 import { overflowTitle } from '../../shared/ui/overflow-title';
 import { MorphFrame } from '../../shared/ui/morph-frame';
 
@@ -40,8 +41,8 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
   const yueMode = String(yueOptions.cot ?? 'auto');
   const updateYue = (key: string, value: string | number) => change({ modelOptions: { ...draft.modelOptions, yue2: { ...yueOptions, [key]: value } } });
   const models = catalog.filter(model => soundEffects
-    ? model.family === 'stable_audio' && (model.variant === 'sfx' || model.variant === 'medium')
-    : isMusicModel(model.id) && (model.variant !== 'sfx' || model.id === draft.modelId));
+    ? isSfxModel(model.id)
+    : isMusicModel(model.id) && (!isSfxOnlyModel(model.id) || model.id === draft.modelId));
   const model = models.find(item => item.id === draft.modelId);
   // 已装内核过旧时提前说明原因，生成按钮仍可点击并跳转到内核设置。
   // YuE2 由歌词决定长度、也不接受 ACE-Step 的规划参数，只保留种子。
@@ -49,6 +50,19 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
   // Stable Audio 只按英文描述生成，没有歌词与演唱语言；音效模型也不套用歌曲风格预设。
   const stable = isStableAudio(draft.modelId);
   const sfx = soundEffects || (stable && model?.variant === 'sfx');
+  // MiniMax-Music3、ACE Music 与 MOSS-SoundEffect 的参数都来自共享的生成选项；MiniMax-Music3 只能演唱，必须有歌词。
+  const flow = flowMusicFamily(draft.modelId);
+  const vocalOnly = isMinimaxMusic(draft.modelId);
+  // 换到 RS-FTW 时去掉为 YuE2-3B 选的适配器，否则生成会被拒绝。
+  const selectModel = (modelId: string) => {
+    if (isStableAudio(modelId) || isSfxOnlyModel(modelId)) return change({ modelId, instrumental: true });
+    if (isMinimaxMusic(modelId)) return change({ modelId, instrumental: false });
+    if (isYuERSFTW(modelId) && (yueOptions.ar_lora || yueOptions.nar_lora)) {
+      const { ar_lora: _ar, nar_lora: _nar, ...rest } = yueOptions;
+      return change({ modelId, modelOptions: { ...draft.modelOptions, yue2: rest } });
+    }
+    change({ modelId });
+  };
   const engineOutdated = !!state.runtimePath && !modelEngineReady(state, model);
   const tags = splitTags(draft.text);
   const groups = Object.keys(styleTags) as (keyof typeof styleTags)[];
@@ -73,7 +87,7 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
     <MorphFrame><VStack className="generation-action" gap={3}>
       {/* 生成与取消是两个不同的按钮（key 不同）：鼠标点了“生成”后焦点不会留在原地变成“取消生成”，再按空格不会误取消。 */}
       {generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} onClick={cancel} width="100%" />
-        : <Button key="generate" label={t(stable ? '@yovoice.music.generateAudio' : yue && draft.abc?.trim() ? '@yovoice.music.generateFromMelody' : '@yovoice.music.generate')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || !draft.text.trim() || (yue && !draft.instrumental && !draft.lyrics?.trim()) || (stable && !stableAudioReady(draft, state.history))} onClick={generate} />}
+        : <Button key="generate" label={t(stable || flow === 'moss_soundeffect' ? '@yovoice.music.generateAudio' : yue && draft.abc?.trim() ? '@yovoice.music.generateFromMelody' : '@yovoice.music.generate')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || !draft.text.trim() || ((yue && !draft.instrumental || vocalOnly) && !draft.lyrics?.trim()) || (stable && !stableAudioReady(draft, state.history))} onClick={generate} />}
       {generating ? <HStack className="generation-status" gap={2} vAlign="center">
         <LoaderCircle size={14} className="generation-spinner" aria-hidden="true" />
         <small className="grow" role="status">{state.activity ? formatActivity(t, state.activity) : ''}</small>
@@ -84,9 +98,10 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
       {header}
       <VStack className="inspector-actions" gap={3}>
         <h2 className="inspector-section-title">{t('@yovoice.create.model')}</h2>
-        <ModelSelector label={t('@yovoice.create.model')} models={models} state={state} value={draft.modelId} isDisabled={generating} manage={settings} onChange={modelId => change(isStableAudio(modelId) ? { modelId, instrumental: true } : { modelId })} />
+        <ModelSelector label={t('@yovoice.create.model')} models={models} state={state} value={draft.modelId} isDisabled={generating} manage={settings} onChange={selectModel} />
       </VStack>
-      {stable ? <StableAudioControls draft={draft} model={model} history={state.history} change={change} durationPresets={soundEffects ? sfxDurationPresets : undefined} /> : yue ? <>
+      {stable ? <StableAudioControls draft={draft} model={model} history={state.history} change={change} durationPresets={soundEffects ? sfxDurationPresets : undefined} />
+      : flow ? <FlowMusicDuration draft={draft} family={flow} change={change} presets={flow === 'moss_soundeffect' ? sfxDurationPresets : undefined} /> : yue ? <>
       {/* 生成方式：按旋律谱（有谱按谱、没谱先写谱）或不经过谱自由发挥；纯音乐必须经过谱。 */}
       {draft.instrumental ? null : <VStack gap={2}>
         <h3>{t('@yovoice.music.mode')}</h3>
@@ -197,9 +212,11 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
         {stable ? <>
         <label className="number-field">{t('@yovoice.music.duration')}<input type="number" min={1} max={model?.maxDuration ?? 120} step={1} value={stableAudioOptions(draft).duration} onChange={event => { if (event.target.value) change({ modelOptions: { ...draft.modelOptions, stable_audio: { ...stableAudioOptions(draft).values, duration_seconds: Number(event.target.value) } } }); }} /></label>
         <ModelOptions draft={draft} family="stable_audio" change={change} omit={['duration_seconds', 'edit', 'init_noise_level', 'inpaint_start', 'inpaint_end']} />
-        </> : yue ? <>
-        <ModelOptions draft={draft} family="yue2" change={change} omit={['cot', 'ar_lora', 'ar_lora_scale', 'nar_lora', 'nar_lora_scale']} />
-        <YueAdapters draft={draft} change={change} disabled={busy} activity={state.modelActivity} manage={manageLora} />
+        </> : flow ? <ModelOptions draft={draft} family={flow} change={change} supported={state.runtimeOptions?.[flow]} />
+        : yue ? <>
+        <ModelOptions draft={draft} family="yue2" change={change} omit={['cot', 'ar_lora', 'ar_lora_scale', 'nar_lora', 'nar_lora_scale']} supported={state.runtimeOptions?.yue2} />
+        {/* RS-FTW 的层结构与 YuE2-3B 不同，为 3B 训练的风格包与 LoRA 不能加载。 */}
+        {isYuERSFTW(draft.modelId) ? null : <YueAdapters draft={draft} change={change} disabled={busy} activity={state.modelActivity} manage={manageLora} />}
         </> : <>
         <label className="number-field">{t('@yovoice.music.duration')}<input type="number" min={0} max={300} step={1} value={duration || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('duration_seconds', event.target.value ? Number(event.target.value) : 0)} /></label>
         <label className="number-field">{t('@yovoice.music.bpm')}<input type="number" min={30} max={300} step={1} value={Number(option('bpm', 0)) || ''} placeholder={t('@yovoice.music.auto')} onChange={event => update('bpm', event.target.value ? Number(event.target.value) : 0)} /></label>
