@@ -35,6 +35,7 @@
 - Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
 - Songs with lyrics must now be shared with aligned lyrics: the *Share without lyrics* option is gone, and a song whose lyrics aren't aligned (with Auto-align, line sync or word editing) can't be shared until they are. Instrumentals are shared as before.
 - Community Music now stays in sync with the server: coming back to the page or to the window fetches the latest songs, likes and play counts without interrupting what's playing. Before, the list only changed when you changed the sort or filters.
+- AI services add AI/ML API (OpenAI-compatible). After adding a key, **Sync model list** shows only its chat models.
 
 ### 简体中文
 
@@ -67,6 +68,7 @@
 - YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
 - 有歌词的歌现在必须带着对齐过的歌词分享到社区：去掉了“不带歌词分享”，歌词没对齐（一键对齐、逐行校准或逐字编辑都算）时不能分享。纯音乐照常分享。
 - 社区音乐会和服务端同步了：切回这一页或窗口回到前台时会取一次最新的歌、喜欢和播放次数，不打断正在放的歌。以前只有换排序或筛选时列表才会变。
+- AI 服务新增 AI/ML API（兼容 OpenAI 接口），填好密钥后“同步模型列表”只列出其对话模型。
 
 ## [0.10.0] - 2026-12-01
 
