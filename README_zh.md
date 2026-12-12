@@ -84,12 +84,12 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 | 声音设计与克隆 | VoxCPM2、OmniVoice、Qwen3-TTS VoiceDesign、Breeze TTS 2、Ming 3.0 TTS |
 | 更多音色克隆 | XTTS v2（17 种语言）、Plapre 3（丹麦语）、Fish Audio Drama 3（说话人与事件标签）、Audio8 TTS Realistic（11 种语言）、Fish Audio S2 Pro（方括号语气指令）、CosyVoice 3（演绎指令与中文方言） |
 | 内置音色 | Kokoro-82M、Qwen3-TTS CustomVoice、Voxtral 4B TTS、Gradium Phonon |
-| 歌曲与纯音乐 | ACE-Step 1.5 Turbo / XL Turbo、YuE2 3B |
-| 纯音乐与音效 | Stable Audio 3 Small Music / Small SFX / Medium |
+| 歌曲与纯音乐 | ACE-Step 1.5 Turbo / XL Turbo、YuE2 3B、MiniMax-Music3（演唱歌曲） |
+| 纯音乐与音效 | Stable Audio 3 Small Music / Small SFX / Medium、MOSS-SoundEffect v2 |
 | 语音识别与字幕 | Qwen3 ASR 0.6B / 1.7B、Confucius4-R2T2、Parakeet TDT 0.6B v3 |
 | 分轨、MIDI 与歌词对齐 | HTDemucs 6 轨、BS-RoFormer、MuScriptor、歌词对齐、SheetSage2 |
 
-所有模型都在 App 内或通过 CLI 下载。文件大小、硬件要求、输入要求与示例见[模型选择](docs/models_zh.md)。OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS、Fish Audio S2 Pro 和 MuScriptor 的权重仅限非商业用途；XTTS v2 和 Drama 3 分别采用 Coqui 与 Fish Audio 的许可；Stable Audio 3 采用 Stability AI 社区许可，年收入低于 100 万美元可免费使用。
+所有模型都在 App 内或通过 CLI 下载。文件大小、硬件要求、输入要求与示例见[模型选择](docs/models_zh.md)。OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS、Fish Audio S2 Pro 和 MuScriptor 的权重仅限非商业用途；XTTS v2 和 Drama 3 分别采用 Coqui 与 Fish Audio 的许可；Stable Audio 3 采用 Stability AI 社区许可，年收入低于 100 万美元可免费使用；MiniMax-Music3 采用自己的社区许可，公开发布的作品要注明由 AI 生成。
 
 ---
 
@@ -178,6 +178,8 @@ make app-run
 - [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) — 根据风格描述与歌词生成音乐。
 - [YuE](https://github.com/multimodal-art-projection/YuE) — 根据歌词生成整首带人声歌曲。
 - [Stable Audio 3](https://huggingface.co/stabilityai/stable-audio-3-medium)（Stability AI）— 根据文字生成纯音乐与音效。Powered by Stability AI。
+- [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3)（MiniMax）— 根据风格描述与歌词生成演唱的歌曲。
+- [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0)（OpenMOSS）— 根据中文或英文描述生成音效，Apache-2.0 协议。
 - [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) — 中英文声音设计与音色克隆。
 - [go-meltysynth](https://github.com/sinshu/go-meltysynth)、[MuseScore General](https://musescore.org/en/handbook/3/soundfonts-and-sfz-files#gm_soundfonts)、[GeneralUser GS](https://www.schristiancollins.com/generaluser) 与 David Shan 的 SGM-V2.01 — 编曲渲染使用的 SoundFont 合成器与音色库。
 - Kokoro — 使用内置音色的轻量语音合成模型：[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 与 [Kokoro-82M-v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)。

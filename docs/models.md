@@ -71,6 +71,8 @@ YoVoice downloads and verifies the new package separately, then switches the reg
 | Stable Audio 3 Small SFX | — | Q8 · 1.68 GB<br>F16 · 2.36 GB | Sound effects from an English description, up to 2 minutes; rework or inpaint an existing take; requires engine v0.9.1 |
 | Stable Audio 3 Medium | — | Q8 · 3.58 GB<br>F16 · 5.83 GB | Larger Stable Audio model for higher-quality, longer instrumentals (about 6 minutes); requires engine v0.9.1 |
 | YuE2 3B | 3B | Q4 · 2.93 GB<br>Q8 · 4.53 GB<br>BF16 · 7.53 GB | Full vocal songs from lyrics and style, length follows the lyrics; instrumentals via a melody score; requires engine v0.9.1 |
+| MiniMax-Music3 | — | Q4 · 8.45 GB<br>Q8 · 13.54 GB | Sung songs from a style prompt and lyrics (lyrics required, no instrumentals); MiniMax-Music3 Community License; requires engine v0.9.7 |
+| MOSS-SoundEffect v2 | — | Q8 · 4.00 GB<br>BF16 · 6.63 GB | Sound effects from a Chinese or English description, up to 30 seconds; 48 kHz output; Apache-2.0; requires engine v0.9.7 |
 | SheetSage2 | — | F32 · 2.71 GB | Transcribes a song's melody and chords into a score, used for YuE2 covers; requires engine v0.9.1 |
 | HTDemucs 6-stem (optional) | — | Q8 · 42 MB<br>F16 · 55 MB | Splits a song into drums, bass, vocals, guitar, piano and other; requires engine v0.9.1 |
 | BS-RoFormer (optional) | — | Q8 · 173 MB | High-quality vocal separation; with it installed, stem separation takes the vocals from BS-RoFormer and splits only the accompaniment with HTDemucs. The Lyric Aligner package already contains it. |
@@ -270,7 +272,7 @@ Kokoro does not support voice cloning or text-guided emotion control. Keep the C
 
 ## Music generation
 
-Music projects in the desktop app use ACE-Step 1.5 Turbo or XL Turbo for songs and instrumentals, YuE2 3B for songs and score-based instrumentals, or Stable Audio 3 for instrumental music. The separate Sound effects tab uses Stable Audio 3 Small SFX or Medium with an English description and short duration presets (default 5 seconds). All need inference engine v0.9.1 or later.
+Music projects in the desktop app use ACE-Step 1.5 Turbo or XL Turbo for songs and instrumentals, YuE2 3B for songs and score-based instrumentals, Stable Audio 3 for instrumental music, or MiniMax-Music3 for sung songs. The separate Sound effects tab uses Stable Audio 3 Small SFX or Medium with an English description, or MOSS-SoundEffect v2 with a Chinese or English one, with short duration presets (default 5 seconds). ACE-Step, YuE2 and Stable Audio need inference engine v0.9.1 or later; MiniMax-Music3 and MOSS-SoundEffect v2 need v0.9.7.
 
 - **Style**: a short description plus tags such as `city pop, warm synths, chill, female vocals`, up to 512 characters (YuE2: up to 2000, so you can also describe how the song unfolds, e.g. `piano and flute open, the vocal enters softly, drums join in the second verse, ends on a fade`).
 - **Lyrics**: mark sections with `[verse]`, `[chorus]`, `[bridge]` and so on, up to 4000 characters. Turn on Instrumental to generate music without vocals; your lyrics are kept.
@@ -283,6 +285,12 @@ Stable Audio 3 (Small Music, Small SFX, Medium) generates instrumental music or 
 - **Inpaint**: regenerates only the chosen time range and keeps the rest of the take.
 
 Stable Audio 3 weights use the Stability AI Community License: free while your yearly revenue stays under USD 1M.
+
+MiniMax-Music3 sings your lyrics in the style you describe; it needs lyrics and has no instrumental mode. Its duration (default 60 seconds) is a budget for the model rather than an exact length, so a song can end a little earlier. Advanced settings offer inference steps, guidance scale, melody guidance scale and Top K. The weights use the [MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE): the name MiniMax-Music3 must stay visible where it is used, yearly revenue above USD 20M needs written permission, and music you publish must be labelled as AI-generated.
+
+MOSS-SoundEffect v2 in the Sound effects tab understands Chinese or English descriptions and makes up to 30 seconds at 48 kHz; advanced settings offer inference steps and guidance scale. Weights use Apache-2.0.
+
+ACE Music V1 Flash and YuE2 RS-FTW 4.6B are already in the model catalog and appear once the app's recommended engine moves to the next audio.cpp release after v0.9.8. ACE Music generates songs from a style and lyrics (leave lyrics empty for an instrumental) up to 10 minutes in 48 kHz stereo; its community license requires visible ACE Music attribution. RS-FTW is a 4.6B expansion of YuE2 that works like YuE2 3B but cannot load YuE2-3B style packs or LoRAs, and adds a separate lyrics guidance scale; its weights are CC BY-NC-SA 4.0.
 
 YuE2 needs lyrics for a vocal song, and the song length follows the lyrics. It can also work from an editable melody score:
 

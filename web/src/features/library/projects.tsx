@@ -14,7 +14,7 @@ import { SpeakerAvatar } from '../create/subtitles';
 import { importAccept, manuscriptAccept, readImport } from '../create/file-import';
 import { createMusicDraft } from '../music/music-draft';
 import { createScoreDraft, scoreDuration } from '../score/score-draft';
-import { createSfxDraft } from '../sfx/sfx-draft';
+import { createSfxDraft, sfxDuration } from '../sfx/sfx-draft';
 import { RecordCover, type CoverSource } from './record-cover';
 import { LibraryEmpty, LibraryPage, Ticket } from './library-layout';
 import { TapeCover } from './tape-cover';
@@ -125,7 +125,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
   const projectMeta = (draft: Draft) => kind === 'story' ? [t('@yovoice.subtitle.cues', { count: draft.subtitles?.cues.length ?? 0 }), ...(draft.subtitles?.speakers ?? []).slice(0, 3).map(s => s.sourceName)].join(' · ')
     : kind === 'music' ? [draft.instrumental ? t('@yovoice.music.instrumental') : '', draft.text.split(/[,，]/)[0]?.trim()].filter(Boolean).join(' · ') || t('@yovoice.project.music')
     : kind === 'score' ? draft.score?.tracks.length ? `${draft.score.tempo} BPM · ${formatTime(scoreDuration(draft.score))}` : t('@yovoice.project.score')
-    : kind === 'sfx' ? formatTime(Number(draft.modelOptions?.stable_audio?.duration_seconds ?? 5))
+    : kind === 'sfx' ? formatTime(sfxDuration(draft))
     : t('@yovoice.app.charCount', { count: [...draft.text].length });
   // 摘录：歌曲取第一句歌词，编曲列出声部，其余取正文。
   const excerpt = (draft: Draft) => kind === 'music' ? (draft.lyrics ?? '').split('\n').map(line => line.trim()).find(line => line && !/^\[.*\]$/.test(line)) ?? ''
@@ -150,7 +150,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
         const avatarSeed = (id: string, characterId?: string) => characterId ?? `${draft.id}:${id}`;
         // 歌曲和编曲是唱片封套；音效是声波环；故事是封套上站着出场角色的有声唱片；语音是一盒写着标题的磁带。
         const cover = kind === 'music' || kind === 'score' ? <RecordCover seed={draft.id} title={draft.title} cover={coverOf?.(draft)} />
-          : kind === 'sfx' ? <WaveRing seed={draft.id} duration={Number(draft.modelOptions?.stable_audio?.duration_seconds ?? 5)}><AudioWaveform /></WaveRing>
+          : kind === 'sfx' ? <WaveRing seed={draft.id} duration={sfxDuration(draft)}><AudioWaveform /></WaveRing>
           : kind === 'story' ? <RecordCover seed={draft.id} title={draft.title} cast={lead.slice(0, 3).map(s => <SpeakerAvatar key={s.id} seed={avatarSeed(s.id, s.characterId)} />)} />
           : <TapeCover seed={draft.id} title={draft.title} />;
         return <VStack key={draft.id} gap={2}>

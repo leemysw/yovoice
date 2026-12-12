@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "mã"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Tạo bài hát từ phong cách và lời; để trống lời sẽ ra nhạc không lời · tối đa 10 phút · 48 kHz stereo · Giấy phép cộng đồng ACE Music, cần ghi ACE Music khi sử dụng"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Tạo bài hát có lời từ phong cách và lời; bắt buộc có lời, không làm nhạc không lời · Giấy phép cộng đồng MiniMax-Music3, ghi rõ do AI tạo khi đăng công khai"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 bản mở rộng 4,6B: tạo cả bài từ lời và phong cách, có thể viết bản nhạc trước · không dùng được gói phong cách của YuE2-3B · CC BY-NC-SA 4.0, chỉ phi thương mại"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Tạo hiệu ứng âm thanh từ mô tả tiếng Trung hoặc tiếng Anh · tối đa 30 giây · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Thời lượng (giây)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn giai điệu"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Số bước suy luận"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Bộ lấy mẫu"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Độ sâu vòng lặp (cao hơn thì kỹ hơn, chậm hơn)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn theo lời"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (mặc định)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

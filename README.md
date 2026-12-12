@@ -85,12 +85,12 @@ Turn text into expressive speech, natural cloned voices, complete vocal songs, a
 | Voice design and cloning | VoxCPM2, OmniVoice, Qwen3-TTS VoiceDesign, Breeze TTS 2, Ming 3.0 TTS |
 | More voice cloning | XTTS v2 (17 languages), Plapre 3 (Danish), Fish Audio Drama 3 (speaker and event tags), Audio8 TTS Realistic (11 languages), Fish Audio S2 Pro (directions in square brackets), CosyVoice 3 (delivery instructions and Chinese dialects) |
 | Built-in voices | Kokoro-82M, Qwen3-TTS CustomVoice, Voxtral 4B TTS, Gradium Phonon |
-| Songs and instrumentals | ACE-Step 1.5 Turbo / XL Turbo, YuE2 3B |
-| Instrumentals and sound effects | Stable Audio 3 Small Music / Small SFX / Medium |
+| Songs and instrumentals | ACE-Step 1.5 Turbo / XL Turbo, YuE2 3B, MiniMax-Music3 (sung songs) |
+| Instrumentals and sound effects | Stable Audio 3 Small Music / Small SFX / Medium, MOSS-SoundEffect v2 |
 | Speech recognition and subtitles | Qwen3 ASR 0.6B / 1.7B, Confucius4-R2T2, Parakeet TDT 0.6B v3 |
 | Stems, MIDI and lyric alignment | HTDemucs 6-stem, BS-RoFormer, MuScriptor, Lyric Aligner, SheetSage2 |
 
-All models are downloaded inside the App or with the CLI. See [model selection](docs/models.md) for file sizes, hardware requirements, inputs and examples. OmniVoice, YuE2, Breeze TTS 2, Voxtral 4B TTS, Fish Audio S2 Pro and MuScriptor weights are restricted to non-commercial use; XTTS v2 and Drama 3 use their own Coqui and Fish Audio licenses; Stable Audio 3 is free below USD 1M annual revenue under the Stability AI Community License.
+All models are downloaded inside the App or with the CLI. See [model selection](docs/models.md) for file sizes, hardware requirements, inputs and examples. OmniVoice, YuE2, Breeze TTS 2, Voxtral 4B TTS, Fish Audio S2 Pro and MuScriptor weights are restricted to non-commercial use; XTTS v2 and Drama 3 use their own Coqui and Fish Audio licenses; Stable Audio 3 is free below USD 1M annual revenue under the Stability AI Community License; MiniMax-Music3 uses its own community license, which asks that published music be labelled as AI-generated.
 
 ---
 
@@ -179,6 +179,8 @@ Bug reports, feature suggestions, and pull requests are welcome. Include your pl
 - [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) — music generation from style prompts and lyrics.
 - [YuE](https://github.com/multimodal-art-projection/YuE) — full vocal song generation from lyrics.
 - [Stable Audio 3](https://huggingface.co/stabilityai/stable-audio-3-medium) by Stability AI — instrumental music and sound effects from text. Powered by Stability AI.
+- [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3) by MiniMax — sung songs from style prompts and lyrics.
+- [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) by OpenMOSS — sound effects from Chinese or English descriptions, licensed under Apache-2.0.
 - [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) — Chinese and English voice design and cloning.
 - [go-meltysynth](https://github.com/sinshu/go-meltysynth), [MuseScore General](https://musescore.org/en/handbook/3/soundfonts-and-sfz-files#gm_soundfonts), [GeneralUser GS](https://www.schristiancollins.com/generaluser) and SGM-V2.01 by David Shan — the SoundFont synthesizer and sound fonts behind score rendering.
 - Kokoro — lightweight speech synthesis with built-in voices: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and [Kokoro-82M-v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh).

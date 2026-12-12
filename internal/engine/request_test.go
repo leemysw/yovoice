@@ -1030,3 +1030,73 @@ func TestFishAudioRequest(t *testing.T) {
 		}
 	}
 }
+
+// MiniMax-Music3、ACE Music 与 MOSS-SoundEffect：时长换成 duration_sec，未设置时按界面显示的默认值发送；
+// MiniMax-Music3 必须有歌词，ACE Music 的纯音乐把歌词留空，MOSS 不带歌词。
+func TestFlowMusicRequest(t *testing.T) {
+	withUpcoming(t)
+	request := func(d schema.Draft) (map[string]any, map[string]any) {
+		t.Helper()
+		p, err := BuildRequest(d, "", "")
+		must(t, err)
+		r := p["request"].(map[string]any)
+		return r, r["options"].(map[string]any)
+	}
+	d := schema.DefaultDraft()
+	d.Kind, d.ModelID, d.Text, d.Lyrics = "music", "minimax-music3-q4", " city pop ", "[verse]\n晚风吹过招牌"
+	seed := 7
+	d.Seed = &seed
+	r, o := request(d)
+	if r["text"] != "city pop" || o["lyrics"] != d.Lyrics || o["duration_sec"] != float64(60) || o["seed"] != 7 || o["duration_seconds"] != nil {
+		t.Fatal(r)
+	}
+	d.Instrumental = true
+	if schema.Validate(d) == nil {
+		t.Fatal("MiniMax-Music3 只能演唱，应拒绝纯音乐")
+	}
+	d.Instrumental, d.Lyrics = false, " "
+	if schema.Validate(d) == nil {
+		t.Fatal("MiniMax-Music3 应要求歌词")
+	}
+
+	d = schema.DefaultDraft()
+	d.Kind, d.ModelID, d.Text, d.Lyrics, d.Instrumental = "music", "ace-music-v1-flash-q8", "lofi", "保存的歌词", true
+	d.ModelOptions = map[string]map[string]any{"ace_music": {"duration_seconds": float64(90), "sampler_mode": "euler"}}
+	_, o = request(d)
+	if o["lyrics"] != "" || o["duration_sec"] != float64(90) || o["sampler_mode"] != "euler" || o["language"] != nil {
+		t.Fatal(o)
+	}
+	d.ModelOptions["ace_music"]["loop_depth"] = float64(4)
+	if schema.Validate(d) == nil {
+		t.Fatal("应拒绝超出范围的 loop_depth")
+	}
+
+	d = schema.DefaultDraft()
+	d.Kind, d.ModelID, d.Text = "sfx", "moss-soundeffect-v2-q8", "雨打在铁皮屋顶上"
+	d.Normalize()
+	r, o = request(d)
+	if r["text"] != d.Text || o["duration_sec"] != float64(5) || o["lyrics"] != nil {
+		t.Fatal(r)
+	}
+	d.ModelOptions["moss_soundeffect"] = map[string]any{"duration_seconds": float64(31)}
+	if schema.Validate(d) == nil {
+		t.Fatal("MOSS-SoundEffect 最长 30 秒")
+	}
+}
+
+// YuE2 RS-FTW 与 YuE2-3B 共用请求格式，但为 3B 训练的适配器不能加载。
+func TestYuE2RSFTWAdapters(t *testing.T) {
+	withUpcoming(t)
+	d := schema.DefaultDraft()
+	d.Kind, d.ModelID, d.Text, d.Lyrics = "music", "yue2-rs-ftw-4.6b-q8", "pop", "[verse]\nla la"
+	d.ModelOptions = map[string]map[string]any{"yue2": {"guidance_scale": float64(1.5), "lyrics_guidance_scale": float64(2)}}
+	p, err := BuildRequest(d, "", "")
+	must(t, err)
+	if o := p["request"].(map[string]any)["options"].(map[string]any); o["lyrics_guidance_scale"] != float64(2) || o["guidance_scale"] != float64(1.5) {
+		t.Fatal(o)
+	}
+	d.ModelOptions["yue2"]["ar_lora"] = "/tmp/style.safetensors"
+	if schema.Validate(d) == nil {
+		t.Fatal("RS-FTW 应拒绝 YuE2-3B 的适配器")
+	}
+}

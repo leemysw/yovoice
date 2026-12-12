@@ -1,7 +1,8 @@
 import catalogFile from '@internal/catalog/catalog.json';
+import engineFile from '@internal/catalog/engine.json';
 import aiPresets from '@internal/llm/presets.json';
 import audited from '@internal/desktop/audited.json';
-import { performanceSettings, newId, isRecognizer, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type CommunityItem } from '../../workbench';
+import { performanceSettings, newId, isRecognizer, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type CommunityItem, versionAtLeast } from '../../workbench';
 import { download } from '../client';
 import { CallError } from '../call-error';
 import { encodeError, previewExportLogs, previewLog, previewQueryLogs } from '../preview-logs';
@@ -19,8 +20,9 @@ const communityItems: CommunityItem[] = [];
 // 与 Go 服务同一份清单（internal/desktop/audited.json）：这些方法无论成败都留一条日志。
 const auditedMethods = new Set<string>(audited);
 
-// 模型目录与 Go 服务同源：桌面端由 state.get 带回，预览直接读同一份文件。
-const catalog = catalogFile.models;
+// 模型目录与 Go 服务同源：桌面端由 state.get 带回，预览直接读同一份文件；
+// 和 Go 的 catalog.Upcoming 一样，需要比推荐内核更新版本的模型暂不提供。
+const catalog = catalogFile.models.filter(model => !('engineMinimum' in model) || versionAtLeast(engineFile.version, model.engineMinimum as string));
 
 // 预览不监听端口：本机接口只记录开关与端口，用于演示设置页。
 let localApi: LocalAPIStatus = { enabled: false, port: 8080, token: 'preview'.padEnd(64, '0'), running: false };

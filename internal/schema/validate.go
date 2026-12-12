@@ -52,7 +52,7 @@ func Validate(d Draft) error {
 		if e != nil {
 			return e
 		}
-		if m.Family != "stable_audio" || m.Variant != "sfx" && m.Variant != "medium" {
+		if m.Family != "moss_soundeffect" && (m.Family != "stable_audio" || m.Variant != "sfx" && m.Variant != "medium") {
 			return msg.Err(msg.ErrModelUnsupported, nil)
 		}
 	}
@@ -324,8 +324,13 @@ func validateMusic(d Draft, family string) error {
 		if !d.Instrumental && strings.TrimSpace(d.Lyrics) == "" {
 			return msg.Err(msg.ErrMusicLyricsRequired, nil)
 		}
-		if _, err := d.GenerationOptions("yue2"); err != nil {
+		o, err := d.GenerationOptions("yue2")
+		if err != nil {
 			return err
+		}
+		// RS-FTW 的层结构与 YuE2-3B 不同，为 3B 训练的适配器不能加载。
+		if strings.HasPrefix(d.ModelID, "yue2-rs-ftw-") && (o["ar_lora"] != nil || o["nar_lora"] != nil) {
+			return msg.Err(msg.ErrModelOptionUnsupported, msg.Params{"name": "ar_lora"})
 		}
 		if d.Seed != nil && (*d.Seed < 0 || *d.Seed > 2147483647) {
 			return msg.Err(msg.ErrParamsOutOfRange, nil)
@@ -334,6 +339,10 @@ func validateMusic(d Draft, family string) error {
 	}
 	if family == "stable_audio" {
 		return validateStableAudio(d)
+	}
+	switch family {
+	case "minimax_music3", "ace_music", "moss_soundeffect":
+		return validateFlowMusic(d, family)
 	}
 	o, err := d.GenerationOptions("ace_step")
 	if err != nil {
@@ -345,6 +354,21 @@ func validateMusic(d Draft, family string) error {
 	}
 	if v, ok := o["bpm"].(float64); ok && v < 30 {
 		return msg.Err(msg.ErrMusicParams, nil)
+	}
+	if d.Seed != nil && (*d.Seed < 0 || *d.Seed > 2147483647) {
+		return msg.Err(msg.ErrParamsOutOfRange, nil)
+	}
+	return nil
+}
+
+// validateFlowMusic 校验 MiniMax-Music3、ACE Music 与 MOSS-SoundEffect：MiniMax-Music3 只能演唱，必须有歌词；
+// MOSS-SoundEffect 只按描述生成音效，请求里不带歌词；参数范围由目录定义检查。
+func validateFlowMusic(d Draft, family string) error {
+	if _, err := d.GenerationOptions(family); err != nil {
+		return err
+	}
+	if family == "minimax_music3" && (d.Instrumental || strings.TrimSpace(d.Lyrics) == "") {
+		return msg.Err(msg.ErrMusicLyricsRequired, nil)
 	}
 	if d.Seed != nil && (*d.Seed < 0 || *d.Seed > 2147483647) {
 		return msg.Err(msg.ErrParamsOutOfRange, nil)

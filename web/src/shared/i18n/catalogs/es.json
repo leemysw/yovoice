@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Canciones a partir de estilo y letra; sin letra sale instrumental · hasta 10 min · 48 kHz estéreo · Licencia comunitaria de ACE Music, cita ACE Music al usarlo"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Canciones cantadas a partir de estilo y letra; letra obligatoria, sin instrumentales · Licencia comunitaria MiniMax-Music3, indica que es IA al publicar"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 ampliado a 4,6B: canciones completas desde letra y estilo, con partitura previa · los paquetes de estilo de YuE2-3B no sirven · CC BY-NC-SA 4.0, solo uso no comercial"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Efectos de sonido a partir de descripciones en chino o inglés · hasta 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Duración (segundos)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensidad de guía melódica"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Pasos de inferencia"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Muestreador"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profundidad de bucle (más alta, más fina y lenta)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensidad de guía de la letra"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (predeterminado)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

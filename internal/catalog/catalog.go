@@ -135,6 +135,10 @@ var LegacyModelFiles = map[string]ModelFile{
 var catalogJSON []byte
 var Models = []ModelPackage{}
 
+// Upcoming 是需要比推荐内核更新版本的模型包：目录里预先登记，推荐内核升级后自动进入 Models，
+// 在此之前不提供下载与生成。
+var Upcoming = []ModelPackage{}
+
 // engine.json 是 audio.cpp 版本与运行包校验值的唯一来源，桌面打包脚本也读取它。
 //
 //go:embed engine.json
@@ -183,7 +187,6 @@ func init() {
 	if len(file.Revision) != 40 {
 		panic("catalog.json 缺少默认 revision")
 	}
-	Revision, Models = file.Revision, file.Models
 	var engine struct {
 		Version  string            `json:"version"`
 		Minimum  string            `json:"minimum"`
@@ -195,6 +198,14 @@ func init() {
 	EngineVersion, EngineMinimum, archives = engine.Version, engine.Minimum, engine.Archives
 	if parseVersion(EngineVersion) == nil || parseVersion(EngineMinimum) == nil || !VersionAtLeast(EngineVersion, EngineMinimum) {
 		panic("engine.json 版本无效")
+	}
+	Revision = file.Revision
+	for _, model := range file.Models {
+		if model.EngineMinimum != "" && !VersionAtLeast(EngineVersion, model.EngineMinimum) {
+			Upcoming = append(Upcoming, model)
+			continue
+		}
+		Models = append(Models, model)
 	}
 	var ocho struct {
 		Version  string            `json:"version"`
@@ -277,9 +288,13 @@ func ServerBackend(backend string) string {
 	return backend
 }
 
-// IsMusic 判断模型家族是否用于音乐作品：歌曲（风格 + 歌词）或 Stable Audio 的纯音乐与音效。
+// IsMusic 判断模型家族是否用于音乐作品：歌曲（风格 + 歌词）、纯音乐与音效（Stable Audio、MOSS-SoundEffect）。
 func IsMusic(family string) bool {
-	return family == "ace_step" || family == "yue2" || family == "stable_audio"
+	switch family {
+	case "ace_step", "yue2", "stable_audio", "minimax_music3", "ace_music", "moss_soundeffect":
+		return true
+	}
+	return false
 }
 
 // IsTool 判断模型家族是否只作辅助工具：扒谱（SheetSage2）、歌词对齐、语音识别、分轨（HTDemucs）和转为 MIDI（MuScriptor），

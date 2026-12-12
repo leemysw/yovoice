@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "品番"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "スタイルと歌詞から曲を生成、歌詞を空にするとインスト · 最長 10 分 · 48 kHz ステレオ · ACE Music コミュニティライセンス、利用時は ACE Music の表記が必要"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "スタイルと歌詞から歌入りの曲を生成、歌詞が必須でインストは不可 · MiniMax-Music3 コミュニティライセンス、公開時は AI 生成と明記"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 の 4.6B 拡張版、歌詞とスタイルから曲全体を生成、先に旋律譜も作成可 · YuE2-3B のスタイルパックは使用不可 · CC BY-NC-SA 4.0、非商用のみ"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "中国語または英語の説明から効果音を生成 · 最長 30 秒 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "長さ（秒）"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "メロディのガイダンス強度"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "推論ステップ数"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "サンプラー"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "ループ深度（高いほど精細で遅い）"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "歌詞のガイダンス強度"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3（既定）"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

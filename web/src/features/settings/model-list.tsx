@@ -25,7 +25,10 @@ function downloadStatusLabel(t: (key: string) => string, downloading: boolean, r
 function modelDescription(t: (key: string) => string, model: ModelPackage) {
   if (model.family === 'soundfont') return t(({ 'generaluser-gs-sf2': '@yovoice.settings.modelDesc.soundfontGeneralUser', 'sgm-v2-sf2': '@yovoice.settings.modelDesc.soundfontSgm' } as Record<string, string>)[model.id] ?? '@yovoice.settings.modelDesc.soundfont');
   if (model.family === 'ace_step') return t('@yovoice.settings.modelDesc.music');
-  if (model.family === 'yue2') return t('@yovoice.settings.modelDesc.yue2');
+  if (model.family === 'ace_music') return t('@yovoice.settings.modelDesc.aceMusic');
+  if (model.family === 'minimax_music3') return t('@yovoice.settings.modelDesc.minimaxMusic3');
+  if (model.family === 'yue2') return t(model.id.startsWith('yue2-rs-ftw-') ? '@yovoice.settings.modelDesc.yue2RsFtw' : '@yovoice.settings.modelDesc.yue2');
+  if (model.family === 'moss_soundeffect') return t('@yovoice.settings.modelDesc.mossSfx');
   if (model.family === 'stable_audio') return t(`@yovoice.settings.modelDesc.stableAudio.${model.variant || 'music'}`);
   if (model.family === 'sheetsage2') return t('@yovoice.settings.modelDesc.sheetsage2');
   if (model.family === 'lyric_align') return t('@yovoice.settings.modelDesc.lyricAlign');
