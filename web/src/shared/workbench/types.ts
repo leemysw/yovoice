@@ -118,7 +118,7 @@ export interface Preferences { downloadSource: string; backend: string; performa
 /** 改过的快捷键与快捷键开关，与 Go 的 schema.HotkeySettings 一致：bindings 只记与默认不同的命令，空字符串表示清除；off 是停用的功能区。 */
 export interface HotkeySettings { disabled?: boolean; off?: string[]; bindings?: Record<string, string> }
 // 可在设置中隐藏的功能入口：故事配音、音乐生成（含编曲与音效）与 Ocho 助手，默认全部显示。
-export const optionalFeatures = ['story', 'music', 'transcribe', 'assistant'] as const;
+export const optionalFeatures = ['story', 'music', 'community', 'transcribe', 'assistant'] as const;
 export type Feature = typeof optionalFeatures[number];
 // 界面主题，与 Go 的 schema.Themes 一致；偏好里没有 theme 时跟随系统（浅色用纸白，深色用夜墨）。
 export const appThemes = ['paper', 'ink', 'lagoon', 'sand', 'sage', 'abyss'] as const;
@@ -165,7 +165,7 @@ export interface TranscriptContent { text: string; words: AlignedWord[]; caption
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
 // vocalMiddle 是人声线的中位音高（MIDI，谱面写法）；register 表示它低于 C4 或高于 A#5。
-export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score }
+export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score; vocalNotes?: [number, number][] }
 
 // 社区状态，与 Go 的 schema.Community* 一致。登录在浏览器里确认：code 是要核对的确认码，url 是确认页。
 export interface CommunityAccount { nickname: string; email: string }

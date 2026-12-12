@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Songs, instrumentals and arrangements."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Browse, preview and reuse songs shared by the community. Sharing your own work is not affected."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Turn audio or video into text and subtitles."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "This version's audio, lyrics and generation settings are uploaded. Reference voices are not. The song becomes public after review."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "The lyrics aren't aligned yet, so the community page won't show them. You can align them on the player page first."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Share without lyrics"
+    "defaultMessage": "Songs with lyrics can only be shared once the lyrics are aligned. Align them on the player page with Auto-align or line by line."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "I have the right to share this song and agree to the community terms"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Songs from style and lyrics; leave lyrics empty for an instrumental · up to 10 min · 48 kHz stereo · ACE Music Community License, credit ACE Music when you use it"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Sung songs from style and lyrics; lyrics required, no instrumentals · MiniMax-Music3 Community License, label public releases as AI-generated"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "4.6B extended YuE2: full songs from lyrics and style, with a melody sheet first · YuE2-3B style packs don't work · CC BY-NC-SA 4.0, non-commercial only"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Sound effects from Chinese or English prompts · up to 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Duration (seconds)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Melody guidance scale"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Inference steps"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Sampler"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Loop depth (higher is finer and slower)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Lyrics guidance scale"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (default)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

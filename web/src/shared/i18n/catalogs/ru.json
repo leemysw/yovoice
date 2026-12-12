@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Песни, инструментал и аранжировки."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Просмотр, прослушивание и использование песен из сообщества. Публикация своих работ остаётся доступной."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Превращает аудио и видео в текст и субтитры."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "Загружаются аудио, текст и настройки генерации этой версии, но не образцы голоса. После проверки песня станет общедоступной."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Текст ещё не синхронизирован, поэтому на странице сообщества его не будет. Сначала его можно синхронизировать на странице воспроизведения."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Поделиться без текста"
+    "defaultMessage": "Поделиться песней с текстом можно только после синхронизации текста. Синхронизируйте его на странице воспроизведения автоматически или построчно."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "У меня есть право делиться этой песней, и я принимаю условия сообщества"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "кат."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Песни по стилю и тексту; без текста получится инструментал · до 10 мин · 48 кГц стерео · Лицензия сообщества ACE Music, указывайте ACE Music при использовании"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Песни с вокалом по стилю и тексту; текст обязателен, без инструменталов · Лицензия сообщества MiniMax-Music3, при публикации укажите, что это ИИ"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "Расширенная YuE2 на 4,6 млрд: целые песни по тексту и стилю, сначала нотный лист · стилевые пакеты YuE2-3B не подходят · CC BY-NC-SA 4.0, только некоммерческое использование"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Звуковые эффекты по описанию на китайском или английском · до 30 с · 48 кГц · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Длительность (секунды)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Сила мелодического ориентира"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Шаги вывода"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Сэмплер"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Глубина цикла (выше — точнее и медленнее)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Сила ориентира на текст"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (по умолчанию)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

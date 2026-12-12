@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Songs, Instrumentals und Arrangements."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Von der Community geteilte Songs durchsuchen, anhören und verwenden. Das Teilen eigener Werke bleibt möglich."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Audio oder Video in Text und Untertitel umwandeln."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "Hochgeladen werden Audio, Liedtext und Generierungseinstellungen dieser Version, aber keine Referenzstimmen. Nach der Prüfung wird der Song öffentlich."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Der Liedtext ist noch nicht synchronisiert und erscheint daher nicht auf der Community-Seite. Du kannst ihn zuerst auf der Wiedergabeseite synchronisieren."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Ohne Liedtext teilen"
+    "defaultMessage": "Lieder mit Text können erst geteilt werden, wenn der Liedtext synchronisiert ist. Synchronisiere ihn auf der Wiedergabeseite automatisch oder Zeile für Zeile."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Ich darf diesen Song teilen und stimme den Community-Bedingungen zu"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "Kat.-Nr."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Songs aus Stil und Liedtext; ohne Text entsteht ein Instrumental · bis 10 Min. · 48 kHz Stereo · ACE Music Community License, ACE Music bei Nutzung nennen"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Gesungene Songs aus Stil und Liedtext; Text erforderlich, keine Instrumentals · MiniMax-Music3 Community License, Veröffentlichungen als KI-generiert kennzeichnen"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "Erweitertes YuE2 mit 4,6 Mrd.: ganze Songs aus Text und Stil, zuerst ein Melodieblatt · YuE2-3B-Stilpakete passen nicht · CC BY-NC-SA 4.0, nur nichtkommerziell"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Soundeffekte aus chinesischen oder englischen Beschreibungen · bis 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Dauer (Sekunden)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Melodie-Guidance-Stärke"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Inferenzschritte"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Sampler"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Schleifentiefe (höher: feiner und langsamer)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Liedtext-Guidance-Stärke"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (Standard)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

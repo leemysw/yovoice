@@ -365,8 +365,9 @@ type Preferences struct {
 	Hotkeys *HotkeySettings `json:"hotkeys,omitempty"`
 }
 
-// OptionalFeatures 是可在设置中隐藏的功能：故事配音、音乐生成（含编曲）、语音转写与 Ocho 助手。
-var OptionalFeatures = []string{"story", "music", "transcribe", "assistant"}
+// OptionalFeatures 是可在设置中隐藏的功能：故事配音、音乐生成（含编曲）、社区音乐、语音转写与 Ocho 助手。
+// 社区音乐只隐藏浏览社区歌曲的入口；音乐生成隐藏时它也一并隐藏。
+var OptionalFeatures = []string{"story", "music", "community", "transcribe", "assistant"}
 
 // Themes 是可选的界面主题：纸白、夜墨、青岸、宣纸、苔绿、深海，与 web/src/shared/workbench/types.ts 的 appThemes 一致。
 var Themes = []string{"paper", "ink", "lagoon", "sand", "sage", "abyss"}

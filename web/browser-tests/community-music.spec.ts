@@ -86,3 +86,23 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await expect(sleeves).toHaveCount(1);
   await expect(sleeves.first()).toContainText('Lo-fi Morning');
 });
+
+test('社区音乐：切回这一页时和服务端同步', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-community-music').click();
+  const view = page.getByTestId('community-music');
+  const like = view.locator('.community-music-liner').getByRole('button', { name: '喜欢' });
+  await expect(like).toHaveText('12');
+
+  // 别处点了喜欢（直接改预览后端），离开再回来，计数和喜欢状态跟着变。
+  await page.evaluate(async () => {
+    const path = '/src/shared/lib/preview/community.ts';
+    const backend = await import(/* @vite-ignore */ path) as { previewCommunityLike: (id: string, on: boolean) => number };
+    backend.previewCommunityLike('0190a000-0000-7000-8000-000000000001', true);
+  });
+  await expect(like).toHaveText('12');
+  await page.getByTestId('nav-settings').click();
+  await page.getByTestId('nav-community-music').click();
+  await expect(like).toHaveText('13');
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+});

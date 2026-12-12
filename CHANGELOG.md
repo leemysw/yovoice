@@ -27,6 +27,14 @@
 - The model picker warns when the chosen model is close to or larger than your GPU's memory, with the model size and the memory the engine reported. A model that doesn't fit can make a take run for hours and then fail. New music works default to ACE-Step 1.5 Turbo Q8 (6.19 GB) instead of BF16 (10.09 GB), which is too big for a 10 GB card. GPU memory is read when the engine starts on CUDA.
 - History shows the reference voice each take used, and exporting a take adds the voice name to the default file name.
 - New speech model Fish Audio S2 Pro (Q8 6.32 GB / BF16 10.23 GB): default voice and voice cloning in 80+ languages, 44.1 kHz output. Write directions such as [whispering] or [laughing] in square brackets in the text; long text is never split inside a bracket. Cloning requires the reference transcript. 12 GB+ VRAM is recommended, and the weights are for research and non-commercial use only. Built with Fish Audio.
+- New music model MiniMax-Music3 (Q4 8.45 GB / Q8 13.54 GB): sung songs from a style description and lyrics, 10–300 seconds. It needs lyrics and has no instrumental mode. Its community licence asks that published songs be labelled as AI-generated.
+- New sound effect model MOSS-SoundEffect v2 (Q8 4.00 GB / BF16 6.63 GB): sound effects from a Chinese or English description, up to 30 seconds.
+- YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
+- ACE Music V1 Flash and YuE2 RS-FTW 4.6B are prepared and will appear in Settings › Models after the next engine update.
+- Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
+- Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
+- Songs with lyrics must now be shared with aligned lyrics: the *Share without lyrics* option is gone, and a song whose lyrics aren't aligned (with Auto-align, line sync or word editing) can't be shared until they are. Instrumentals are shared as before.
+- Community Music now stays in sync with the server: coming back to the page or to the window fetches the latest songs, likes and play counts without interrupting what's playing. Before, the list only changed when you changed the sort or filters.
 - AI services add AI/ML API (OpenAI-compatible). After adding a key, **Sync model list** shows only its chat models.
 
 ### 简体中文
@@ -52,6 +60,14 @@
 - 选模型时，如果所选模型接近或超过显卡显存，模型下方会提示，并给出模型大小和推理内核报告的显存。装不下的模型可能一首歌跑好几个小时，最后还失败。新建音乐作品的默认模型从 ACE-Step 1.5 Turbo BF16（10.09 GB）改为 Q8（6.19 GB），BF16 对 10 GB 显卡太大。显存在 CUDA 推理内核启动时读取。
 - 历史记录显示每一版用的参考音色，导出时默认文件名会带上音色名。
 - 新增语音模型 Fish Audio S2 Pro（Q8 6.32 GB / BF16 10.23 GB）：80 多种语言的默认音色与音色克隆，44.1 kHz 输出。正文里可用方括号写语气，如 [whispering]、[laughing]，长文分段不会切开方括号。克隆需填写参考原文。建议 12 GB 以上显存，权重仅限研究与非商业用途。Built with Fish Audio。
+- 新增音乐模型 MiniMax-Music3（Q4 8.45 GB / Q8 13.54 GB）：按风格描述和歌词生成演唱歌曲，时长 10–300 秒。必须填歌词，不能生成纯音乐。它的社区许可要求公开发布的歌曲注明由 AI 生成。
+- 新增音效模型 MOSS-SoundEffect v2（Q8 4.00 GB / BF16 6.63 GB）：用中文或英文描述生成音效，最长 30 秒。
+- YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
+- ACE Music V1 Flash 和 YuE2 RS-FTW 4.6B 已准备好，下一次引擎更新后会出现在“设置 › 模型”。
+- 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
+- YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
+- 有歌词的歌现在必须带着对齐过的歌词分享到社区：去掉了“不带歌词分享”，歌词没对齐（一键对齐、逐行校准或逐字编辑都算）时不能分享。纯音乐照常分享。
+- 社区音乐会和服务端同步了：切回这一页或窗口回到前台时会取一次最新的歌、喜欢和播放次数，不打断正在放的歌。以前只有换排序或筛选时列表才会变。
 - AI 服务新增 AI/ML API（兼容 OpenAI 接口），填好密钥后“同步模型列表”只列出其对话模型。
 
 ## [0.10.0] - 2026-12-01

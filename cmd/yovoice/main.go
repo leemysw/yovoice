@@ -64,10 +64,11 @@ Qwen3-TTS CustomVoice：--speaker Vivian、可选 --voice-description TEXT；Voi
 OmniVoice / Qwen3-TTS 支持 --language；OmniVoice 支持 --speed、--guidance-scale、--inference-steps。
 Kokoro：--speaker zf_xiaobei（v1.0）或 zf_001（v1.1-zh），语言随音色选择，无需参考音频。
 高级选项：--option 'text_chunk_size=512'、--option 'text_chunk_mode="tag_aware"'，可重复。
-音乐模型（ACE-Step、YuE2、Stable Audio）：--text 为风格描述，--lyrics TEXT 或 --lyrics-file FILE、
-  --instrumental 纯音乐；YuE2 可用 --abc-file FILE 按旋律谱生成，结果 JSON 带所用的 abc 与 seed；
-  ACE-Step 可用 --language zh 指定演唱语言；时长等用 --option，如 --option 'duration_seconds=60'。
-  Stable Audio 音效款生成音效：--text 描述声音，--option 'duration_seconds=5'。
+音乐模型（ACE-Step、ACE Music、YuE2、MiniMax-Music3、Stable Audio）：--text 为风格描述，--lyrics TEXT 或
+  --lyrics-file FILE、--instrumental 纯音乐（MiniMax-Music3 只能演唱，必须有歌词）；YuE2 可用 --abc-file FILE
+  按旋律谱生成，结果 JSON 带所用的 abc 与 seed；ACE-Step 可用 --language zh 指定演唱语言；
+  时长等用 --option，如 --option 'duration_seconds=60'。
+  Stable Audio 音效款与 MOSS-SoundEffect 生成音效：--text 描述声音，--option 'duration_seconds=5'。
 serve 同时提供 HTTP API 与 /mcp，启动前设置至少 32 字符的 YOVOICE_API_TOKEN。
 mcp 独占数据目录，无需令牌；结果返回本机 WAV 路径，upload_voice 可传本机音频路径。
 所有命令支持 --data-dir DIR、--json。stdout 输出 JSON，进度写 stderr。

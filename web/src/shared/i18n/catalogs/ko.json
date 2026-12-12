@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "노래, 연주곡, 편곡."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "커뮤니티에서 공유한 곡을 둘러보고 미리 듣고 활용합니다. 내 작품 공유에는 영향이 없습니다."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "오디오나 동영상을 텍스트와 자막으로 바꿉니다."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "이 버전의 오디오, 가사, 생성 설정이 업로드되며 참조 음색은 포함되지 않습니다. 심사를 통과하면 공개됩니다."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "가사가 아직 맞춰지지 않아 커뮤니티 페이지에 표시되지 않습니다. 먼저 재생 화면에서 가사를 맞출 수 있어요."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "가사 없이 공유"
+    "defaultMessage": "가사가 있는 곡은 가사를 맞춘 뒤에 공유할 수 있어요. 재생 화면에서 자동으로 맞추거나 한 줄씩 맞춰 주세요."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "이 곡을 공유할 권리가 있으며 커뮤니티 약관에 동의합니다"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "번호"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "스타일과 가사로 노래 생성, 가사를 비우면 연주곡 · 최대 10분 · 48 kHz 스테레오 · ACE Music 커뮤니티 라이선스, 사용 시 ACE Music 표기 필요"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "스타일과 가사로 보컬 곡 생성, 가사 필수이며 연주곡 불가 · MiniMax-Music3 커뮤니티 라이선스, 공개 시 AI 생성임을 표시"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2의 4.6B 확장판, 가사와 스타일로 곡 전체 생성, 먼저 멜로디 악보 작성 가능 · YuE2-3B 스타일 팩 사용 불가 · CC BY-NC-SA 4.0, 비상업용만"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "중국어 또는 영어 설명으로 효과음 생성 · 최대 30초 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "길이(초)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "멜로디 가이던스 강도"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "추론 단계 수"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "샘플러"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "루프 깊이(높을수록 정교하고 느림)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "가사 가이던스 강도"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3(기본)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

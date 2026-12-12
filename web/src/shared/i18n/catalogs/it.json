@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Canzoni, strumentali e arrangiamenti."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Sfoglia, ascolta e riutilizza i brani condivisi dalla community. La condivisione dei tuoi lavori non cambia."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Trasforma audio o video in testo e sottotitoli."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "Vengono caricati l'audio, il testo e le impostazioni di generazione di questa versione, ma non le voci di riferimento. Il brano diventa pubblico dopo la revisione."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Il testo non è ancora sincronizzato, quindi non comparirà nella pagina della community. Puoi prima sincronizzarlo nella pagina di riproduzione."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Condividi senza testo"
+    "defaultMessage": "I brani con testo si possono condividere solo dopo averne sincronizzato il testo. Sincronizzalo nella pagina di riproduzione, in automatico o riga per riga."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Ho il diritto di condividere questo brano e accetto i termini della community"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Canzoni da stile e testo; senza testo esce uno strumentale · fino a 10 min · 48 kHz stereo · Licenza community ACE Music, cita ACE Music quando lo usi"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Canzoni cantate da stile e testo; testo obbligatorio, niente strumentali · Licenza community MiniMax-Music3, indica che è IA quando pubblichi"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 esteso a 4,6B: canzoni intere da testo e stile, con spartito prima · i pacchetti di stile di YuE2-3B non funzionano · CC BY-NC-SA 4.0, solo uso non commerciale"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Effetti sonori da descrizioni in cinese o inglese · fino a 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Durata (secondi)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensità della guida melodica"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Passi di inferenza"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Campionatore"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profondità del ciclo (più alta: più fine e lenta)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensità della guida del testo"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (predefinito)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

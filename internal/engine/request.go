@@ -49,6 +49,10 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 	if m.Family == "stable_audio" {
 		return stableAudioRequest(d, voice), nil
 	}
+	switch m.Family {
+	case "minimax_music3", "ace_music", "moss_soundeffect":
+		return flowMusicRequest(d, m.Family), nil
+	}
 	if m.Family == "kokoro_tts" {
 		o, _ := d.GenerationOptions(m.Family)
 		o["speed"] = d.Speed
@@ -489,6 +493,36 @@ func stableAudioRequest(d schema.Draft, source string) map[string]any {
 		o["inpaint_mask_end_sec"] = strconv.FormatFloat(number(end), 'f', -1, 64)
 	}
 	return map[string]any{"model": "index", "request": r}
+}
+
+// flowMusicRequest 构建 MiniMax-Music3、ACE Music 与 MOSS-SoundEffect 的请求：引擎的时长参数叫 duration_sec，
+// 界面显示的默认时长与引擎默认值不同，未设置时按目录默认值发送，保证听到的和看到的一致。
+func flowMusicRequest(d schema.Draft, family string) map[string]any {
+	o, _ := d.GenerationOptions(family)
+	duration, ok := o["duration_seconds"]
+	if !ok {
+		for _, option := range catalog.GenerationOptions[family] {
+			if option.Key == "duration_seconds" {
+				duration = option.Default
+			}
+		}
+	}
+	delete(o, "duration_seconds")
+	o["duration_sec"] = duration
+	if d.Seed != nil {
+		o["seed"] = *d.Seed
+	}
+	switch family {
+	case "minimax_music3":
+		o["lyrics"] = strings.TrimSpace(d.Lyrics)
+	case "ace_music":
+		// 歌词为空时 ACE Music 生成纯音乐；保存的歌词不随开关丢失。演唱语言由模型按歌词判断。
+		o["lyrics"] = strings.TrimSpace(d.Lyrics)
+		if d.Instrumental {
+			o["lyrics"] = ""
+		}
+	}
+	return map[string]any{"model": "index", "request": map[string]any{"text": strings.TrimSpace(d.Text), "options": o}}
 }
 
 func number(v any) float64 {

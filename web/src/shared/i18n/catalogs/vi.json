@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Bài hát, nhạc không lời và phối khí."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Duyệt, nghe thử và dùng lại bài hát cộng đồng chia sẻ. Việc chia sẻ tác phẩm của bạn không bị ảnh hưởng."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Chuyển âm thanh hoặc video thành văn bản và phụ đề."
   },
@@ -5127,10 +5130,7 @@
     "defaultMessage": "Âm thanh, lời bài hát và thiết lập tạo của phiên bản này sẽ được tải lên, không kèm giọng tham chiếu. Bài hát được công khai sau khi duyệt."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Lời bài hát chưa được căn thời gian nên sẽ không hiện trên trang cộng đồng. Bạn có thể căn lời trên trang phát nhạc trước."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Chia sẻ không kèm lời"
+    "defaultMessage": "Bài hát có lời chỉ chia sẻ được sau khi đã căn thời gian lời. Hãy căn lời trên trang phát nhạc, tự động hoặc từng dòng."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tôi có quyền chia sẻ bài hát này và đồng ý với điều khoản cộng đồng"
@@ -6505,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "mã"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Tạo bài hát từ phong cách và lời; để trống lời sẽ ra nhạc không lời · tối đa 10 phút · 48 kHz stereo · Giấy phép cộng đồng ACE Music, cần ghi ACE Music khi sử dụng"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Tạo bài hát có lời từ phong cách và lời; bắt buộc có lời, không làm nhạc không lời · Giấy phép cộng đồng MiniMax-Music3, ghi rõ do AI tạo khi đăng công khai"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 bản mở rộng 4,6B: tạo cả bài từ lời và phong cách, có thể viết bản nhạc trước · không dùng được gói phong cách của YuE2-3B · CC BY-NC-SA 4.0, chỉ phi thương mại"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Tạo hiệu ứng âm thanh từ mô tả tiếng Trung hoặc tiếng Anh · tối đa 30 giây · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Thời lượng (giây)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn giai điệu"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Số bước suy luận"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Bộ lấy mẫu"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Độ sâu vòng lặp (cao hơn thì kỹ hơn, chậm hơn)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn theo lời"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (mặc định)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }
