@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Chansons, instrumentaux et arrangements."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Parcourir, écouter et réutiliser les chansons partagées par la communauté. Le partage de vos créations reste possible."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Transformer audio ou vidéo en texte et sous-titres."
   },

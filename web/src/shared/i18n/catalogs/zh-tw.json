@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌曲、純音樂與編曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "瀏覽、試聽和使用社群分享的歌曲；分享作品不受影響。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "把音訊或影片轉成文字和字幕。"
   },

@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌、インスト、編曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "コミュニティで共有された曲を閲覧・試聴・利用します。自分の作品の共有には影響しません。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "音声や動画を文字と字幕に変換します。"
   },

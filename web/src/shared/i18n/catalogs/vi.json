@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Bài hát, nhạc không lời và phối khí."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Duyệt, nghe thử và dùng lại bài hát cộng đồng chia sẻ. Việc chia sẻ tác phẩm của bạn không bị ảnh hưởng."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Chuyển âm thanh hoặc video thành văn bản và phụ đề."
   },

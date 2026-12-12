@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Песни, инструментал и аранжировки."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Просмотр, прослушивание и использование песен из сообщества. Публикация своих работ остаётся доступной."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Превращает аудио и видео в текст и субтитры."
   },

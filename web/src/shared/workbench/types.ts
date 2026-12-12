@@ -118,7 +118,7 @@ export interface Preferences { downloadSource: string; backend: string; performa
 /** 改过的快捷键与快捷键开关，与 Go 的 schema.HotkeySettings 一致：bindings 只记与默认不同的命令，空字符串表示清除；off 是停用的功能区。 */
 export interface HotkeySettings { disabled?: boolean; off?: string[]; bindings?: Record<string, string> }
 // 可在设置中隐藏的功能入口：故事配音、音乐生成（含编曲与音效）与 Ocho 助手，默认全部显示。
-export const optionalFeatures = ['story', 'music', 'transcribe', 'assistant'] as const;
+export const optionalFeatures = ['story', 'music', 'community', 'transcribe', 'assistant'] as const;
 export type Feature = typeof optionalFeatures[number];
 // 界面主题，与 Go 的 schema.Themes 一致；偏好里没有 theme 时跟随系统（浅色用纸白，深色用夜墨）。
 export const appThemes = ['paper', 'ink', 'lagoon', 'sand', 'sage', 'abyss'] as const;

@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "노래, 연주곡, 편곡."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "커뮤니티에서 공유한 곡을 둘러보고 미리 듣고 활용합니다. 내 작품 공유에는 영향이 없습니다."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "오디오나 동영상을 텍스트와 자막으로 바꿉니다."
   },

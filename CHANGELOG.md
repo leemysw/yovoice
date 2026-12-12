@@ -31,6 +31,7 @@
 - New sound effect model MOSS-SoundEffect v2 (Q8 4.00 GB / BF16 6.63 GB): sound effects from a Chinese or English description, up to 30 seconds.
 - YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
 - ACE Music V1 Flash and YuE2 RS-FTW 4.6B are prepared and will appear in Settings › Models after the next engine update.
+- Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
 
 ### 简体中文
 
@@ -59,6 +60,7 @@
 - 新增音效模型 MOSS-SoundEffect v2（Q8 4.00 GB / BF16 6.63 GB）：用中文或英文描述生成音效，最长 30 秒。
 - YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
 - ACE Music V1 Flash 和 YuE2 RS-FTW 4.6B 已准备好，下一次引擎更新后会出现在“设置 › 模型”。
+- 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
 
 ## [0.10.0] - 2026-12-01
 
