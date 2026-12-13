@@ -40,9 +40,14 @@ export interface Humanize { velocity?: number; timingMs?: number }
 export type ScoreRole = 'melody' | 'piano' | 'strings' | 'bass' | 'drums' | 'pad' | 'arp' | 'other';
 export interface ScoreTrack { id: string; name: string; role?: ScoreRole; program: number; drums?: boolean; level?: number; pan?: number; reverb?: number; mute?: boolean; humanize?: Humanize; dynamics?: ScoreRamp[]; notes: ScoreNote[] }
 export interface ScoreSection { name: string; start: number; end: number; tempo?: number }
+// 对转出乐谱节拍检测的修正，全为空时按检测结果：scale 为 2 或 0.5 时拍子加倍、减半；shift 把小节线往后挪几拍；quantize 是每拍细分数。
+export interface ScoreTiming { scale?: number; tempo?: number; meter?: number; shift?: number; quantize?: number }
+// 转为 MIDI 的来源，由服务端写入；界面只改 timing 与 steady。
+export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; timing: ScoreTiming }
+export interface MidiOptions { modelId?: string; instruments?: string[]; quantize?: number }
 export interface Score { tempo: number; timeSignature: number[]; key?: string; sections?: ScoreSection[]; tracks: ScoreTrack[] }
 export type ProjectKind = 'text' | 'story' | 'subtitle' | 'music' | 'score' | 'sfx';
-export interface Draft extends SynthesisSettings { performance?: CharacterPerformance; id: string; title: string; text: string; kind?: ProjectKind; characterId?: string; createdAt?: string; updatedAt?: string; subtitles?: SubtitleDocument; timeline?: AudioTimeline; score?: Score }
+export interface Draft extends SynthesisSettings { performance?: CharacterPerformance; id: string; title: string; text: string; kind?: ProjectKind; characterId?: string; createdAt?: string; updatedAt?: string; subtitles?: SubtitleDocument; timeline?: AudioTimeline; score?: Score; transcription?: ScoreTranscription }
 export type ProjectPage = 'text' | 'story' | 'music' | 'score' | 'sfx';
 export interface CharacterPreview { id: string; fileName: string; duration: number; settings: SynthesisSettings; text: string }
 export interface Character { performances?: CharacterPerformance[]; id: string; name: string; settings: SynthesisSettings; demoText: string; preview?: CharacterPreview; createdAt?: string; updatedAt?: string }

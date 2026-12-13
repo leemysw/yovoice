@@ -11,6 +11,7 @@ import { ConfirmDelete } from '../../shared/ui/app-dialog';
 import { formatTime, type Draft, type Generation, type StemName } from '../../shared/workbench';
 import { waveform as readWaveform, type Waveform } from '../media/waveform';
 import { useMultitrack, type TrackMix } from '../media/use-multitrack';
+import { metronomeId, withMetronome } from '../score/score-draft';
 import { useFocusHome } from './use-focus-home';
 import { activeBinding, platform, useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 import { bindingText } from '../../shared/hotkeys/keys';
@@ -18,7 +19,7 @@ import { bindingText } from '../../shared/hotkeys/keys';
 // 分轨工作台要打开的内容：一个版本分离出的音轨，或一个编曲作品（转 MIDI 的结果）逐轨渲染后的试听。
 export type StudioTarget = { kind: 'stems'; sourceId: string } | { kind: 'midi'; projectId: string; sourceId?: string };
 
-type StudioTrack = { id: string; name: string; fileName: string; reference?: boolean; color: string };
+type StudioTrack = { id: string; name: string; fileName: string; reference?: boolean; muted?: boolean; color: string };
 
 // 分轨按常见混音台的顺序排列：人声在最上，节奏组随后。
 const stemOrder: StemName[] = ['vocals', 'drums', 'bass', 'guitar', 'piano', 'other'];
@@ -42,7 +43,8 @@ export function StemStudio({ target, history, project, onClose, onExport, onResp
   const source = history.find(item => item.id === target.sourceId);
   const [rendered, setRendered] = useState<{ id: string; name: string; fileName: string }[] | null>(null);
   const [error, setError] = useState<unknown>(null);
-  const score = target.kind === 'midi' ? project?.score : undefined;
+  // 编曲逐轨试听时多渲染一条节拍器（默认静音），打开它就能听出小节线和原曲的拍子对不对得上。
+  const score = target.kind === 'midi' && project?.score ? withMetronome(project.score, t('@yovoice.stems.metronome')) : undefined;
   const scoreKey = score ? JSON.stringify(score) : '';
   useEffect(() => {
     if (target.kind !== 'midi' || !scoreKey) return;
@@ -59,15 +61,17 @@ export function StemStudio({ target, history, project, onClose, onExport, onResp
       const stems = history.filter(item => item.stemOf === target.sourceId && item.stem).sort((a, b) => stemOrder.indexOf(a.stem!) - stemOrder.indexOf(b.stem!));
       stems.forEach((item, i) => list.push({ id: item.id, name: t(`@yovoice.stems.name.${item.stem}`), fileName: item.fileName, color: colors[i % colors.length] }));
     } else {
-      (rendered ?? []).forEach((item, i) => list.push({ id: item.id, name: item.name, fileName: item.fileName, color: colors[i % colors.length] }));
+      (rendered ?? []).forEach((item, i) => list.push(item.id === metronomeId
+        ? { id: item.id, name: item.name, fileName: item.fileName, muted: true, color: 'gray' }
+        : { id: item.id, name: item.name, fileName: item.fileName, color: colors[i % colors.length] }));
     }
     return list;
   }, [source, target, history, rendered, t]);
 
-  // 原曲是参照：默认静音，独奏它就能和分轨对比。
+  // 原曲是参照、节拍器是辅助：默认静音，独奏原曲就能和分轨对比。
   const [mix, setMix] = useState<Record<string, TrackMix>>({});
-  const mixFor = (track: StudioTrack): TrackMix => mix[track.id] ?? { mute: !!track.reference, solo: false, volume: 1 };
-  const fullMix = useMemo(() => Object.fromEntries(tracks.map(track => [track.id, mix[track.id] ?? { mute: !!track.reference, solo: false, volume: 1 }])), [tracks, mix]);
+  const mixFor = (track: StudioTrack): TrackMix => mix[track.id] ?? { mute: !!(track.reference || track.muted), solo: false, volume: 1 };
+  const fullMix = useMemo(() => Object.fromEntries(tracks.map(track => [track.id, mix[track.id] ?? { mute: !!(track.reference || track.muted), solo: false, volume: 1 }])), [tracks, mix]);
   const update = (track: StudioTrack, patch: Partial<TrackMix>) => setMix(current => ({ ...current, [track.id]: { ...mixFor(track), ...current[track.id], ...patch } }));
 
   // 播放头与时间直接写进 DOM，播放时不让整个工作台每帧重渲染。
@@ -134,7 +138,7 @@ export function StemStudio({ target, history, project, onClose, onExport, onResp
 
   const soundFontMissing = error instanceof CallError && error.code === '@yovoice.error.melodySoundFontRequired';
   const rendering = target.kind === 'midi' && !rendered && !error;
-  const subtitle = target.kind === 'stems' ? t('@yovoice.stems.studioStems', { count: tracks.length - (source ? 1 : 0) }) : t('@yovoice.stems.studioMidi', { count: rendered?.length ?? 0 });
+  const subtitle = target.kind === 'stems' ? t('@yovoice.stems.studioStems', { count: tracks.length - (source ? 1 : 0) }) : t('@yovoice.stems.studioMidi', { count: rendered?.filter(item => item.id !== metronomeId).length ?? 0 });
   const title = target.kind === 'midi' ? project?.title ?? '' : source?.title ?? '';
   const seekAt = (event: PointerEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();

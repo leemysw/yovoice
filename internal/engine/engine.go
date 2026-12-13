@@ -582,8 +582,8 @@ func validStem(id string) bool {
 	return true
 }
 
-// TranscribeMIDI 用 MuScriptor 把 wav 转为多乐器 MIDI（含鼓），返回 SMF 文件字节。
-func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema.InstalledModel, backend, wav string, progress func(msg.Code, msg.Params)) (midi []byte, err error) {
+// TranscribeMIDI 用 MuScriptor 把 wav 转为多乐器 MIDI（含鼓），返回 SMF 文件字节；instruments 非空时只转这些乐器。
+func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema.InstalledModel, backend, wav string, instruments []string, progress func(msg.Code, msg.Params)) (midi []byte, err error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	defer func() {
@@ -602,7 +602,11 @@ func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema
 		return nil, err
 	}
 	progress(msg.ActivityTranscribeMIDI, nil)
-	result, err := e.run(ctx, map[string]any{"model": "index", "request": map[string]any{"audio": wav, "options": map[string]string{"output_format": "midi"}}})
+	options := map[string]string{"output_format": "midi"}
+	if len(instruments) > 0 {
+		options["instruments"] = strings.Join(instruments, ",")
+	}
+	result, err := e.run(ctx, map[string]any{"model": "index", "request": map[string]any{"audio": wav, "options": options}})
 	if err != nil {
 		return nil, err
 	}

@@ -29,6 +29,16 @@ export function scoreSeconds(score: Score, bar: number, beat = 1) {
 export const scoreDuration = (score: Score) => scoreSeconds(score, scoreBars(score) + 1);
 export const noteCount = (score: Score) => score.tracks.reduce((sum, t) => sum + t.notes.length, 0);
 
+// 节拍器轨道的 ID，分轨试听里用它认出这一轨。
+export const metronomeId = 'yovoice-metronome';
+// 加一条节拍器轨道：每拍一下木鱼，小节第一拍用高音、重一些；超出轨道或音符上限时不加。
+export function withMetronome(score: Score, name: string): Score {
+  const bars = scoreBars(score), per = Math.round(beatsPerBar(score));
+  if (score.tracks.length >= 32 || noteCount(score) + bars * per > 20000) return score;
+  const notes = Array.from({ length: bars * per }, (_, i) => ({ bar: Math.floor(i / per) + 1, beat: i % per + 1, pitch: i % per ? 77 : 76, length: .25, velocity: i % per ? 80 : 120 }));
+  return { ...score, tracks: [...score.tracks, { id: metronomeId, name, role: 'drums', program: 0, drums: true, notes }] };
+}
+
 
 // 示例乐谱里的曲名、声部和段落名，按预置内容语言选择。
 const exampleNames: Record<SeedLocale, Record<'title' | 'pad' | 'piano' | 'violin' | 'viola' | 'cello' | 'arp' | 'drums' | 'key' | 'intro' | 'build' | 'outro', string>> = {

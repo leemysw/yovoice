@@ -76,6 +76,63 @@ type ScoreNote struct {
 	Velocity int     `json:"velocity"`
 }
 
+// ScoreTiming 是用户对转出乐谱节拍检测的修正，全为零时按检测结果。
+// Scale 为 2 时拍子加倍、0.5 时减半；Tempo 指定速度；Meter 指定每小节拍数；Shift 把小节线往后挪几拍（负数往前）；
+// Quantize 是每拍细分数，把音的起止对齐到网格，0 保留演奏时值。
+type ScoreTiming struct {
+	Scale    float64 `json:"scale,omitempty"`
+	Tempo    float64 `json:"tempo,omitempty"`
+	Meter    int     `json:"meter,omitempty"`
+	Shift    int     `json:"shift,omitempty"`
+	Quantize int     `json:"quantize,omitempty"`
+}
+
+// Valid 检查修正值在界面提供的范围内。
+func (t ScoreTiming) Valid() bool {
+	return slices.Contains([]float64{0, 0.5, 2}, t.Scale) && (t.Tempo == 0 || t.Tempo >= 30 && t.Tempo <= 300) &&
+		(t.Meter == 0 || t.Meter >= 2 && t.Meter <= 12) && t.Shift >= -11 && t.Shift <= 11 && slices.Contains([]int{0, 2, 3, 4, 6}, t.Quantize)
+}
+
+// MidiInstruments 是转为 MIDI 时可以限定的乐器，名字与 MuScriptor 一致。
+var MidiInstruments = []string{
+	"acoustic_piano", "electric_piano", "chromatic_percussion", "organ",
+	"acoustic_guitar", "clean_electric_guitar", "distorted_electric_guitar", "acoustic_bass", "electric_bass",
+	"violin", "viola", "cello", "contrabass", "orchestral_harp", "timpani", "string_ensemble", "synth_strings", "voice", "orchestra_hit",
+	"trumpet", "trombone", "tuba", "french_horn", "brass_section",
+	"soprano_and_alto_sax", "tenor_sax", "baritone_sax", "oboe", "english_horn", "bassoon", "clarinet", "flutes",
+	"synth_lead", "synth_pad", "drums",
+}
+
+// MidiOptions 是转为 MIDI 的选项：ModelID 为空时用装了的最大的 MuScriptor；Instruments 为空时由模型自己判断有哪些乐器，
+// 给出时只转这些乐器；Quantize 同 ScoreTiming.Quantize。
+type MidiOptions struct {
+	ModelID     string   `json:"modelId,omitempty"`
+	Instruments []string `json:"instruments,omitempty"`
+	Quantize    int      `json:"quantize,omitempty"`
+}
+
+// Valid 检查乐器名不重复且都认识，量化在可选范围内。
+func (o MidiOptions) Valid() bool {
+	seen := map[string]bool{}
+	for _, name := range o.Instruments {
+		if seen[name] || !slices.Contains(MidiInstruments, name) {
+			return false
+		}
+		seen[name] = true
+	}
+	return ScoreTiming{Quantize: o.Quantize}.Valid()
+}
+
+// ScoreTranscription 记录转为 MIDI 的来源：SourceID 是来源版本，FileName 是模型原样给出的 MIDI（outputs 目录），
+// Hint 是来源版本生成时的速度（没有为 0），Steady 表示检测到的拍子是匀速的。改节拍时从原样 MIDI 重新排小节。
+type ScoreTranscription struct {
+	SourceID string      `json:"sourceId"`
+	FileName string      `json:"fileName"`
+	Hint     float64     `json:"hint,omitempty"`
+	Steady   bool        `json:"steady"`
+	Timing   ScoreTiming `json:"timing"`
+}
+
 const (
 	ScoreMaxBars    = 512
 	ScoreMaxTracks  = 32

@@ -2183,6 +2183,54 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Pulsos y compases"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo estable"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "el tempo sigue la grabación"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Deshacer"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Volver a lo detectado"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Mitad de tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Doble de tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Compás"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Automático ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Barra de compás"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Mover las barras un pulso antes"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Mover las barras un pulso después"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Desplazado {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Como se detectó"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Se calcula a partir de las notas. Si los compases no encajan, prueba la mitad o el doble de tempo y luego mueve la barra hasta que el primer tiempo caiga en el acento. Ajustar vuelve a leer la transcripción original y reemplaza las ediciones de notas; Deshacer las recupera."
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Pista {n}"
   },
@@ -4565,6 +4613,84 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "No se encontraron notas en este audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Ya no está la transcripción original de este arreglo, así que no se pueden ajustar sus pulsos."
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Convertir a MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Convertir"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Transcribe las notas de cada instrumento y luego busca el pulso, el compás y la tonalidad para que los compases coincidan con la canción."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modelo"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Los modelos más grandes son más precisos, pero más lentos."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Instrumentos"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Detectar automáticamente"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Solo estos"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Elegir los instrumentos que se oyen evita que el modelo invente partes."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Teclados"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitarra"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bajo"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Cuerdas"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Metales"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Maderas"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Sintetizador"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Voz"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Batería"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Ajustar a la rejilla"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "No · mantener el tiempo tocado"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Corcheas"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Semicorcheas"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Tresillos de corchea"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Tresillos de semicorchea"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Ajustar deja la partitura más limpia; sin ajustar se conserva el groove de la interpretación."
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Se eliminó el LoRA que usa este proyecto. Elige o importa otro."
   },
@@ -4621,6 +4747,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Original"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metrónomo"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Volumen de {name}"

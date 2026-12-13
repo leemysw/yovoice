@@ -40,7 +40,8 @@ const usage = `yovoice：独立本地语音与音乐生成，无需桌面 App。
   yovoice generate --text-file FILE --reference AUDIO --output WAV
   yovoice score render|midi|from-midi FILE --output FILE（编曲，详见 yovoice score --help）
   yovoice separate AUDIO --output-dir DIR（分成人声、鼓、贝斯、吉他、钢琴、其他六轨，需要 HTDemucs）
-  yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，需要 MuScriptor）
+  yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，按检测到的节拍排小节，需要 MuScriptor）
+    [--model ID] [--instruments acoustic_piano,electric_bass,drums] [--quantize 2|3|4|6] [--bpm N]
   yovoice transcribe AUDIO --output FILE.srt|.vtt|.txt|.json（语音或视频转写为字幕，需要 Qwen3 ASR）
 生成选项：--text TEXT（与 --text-file 二选一）、--voice ID（与 --reference 二选一）、
   --model ID、--seed N；IndexTTS：--language zh|en|ja|es|ar、--speed 1、--emotion-text TEXT。
@@ -149,6 +150,8 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	textFile, reference, voice, output := "", "", "", ""
 	var music musicFlags
 	var audioTrack int
+	var midiOptions schema.MidiOptions
+	var midiBPM float64
 	switch command {
 	case "serve", "mcp":
 		fs.DurationVar(&generationTimeout, "generation-timeout", 30*time.Minute, "单次生成最长时间，包含模型加载")
@@ -171,6 +174,13 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 		fs.StringVar(&output, "output-dir", "", "输出目录，在其中新建“<文件名> Stems”文件夹")
 	case "to-midi":
 		fs.StringVar(&output, "output", "", "输出 .mid，或 .json 编曲乐谱")
+		fs.StringVar(&midiOptions.ModelID, "model", "", "MuScriptor 模型 ID，默认用装了的最大的")
+		fs.Func("instruments", "只转这些乐器，逗号分隔（如 acoustic_piano,electric_bass,drums）；默认由模型判断", func(value string) error {
+			midiOptions.Instruments = strings.Split(value, ",")
+			return nil
+		})
+		fs.IntVar(&midiOptions.Quantize, "quantize", 0, "把音对齐到每拍几等分：2、3、4、6；默认保留演奏时值")
+		fs.Float64Var(&midiBPM, "bpm", 0, "已知的歌曲速度，帮助判断是否半速或倍速")
 	case "transcribe":
 		fs.IntVar(&audioTrack, "audio-track", 1, "音轨序号，从 1 开始（默认第 1 条）")
 		fs.StringVar(&output, "output", "", "输出 .srt、.vtt、.txt，或 .json（原文、逐词时间与字幕行）")
@@ -521,7 +531,10 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	case "transcribe":
 		result, err = transcribeFile(ctx, w, operand, output, audioTrack, wait)
 	case "to-midi":
-		if err = wait(func() error { return w.TranscribeMIDIFile(operand, output) }); err != nil {
+		if !midiOptions.Valid() || midiBPM != 0 && (midiBPM < 30 || midiBPM > 300) {
+			return fmt.Errorf("--instruments、--quantize 或 --bpm 不正确，乐器可选：%s", strings.Join(schema.MidiInstruments, ","))
+		}
+		if err = wait(func() error { return w.TranscribeMIDIFile(operand, output, midiOptions, midiBPM) }); err != nil {
 			return err
 		}
 		result = map[string]any{"path": output}

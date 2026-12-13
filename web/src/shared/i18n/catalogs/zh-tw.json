@@ -2183,6 +2183,54 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "節拍與小節"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "速度穩定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "速度跟隨錄音"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "復原"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "恢復偵測結果"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "速度減半"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "速度加倍"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "速度"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍號"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自動（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小節線"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小節線提前一拍"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小節線延後一拍"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "已移 {beats} 拍"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "依偵測結果"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "節拍是從音符中找出來的。小節感覺不對時，先試試速度減半或加倍，再移動小節線，直到第一拍落在重拍上。調整會重新讀取原始轉寫，覆蓋對音符的修改；復原可以找回。"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "聲部 {n}"
   },
@@ -4565,6 +4613,84 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "沒有從這段音訊裡辨識出音符。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "這個編曲的原始轉寫結果已經不在了，無法再調整節拍。"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "轉為 MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "開始轉換"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "逐一樂器扒出音符，再從音符中找出節拍、拍號和調性，讓小節對上原曲。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "模型"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "模型越大越準，也越慢。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "樂器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自動辨識"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "只轉這些"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "選上聽得到的樂器，模型就不會憑空多出聲部。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "鍵盤"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "吉他"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "貝斯"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦樂"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "銅管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "合成器"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "人聲"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "鼓"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "對齊節拍"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "不對齊 · 保留演奏時值"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "八分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "十六分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "八分三連音"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "十六分三連音"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "對齊後樂譜更整齊；不對齊能保留演奏的律動。"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "這個作品用的 LoRA 已被刪除，請重新選擇或匯入。"
   },
@@ -4621,6 +4747,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "節拍器"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}音量"

@@ -20,7 +20,7 @@ import { Player } from '../features/media/player';
 import { call, exportOutput, isDesktop } from '../shared/lib/client';
 import { noticeMessage } from '../shared/lib/call-error';
 import { formatActivity } from '../shared/i18n/format';
-import { isAligner, isYuE, projectKind, createDraft, requiresVoice, generationVoiceName, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, preferredModel, newId } from '../shared/workbench';
+import { isAligner, isYuE, projectKind, createDraft, requiresVoice, generationVoiceName, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, type MidiOptions, preferredModel, newId, isMidiModel } from '../shared/workbench';
 // 助手（含形象与点阵动画）首屏后再加载，不占主包。
 const AssistantDock = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantDock })));
 const AssistantTitleButton = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantTitleButton })));
@@ -40,6 +40,7 @@ import { useCharacterFlow } from './use-character-flow';
 import { InspectorSlot } from './inspector-slot';
 import { WorkbenchOverlays, type VoicePickerMode } from './workbench-overlays';
 import { CaptionDialog } from '../features/media/caption-dialog';
+import { MidiDialog } from '../features/music/midi-dialog';
 import { VersionExportDialog } from '../features/media/version-export-dialog';
 import { ShareDialog } from '../features/community/share-dialog';
 import { coverJpeg } from '../features/music/song-cover';
@@ -133,6 +134,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const [voiceEditor, setVoiceEditor] = useState<Voice | Generation | null>(null);
   // 正在导出字幕的语音版本。
   const [captionTarget, setCaptionTarget] = useState<Generation | null>(null);
+  const [midiTarget, setMidiTarget] = useState<Generation | null>(null);
   const [exportTarget, setExportTarget] = useState<Generation | null>(null);
   const pendingStems = useRef<{ sourceId: string; old: Set<string> } | null>(null);
   const [nowPlaying, setNowPlaying] = useState<Generation | null>(null);
@@ -218,7 +220,10 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     pendingStems.current = null;
     setStudio({ kind: 'stems', sourceId });
   }, [state.history, state.activity?.status]);
-  const transcribeMidi = (item: Generation) => run(() => call('generation.transcribeMidi', { id: item.id }));
+  // 转为 MIDI 先选模型、乐器与量化；还没装 MuScriptor 时直接调用，由后端提示去下载。
+  const midiModels = state.models.map(model => model.id).filter(isMidiModel);
+  const transcribeMidi = (item: Generation) => midiModels.length ? setMidiTarget(item) : run(() => call('generation.transcribeMidi', { id: item.id }));
+  const startMidi = (item: Generation, options: MidiOptions) => { setMidiTarget(null); run(() => call('generation.transcribeMidi', { id: item.id, options })); };
   // 原混音和全部分轨按 DAW 习惯命名后导出到所选文件夹，由宿主弹出文件夹选择框。
   const exportStems = (item: Generation) => run(() => call('stems.export', { id: item.id }));
   // 局部重唱：按当前作品的谱和歌词，只重唱这一版里改动的小节，其余部分保持原样。
@@ -355,7 +360,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
             <Studio showInspector={showInspector} inspector={inspector} inspectorCollapsed={inspectorCollapsed} resizeInspector={inspectorPanel.props} collapsedAction={collapsedAction}
           title={<input className="document-title" aria-label={t('@yovoice.app.titleLabel')} maxLength={120} value={draft.title} onChange={e => change({ title: e.target.value })} />}
           writingClassName={`${draft.subtitles ? 'writing-subtitles' : ''} ${draft.timeline ? 'writing-timeline' : ''} ${scoring ? 'writing-score' : ''}`.trim()}>
-          <Suspense fallback={<p role="status">{t('@yovoice.app.loading')}</p>}>{scoring ? <><ScoreEditor key={draft.id} active={createVisible} draft={draft} change={change} previewTracks={() => setStudio({ kind: 'midi', projectId: draft.id })} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : soundEffects ? <><SfxEditor key={draft.id} draft={draft} change={change} />{editorFooter()}</> : music ? <><MusicEditor key={draft.id} active={createVisible} draft={draft} state={state} change={change} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : draft.subtitles ? <SubtitleEditor key={draft.id} active={createVisible} busy={busy} onError={onError} regenerate={async (cueId, clipId) => { await persistDraft(draft); await call('generation.cue', { draft, cueId, clipId }); }} history={state.history} playingCue={playingCue} failedCue={activity?.projectId === draft.id && activity.status === 'failed' ? activity.cueId : undefined} draft={draft} characters={state.characters ?? []} change={change} selectedCue={selectedCue} selectCue={selectCue} renderFooter={editorFooter} /> : <><textarea ref={editor} className="script-editor" aria-label={t('@yovoice.app.scriptLabel')} placeholder={t('@yovoice.app.scriptPlaceholder')} maxLength={12000} value={draft.text} spellCheck={false} dir={draft.language === 'ar' ? 'rtl' : 'auto'} onChange={e => change({ text: e.target.value })} />{editorFooter()}</>}</Suspense>
+          <Suspense fallback={<p role="status">{t('@yovoice.app.loading')}</p>}>{scoring ? <><ScoreEditor key={draft.id} active={createVisible} draft={draft} change={change} previewTracks={() => setStudio({ kind: 'midi', projectId: draft.id, sourceId: draft.transcription?.sourceId })} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : soundEffects ? <><SfxEditor key={draft.id} draft={draft} change={change} />{editorFooter()}</> : music ? <><MusicEditor key={draft.id} active={createVisible} draft={draft} state={state} change={change} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : draft.subtitles ? <SubtitleEditor key={draft.id} active={createVisible} busy={busy} onError={onError} regenerate={async (cueId, clipId) => { await persistDraft(draft); await call('generation.cue', { draft, cueId, clipId }); }} history={state.history} playingCue={playingCue} failedCue={activity?.projectId === draft.id && activity.status === 'failed' ? activity.cueId : undefined} draft={draft} characters={state.characters ?? []} change={change} selectedCue={selectedCue} selectCue={selectCue} renderFooter={editorFooter} /> : <><textarea ref={editor} className="script-editor" aria-label={t('@yovoice.app.scriptLabel')} placeholder={t('@yovoice.app.scriptPlaceholder')} maxLength={12000} value={draft.text} spellCheck={false} dir={draft.language === 'ar' ? 'rtl' : 'auto'} onChange={e => change({ text: e.target.value })} />{editorFooter()}</>}</Suspense>
         </Studio>
           </PageBoundary></VStack> : null}
           {(['story', 'music', 'score', 'sfx'] as const).filter(kind => visited.has(kind)).map(kind => <VStack key={kind} id={`projects-${kind}-panel`} className="page-panel" gap={0} style={{ display: page === kind ? 'flex' : 'none' }}><PageBoundary name={`projects-${kind}`}>
@@ -392,6 +397,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     {exportTarget ? <PageBoundary name="version-export"><VersionExportDialog generation={exportTarget} name={exportFileName(exportTarget)} tags={exportTags(exportTarget)} onClose={() => setExportTarget(null)} /></PageBoundary> : null}
     {studio ? <PageBoundary name="stem-studio"><Suspense fallback={null}><StemStudio target={studio} history={state.history} project={studio.kind === 'midi' ? (studio.projectId === draft.id ? draft : state.drafts.find(item => item.id === studio.projectId)) : undefined}
       onClose={() => setStudio(null)} onExport={exportStems} onResplit={source => separateStems(source, true)} onDeleteStems={deleteStems} busy={busy} openSoundFonts={() => { setStudio(null); openSettings('musescore-general-sf2'); }} /></Suspense></PageBoundary> : null}
+    {midiTarget ? <PageBoundary name="midi-options"><MidiDialog title={midiTarget.settings.title.trim() || versionName(midiTarget)} models={midiModels} onCancel={() => setMidiTarget(null)} onStart={options => startMidi(midiTarget, options)} /></PageBoundary> : null}
     {captionTarget ? <PageBoundary name="caption-export"><CaptionDialog state={state} generation={captionTarget} name={versionName(captionTarget)} onClose={() => setCaptionTarget(null)} /></PageBoundary> : null}
     {creator.input}
     <PageBoundary name="hotkey-cheatsheet"><HotkeyCheatsheet page={page} disabled={!!state.preferences.hotkeys?.disabled} customize={() => openSettings(undefined, 'hotkeys')} /></PageBoundary>

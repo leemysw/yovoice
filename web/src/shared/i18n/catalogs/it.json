@@ -2183,6 +2183,54 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Battiti e battute"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo costante"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "il tempo segue la registrazione"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Annulla"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Torna al rilevato"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Tempo dimezzato"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Tempo raddoppiato"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Metro"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Automatico ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Stanghetta"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Sposta le stanghette un battito prima"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Sposta le stanghette un battito dopo"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Spostato di {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Come rilevato"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Ricavato dalle note. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull'accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Traccia {n}"
   },
@@ -4565,6 +4613,84 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "Non sono state trovate note in questo audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "La trascrizione originale di questo arrangiamento non c'è più, quindi non è possibile regolarne i battiti."
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Converti in MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Converti"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Trascrive le note di ogni strumento, poi trova battito, metro e tonalità per allineare le battute al brano."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modello"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "I modelli più grandi sono più precisi ma più lenti."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Strumenti"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Rileva automaticamente"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Solo questi"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Scegliere gli strumenti che si sentono evita che il modello inventi parti."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Tastiere"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Chitarra"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Basso"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Archi"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Ottoni"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Legni"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Voce"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Batteria"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Allinea alla griglia"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "No · mantieni il tempo suonato"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Crome"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Semicrome"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Terzine di crome"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Terzine di semicrome"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Allineare rende lo spartito più ordinato; senza si conserva il groove dell'esecuzione."
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Il LoRA usato da questo progetto è stato eliminato. Scegline o importane un altro."
   },
@@ -4621,6 +4747,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Originale"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metronomo"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Volume di {name}"

@@ -2183,6 +2183,54 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Temps et mesures"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo stable"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "le tempo suit l'enregistrement"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Annuler"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Revenir à la détection"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Tempo divisé par deux"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Tempo doublé"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Mesure"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Auto ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Barre de mesure"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Avancer les barres d'un temps"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Reculer les barres d'un temps"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Décalé de {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Comme détecté"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Déduit des notes. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu'à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d'origine et remplace les modifications de notes ; Annuler les rétablit."
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Piste {n}"
   },
@@ -4565,6 +4613,84 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "Aucune note n’a été trouvée dans cet audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "La transcription d'origine de cet arrangement a disparu : ses temps ne peuvent plus être ajustés."
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Convertir en MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Convertir"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Transcrit les notes de chaque instrument, puis trouve la pulsation, la mesure et la tonalité pour caler les mesures sur le morceau."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modèle"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Les plus grands modèles sont plus précis, mais plus lents."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Instruments"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Détection automatique"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Seulement ceux-ci"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Choisir les instruments audibles évite que le modèle invente des parties."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Claviers"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitare"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Basse"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Cordes"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Cuivres"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Bois"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synthé"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Voix"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Batterie"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Caler sur la grille"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Non · garder le jeu"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Croches"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Doubles croches"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Triolets de croches"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Triolets de doubles croches"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Caler rend la partition plus nette ; sans calage, le groove du jeu est conservé."
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Le LoRA utilisé par ce projet a été supprimé. Choisissez-en ou importez-en un autre."
   },
@@ -4621,6 +4747,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Original"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Métronome"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Volume de {name}"

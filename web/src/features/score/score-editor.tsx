@@ -9,6 +9,7 @@ import { noticeMessage } from '../../shared/lib/call-error';
 import { formatTime, type Draft, type Score, type UiLocale } from '../../shared/workbench';
 import { emptyScore, exampleScore, noteCount, scoreBars, scoreDuration } from './score-draft';
 import { midiToScore, scoreToMidi } from './score-midi';
+import { ScoreTiming } from './score-timing';
 import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 
 
@@ -70,6 +71,7 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, act
         } catch (error) { onError(error instanceof SyntaxError ? '@yovoice.error.scoreInvalid' : noticeMessage(error)); }
       }} />
     </HStack>
+    {notes && draft.transcription ? <ScoreTiming draft={draft} transcription={draft.transcription} score={score} change={change} onError={onError} /> : null}
     {notes ? null
       : <VStack className="score-empty" gap={3} hAlign="center">
         <p>{t('@yovoice.score.empty')}</p>

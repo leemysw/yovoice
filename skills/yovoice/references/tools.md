@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `transcribe` | `qwen3-asr-0.6b-q8`（约 2.3 GB）、`qwen3-asr-1.7b-q8`（约 3.6 GB）、`confucius4-r2t2-q8`（约 3.6 GB）或 `parakeet-tdt-0.6b-v3-q8`（约 0.9 GB，只支持欧洲语言），装一个即可 | 默认 4 GB、60 分钟，可在 App“设置 › 常规 › 语音转写”调整 |
 | `separate` | `htdemucs-6stems-q8`（42 MB）；另装 `bs-roformer-q8`（173 MB）时人声更干净 | 10 分钟 |
-| `to-midi` | `muscriptor-small-f32`（412 MB） | 10 分钟 |
+| `to-midi` | `muscriptor-small-f32`（412 MB）、`muscriptor-medium-f32`（1.2 GB）或 `muscriptor-large-f32`（5.5 GB），越大越准越慢，装一个即可 | 10 分钟 |
 
 ## 语音转写为字幕
 
@@ -37,4 +37,9 @@ yovoice to-midi song.mp3 --output song.mid --json
 yovoice to-midi song.mp3 --output song.json --json
 ```
 
-`.mid` 是多乐器 MIDI（含鼓）；`.json` 是编曲乐谱，可以按[编曲参考](score.md)修改，再用 `yovoice score render` 渲染。扒出的音符是近似结果，复杂编配会有遗漏或错音。
+`.mid` 是多乐器 MIDI（含鼓）；`.json` 是编曲乐谱，可以按[编曲参考](score.md)修改，再用 `yovoice score render` 渲染。小节按从音符里找出的节拍、拍号排好，歌曲忽快忽慢时带分段速度，`key` 是检测到的调性。扒出的音符是近似结果，复杂编配会有遗漏或错音。
+
+- 装了几个 MuScriptor 时默认用最大的，`--model muscriptor-small-f32` 指定。
+- 用户说明了编制时用 `--instruments` 只转这些乐器（逗号分隔，如 `acoustic_piano,electric_bass,drums`），能减少凭空多出的声部；写错名称时报错会列出全部可选名称。
+- `--quantize 4` 把音对齐到十六分音符（2 八分、3 八分三连、6 十六分三连），要整齐的乐谱时用；默认保留演奏时值。
+- 知道歌曲速度（如用户给出或生成时设过 BPM）时加 `--bpm 120`，避免判成半速或倍速。

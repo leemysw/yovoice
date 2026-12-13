@@ -13,7 +13,22 @@ import (
 func (w *Workbench) SaveDraft(d schema.Draft) error {
 	w.edit.Lock()
 	defer w.edit.Unlock()
+	d.Transcription = keepTranscription(w.Store.Read().Drafts, d)
 	return w.saveDraft(d)
+}
+
+// keepTranscription 让转为 MIDI 的来源只由服务端写：来源版本、原样 MIDI 和速度提示沿用已存的，
+// 界面只能改节拍修正和匀速标记；新作品或没有来源的作品不能自己带上。
+func keepTranscription(drafts []schema.Draft, d schema.Draft) *schema.ScoreTranscription {
+	i := slices.IndexFunc(drafts, func(v schema.Draft) bool { return v.ID == d.ID })
+	if i < 0 || drafts[i].Transcription == nil {
+		return nil
+	}
+	kept := *drafts[i].Transcription
+	if d.Transcription != nil && d.Transcription.Timing.Valid() {
+		kept.Timing, kept.Steady = d.Transcription.Timing, d.Transcription.Steady
+	}
+	return &kept
 }
 
 // saveDraft 要求调用方持有编辑锁。
@@ -112,6 +127,9 @@ func (w *Workbench) DeleteDraft(id string) error {
 			for _, asset := range d.Timeline.Assets {
 				candidates = append(candidates, asset.FileName)
 			}
+		}
+		if d.ID == id && d.Transcription != nil {
+			candidates = append(candidates, d.Transcription.FileName)
 		}
 	}
 	err := w.Store.Update(func(s *schema.State) {

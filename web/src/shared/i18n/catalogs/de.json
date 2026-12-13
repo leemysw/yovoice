@@ -2183,6 +2183,54 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Schläge und Takte"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "gleichmäßiges Tempo"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "Tempo folgt der Aufnahme"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Rückgängig"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Auf Erkennung zurücksetzen"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Halbes Tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Doppeltes Tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Taktart"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Automatisch ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Taktstrich"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Taktstriche einen Schlag früher"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Taktstriche einen Schlag später"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Um {beats} verschoben"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Wie erkannt"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Aus den Noten ermittelt. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Spur {n}"
   },
@@ -4565,6 +4613,84 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "In diesem Audio wurden keine Noten gefunden."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Die ursprüngliche Transkription dieses Arrangements fehlt, daher lassen sich die Schläge nicht mehr anpassen."
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "In MIDI umwandeln"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Umwandeln"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Transkribiert die Noten jedes Instruments und ermittelt daraus Schlag, Taktart und Tonart, damit die Takte zum Song passen."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modell"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Größere Modelle sind genauer, aber langsamer."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Instrumente"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Automatisch erkennen"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Nur diese"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Wenn du die hörbaren Instrumente wählst, erfindet das Modell keine Stimmen dazu."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Tasten"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Gitarre"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bass"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Streicher"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Blechbläser"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Holzbläser"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Gesang"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Schlagzeug"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Am Raster ausrichten"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Aus · gespieltes Timing behalten"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Achtel"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Sechzehntel"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Achteltriolen"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Sechzehnteltriolen"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Ausrichten macht die Partitur aufgeräumter; ohne bleibt das Spielgefühl erhalten."
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Die LoRA dieses Projekts wurde gelöscht. Wähle oder importiere eine andere."
   },
@@ -4621,6 +4747,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Original"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metronom"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Lautstärke {name}"
