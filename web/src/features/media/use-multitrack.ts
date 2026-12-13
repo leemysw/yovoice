@@ -3,7 +3,8 @@ import { CallError, mediaUrl, releaseMediaUrl } from '../../shared/lib/client';
 import { parseWavHeader, wavFrames, type WavFormat } from './waveform';
 import mixerUrl from './stem-mixer.worklet.ts?worker&url';
 
-export type MixTrack = { id: string; fileName: string };
+// skip 是从文件开头跳过的秒数：编曲去掉开头空小节后，原曲从对应的位置起和乐谱对齐。
+export type MixTrack = { id: string; fileName: string; skip?: number };
 export type TrackMix = { mute: boolean; solo: boolean; volume: number };
 
 // 每次读取的块长（秒）与预读距离（秒）：播放头前面始终备好几秒，本机读取一块只要几毫秒。
@@ -13,6 +14,13 @@ const aheadSeconds = 6;
 // 一条音轨的数据源：WAV 头信息和按帧读取。桌面端用 HTTP Range 只取需要的一段；
 // 浏览器预览的音频是 blob 地址，文件很小，整段取一次再切片。
 type Source = { id: string; format: WavFormat; frames: number; read: (start: number, frames: number) => Promise<Float32Array[]> };
+
+// 跳过开头一段：帧号整体后移，时长相应变短。
+function skipped(source: Source, seconds = 0): Source {
+  const offset = Math.min(source.frames, Math.round(seconds * source.format.sampleRate));
+  if (!offset) return source;
+  return { ...source, frames: source.frames - offset, read: (start, count) => source.read(start + offset, count) };
+}
 
 async function openSource(id: string, url: string): Promise<Source> {
   const invalid = () => new CallError('@yovoice.error.audioReadFailed');
@@ -74,7 +82,7 @@ export function useMultitrack(tracks: MixTrack[], mix: Record<string, TrackMix>,
   const [playing, setPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [urls, setUrls] = useState<Record<string, string>>({});
-  const key = tracks.map(track => `${track.id}:${track.fileName}`).join('|');
+  const key = tracks.map(track => `${track.id}:${track.fileName}:${track.skip ?? 0}`).join('|');
 
   const rate = () => context.current?.sampleRate ?? 44100;
   const now = () => {
@@ -138,7 +146,7 @@ export function useMultitrack(tracks: MixTrack[], mix: Record<string, TrackMix>,
         if (cancelled) { releaseMediaUrl(url); return; }
         got[track.id] = url;
       }
-      const opened = await Promise.all(tracks.map(track => openSource(track.id, got[track.id])));
+      const opened = await Promise.all(tracks.map(async track => skipped(await openSource(track.id, got[track.id]), track.skip)));
       if (cancelled || !opened.length) return;
       // 输出采样率取第一轨的，多数分轨都相同，混音器里无需重采样。
       try { ctx = new AudioContext({ sampleRate: opened[0].format.sampleRate, latencyHint: 'playback' }); } catch { ctx = new AudioContext({ latencyHint: 'playback' }); }

@@ -41,5 +41,8 @@ yovoice to-midi song.mp3 --output song.json --json
 
 - 装了几个 MuScriptor 时默认用最大的，`--model muscriptor-small-f32` 指定。
 - 用户说明了编制时用 `--instruments` 只转这些乐器（逗号分隔，如 `acoustic_piano,electric_bass,drums`），能减少凭空多出的声部；写错名称时报错会列出全部可选名称。
-- `--quantize 4` 把音对齐到十六分音符（2 八分、3 八分三连、6 十六分三连），要整齐的乐谱时用；默认保留演奏时值。
+- 默认 `--quantize auto` 按演奏挑网格对齐；`--quantize 4` 固定对齐到十六分音符（1 四分、2 八分、3 八分三连、6 十六分三连、8 三十二分），`--quantize 0` 保留演奏时值。`--quantize-strength 0.5` 只往网格挪一半，保留一些律动。
+- 要更干净的乐谱时加 `--fill-gaps 0.25`（把十六分以内的休止并进前一个音）和 `--trim-leading-bars`（去掉开头空小节，乐谱不再从原曲 0 秒开始）。
+- 歌曲本来是一个速度、检测却跟着演奏忽快忽慢时加 `--fixed-tempo`；拍号判错时用 `--meter 3` 指定。
+- 要 PDF 乐谱时，用 `yovoice score sheets song.json --output-dir sheets/` 交给本机的 MuseScore 4 排版：写出总谱、分谱、吉他贝斯六线谱和 MusicXML。没装 MuseScore 会报错，请用户从 musescore.org 安装。
 - 知道歌曲速度（如用户给出或生成时设过 BPM）时加 `--bpm 120`，避免判成半速或倍速。

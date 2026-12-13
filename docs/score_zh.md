@@ -37,7 +37,7 @@ yovoice models download musescore-general-sf2
 3. 声部表调整音色（GM 音色号）、角色、目标电平，或关闭某个声部的发声。
 4. 右侧可修改速度、拍号和调性，并显示每个段落的起止时间，方便与口播稿对齐。
 5. “渲染配乐”生成混音 WAV，保留为作品版本，可试听和导出。
-6. “导出”可保存为 MIDI 或乐谱 JSON。想让 Agent 写谱，可把下方的[乐谱格式](#乐谱格式)交给它，或让它使用[命令行与 Agent](#命令行与-agent) 中的工具。
+6. “导出”可保存为 MIDI 或乐谱 JSON。桌面端还可以选“乐谱 PDF（MuseScore）”，用 MuseScore 4 排版到一个文件夹：总谱、各声部分谱、吉他和贝斯的六线谱以及 MusicXML。需要先从 musescore.org 安装 MuseScore 4。想让 Agent 写谱，可把下方的[乐谱格式](#乐谱格式)交给它，或让它使用[命令行与 Agent](#命令行与-agent) 中的工具。
 7. 配置 [AI 服务](ai_zh.md) 后，可以让创作助手根据一句需求和时长写出整份编曲，并在对话里继续修改。
 
 ## 乐谱格式
@@ -106,10 +106,12 @@ yovoice models download musescore-general-sf2
 yovoice score render score.json --output music.wav --stems stems/
 yovoice score midi score.json --output score.mid
 yovoice score from-midi song.mid --output score.json
+yovoice score sheets score.json --output-dir sheets/
 ```
 
 - `render` 读取乐谱 JSON 或 MIDI，输出混音 WAV；`--stems DIR` 同时写出每个声部对齐电平后的分轨（`01-钢琴.wav` 等）。`--soundfont ID` 可指定其他已安装的音色库。
 - `midi` / `from-midi` 在乐谱 JSON 与标准 MIDI 之间转换，不需要音色库。
+- `sheets` 用 MuseScore 4 排版（需另行安装，找不到时用环境变量 `YOVOICE_MUSESCORE` 指定），写出 MIDI、MusicXML、总谱 PDF、各声部 PDF，吉他和贝斯另有六线谱 PDF。目录必须是空的或不存在；三连音为主时加 `--triplets`。stdout 输出 `{"folder": "...", "files": [...]}`。
 - 输出文件不覆盖已有文件。成功时 stdout 输出 JSON：`{"path": "...", "duration": 54.9, "bars": 22, "tracks": 7, "stems": "..."}`。
 
 远程服务的 MCP 提供 `render_score` 工具，参数为 `title`、`score` 和可选的 `soundFont`（已安装的音色库 ID），返回 `id`、`duration` 和 `downloadPath`，见 [API 文档](api_zh.md)。

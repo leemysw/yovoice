@@ -201,6 +201,9 @@ const (
 	ErrMidiModelRequired Code = "@yovoice.error.midiModelRequired"
 	ErrMidiEmpty         Code = "@yovoice.error.midiEmpty"
 	ErrMidiSourceMissing Code = "@yovoice.error.midiSourceMissing"
+	// 乐谱 PDF：没装 MuseScore 4（或只有更旧的版本）、MuseScore 没写出要的文件（detail 是它最后几行输出）。
+	ErrMuseScoreMissing Code = "@yovoice.error.museScoreMissing"
+	ErrSheetExport      Code = "@yovoice.error.sheetExport"
 	// LoRA：选中的适配器文件已被删除、导入的文件不是 safetensors。
 	ErrAdapterMissing        Code = "@yovoice.error.adapterMissing"
 	ErrAdapterInvalid        Code = "@yovoice.error.adapterInvalid"
@@ -318,7 +321,7 @@ func All() []Code {
 		ErrCPUBundleInvalid, ErrBackendUnsupported, ErrPlatformArch, ErrMacBackend, ErrMacAppleSilicon,
 		ErrRequestInvalid, ErrMethodUnsupported,
 		ErrVoxModeInvalid, ErrVoxTextLimits, ErrVoxReferenceRequired, ErrVoxParams,
-		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
+		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrMuseScoreMissing, ErrSheetExport, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
 		ErrAIProviderInvalid, ErrAINotConfigured, ErrAIAuth, ErrAIRateLimit, ErrAINetwork, ErrAIResponse, ErrAIModelsPath, ErrAIResultInvalid, ErrAITimeout, ErrAssistantMissing, ErrAssistantProvider,
 		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
 		ErrLocalAPIPort, ErrLocalAPIPortInUse,

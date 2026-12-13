@@ -18,7 +18,7 @@ func (w *Workbench) SaveDraft(d schema.Draft) error {
 }
 
 // keepTranscription 让转为 MIDI 的来源只由服务端写：来源版本、原样 MIDI 和速度提示沿用已存的，
-// 界面只能改节拍修正和匀速标记；新作品或没有来源的作品不能自己带上。
+// 界面只能改节拍修正和这次排出的结果（匀速、网格、开头偏移，来自 score.retime）；新作品或没有来源的作品不能自己带上。
 func keepTranscription(drafts []schema.Draft, d schema.Draft) *schema.ScoreTranscription {
 	i := slices.IndexFunc(drafts, func(v schema.Draft) bool { return v.ID == d.ID })
 	if i < 0 || drafts[i].Transcription == nil {
@@ -27,6 +27,7 @@ func keepTranscription(drafts []schema.Draft, d schema.Draft) *schema.ScoreTrans
 	kept := *drafts[i].Transcription
 	if d.Transcription != nil && d.Transcription.Timing.Valid() {
 		kept.Timing, kept.Steady = d.Transcription.Timing, d.Transcription.Steady
+		kept.Grid, kept.Offset = d.Transcription.Grid, d.Transcription.Offset
 	}
 	return &kept
 }

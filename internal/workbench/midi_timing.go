@@ -49,20 +49,28 @@ func tempoHint(g schema.Generation) float64 {
 	return 0
 }
 
-// rebarMIDI 读模型原样给出的 MIDI，按节拍排小节；返回乐谱和拍子是否匀速。
-func rebarMIDI(midi []byte, hint float64, timing schema.ScoreTiming) (schema.Score, bool, error) {
+// rebarMIDI 读模型原样给出的 MIDI，按节拍排小节并整理音符；返回乐谱和这次排出的结果（匀速、网格、开头偏移）。
+func rebarMIDI(midi []byte, hint float64, timing schema.ScoreTiming) (schema.Score, RetimeResult, error) {
 	raw, e := score.FromTranscribedMIDI(midi)
 	if e != nil {
-		return schema.Score{}, false, e
+		return schema.Score{}, RetimeResult{}, e
 	}
 	sc, grid, e := score.Rebar(raw, hint, timing)
-	return sc, grid.Steady, e
+	return sc, RetimeResult{Steady: !grid.Rubato, Grid: grid.Grid, Offset: grid.Offset}, e
 }
 
-// RetimeResult 是改节拍后的乐谱，Steady 表示拍子是匀速的。
+// RetimeResult 是改节拍后的乐谱：Steady 表示检测到的拍子是匀速的，Grid 是实际对齐到的每拍等分数，
+// Offset 是去掉开头空小节后乐谱起点对应原曲的秒数。
 type RetimeResult struct {
 	Score  schema.Score `json:"score"`
 	Steady bool         `json:"steady"`
+	Grid   int          `json:"grid"`
+	Offset float64      `json:"offset"`
+}
+
+// apply 把排出的结果记到转录来源上。
+func (r RetimeResult) apply(t *schema.ScoreTranscription) {
+	t.Steady, t.Grid, t.Offset = r.Steady, r.Grid, r.Offset
 }
 
 // RetimeScore 按用户对节拍的修正，从转出时的原样 MIDI 重排小节。current 是编辑器里的乐谱，
@@ -85,7 +93,7 @@ func (w *Workbench) RetimeScore(projectID string, timing schema.ScoreTiming, cur
 	if e != nil {
 		return RetimeResult{}, msg.Err(msg.ErrMidiSourceMissing, nil)
 	}
-	sc, steady, e := rebarMIDI(midi, transcription.Hint, timing)
+	sc, result, e := rebarMIDI(midi, transcription.Hint, timing)
 	if e != nil {
 		return RetimeResult{}, e
 	}
@@ -99,5 +107,6 @@ func (w *Workbench) RetimeScore(projectID string, timing schema.ScoreTiming, cur
 	if current.Key != "" {
 		sc.Key = current.Key
 	}
-	return RetimeResult{Score: sc, Steady: steady}, nil
+	result.Score = sc
+	return result, nil
 }

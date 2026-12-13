@@ -38,6 +38,8 @@
 - *Transcribe to MIDI* now asks a few things first: which MuScriptor model to use (new optional *Medium*, 1.2 GB, and *Large*, 5.5 GB, are more accurate and slower; the largest installed is the default), whether to transcribe only the instrument groups you can hear so it doesn't invent parts, and whether to snap notes to the beat. Your choices are remembered.
 - Transcribed MIDI now follows the song's beat: the tempo, meter and key are found from the notes, bar 1 starts with the song, and a song that speeds up or slows down gets a tempo change per bar instead of drifting off the bar lines. Before, every transcription came out at one fixed tempo in 4/4.
 - A *Beats and bars* panel on transcribed score projects fixes a wrong guess: halve or double the tempo, type it, pick the meter, move the bar line a beat earlier or later, or change the snapping. Each change re-reads the original transcription, and Undo goes back one step.
+- Beats and bars now follow MuScriptor's options. When the playing speeds up and slows down, choose *Follow the playing* (a tempo change per bar) or *One tempo* (the whole song at one tempo, for a song that should be steady). A *Tidy notes* row snaps to the grid (the new default *Auto* picks the grid the notes already lean toward, from quarter notes to thirty-second notes and triplets), sets how far notes move toward it, closes short rests, and drops the empty bars before the first note. When bars are dropped, the stem preview skips the same stretch of the original so it still lines up. The CLI gets `--quantize auto`, `--quantize-strength`, `--fill-gaps`, `--trim-leading-bars`, `--fixed-tempo` and `--meter`.
+- Score projects can be exported as sheet music: *Export › Sheet music PDF (MuseScore)* in the desktop app, or `yovoice score sheets`, engraves the score with MuseScore 4 into a folder with a full score, a PDF per part, tablature for guitar and bass, MusicXML and MIDI. MuseScore 4 is not bundled; install it from musescore.org.
 - The stem studio for a transcription has a muted *Metronome* track: unmute it to hear whether the bars line up with the original.
 - `yovoice to-midi` gains `--model`, `--instruments`, `--quantize` and `--bpm`, and its output follows the detected beat too.
 
@@ -75,6 +77,8 @@
 - “转为 MIDI”开始前会先问几件事：用哪个 MuScriptor 模型（新增可选的 *Medium* 1.2 GB 和 *Large* 5.5 GB，更准也更慢；默认用装了的最大那个）、是否只转听得到的几组乐器（避免凭空多出声部）、是否把音对齐节拍。这些选择会记住。
 - 转出的 MIDI 现在跟着歌曲的节拍走：速度、拍号和调性从音符里找出，第一小节从歌曲开头算起，忽快忽慢的歌每小节带自己的速度，不再越走越偏离小节线。以前一律按固定速度、4/4 拍排。
 - 转写来的编曲作品多了“节拍与小节”面板，用来纠正判错的地方：速度减半或加倍、直接输入速度、选拍号、把小节线提前或推后一拍、改对齐方式。每次调整都重新读取原始转写，撤销可以退回一步。
+- 节拍整理对齐 MuScriptor 的选项。演奏忽快忽慢时，可以选“跟着演奏”（每小节一个速度）或“一个速度”（整首按一个速度排，适合本该稳定的歌）。新增“整理音符”一行：对齐网格（新的默认“自动”会挑音符本来最贴近的网格，从四分到三十二分音符和三连音）、对齐力度、补齐短休止、去掉开头空小节。去掉空小节后，分轨试听里的原曲也跳过同一段，仍然对得上。命令行新增 `--quantize auto`、`--quantize-strength`、`--fill-gaps`、`--trim-leading-bars`、`--fixed-tempo` 和 `--meter`。
+- 编曲作品可以导出乐谱：桌面端“导出 › 乐谱 PDF（MuseScore）”或 `yovoice score sheets` 用 MuseScore 4 排版到一个文件夹，含总谱、各声部 PDF、吉他和贝斯的六线谱、MusicXML 和 MIDI。MuseScore 4 不随 yovoice 附带，需从 musescore.org 安装。
 - 转写结果的分轨工作台多了一条默认静音的“节拍器”轨，打开就能听出小节和原曲对不对得上。
 - `yovoice to-midi` 新增 `--model`、`--instruments`、`--quantize` 和 `--bpm`，输出同样按检测到的节拍排小节。
 

@@ -689,7 +689,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
             data["path"] = url.path
             message["data"] = data
         }
-        if ["model.directory", "model.scan", "storage.directory", "stems.export"].contains(method) {
+        if ["model.directory", "model.scan", "storage.directory", "stems.export", "score.sheets"].contains(method) {
             let panel = NSOpenPanel()
             panel.canChooseDirectories = true
             panel.canChooseFiles = false
@@ -746,6 +746,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
                 refreshHostMenus()
             }
             return response
+        }
+        // 乐谱 PDF 要调用好几次 MuseScore，大编曲可能超过普通请求的 120 秒。
+        if method == "score.sheets" {
+            return try await request("api/call", body: message, timeout: 10 * 60)
         }
         return try await request("api/call", body: message)
     }

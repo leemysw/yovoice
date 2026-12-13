@@ -41,7 +41,16 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, act
       else download(new Blob([JSON.stringify(score, null, 2)], { type: 'application/json' }), `${fileName}.json`);
     } catch (error) { onError(noticeMessage(error)); }
   }
-  // 导出有 MIDI 与 JSON 两种格式，快捷键打开导出菜单。
+  // 桌面版还能用本机的 MuseScore 4 排成乐谱 PDF：选好文件夹后在里面新建一个子文件夹，
+  // 转出的乐谱带着对齐网格，三连音网格时 MuseScore 才去找三连音。排版要几秒到几十秒，期间不能再导出。
+  const [engraving, setEngraving] = useState(false);
+  async function exportSheets() {
+    setEngraving(true);
+    try { await call('score.sheets', { name: draft.title, score, grid: draft.transcription?.grid ?? 0 }); }
+    catch (error) { onError(noticeMessage(error)); }
+    finally { setEngraving(false); }
+  }
+  // 导出有 MIDI 与 JSON 两种格式（桌面版另有乐谱 PDF），快捷键打开导出菜单。
   const [exportOpen, setExportOpen] = useState(false);
   const preview = previewTracks && notes ? previewTracks : undefined;
   useHotkey('score.import', () => void importScore(), { enabled: active });
@@ -54,10 +63,12 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, act
     <HStack hAlign="between" vAlign="center" gap={2} wrap="wrap">
       <VStack gap={0}><h2>{t('@yovoice.score.arrangement')}</h2><small className="score-summary">{summary}</small></VStack>
       <HStack gap={2} vAlign="center" wrap="wrap">
-        <DropdownMenu hasChevron alignment="end" isMenuOpen={exportOpen} onOpenChange={setExportOpen} button={{ size: 'sm', variant: 'secondary', icon: <Download />, label: t('@yovoice.score.export'), tooltip: exportKeys ? withHotkey(t('@yovoice.score.export'), exportKeys) : undefined, 'aria-keyshortcuts': exportAria, isDisabled: !notes }} items={[
+        <DropdownMenu hasChevron alignment="end" isMenuOpen={exportOpen} onOpenChange={setExportOpen} button={{ size: 'sm', variant: 'secondary', icon: <Download />, label: t('@yovoice.score.export'), tooltip: exportKeys ? withHotkey(t('@yovoice.score.export'), exportKeys) : undefined, 'aria-keyshortcuts': exportAria, isDisabled: !notes || engraving }} items={[
           { id: 'mid', label: t('@yovoice.score.exportMidi'), onClick: () => void exportScore('mid') },
           { id: 'json', label: t('@yovoice.score.exportJson'), onClick: () => void exportScore('json') },
+          ...(isDesktop ? [{ id: 'sheets', label: t('@yovoice.score.exportSheets'), onClick: () => void exportSheets() }] : []),
         ]} />
+        {engraving ? <small className="score-summary" role="status">{t('@yovoice.score.engraving')}</small> : null}
         {preview ? <Button size="sm" variant="secondary" icon={<Headphones />} label={t('@yovoice.score.previewTracks')} tooltip={stemsKeys ? withHotkey(t('@yovoice.score.previewTracks'), stemsKeys) : undefined} aria-keyshortcuts={stemsAria} onClick={preview} /> : null}
         <Button size="sm" variant="secondary" icon={<Upload />} label={t('@yovoice.score.importShort')} tooltip={withHotkey(t('@yovoice.score.import'), importKeys)} aria-keyshortcuts={importAria} onClick={() => void importScore()} />
       </HStack>

@@ -251,12 +251,12 @@ func (w *Workbench) TranscribeMIDI(id string, options schema.MidiOptions) error 
 		if e != nil {
 			return e
 		}
-		transcription := schema.ScoreTranscription{SourceID: id, Hint: tempoHint(source), Timing: schema.ScoreTiming{Quantize: options.Quantize}}
-		sc, steady, e := rebarMIDI(midi, transcription.Hint, transcription.Timing)
+		transcription := schema.ScoreTranscription{SourceID: id, Hint: tempoHint(source), Timing: options.Timing}
+		sc, retimed, e := rebarMIDI(midi, transcription.Hint, transcription.Timing)
 		if e != nil {
 			return e
 		}
-		transcription.Steady = steady
+		retimed.apply(&transcription)
 		if e = ctx.Err(); e != nil {
 			return e
 		}
@@ -281,7 +281,7 @@ func (w *Workbench) TranscribeMIDI(id string, options schema.MidiOptions) error 
 			return e
 		}
 		result := schema.MidiImport{ID: schema.NewID(), ProjectID: d.ID, SourceID: id}
-		diag.Log(w.Store.Root, "midi.transcribed", "generation_id", id, "project_id", d.ID, "model_id", model.ID, "instruments", len(options.Instruments), "tracks", len(sc.Tracks), "tempo", sc.Tempo, "meter", sc.TimeSignature[0], "steady", steady)
+		diag.Log(w.Store.Root, "midi.transcribed", "generation_id", id, "project_id", d.ID, "model_id", model.ID, "instruments", len(options.Instruments), "tracks", len(sc.Tracks), "tempo", sc.Tempo, "meter", sc.TimeSignature[0], "steady", retimed.Steady, "grid", retimed.Grid)
 		return w.Store.Update(func(s *schema.State) { s.MidiImport = &result }, false)
 	}, "", source.Settings.ID)
 	if e == nil {

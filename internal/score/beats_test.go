@@ -2,7 +2,6 @@ package score
 
 import (
 	"math"
-	"math/rand"
 	"testing"
 	"yovoice/internal/schema"
 )
@@ -158,6 +157,30 @@ func TestRebarFollowsTempoChanges(t *testing.T) {
 	}
 }
 
+func TestRebarFixedTempo(t *testing.T) {
+	// 渐快的歌选“一个固定速度”：整首一个速度，只有弱起小节可能单独写速度；仍记着检测到的是不匀速。
+	beats := []float64{0.5}
+	for i := range 160 {
+		beats = append(beats, beats[len(beats)-1]+60/(92+20*float64(i)/160))
+	}
+	raw := rawScore(popSong(39, func(i int) float64 { return beats[i] }))
+	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{Fixed: true})
+	if e != nil {
+		t.Fatal(e)
+	}
+	if !grid.Steady || !grid.Rubato {
+		t.Fatalf("应按匀速排、同时记着检测到不匀速，得到 %+v", grid)
+	}
+	for _, section := range out.Sections {
+		if section.Start > 1 {
+			t.Fatalf("固定速度不应再有变速段落，得到 %+v", out.Sections)
+		}
+	}
+	if out.Tempo < 96 || out.Tempo > 108 {
+		t.Fatalf("速度应在平均速度附近，得到 %g", out.Tempo)
+	}
+}
+
 func TestRebarHintAndCorrections(t *testing.T) {
 	// 每拍都有底鼓、八分音符踩镲：70 和 140 都说得通，按生成时的速度定。
 	notes := []rawNote{}
@@ -202,21 +225,93 @@ func TestRebarHintAndCorrections(t *testing.T) {
 }
 
 func TestRebarQuantize(t *testing.T) {
-	random := rand.New(rand.NewSource(1))
-	raw := rawScore(popSong(16, func(i int) float64 { return 0.25 + float64(i)*0.5 + (random.Float64()-0.5)*0.03 }))
-	out, _, e := Rebar(raw, 0, schema.ScoreTiming{Quantize: 4})
+	// 演奏有一点前后：拍点上下差约 10 毫秒。
+	at := func(i int) float64 { return 0.25 + float64(i)*0.5 + 0.01*math.Sin(float64(i)*1.7) }
+	raw := rawScore(popSong(16, at))
+	free, _, e := Rebar(raw, 0, schema.ScoreTiming{})
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, track := range out.Tracks {
-		for _, n := range track.Notes {
+	full, grid, e := Rebar(raw, 0, schema.ScoreTiming{Quantize: 4})
+	if e != nil || grid.Grid != 4 {
+		t.Fatalf("应对齐到十六分，得到 %d（%v）", grid.Grid, e)
+	}
+	half, _, e := Rebar(raw, 0, schema.ScoreTiming{Quantize: 4, Strength: 0.5})
+	if e != nil {
+		t.Fatal(e)
+	}
+	position := func(n schema.ScoreNote) float64 { return float64(n.Bar-1)*4 + n.Beat - 1 }
+	for k, track := range full.Tracks {
+		for i, n := range track.Notes {
 			if n.Bar == 1 {
 				continue
 			}
 			if q := n.Beat * 4; math.Abs(q-math.Round(q)) > 1e-6 {
 				t.Fatalf("量化到十六分音符后第 %d 小节有音在 %g 拍", n.Bar, n.Beat)
 			}
+			// 力度一半：落在原样位置和网格的正中间。
+			middle := (position(free.Tracks[k].Notes[i]) + position(n)) / 2
+			if got := position(half.Tracks[k].Notes[i]); math.Abs(got-middle) > 0.003 {
+				t.Fatalf("力度 50%% 应挪一半：%g 与 %g 之间应为 %g，得到 %g", position(free.Tracks[k].Notes[i]), position(n), middle, got)
+			}
 		}
+	}
+}
+
+func TestRebarAutoGrid(t *testing.T) {
+	// 鼓和和弦落在拍上，踩镲是八分：应选每拍两等分。
+	straight := rawScore(popSong(16, func(i int) float64 { return 0.25 + float64(i)*0.5 + 0.008*math.Sin(float64(i)) }))
+	out, grid, e := Rebar(straight, 0, schema.ScoreTiming{Quantize: schema.QuantizeAuto})
+	if e != nil || grid.Grid != 2 {
+		t.Fatalf("八分节奏应选 2 等分，得到 %d（%v）", grid.Grid, e)
+	}
+	for _, n := range out.Tracks[0].Notes {
+		if q := n.Beat * 2; n.Bar > 1 && math.Abs(q-math.Round(q)) > 1e-6 {
+			t.Fatalf("第 %d 小节有鼓在 %g 拍", n.Bar, n.Beat)
+		}
+	}
+	// 踩镲换成三连音：应选每拍三等分。
+	notes := []rawNote{}
+	for i := range 64 {
+		beat := 0.25 + float64(i)*0.5
+		notes = append(notes, rawNote{0, beat, beat + 0.1, 36})
+		for k := range 3 {
+			at := beat + float64(k)*0.5/3
+			notes = append(notes, rawNote{0, at, at + 0.05, 42})
+		}
+		if i%4 == 0 {
+			notes = append(notes, rawNote{1, beat, beat + 1, 40})
+		}
+	}
+	if _, grid, e = Rebar(rawScore(notes), 0, schema.ScoreTiming{Quantize: schema.QuantizeAuto}); e != nil || grid.Grid != 3 {
+		t.Fatalf("三连音应选 3 等分，得到 %d（%v）", grid.Grid, e)
+	}
+}
+
+func TestRebarFillGapsAndTrim(t *testing.T) {
+	// 前面空了两小节；和弦在下一个和弦前 50 毫秒松开，贝斯只弹半小节。
+	at := func(i int) float64 { return 0.37 + float64(i+8)*0.6 }
+	raw := rawScore(popSong(12, at))
+	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{FillGaps: 0.25, TrimLeading: true})
+	if e != nil {
+		t.Fatal(e)
+	}
+	piano := out.Tracks[2].Notes
+	for _, n := range piano[:len(piano)-3] {
+		if math.Abs(n.Length-4) > 0.01 {
+			t.Fatalf("短休止应并进和弦，第 %d 小节和弦长 %g 拍", n.Bar, n.Length)
+		}
+	}
+	for _, n := range out.Tracks[1].Notes {
+		if math.Abs(n.Length-2) > 0.01 {
+			t.Fatalf("两拍的休止不应补齐，贝斯长 %g 拍", n.Length)
+		}
+	}
+	if first := out.Tracks[1].Notes[0]; first.Bar != 1 || math.Abs(first.Beat-1) > 0.01 {
+		t.Fatalf("去掉开头空小节后第一个音应在第 1 小节第一拍，得到第 %d 小节 %g 拍", first.Bar, first.Beat)
+	}
+	if math.Abs(grid.Offset-at(0)) > 0.02 {
+		t.Fatalf("乐谱起点应对应原曲 %.2f 秒，得到 %.2f", at(0), grid.Offset)
 	}
 }
 

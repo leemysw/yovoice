@@ -38,10 +38,11 @@ const usage = `yovoice：独立本地语音与音乐生成，无需桌面 App。
   yovoice voices list
   yovoice voices import FILE [--name NAME]
   yovoice generate --text-file FILE --reference AUDIO --output WAV
-  yovoice score render|midi|from-midi FILE --output FILE（编曲，详见 yovoice score --help）
+  yovoice score render|midi|from-midi FILE --output FILE、score sheets FILE --output-dir DIR（编曲与乐谱 PDF，详见 yovoice score --help）
   yovoice separate AUDIO --output-dir DIR（分成人声、鼓、贝斯、吉他、钢琴、其他六轨，需要 HTDemucs）
   yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，按检测到的节拍排小节，需要 MuScriptor）
-    [--model ID] [--instruments acoustic_piano,electric_bass,drums] [--quantize 2|3|4|6] [--bpm N]
+    [--model ID] [--instruments acoustic_piano,electric_bass,drums] [--bpm N] [--meter N] [--fixed-tempo]
+    [--quantize auto|0|1|2|3|4|6|8] [--quantize-strength 0-1] [--fill-gaps 0.25|0.5|1] [--trim-leading-bars]
   yovoice transcribe AUDIO --output FILE.srt|.vtt|.txt|.json（语音或视频转写为字幕，需要 Qwen3 ASR）
 生成选项：--text TEXT（与 --text-file 二选一）、--voice ID（与 --reference 二选一）、
   --model ID、--seed N；IndexTTS：--language zh|en|ja|es|ar、--speed 1、--emotion-text TEXT。
@@ -179,7 +180,21 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			midiOptions.Instruments = strings.Split(value, ",")
 			return nil
 		})
-		fs.IntVar(&midiOptions.Quantize, "quantize", 0, "把音对齐到每拍几等分：2、3、4、6；默认保留演奏时值")
+		midiOptions.Timing.Quantize = schema.QuantizeAuto
+		fs.Func("quantize", "把音对齐到每拍几等分：auto（默认，按演奏挑）、1、2、3、4、6、8；0 保留演奏时值", func(value string) error {
+			if value == "auto" {
+				midiOptions.Timing.Quantize = schema.QuantizeAuto
+				return nil
+			}
+			n, err := strconv.Atoi(value)
+			midiOptions.Timing.Quantize = n
+			return err
+		})
+		fs.Float64Var(&midiOptions.Timing.Strength, "quantize-strength", 1, "对齐力度 0–1：1 完全对齐，0.5 挪一半")
+		fs.Float64Var(&midiOptions.Timing.FillGaps, "fill-gaps", 0, "把不超过这么多拍的休止并进前一个音：0.25、0.5 或 1；默认保留")
+		fs.BoolVar(&midiOptions.Timing.TrimLeading, "trim-leading-bars", false, "去掉第一个音之前的空小节（乐谱不再从原曲 0 秒开始）")
+		fs.BoolVar(&midiOptions.Timing.Fixed, "fixed-tempo", false, "整首用一个速度，不跟着演奏的快慢走")
+		fs.IntVar(&midiOptions.Timing.Meter, "meter", 0, "每小节拍数 2–12；默认自动判断")
 		fs.Float64Var(&midiBPM, "bpm", 0, "已知的歌曲速度，帮助判断是否半速或倍速")
 	case "transcribe":
 		fs.IntVar(&audioTrack, "audio-track", 1, "音轨序号，从 1 开始（默认第 1 条）")
@@ -532,7 +547,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 		result, err = transcribeFile(ctx, w, operand, output, audioTrack, wait)
 	case "to-midi":
 		if !midiOptions.Valid() || midiBPM != 0 && (midiBPM < 30 || midiBPM > 300) {
-			return fmt.Errorf("--instruments、--quantize 或 --bpm 不正确，乐器可选：%s", strings.Join(schema.MidiInstruments, ","))
+			return fmt.Errorf("--instruments、--quantize、--quantize-strength、--fill-gaps、--meter 或 --bpm 不正确，乐器可选：%s", strings.Join(schema.MidiInstruments, ","))
 		}
 		if err = wait(func() error { return w.TranscribeMIDIFile(operand, output, midiOptions, midiBPM) }); err != nil {
 			return err

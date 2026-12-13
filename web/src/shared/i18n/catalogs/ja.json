@@ -2231,6 +2231,51 @@
   "@yovoice.score.timingHint": {
     "defaultMessage": "拍は音符から推定しています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
   },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "一定のテンポで配置"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "テンポの揺れ"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "演奏に合わせる"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "一定のテンポ"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "音符の整理"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "強さ"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "短い休符を埋める"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "休符を残す"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "16 分まで"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "8 分まで"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "1 拍まで"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "冒頭の空の小節を削除"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "楽譜は原曲の {seconds} 秒から始まり、その前の空の小節は削除しました。ステムの試聴でも原曲のこの部分を飛ばします。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "楽譜 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore で浄書しています…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "トラック {n}"
   },
@@ -4616,6 +4661,12 @@
   "@yovoice.error.midiSourceMissing": {
     "defaultMessage": "このアレンジの元の採譜結果が見つからないため、拍を調整できません。"
   },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "楽譜の書き出しには MuseScore 4 が必要です。musescore.org からインストールするか、YOVOICE_MUSESCORE にプログラムの場所を設定してください。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore が楽譜を書き出せませんでした：{detail}"
+  },
   "@yovoice.midi.title": {
     "defaultMessage": "MIDI に変換"
   },
@@ -4689,7 +4740,19 @@
     "defaultMessage": "16 分 3 連符"
   },
   "@yovoice.midi.quantizeHint": {
-    "defaultMessage": "合わせると譜面が整い、合わせないと演奏のノリが残ります。"
+    "defaultMessage": "自動は音符がもともと近いグリッドを選びます。合わせると楽譜が読みやすくなり、合わせないと演奏のノリが残ります。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自動"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自動（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "4 分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "32 分音符"
   },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "この作品で使っている LoRA は削除されました。別の LoRA を選ぶか読み込んでください。"

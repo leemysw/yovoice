@@ -2231,6 +2231,51 @@
   "@yovoice.score.timingHint": {
     "defaultMessage": "Aus den Noten ermittelt. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
   },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "auf ein Tempo gesetzt"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Tempowechsel"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Dem Spiel folgen"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Ein Tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Noten aufräumen"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Stärke"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Kurze Pausen schließen"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Pausen behalten"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Bis Sechzehntel"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Bis Achtel"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Bis ein Schlag"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Leere Takte am Anfang entfernen"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Die Noten beginnen bei {seconds} s des Songs; die leeren Takte davor sind entfernt. Die Stem-Vorschau überspringt diesen Teil des Originals ebenfalls."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Noten-PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore setzt die Noten…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Spur {n}"
   },
@@ -4616,6 +4661,12 @@
   "@yovoice.error.midiSourceMissing": {
     "defaultMessage": "Die ursprüngliche Transkription dieses Arrangements fehlt, daher lassen sich die Schläge nicht mehr anpassen."
   },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Für den Notenexport wird MuseScore 4 gebraucht. Installiere es von musescore.org oder setze YOVOICE_MUSESCORE auf das Programm."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore hat keine Noten geschrieben: {detail}"
+  },
   "@yovoice.midi.title": {
     "defaultMessage": "In MIDI umwandeln"
   },
@@ -4689,7 +4740,19 @@
     "defaultMessage": "Sechzehnteltriolen"
   },
   "@yovoice.midi.quantizeHint": {
-    "defaultMessage": "Ausrichten macht die Partitur aufgeräumter; ohne bleibt das Spielgefühl erhalten."
+    "defaultMessage": "Automatisch wählt das Raster, an dem die Noten ohnehin liegen. Ausrichten macht die Noten aufgeräumter; Aus behält das Gefühl des Spiels."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Automatisch"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Automatisch ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Viertel"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Zweiunddreißigstel"
   },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Die LoRA dieses Projekts wurde gelöscht. Wähle oder importiere eine andere."

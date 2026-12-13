@@ -205,6 +205,8 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.midiModelRequired` 转为 MIDI 需要 MuScriptor 模型，请先在设置的模型里下载。
 - `error.midiEmpty` 没有从这段音频里识别出音符。
 - `error.midiSourceMissing` 这个编曲的原始转写结果已经不在了，不能再调整节拍。
+- `error.museScoreMissing` 导出乐谱需要 MuseScore 4。请从 musescore.org 安装，或用 YOVOICE_MUSESCORE 指向它的程序。
+- `error.sheetExport` MuseScore 没写出乐谱：{detail}
 - `error.adapterMissing` 这个作品用的 LoRA 已被删除，请重新选择或导入。
 - `error.adapterInvalid` 这不是有效的 safetensors 文件，请选择 YuE2 的 LoRA 文件。
 - `error.adapterUnsupported` 这个 LoRA 改的是 YuE2 没有的层（{detail}）。为 ComfyUI 的 YuE 节点做的 LoRA 不能在这里用，请选择为 YuE2 作曲或音色阶段训练的 LoRA。

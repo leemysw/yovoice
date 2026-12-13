@@ -444,6 +444,18 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 	case "stems.export":
 		// 宿主选好文件夹后带着 path 转发过来；用户取消时宿主直接返回 null。
 		return w.ExportStems(p.ID, p.Path)
+	case "score.sheets":
+		// 同上，宿主选好文件夹后转发；返回新建的文件夹路径。
+		var input struct {
+			Score schema.Score `json:"score"`
+			Name  string       `json:"name"`
+			Path  string       `json:"path"`
+			Grid  int          `json:"grid"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return w.ExportSheets(ctx, input.Score, input.Name, input.Path, input.Grid)
 	case "generation.transcribeMidi":
 		var input struct {
 			ID      string             `json:"id"`

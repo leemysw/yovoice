@@ -211,8 +211,8 @@ func trackBeats(env []float64, period float64) []float64 {
 }
 
 // regularize 判断拍点是否匀速：拟合直线后残差小于拍长的 5% 时换成直线上的等距拍点（AI 生成的歌和跟节拍器录的歌都这样），
-// 否则保留跟出来的拍点，让小节线跟着演奏的快慢走。
-func regularize(beats []float64) ([]float64, bool) {
+// 否则保留跟出来的拍点，让小节线跟着演奏的快慢走。fixed 为真时不匀速也换成直线（一个平均速度），返回的匀速标记仍是检测结果。
+func regularize(beats []float64, fixed bool) ([]float64, bool) {
 	n := float64(len(beats))
 	if len(beats) < 8 {
 		return beats, true
@@ -229,14 +229,15 @@ func regularize(beats []float64) ([]float64, bool) {
 		d := b - (offset + slope*float64(i))
 		residual += d * d
 	}
-	if math.Sqrt(residual/n) > 0.05*slope {
+	steady := math.Sqrt(residual/n) <= 0.05*slope
+	if !steady && !fixed {
 		return beats, false
 	}
 	out := make([]float64, len(beats))
 	for i := range out {
 		out[i] = offset + slope*float64(i)
 	}
-	return out, true
+	return out, steady
 }
 
 // extend 用两头的拍长把拍点往前补到 0 秒之前、往后补过 end，小节线要覆盖每一个音。
@@ -361,12 +362,17 @@ func phaseScore(evidence []float64, meter int) (int, float64) {
 	return best, sums[best] - rest
 }
 
-// BeatGrid 是检测（并按用户修正）后的节拍：Beats 为拍点秒数，Phase 是第一条小节线所在的拍下标，Steady 表示匀速。
+// BeatGrid 是检测（并按用户修正）后的节拍：Beats 为拍点秒数，Phase 是第一条小节线所在的拍下标，
+// Steady 表示按匀速排（检测到匀速，或用户要求固定速度、指定了速度），Rubato 表示检测到演奏忽快忽慢（与修正无关）；
+// Grid 是重排时实际对齐到的每拍等分数（0 为不对齐），Offset 是去掉开头空小节后乐谱起点对应原曲的秒数，由 Rebar 填写。
 type BeatGrid struct {
 	Beats  []float64
 	Meter  int
 	Phase  int
 	Steady bool
+	Rubato bool
+	Grid   int
+	Offset float64
 }
 
 // DetectGrid 从乐谱里的音找出节拍网格。hint 是已知的歌曲速度（如生成时指定的 BPM），没有就给 0；
@@ -383,12 +389,13 @@ func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGr
 	env := envelope(notes)
 	period := estimatePeriod(env, hint)
 	tracked := trackBeats(env, period)
-	steady := true
+	steady, rubato := true, false
 	if len(tracked) < 4 {
 		// 音太少跟不出拍子：按估出的速度从第一个音开始等距排。
 		tracked = []float64{notes[0].start, notes[0].start + period/envelopeRate}
 	} else {
-		tracked, steady = regularize(tracked)
+		tracked, steady = regularize(tracked, timing.Fixed)
+		rubato, steady = !steady, steady || timing.Fixed
 	}
 	beats := extend(tracked, end)
 	switch timing.Scale {
@@ -441,7 +448,7 @@ func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGr
 		phase = pick(beats)
 	}
 	phase = ((phase+timing.Shift)%meter + meter) % meter
-	return BeatGrid{Beats: beats, Meter: meter, Phase: phase, Steady: steady}, true
+	return BeatGrid{Beats: beats, Meter: meter, Phase: phase, Steady: steady, Rubato: rubato}, true
 }
 
 // barSpans 把网格切成小节：第 1 小节从 0 秒开始到第一条小节线（弱起），太短时并进下一小节；返回每条小节线的秒数。
@@ -468,8 +475,9 @@ func (g BeatGrid) barSpans(end float64) []float64 {
 }
 
 // Retime 按网格重排乐谱：拍号改成 meter/4，每小节用让它和原曲等长的速度，变化处写成名为“♩=速度”的段落；
-// 声部和音色设置不变。quantize 为每拍细分数（2、3、4、6），把起止对齐到网格；0 保留演奏时值。
-func Retime(s schema.Score, g BeatGrid, quantize int) (schema.Score, error) {
+// 声部和音色设置不变。t 里的音符整理（对齐网格及力度、补齐短休止、去掉开头空小节）在这里做，
+// 返回的网格带上实际对齐到的等分数和去掉的开头秒数。
+func Retime(s schema.Score, g BeatGrid, t schema.ScoreTiming) (schema.Score, BeatGrid, error) {
 	notes := timedNotes(s)
 	end := 0.0
 	for _, n := range notes {
@@ -501,6 +509,43 @@ func Retime(s schema.Score, g BeatGrid, quantize int) (schema.Score, error) {
 			tempos[i] = main
 		}
 	}
+	// 秒数换成乐谱里的位置（从 0 起的拍数）：落在哪一小节，就在那一小节里按时间线性换算。
+	position := func(t float64) float64 {
+		k := sort.SearchFloat64s(bounds, t) - 1
+		k = min(max(k, 0), len(bounds)-2)
+		return float64(k)*meter + (t-bounds[k])/(bounds[k+1]-bounds[k])*meter
+	}
+	placed := make([]placedNote, len(notes))
+	for i, n := range notes {
+		placed[i] = placedNote{timedNote: n, start: position(n.start), stop: position(n.end)}
+	}
+	g.Grid = t.Quantize
+	if g.Grid == schema.QuantizeAuto {
+		g.Grid = bestGrid(placed, meter, main)
+	}
+	quantize(placed, meter, g.Grid, t.Strength)
+	drums := make([]bool, len(s.Tracks))
+	for i, track := range s.Tracks {
+		drums[i] = track.Drums
+	}
+	fillGaps(placed, drums, t.FillGaps)
+	trimOverlaps(placed)
+	g.Offset = 0
+	if t.TrimLeading && len(placed) > 0 {
+		first := placed[0].start
+		for _, n := range placed {
+			first = min(first, n.start)
+		}
+		// 整小节地去掉第一个音之前的空小节，至少留一小节。
+		if drop := min(int((first+1e-6)/meter), len(tempos)-1); drop > 0 {
+			for i := range placed {
+				placed[i].start -= float64(drop) * meter
+				placed[i].stop -= float64(drop) * meter
+			}
+			tempos, g.Offset = tempos[drop:], bounds[drop]
+		}
+	}
+
 	out := schema.Score{Tempo: main, TimeSignature: []int{g.Meter, 4}, Key: s.Key}
 	for i := 0; i < len(tempos); {
 		j := i
@@ -512,34 +557,13 @@ func Retime(s schema.Score, g BeatGrid, quantize int) (schema.Score, error) {
 		}
 		i = j + 1
 	}
-	// 秒数换成乐谱里的位置（从 0 起的拍数）：落在哪一小节，就在那一小节里按时间线性换算。
-	position := func(t float64) float64 {
-		k := sort.SearchFloat64s(bounds, t) - 1
-		k = min(max(k, 0), len(bounds)-2)
-		return float64(k)*meter + (t-bounds[k])/(bounds[k+1]-bounds[k])*meter
-	}
-	snap := func(p float64) float64 {
-		if quantize <= 0 {
-			return p
-		}
-		return math.Round(p*float64(quantize)) / float64(quantize)
-	}
-	for _, t := range s.Tracks {
-		track := t
+	for _, track := range s.Tracks {
 		track.Notes = nil
 		out.Tracks = append(out.Tracks, track)
 	}
-	for _, n := range notes {
-		start, stop := position(n.start), position(n.end)
-		// 弱起小节被压缩过，里面的拍不是真实的拍，不量化。
-		if start >= meter {
-			start, stop = snap(start), snap(stop)
-		}
-		if quantize > 0 && stop-start < 1/float64(quantize) {
-			stop = start + 1/float64(quantize)
-		}
-		start = math.Round(start*1000) / 1000
-		length := math.Round(max(0.001, stop-start)*1000) / 1000
+	for _, n := range placed {
+		start := math.Round(n.start*1000) / 1000
+		length := math.Round(max(0.001, n.stop-n.start)*1000) / 1000
 		bar := int(start/meter) + 1
 		beat := math.Round((start-float64(bar-1)*meter+1)*1000) / 1000
 		if beat >= meter+1 {
@@ -562,9 +586,128 @@ func Retime(s schema.Score, g BeatGrid, quantize int) (schema.Score, error) {
 		})
 	}
 	if e := schema.ValidateScore(&out); e != nil {
-		return schema.Score{}, e
+		return schema.Score{}, g, e
 	}
-	return out, nil
+	return out, g, nil
+}
+
+// placedNote 是排进小节后的一个音：start、stop 是从乐谱开头算的拍数。
+type placedNote struct {
+	timedNote
+	start, stop float64
+}
+
+// gridChoices 是自动对齐时依次尝试的每拍等分数，简单的在前。
+var gridChoices = []int{1, 2, 3, 4, 6, 8}
+
+// bestGrid 找音符起点最贴合的网格（MuScriptor 的做法）：把每个起点在拍内的位置当成圆上的单位向量，
+// 平均向量越长说明越整齐地落在这一等分上。差不多整齐时取简单的；格子比 ±40 毫秒还细、起点太少或哪种都不整齐时用十六分。
+func bestGrid(notes []placedNote, meter, tempo float64) int {
+	seen := map[float64]bool{}
+	starts := []float64{}
+	for _, n := range notes {
+		// 弱起小节被压缩过，里面的拍不是真实的拍，不参与。
+		if p := math.Round(n.start*1000) / 1000; p >= meter && !seen[p] {
+			seen[p], starts = true, append(starts, p)
+		}
+	}
+	if len(starts) < 24 {
+		return 4
+	}
+	period := 60 / tempo
+	scores := map[int]float64{}
+	best := 0.0
+	for _, grid := range gridChoices {
+		if period/(2*float64(grid)) < 0.04 {
+			continue
+		}
+		re, im := 0.0, 0.0
+		for _, p := range starts {
+			angle := 2 * math.Pi * p * float64(grid)
+			re, im = re+math.Cos(angle), im+math.Sin(angle)
+		}
+		scores[grid] = math.Hypot(re, im) / float64(len(starts))
+		best = max(best, scores[grid])
+	}
+	if best < 0.5 {
+		return 4
+	}
+	for _, grid := range gridChoices {
+		if score, ok := scores[grid]; ok && score >= best-0.02 {
+			return grid
+		}
+	}
+	return 4
+}
+
+// quantize 把起止挪向每拍 grid 等分的网格，strength 为挪动的比例（0 当作 1）；比一格还短的音补到一格，免得消失。
+// 弱起小节被压缩过，里面的拍不是真实的拍，不对齐。
+func quantize(notes []placedNote, meter float64, grid int, strength float64) {
+	if grid <= 0 {
+		return
+	}
+	if strength == 0 {
+		strength = 1
+	}
+	step := 1 / float64(grid)
+	snap := func(p float64) float64 { return math.Round(p/step) * step }
+	for i, n := range notes {
+		if n.start < meter {
+			continue
+		}
+		start := snap(n.start)
+		stop := max(snap(n.stop), start+step)
+		notes[i].start += strength * (start - n.start)
+		notes[i].stop += strength * (stop - n.stop)
+	}
+}
+
+// fillGaps 把同一声部里离下一个起音不超过 gap 拍的音延长到那个起音，休止不再被记成零碎的空拍；鼓没有时值，不动。
+func fillGaps(notes []placedNote, drums []bool, gap float64) {
+	if gap <= 0 {
+		return
+	}
+	onsets := map[int][]float64{}
+	for _, n := range notes {
+		onsets[n.track] = append(onsets[n.track], n.start)
+	}
+	for _, list := range onsets {
+		slices.Sort(list)
+	}
+	for i, n := range notes {
+		if drums[n.track] {
+			continue
+		}
+		list := onsets[n.track]
+		k, _ := slices.BinarySearch(list, n.start+1e-6)
+		for k < len(list) && list[k] <= n.start+1e-6 {
+			k++
+		}
+		if k < len(list) && list[k]-n.stop > 0 && list[k]-n.stop <= gap+1e-6 {
+			notes[i].stop = list[k]
+		}
+	}
+}
+
+// trimOverlaps 在同一声部同一音高上，前一个音延续到后一个音开始时截断，对齐或延长后不会叠成一个长音。
+func trimOverlaps(notes []placedNote) {
+	slices.SortStableFunc(notes, func(a, b placedNote) int {
+		switch {
+		case a.start < b.start:
+			return -1
+		case a.start > b.start:
+			return 1
+		}
+		return 0
+	})
+	last := map[[2]int]int{}
+	for i, n := range notes {
+		key := [2]int{n.track, n.pitch}
+		if j, ok := last[key]; ok && notes[j].stop > n.start {
+			notes[j].stop = max(n.start, notes[j].start+0.001)
+		}
+		last[key] = i
+	}
 }
 
 func tempoMedian(values []float64) float64 {
@@ -627,20 +770,20 @@ func DetectKey(s schema.Score) string {
 	return name
 }
 
-// Rebar 是转为 MIDI 之后的整套整理：检测节拍（按 timing 修正）、重排小节、可选量化，再标上调性。
+// Rebar 是转为 MIDI 之后的整套整理：检测节拍（按 timing 修正）、重排小节、整理音符，再标上调性。
 // raw 是模型原样给出的乐谱（固定速度、没有小节信息）；音符太少找不出拍子时原样返回。
 func Rebar(raw schema.Score, hint float64, timing schema.ScoreTiming) (schema.Score, BeatGrid, error) {
 	grid, ok := DetectGrid(raw, hint, timing)
 	if !ok {
 		return raw, BeatGrid{}, nil
 	}
-	out, e := Retime(raw, grid, timing.Quantize)
+	out, grid, e := Retime(raw, grid, timing)
 	if e != nil && timing.Scale == 0 && timing.Tempo == 0 {
 		// 很快的歌按拍数会超出小节上限：按半速再排一次。
 		timing.Scale = 0.5
 		if halved, ok := DetectGrid(raw, hint, timing); ok {
-			if out, e = Retime(raw, halved, timing.Quantize); e == nil {
-				grid = halved
+			if retimed, halved, err := Retime(raw, halved, timing); err == nil {
+				out, grid, e = retimed, halved, nil
 			}
 		}
 	}

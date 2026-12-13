@@ -528,27 +528,28 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     publish();
     return true as T;
   }
-  // 预览没有转写模型：装了 MuScriptor 时用一段固定的两轨编曲代替结果，演示转写设置与“节拍与小节”面板。
+  // 预览没有转写模型：装了 MuScriptor 时用一段固定的两轨编曲代替结果，演示转写设置与“节拍与小节”面板；
+  // 当作演奏有快慢的录音，面板里能看到“跟着演奏 / 一个速度”。
   if (method === 'generation.transcribeMidi') {
     const { id, options } = data as { id: string; options?: MidiOptions };
     const source = state.history.find(item => item.id === id);
     if (!source) throw new CallError('@yovoice.error.audioMissing');
     if (!state.models.some(model => isMidiModel(model.id))) throw new CallError('@yovoice.error.midiModelRequired');
     const draft: Draft = { ...createDraft(false, state.preferences.uiLocale), kind: 'score', modelId: 'musescore-general-sf2', title: `${source.title} MIDI`,
-      score: previewTranscribed(1, 4), transcription: { sourceId: id, fileName: `${newId()}.transcribed.mid`, steady: true, timing: { quantize: options?.quantize } } };
+      score: previewTranscribed(1, 4), transcription: { sourceId: id, fileName: `${newId()}.transcribed.mid`, steady: false, grid: previewGrid(options?.timing?.quantize), timing: options?.timing ?? {} } };
     state.drafts = [draft, ...state.drafts];
     state.midiImport = { id: newId(), projectId: draft.id, sourceId: id };
     publish();
     return true as T;
   }
-  // 换速度、拍号、小节线都在同一段固定结果上重排：速度按倍数或给定值，拍号决定每小节几拍。
+  // 换速度、拍号、小节线都在同一段固定结果上重排：速度按倍数或给定值，拍号决定每小节几拍；去掉开头空小节时假定去掉了两秒。
   if (method === 'score.retime') {
     const { projectId, timing } = data as { projectId: string; timing: ScoreTiming };
     const draft = state.drafts.find(d => d.id === projectId);
     if (!draft?.transcription) throw new CallError('@yovoice.error.midiSourceMissing');
     const tempo = timing.tempo || 100 * (timing.scale || 1);
     const score = previewTranscribed(tempo / 100, timing.meter || 4);
-    return { score: { ...score, tempo, sections: undefined }, steady: true } as T;
+    return { score: { ...score, tempo, sections: undefined }, steady: false, grid: previewGrid(timing.quantize), offset: timing.trimLeading ? 2 : 0 } as T;
   }
   if (method === 'midi.dismiss') { delete state.midiImport; publish(); return true as T; }
   if (method === 'model.cancel') {
@@ -608,6 +609,9 @@ function previewCaptions(text: string, words: { word: string; start: number; end
 }
 
 // 预览里的“转写结果”：100 BPM 的钢琴与贝斯各八小节，scale 换算速度、meter 决定每小节拍数。
+// 自动对齐时预览总是挑中十六分。
+const previewGrid = (quantize?: number) => quantize === -1 ? 4 : quantize || undefined;
+
 function previewTranscribed(scale: number, meter: number): Score {
   const beats = 32, tracks = [{ id: 'piano', name: 'Piano', program: 0, pitch: 64, step: 1 }, { id: 'bass', name: 'Bass', program: 33, pitch: 40, step: 2 }];
   return {

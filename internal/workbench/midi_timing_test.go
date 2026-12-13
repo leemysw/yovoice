@@ -31,10 +31,10 @@ func TestRetimeTranscribedScore(t *testing.T) {
 	}
 	midi, err := score.MIDI(raw)
 	must(t, err)
-	sc, steady, err := rebarMIDI(midi, 0, schema.ScoreTiming{})
+	sc, retimed, err := rebarMIDI(midi, 0, schema.ScoreTiming{})
 	must(t, err)
-	if math.Abs(sc.Tempo-100) > 0.5 || !steady {
-		t.Fatalf("应排成匀速 100 BPM，得到 %g（匀速 %v）", sc.Tempo, steady)
+	if math.Abs(sc.Tempo-100) > 0.5 || !retimed.Steady {
+		t.Fatalf("应排成匀速 100 BPM，得到 %g（匀速 %v）", sc.Tempo, retimed.Steady)
 	}
 	d := schema.DefaultDraft()
 	d.Kind, d.Text, d.ModelID, d.Score = "score", "", "musescore-general-sf2", &sc

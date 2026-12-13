@@ -2231,6 +2231,51 @@
   "@yovoice.score.timingHint": {
     "defaultMessage": "節拍是從音符中找出來的。小節感覺不對時，先試試速度減半或加倍，再移動小節線，直到第一拍落在重拍上。調整會重新讀取原始轉寫，覆蓋對音符的修改；復原可以找回。"
   },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "按單一速度排"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "速度變化"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "跟著演奏"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "單一速度"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "整理音符"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "對齊力度"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "補齊短休止"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "保留休止"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "十六分以內"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "八分以內"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "一拍以內"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "去掉開頭空小節"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "樂譜從原曲 {seconds} 秒處開始，前面的空小節已去掉；分軌試聽裡原曲也會跳過這一段。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "樂譜 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "正在用 MuseScore 排版…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "聲部 {n}"
   },
@@ -4616,6 +4661,12 @@
   "@yovoice.error.midiSourceMissing": {
     "defaultMessage": "這個編曲的原始轉寫結果已經不在了，無法再調整節拍。"
   },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "匯出樂譜需要 MuseScore 4。請從 musescore.org 安裝，或用 YOVOICE_MUSESCORE 指向它的程式。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore 沒有寫出樂譜：{detail}"
+  },
   "@yovoice.midi.title": {
     "defaultMessage": "轉為 MIDI"
   },
@@ -4689,7 +4740,19 @@
     "defaultMessage": "十六分三連音"
   },
   "@yovoice.midi.quantizeHint": {
-    "defaultMessage": "對齊後樂譜更整齊；不對齊能保留演奏的律動。"
+    "defaultMessage": "自動會挑音符本來最貼近的網格。對齊後樂譜更整齊；不對齊能保留演奏的律動。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自動"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自動（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "四分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "三十二分音符"
   },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "這個作品用的 LoRA 已被刪除，請重新選擇或匯入。"

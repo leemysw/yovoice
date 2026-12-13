@@ -8,7 +8,7 @@ import catalog from '@internal/catalog/catalog.json';
 import { Selector } from '../../shared/selector';
 import { AppDialog } from '../../shared/ui/app-dialog';
 import { readLocal, writeLocal } from '../../shared/lib/local-store';
-import { formatBytes, type MidiOptions } from '../../shared/workbench';
+import { formatBytes, quantizeAuto, type MidiOptions } from '../../shared/workbench';
 
 // 乐器按常见编制分组，界面只让人选组；MuScriptor 区分得更细（如中提琴与大提琴），组内的都交给它。
 export const midiGroups: { id: string; instruments: string[] }[] = [
@@ -23,8 +23,9 @@ export const midiGroups: { id: string; instruments: string[] }[] = [
   { id: 'drums', instruments: ['drums', 'timpani'] },
 ];
 
-// 量化：每拍几等分，0 保留演奏时值；顺序是界面里的顺序。
-export const quantizeOptions = [0, 2, 4, 3, 6];
+// 量化：每拍几等分，-1 按演奏自动挑，0 保留演奏时值；顺序是界面里的顺序。
+export const quantizeOptions = [quantizeAuto, 0, 1, 2, 4, 8, 3, 6];
+export const quantizeKey = (value: number) => value === quantizeAuto ? '@yovoice.midi.quantizeAuto' : `@yovoice.midi.quantize${value}`;
 
 const storeKey = 'yovoice.midi.options';
 type Remembered = { model?: string; groups?: string[]; pick?: boolean; quantize?: number };
@@ -46,12 +47,12 @@ export function MidiDialog({ title, models, onCancel, onStart }: { title: string
   const [model, setModel] = useState(initial.model && models.includes(initial.model) ? initial.model : largest);
   const [pick, setPick] = useState(!!initial.pick);
   const [groups, setGroups] = useState<string[]>(initial.groups?.filter(id => midiGroups.some(group => group.id === id)) ?? []);
-  const [quantize, setQuantize] = useState(quantizeOptions.includes(initial.quantize ?? 0) ? initial.quantize ?? 0 : 0);
+  const [quantize, setQuantize] = useState(quantizeOptions.includes(initial.quantize ?? quantizeAuto) ? initial.quantize ?? quantizeAuto : quantizeAuto);
   const toggle = (id: string, on: boolean) => setGroups(current => on ? [...current, id] : current.filter(item => item !== id));
   const start = () => {
     writeLocal(storeKey, JSON.stringify({ model, groups, pick, quantize } satisfies Remembered));
     const instruments = pick ? midiGroups.filter(group => groups.includes(group.id)).flatMap(group => group.instruments) : undefined;
-    onStart({ modelId: model, instruments, quantize: quantize || undefined });
+    onStart({ modelId: model, instruments, timing: quantize ? { quantize } : undefined });
   };
   return <AppDialog title={t('@yovoice.midi.title')} subtitle={title} width={520} onClose={onCancel} actions={<>
     <Button label={t('@yovoice.action.cancel')} onClick={onCancel} />
@@ -73,6 +74,6 @@ export function MidiDialog({ title, models, onCancel, onStart }: { title: string
       </> : null}
     </VStack>
     <Selector label={t('@yovoice.midi.quantize')} description={t('@yovoice.midi.quantizeHint')} value={String(quantize)} width="100%"
-      options={quantizeOptions.map(value => ({ value: String(value), label: t(`@yovoice.midi.quantize${value}`) }))} onChange={value => setQuantize(Number(value))} />
+      options={quantizeOptions.map(value => ({ value: String(value), label: t(quantizeKey(value)) }))} onChange={value => setQuantize(Number(value))} />
   </AppDialog>;
 }

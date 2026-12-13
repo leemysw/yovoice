@@ -43,7 +43,7 @@ func (w *Workbench) SeparateFile(input, dir string) (string, error) {
 		vocals = &splitter
 	}
 	title := stemFileTitle(strings.TrimSuffix(filepath.Base(input), filepath.Ext(input)))
-	folder, e := stemFolder(dir, title)
+	folder, e := exportFolder(dir, title+" Stems")
 	if e != nil {
 		return "", e
 	}
@@ -126,7 +126,7 @@ func (w *Workbench) TranscribeMIDIFile(input, output string, options schema.Midi
 			return e
 		}
 		// 与桌面端一致先转成乐谱、排好小节，再按扩展名写出 MIDI 或乐谱 JSON，和编曲页导出的文件相同。
-		sc, _, e := rebarMIDI(midi, bpm, schema.ScoreTiming{Quantize: options.Quantize})
+		sc, _, e := rebarMIDI(midi, bpm, options.Timing)
 		if e != nil {
 			return e
 		}

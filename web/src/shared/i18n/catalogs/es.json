@@ -2231,6 +2231,51 @@
   "@yovoice.score.timingHint": {
     "defaultMessage": "Se calcula a partir de las notas. Si los compases no encajan, prueba la mitad o el doble de tempo y luego mueve la barra hasta que el primer tiempo caiga en el acento. Ajustar vuelve a leer la transcripción original y reemplaza las ediciones de notas; Deshacer las recupera."
   },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "a un solo tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Cambios de tempo"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Seguir la interpretación"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Un solo tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Ordenar notas"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Intensidad"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Cerrar silencios cortos"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Mantener silencios"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Hasta semicorchea"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Hasta corchea"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Hasta un pulso"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Quitar compases vacíos al inicio"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "La partitura empieza en el segundo {seconds} de la canción; los compases vacíos anteriores se quitaron. La escucha de pistas también salta esa parte del original."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Partitura en PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Grabando la partitura con MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Pista {n}"
   },
@@ -4616,6 +4661,12 @@
   "@yovoice.error.midiSourceMissing": {
     "defaultMessage": "Ya no está la transcripción original de este arreglo, así que no se pueden ajustar sus pulsos."
   },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Exportar partituras requiere MuseScore 4. Instálalo desde musescore.org o apunta YOVOICE_MUSESCORE a su programa."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore no escribió la partitura: {detail}"
+  },
   "@yovoice.midi.title": {
     "defaultMessage": "Convertir a MIDI"
   },
@@ -4689,7 +4740,19 @@
     "defaultMessage": "Tresillos de semicorchea"
   },
   "@yovoice.midi.quantizeHint": {
-    "defaultMessage": "Ajustar deja la partitura más limpia; sin ajustar se conserva el groove de la interpretación."
+    "defaultMessage": "Automático elige la rejilla a la que ya tienden las notas. Ajustar ordena la partitura; No conserva la sensación de la interpretación."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Automático"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Automático ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Negras"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Fusas"
   },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Se eliminó el LoRA que usa este proyecto. Elige o importa otro."

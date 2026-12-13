@@ -40,11 +40,16 @@ export interface Humanize { velocity?: number; timingMs?: number }
 export type ScoreRole = 'melody' | 'piano' | 'strings' | 'bass' | 'drums' | 'pad' | 'arp' | 'other';
 export interface ScoreTrack { id: string; name: string; role?: ScoreRole; program: number; drums?: boolean; level?: number; pan?: number; reverb?: number; mute?: boolean; humanize?: Humanize; dynamics?: ScoreRamp[]; notes: ScoreNote[] }
 export interface ScoreSection { name: string; start: number; end: number; tempo?: number }
-// 对转出乐谱节拍检测的修正，全为空时按检测结果：scale 为 2 或 0.5 时拍子加倍、减半；shift 把小节线往后挪几拍；quantize 是每拍细分数。
-export interface ScoreTiming { scale?: number; tempo?: number; meter?: number; shift?: number; quantize?: number }
-// 转为 MIDI 的来源，由服务端写入；界面只改 timing 与 steady。
-export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; timing: ScoreTiming }
-export interface MidiOptions { modelId?: string; instruments?: string[]; quantize?: number }
+// 对转出乐谱节拍检测的修正与音符整理，全为空时按检测结果、不整理：scale 为 2 或 0.5 时拍子加倍、减半；shift 把小节线往后挪几拍；
+// fixed 整首一个速度；quantize 是每拍细分数（-1 自动挑）；strength 是对齐力度（空为 1）；fillGaps 把不超过这么多拍的休止并进前一个音；
+// trimLeading 去掉第一个音之前的空小节。
+export interface ScoreTiming { scale?: number; tempo?: number; meter?: number; shift?: number; fixed?: boolean; quantize?: number; strength?: number; fillGaps?: number; trimLeading?: boolean }
+export const quantizeAuto = -1;
+// 转为 MIDI 的来源，由服务端写入；界面只改 timing 与 score.retime 返回的 steady、grid、offset。
+// steady 是检测到的拍子是否匀速，grid 是实际对齐到的每拍等分数，offset 是去掉开头空小节后乐谱起点对应原曲的秒数。
+export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; grid?: number; offset?: number; timing: ScoreTiming }
+export interface RetimeResult { score: Score; steady: boolean; grid: number; offset: number }
+export interface MidiOptions { modelId?: string; instruments?: string[]; timing?: ScoreTiming }
 export interface Score { tempo: number; timeSignature: number[]; key?: string; sections?: ScoreSection[]; tracks: ScoreTrack[] }
 export type ProjectKind = 'text' | 'story' | 'subtitle' | 'music' | 'score' | 'sfx';
 export interface Draft extends SynthesisSettings { performance?: CharacterPerformance; id: string; title: string; text: string; kind?: ProjectKind; characterId?: string; createdAt?: string; updatedAt?: string; subtitles?: SubtitleDocument; timeline?: AudioTimeline; score?: Score; transcription?: ScoreTranscription }
