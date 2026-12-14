@@ -165,7 +165,7 @@ Scan the QR code with WeChat to join the yovoice user group. If the code has exp
 
 ## Contributing
 
-Bug reports, feature suggestions, and pull requests are welcome. Include your platform, model, and steps to reproduce when reporting a problem. Run `make check` before submitting code changes.
+Bug reports and feature suggestions are welcome as [issues](../../issues). Include your platform, model, and steps to reproduce when reporting a problem. This repository does not accept outside pull requests; they are closed automatically.
 
 ---
 

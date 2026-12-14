@@ -1,0 +1,22 @@
+name: Close External PRs
+# 本仓库不接受外部 Pull Request：作者不是仓库所有者、成员或协作者时，留一句说明并关闭。
+# 用 pull_request_target 才能在 fork 来的 PR 上拿到写权限；这里不检出、不运行 PR 里的任何代码。
+on:
+  pull_request_target:
+    types: [opened, reopened]
+permissions:
+  pull-requests: write
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr close "$PR" --comment "Thanks for your interest. This repository does not accept outside pull requests, so this one has been closed automatically. Bug reports and feature suggestions are welcome as issues.
+
+          感谢关注。本仓库不接受外部 Pull Request，已自动关闭。问题和功能建议欢迎提 issue。"
