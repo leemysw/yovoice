@@ -107,6 +107,15 @@
     "endpoint": "fixed"
   },
   {
+    "key": "nodecode",
+    "name": "Nodecode",
+    "format": "chat_completions",
+    "baseURL": "https://api.nodecode.ai/v1",
+    "modelsPath": "/models",
+    "keyURL": "https://nodecode.ai/account/keys",
+    "endpoint": "fixed"
+  },
+  {
     "key": "kimi-code",
     "name": "Kimi Code",
     "format": "chat_completions",

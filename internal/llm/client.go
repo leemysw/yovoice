@@ -290,6 +290,8 @@ func Models(ctx context.Context, client *http.Client, c Config) ([]string, error
 		Name  string `json:"name"`
 		// API 是部分网关（如 OpenCode）给每个模型标出的可用接口，键为 chat-completions、responses、messages 等。
 		API map[string]json.RawMessage `json:"api"`
+		// Kind 是部分服务（如 Nodecode）标注的模型类型；显式标为非文本对话类型时跳过。
+		Kind string `json:"kind"`
 	}
 	var v struct {
 		Data   []entry `json:"data"`
@@ -302,6 +304,9 @@ func Models(ctx context.Context, client *http.Client, c Config) ([]string, error
 	for _, m := range append(v.Data, v.Models...) {
 		// 网关标了可用接口时，只列出当前协议能调用的模型，避免选了 Claude、Gemini 等走别的接口的模型后调用失败。
 		if key := modelsAPIKey[c.Format]; len(m.API) > 0 && key != "" && m.API[key] == nil {
+			continue
+		}
+		if nonChatKind(m.Kind) {
 			continue
 		}
 		id := strings.TrimSpace(m.ID)
@@ -317,6 +322,15 @@ func Models(ctx context.Context, client *http.Client, c Config) ([]string, error
 	}
 	slices.Sort(ids)
 	return ids, nil
+}
+
+// nonChatKind 排除模型列表里显式标为非文本对话（如图像、音频、向量）的条目。
+func nonChatKind(kind string) bool {
+	switch strings.ToLower(strings.TrimSpace(kind)) {
+	case "image", "audio", "embedding", "embeddings", "video", "tts", "stt", "moderation", "rerank":
+		return true
+	}
+	return false
 }
 
 func send(ctx context.Context, client *http.Client, c Config, method, target string, raw []byte) ([]byte, error) {
