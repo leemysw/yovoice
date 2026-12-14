@@ -254,6 +254,18 @@ func (a *app) dispatch(method string, data json.RawMessage) (any, error) {
 			return nil, err
 		}
 		return a.svc.Call(method, map[string]any{"id": input.ID, "path": path}, 10*time.Minute)
+	case "score.sheets":
+		// 乐谱 PDF 写进选中文件夹下新建的子文件夹，排版交给本地服务调用 MuseScore。
+		path := a.pick(chooseFolder, T("导出乐谱 PDF 到文件夹", "Export Sheet Music to Folder"), "")
+		if path == "" {
+			return nil, nil
+		}
+		var input map[string]any
+		if err := json.Unmarshal(data, &input); err != nil {
+			return nil, err
+		}
+		input["path"] = path
+		return a.svc.Call(method, input, 10*time.Minute)
 	case "model.scan", "model.directory":
 		path := a.pick(chooseFolder, T("选择模型目录", "Choose Model Folder"), "")
 		if path == "" {

@@ -23,6 +23,9 @@ func (s State) MediaRefs() map[string]map[string]bool {
 				outputs[asset.FileName] = true
 			}
 		}
+		if d.Transcription != nil {
+			outputs[d.Transcription.FileName] = true
+		}
 	}
 	for _, t := range s.Transcripts {
 		outputs[t.FileName] = true

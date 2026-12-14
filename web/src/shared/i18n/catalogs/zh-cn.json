@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "节拍与小节"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "速度稳定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "速度跟随录音"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "撤销"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "恢复检测结果"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "速度减半"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "速度加倍"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "速度"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍号"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自动（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小节线"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小节线提前一拍"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小节线推后一拍"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "已移 {beats} 拍"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "按检测结果"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "节拍是从音符里找出来的。小节感觉不对时，先试试速度减半或加倍，再移动小节线，直到第一拍落在重拍上。调整会重新读取原始转写，覆盖对音符的修改；撤销可以找回。"
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "按一个速度排"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "速度变化"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "跟着演奏"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "一个速度"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "整理音符"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "对齐力度"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "补齐短休止"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "保留休止"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "十六分以内"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "八分以内"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "一拍以内"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "去掉开头空小节"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "乐谱从原曲 {seconds} 秒处开始，前面的空小节已去掉；分轨试听里原曲也会跳过这一段。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "乐谱 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "正在用 MuseScore 排版…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "声部 {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "没有从这段音频里识别出音符。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "这个编曲的原始转写结果已经不在了，不能再调整节拍。"
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "导出乐谱需要 MuseScore 4。请从 musescore.org 安装，或用 YOVOICE_MUSESCORE 指向它的程序。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore 没写出乐谱：{detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "转为 MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "开始转换"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "逐个乐器扒出音符，再从音符里找出节拍、拍号和调性，让小节对上原曲。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "模型"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "模型越大越准，也越慢。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "乐器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自动识别"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "只转这些"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "选上听得到的乐器，模型就不会凭空多出声部。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "键盘"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "吉他"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "贝斯"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦乐"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "铜管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "合成器"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "人声"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "鼓"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "对齐节拍"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "不对齐 · 保留演奏时值"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "八分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "十六分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "八分三连音"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "十六分三连音"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "自动会挑音符本来最贴近的网格。对齐后乐谱更整齐；不对齐能保留演奏的律动。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自动"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自动（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "四分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "三十二分音符"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "这个作品用的 LoRA 已被删除，请重新选择或导入。"
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "节拍器"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}音量"

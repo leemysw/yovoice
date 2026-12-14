@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Beats and bars"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "steady tempo"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "tempo follows the recording"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Undo"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Back to detected"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Half tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Double tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Meter"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Auto ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Bar line"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Move bar lines one beat earlier"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Move bar lines one beat later"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Shifted {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "As detected"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Found from the notes. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "laid out at one tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Tempo changes"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Follow the playing"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "One tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Tidy notes"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Strength"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Close short rests"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Keep rests"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Up to a sixteenth"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Up to an eighth"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Up to a beat"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Drop empty bars at the start"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "The score starts {seconds}s into the song; the empty bars before it are gone. The stem preview skips that part of the original too."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Sheet music PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Engraving with MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Track {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "No notes were found in this audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "The original transcription of this arrangement is gone, so its beats can no longer be adjusted."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Exporting sheet music needs MuseScore 4. Install it from musescore.org, or set YOVOICE_MUSESCORE to its program."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore didn't write the sheet music: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Convert to MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Convert"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Transcribes each instrument's notes, then finds the beat, meter and key so the bars line up with the song."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Model"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Larger models are more accurate but slower."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Instruments"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Detect automatically"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Only these"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Picking the instruments you can hear keeps the model from inventing parts."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Keys"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitar"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bass"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Strings"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Brass"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Woodwinds"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Vocals"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Drums"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Snap to grid"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Off · keep the played timing"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Eighth notes"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Sixteenth notes"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Eighth-note triplets"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Sixteenth-note triplets"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Auto picks the grid the notes already lean toward. Snapping makes the score tidier; Off keeps the feel of the performance."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Auto"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Auto ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Quarter notes"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Thirty-second notes"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "The LoRA this project uses was deleted. Choose or import another one."
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Original"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metronome"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name} volume"

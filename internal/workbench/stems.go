@@ -12,8 +12,8 @@ import (
 	"yovoice/internal/diag"
 	"yovoice/internal/engine"
 	"yovoice/internal/msg"
+	"yovoice/internal/platform"
 	"yovoice/internal/schema"
-	"yovoice/internal/score"
 )
 
 // StemNames 是 HTDemucs 6-stem 输出的分轨名。
@@ -217,11 +217,15 @@ func inTimeline(s schema.State, ids []string) bool {
 	return false
 }
 
-// TranscribeMIDI 用 MuScriptor 把一个版本转为多乐器 MIDI，新建一个编曲作品放进去，
-// 编曲页可以继续编辑并用音色库重新渲染。新作品的 ID 放进会话状态 MidiImport，由界面打开。
-func (w *Workbench) TranscribeMIDI(id string) error {
+// TranscribeMIDI 用 MuScriptor 把一个版本转为多乐器 MIDI，按检测到的节拍排好小节，新建一个编曲作品放进去，
+// 编曲页可以继续编辑并用音色库重新渲染。模型原样给出的 MIDI 留在作品旁，改节拍时从它重排。
+// 新作品的 ID 放进会话状态 MidiImport，由界面打开。
+func (w *Workbench) TranscribeMIDI(id string, options schema.MidiOptions) error {
 	if !schema.ValidID(id) {
 		return msg.Err(msg.ErrAudioIDInvalid, nil)
+	}
+	if !options.Valid() {
+		return msg.Err(msg.ErrRequestInvalid, nil)
 	}
 	w.edit.Lock()
 	defer w.edit.Unlock()
@@ -234,23 +238,25 @@ func (w *Workbench) TranscribeMIDI(id string) error {
 	if source.Duration > midiSeconds {
 		return msg.Err(msg.ErrAudioDuration, nil)
 	}
-	model, e := w.toolModel(s, "muscriptor")
+	model, e := w.midiModel(s, options.ModelID)
 	if e != nil {
-		return toolMissing(e, msg.ErrMidiModelRequired)
+		return e
 	}
 	path, e := w.MediaFile("outputs", id)
 	if e != nil {
 		return e
 	}
 	_, e = w.start("generate", msg.ActivityTranscribeMIDI, nil, &model.ID, func(ctx context.Context) error {
-		midi, e := w.engine.TranscribeMIDI(ctx, *s.RuntimePath, model, s.Preferences.Backend, path, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
+		midi, e := w.engine.TranscribeMIDI(ctx, *s.RuntimePath, model, s.Preferences.Backend, path, options.Instruments, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
 		if e != nil {
 			return e
 		}
-		sc, e := score.FromTranscribedMIDI(midi)
+		transcription := schema.ScoreTranscription{SourceID: id, Hint: tempoHint(source), Timing: options.Timing}
+		sc, retimed, e := rebarMIDI(midi, transcription.Hint, transcription.Timing)
 		if e != nil {
 			return e
 		}
+		retimed.apply(&transcription)
 		if e = ctx.Err(); e != nil {
 			return e
 		}
@@ -258,14 +264,24 @@ func (w *Workbench) TranscribeMIDI(id string) error {
 		d.Text, d.Kind, d.Score = "", "score", &sc
 		d.Title = strings.TrimSpace(source.Title + " MIDI")
 		d.ModelID = preferredModel(w.Store.Read(), "score", "musescore-general-sf2")
+		transcription.FileName = d.ID + transcribedSuffix
+		raw, e := w.Store.MediaPath("outputs", transcription.FileName)
+		if e != nil {
+			return e
+		}
+		if e = platform.WriteFileAtomic(raw, midi, 0600); e != nil {
+			return e
+		}
+		d.Transcription = &transcription
 		w.edit.Lock()
 		e = w.saveDraft(d)
 		w.edit.Unlock()
 		if e != nil {
+			_ = os.Remove(raw)
 			return e
 		}
 		result := schema.MidiImport{ID: schema.NewID(), ProjectID: d.ID, SourceID: id}
-		diag.Log(w.Store.Root, "midi.transcribed", "generation_id", id, "project_id", d.ID, "tracks", len(sc.Tracks))
+		diag.Log(w.Store.Root, "midi.transcribed", "generation_id", id, "project_id", d.ID, "model_id", model.ID, "instruments", len(options.Instruments), "tracks", len(sc.Tracks), "tempo", sc.Tempo, "meter", sc.TimeSignature[0], "steady", retimed.Steady, "grid", retimed.Grid)
 		return w.Store.Update(func(s *schema.State) { s.MidiImport = &result }, false)
 	}, "", source.Settings.ID)
 	if e == nil {

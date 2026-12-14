@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "템포 (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "박자와 마디"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "일정한 템포"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "녹음을 따르는 템포"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "실행 취소"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "감지 결과로"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "템포 절반"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "템포 두 배"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "템포"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "박자표"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "자동 ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "마디선"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "마디선을 한 박 앞으로"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "마디선을 한 박 뒤로"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "{beats}박 이동"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "감지한 대로"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "박자는 음표에서 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "한 템포로 배치"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "템포 변화"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "연주 따라가기"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "한 템포"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "음표 정리"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "강도"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "짧은 쉼표 채우기"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "쉼표 유지"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "16분까지"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "8분까지"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "한 박까지"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "앞쪽 빈 마디 지우기"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "악보는 원곡의 {seconds}초부터 시작하며, 그 앞의 빈 마디는 지웠습니다. 스템 미리 듣기에서도 원곡의 이 부분을 건너뜁니다."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "악보 PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore로 악보를 만드는 중…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "트랙 {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "이 오디오에서 음표를 찾지 못했습니다."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "이 편곡의 원본 채보 결과가 없어 박자를 더 이상 조정할 수 없습니다."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "악보를 내보내려면 MuseScore 4가 필요합니다. musescore.org에서 설치하거나 YOVOICE_MUSESCORE에 프로그램 경로를 지정하세요."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore가 악보를 만들지 못했습니다: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "MIDI로 변환"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "변환"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "악기별로 음표를 채보한 뒤 박자, 박자표, 조성을 찾아 마디를 원곡에 맞춥니다."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "모델"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "모델이 클수록 정확하지만 느립니다."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "악기"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "자동 인식"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "이것만"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "들리는 악기를 고르면 모델이 없는 파트를 만들어 내지 않습니다."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "건반"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "기타"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "베이스"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "현악"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "금관"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "목관"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "신시사이저"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "보컬"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "드럼"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "박자에 맞추기"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "끄기 · 연주 타이밍 유지"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "8분음표"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "16분음표"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "8분 셋잇단"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "16분 셋잇단"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "자동은 음표가 원래 가장 가까운 격자를 고릅니다. 맞추면 악보가 깔끔해지고, 끄면 연주의 느낌이 남습니다."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "자동"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "자동 ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "4분음표"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "32분음표"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "이 프로젝트가 쓰던 LoRA가 삭제되었습니다. 다른 LoRA를 선택하거나 가져오세요."
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "원곡"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "메트로놈"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name} 볼륨"

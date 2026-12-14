@@ -99,6 +99,11 @@
   .dialog-error { padding: var(--spacing-3); border-radius: var(--radius-element); background: var(--color-error-muted); color: var(--color-text-primary); font-size: var(--app-ui-font); }
   .astryx-selector { border-radius: var(--radius-element); }
   [popover]:has(> .astryx-selector-popup) { width: anchor-size(width); min-width: calc(var(--spacing-10) * 5.75); }
+  /* WebKit 26.0/26.1（macOS 26 首发系统，Safari 26.2 修复）里，同时带 position-area 和 position-try-fallbacks 的浮层
+     只要所在的子树变成 display:none（换页时隐藏整页），下一次样式计算就死循环，界面卡死、CPU 满载（#275）。
+     组件库的提示、菜单和下拉框都这样写，没打开的浮层也挂在页面里。备选位置只在浮层显示时有用：
+     没打开的、所在页面被隐藏的都关掉。打开着的浮层照常在空间不够时翻到另一侧。 */
+  [popover]:not(:popover-open), :is([hidden], [style*="display: none"]) [popover] { position-try-fallbacks: none !important; }
   .astryx-selector-popup { box-sizing: border-box; width: 100%; min-width: 0; }
   .astryx-selector[data-variant="input"] { border-color: var(--app-line); }
   .dialog-actions > .astryx-button { min-width: calc(var(--spacing-8) * 3); }

@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Темп (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Доли и такты"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "ровный темп"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "темп следует записи"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Отменить"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Вернуть найденное"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Темп вдвое медленнее"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Темп вдвое быстрее"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Темп"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Размер"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Авто ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Тактовая черта"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Сдвинуть черты на долю раньше"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Сдвинуть черты на долю позже"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Сдвиг {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Как найдено"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Найдено по нотам. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "в одном темпе"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Изменения темпа"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Следовать игре"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Один темп"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Подчистить ноты"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Сила"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Закрывать короткие паузы"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Оставить паузы"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "До шестнадцатой"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "До восьмой"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "До доли"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Убрать пустые такты в начале"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Ноты начинаются с {seconds} с песни; пустые такты перед этим убраны. Прослушивание дорожек тоже пропускает этот кусок оригинала."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Ноты в PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore верстает ноты…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Дорожка {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "В этом аудио не найдено нот."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Исходной расшифровки этой аранжировки больше нет, поэтому доли уже не настроить."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Для экспорта нот нужен MuseScore 4. Установите его с musescore.org или укажите путь к программе в YOVOICE_MUSESCORE."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore не записал ноты: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Преобразовать в MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Преобразовать"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Расшифровывает ноты каждого инструмента, затем находит доли, размер и тональность, чтобы такты совпали с песней."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Модель"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Большие модели точнее, но медленнее."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Инструменты"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Определить автоматически"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Только эти"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Если выбрать слышимые инструменты, модель не будет придумывать лишние партии."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Клавишные"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Гитара"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Бас"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Струнные"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Медные"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Деревянные духовые"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Синтезатор"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Вокал"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Ударные"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Выравнивать по сетке"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Нет · сохранить исполнение"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Восьмые"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Шестнадцатые"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Триоли восьмыми"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Триоли шестнадцатыми"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Авто выбирает сетку, к которой ноты и так ближе всего. Выравнивание делает ноты аккуратнее; «Нет» сохраняет живость исполнения."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Авто"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Авто ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Четвертные"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Тридцать вторые"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "LoRA этого проекта удалена. Выберите или импортируйте другую."
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Оригинал"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Метроном"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Громкость: {name}"

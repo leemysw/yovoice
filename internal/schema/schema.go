@@ -152,6 +152,8 @@ type Draft struct {
 	Timeline    *AudioTimeline    `json:"timeline,omitempty"`
 	// Score 仅编曲作品使用，ModelID 指向渲染所用的音色库。
 	Score *Score `json:"score,omitempty"`
+	// Transcription 只在从歌曲转为 MIDI 新建的编曲作品上，由服务端写入，保存作品时沿用已存的值。
+	Transcription *ScoreTranscription `json:"transcription,omitempty"`
 }
 
 func DefaultDraft() Draft {

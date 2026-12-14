@@ -5,6 +5,10 @@
   .score-editor { flex: 1; min-height: 0; overflow-y: auto; padding-block: var(--spacing-4) var(--spacing-6); padding-inline-end: var(--spacing-4); }
   .score-editor h2 { font-size: var(--app-ui-font); }
   .score-summary { color: var(--app-muted); font-family: var(--font-family-code); font-variant-numeric: tabular-nums; }
+  /* 转出乐谱的节拍与小节：浅底面板，控件一行排开，窄时换行。 */
+  .score-timing { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
+  .score-timing[aria-busy="true"] { opacity: .7; transition: opacity var(--duration-fast) var(--ease-standard); }
+  .score-timing small { color: var(--app-muted); }
   .score-empty { padding: var(--spacing-8) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); color: var(--app-muted); text-align: center; line-height: 1.8; }
   .score-arrangement[data-readonly] .score-track-head > .score-role-dot { flex: none; margin-inline: var(--spacing-1); }
   /* 编曲轨道视图：单行轨头固定宽度，轨道向右延伸贴紧检查器，右侧音块与段落标尺共用时间轴。 */

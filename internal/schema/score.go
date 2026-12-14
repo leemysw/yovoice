@@ -76,6 +76,80 @@ type ScoreNote struct {
 	Velocity int     `json:"velocity"`
 }
 
+// ScoreTiming 是用户对转出乐谱节拍检测的修正与音符整理，全为零时按检测结果、保留演奏时值。
+//   - Scale 为 2 时拍子加倍、0.5 时减半；Tempo 指定速度；Meter 指定每小节拍数；Shift 把小节线往后挪几拍（负数往前）。
+//   - Fixed：速度不稳的歌也只用一个平均速度，不让小节线跟着演奏走（给不认变速的软件用）。
+//   - Quantize：把音的起止对齐到每拍几等分的网格（1、2、3、4、6、8），-1 按音符最贴合的网格自动选，0 不对齐。
+//   - Strength：对齐的力度，0.5 只挪一半、保留一些律动；0 表示 1（完全对齐）。
+//   - FillGaps：同一声部两个音之间不超过这么多拍的空隙补成延音（0.25、0.5、1），0 保留每个休止。
+//   - TrimLeading：去掉第一个音之前的空小节，乐谱不再从原曲的 0 秒开始。
+type ScoreTiming struct {
+	Scale       float64 `json:"scale,omitempty"`
+	Tempo       float64 `json:"tempo,omitempty"`
+	Meter       int     `json:"meter,omitempty"`
+	Shift       int     `json:"shift,omitempty"`
+	Fixed       bool    `json:"fixed,omitempty"`
+	Quantize    int     `json:"quantize,omitempty"`
+	Strength    float64 `json:"strength,omitempty"`
+	FillGaps    float64 `json:"fillGaps,omitempty"`
+	TrimLeading bool    `json:"trimLeading,omitempty"`
+}
+
+// QuantizeAuto 让 ScoreTiming.Quantize 按音符最贴合的网格自动选。
+const QuantizeAuto = -1
+
+// Valid 检查修正值在界面提供的范围内。
+func (t ScoreTiming) Valid() bool {
+	return slices.Contains([]float64{0, 0.5, 2}, t.Scale) && (t.Tempo == 0 || t.Tempo >= 30 && t.Tempo <= 300) &&
+		(t.Meter == 0 || t.Meter >= 2 && t.Meter <= 12) && t.Shift >= -11 && t.Shift <= 11 &&
+		slices.Contains([]int{QuantizeAuto, 0, 1, 2, 3, 4, 6, 8}, t.Quantize) && t.Strength >= 0 && t.Strength <= 1 &&
+		slices.Contains([]float64{0, 0.25, 0.5, 1}, t.FillGaps)
+}
+
+// MidiInstruments 是转为 MIDI 时可以限定的乐器，名字与 MuScriptor 一致。
+var MidiInstruments = []string{
+	"acoustic_piano", "electric_piano", "chromatic_percussion", "organ",
+	"acoustic_guitar", "clean_electric_guitar", "distorted_electric_guitar", "acoustic_bass", "electric_bass",
+	"violin", "viola", "cello", "contrabass", "orchestral_harp", "timpani", "string_ensemble", "synth_strings", "voice", "orchestra_hit",
+	"trumpet", "trombone", "tuba", "french_horn", "brass_section",
+	"soprano_and_alto_sax", "tenor_sax", "baritone_sax", "oboe", "english_horn", "bassoon", "clarinet", "flutes",
+	"synth_lead", "synth_pad", "drums",
+}
+
+// MidiOptions 是转为 MIDI 的选项：ModelID 为空时用装了的最大的 MuScriptor；Instruments 为空时由模型自己判断有哪些乐器，
+// 给出时只转这些乐器；Timing 是一开始就用的节拍修正与音符整理，之后可在编曲页改。
+type MidiOptions struct {
+	ModelID     string      `json:"modelId,omitempty"`
+	Instruments []string    `json:"instruments,omitempty"`
+	Timing      ScoreTiming `json:"timing"`
+}
+
+// Valid 检查乐器名不重复且都认识，节拍设置在可选范围内。
+func (o MidiOptions) Valid() bool {
+	seen := map[string]bool{}
+	for _, name := range o.Instruments {
+		if seen[name] || !slices.Contains(MidiInstruments, name) {
+			return false
+		}
+		seen[name] = true
+	}
+	return o.Timing.Valid()
+}
+
+// ScoreTranscription 记录转为 MIDI 的来源：SourceID 是来源版本，FileName 是模型原样给出的 MIDI（outputs 目录），
+// Hint 是来源版本生成时的速度（没有为 0），Steady 表示检测到的拍子是匀速的（与用户的修正无关）；
+// Grid 是实际对齐到的每拍等分数（自动时为选中的网格，不对齐为 0），Offset 是去掉开头空小节后乐谱 0 拍对应原曲的秒数。
+// 改节拍时从原样 MIDI 重新排小节。
+type ScoreTranscription struct {
+	SourceID string      `json:"sourceId"`
+	FileName string      `json:"fileName"`
+	Hint     float64     `json:"hint,omitempty"`
+	Steady   bool        `json:"steady"`
+	Grid     int         `json:"grid,omitempty"`
+	Offset   float64     `json:"offset,omitempty"`
+	Timing   ScoreTiming `json:"timing"`
+}
+
 const (
 	ScoreMaxBars    = 512
 	ScoreMaxTracks  = 32

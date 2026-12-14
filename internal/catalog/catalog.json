@@ -1873,6 +1873,34 @@
       "sha256": "4bff6f1c45b445e144c176434fbe27614ad6c4686e03f99ee11b17e15163fba2"
     },
     {
+      "id": "muscriptor-medium-f32",
+      "name": "MuScriptor Medium",
+      "family": "muscriptor",
+      "task": "midi",
+      "engineMinimum": "v0.9.1",
+      "version": "1",
+      "precision": "F32",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "revision": "d10b30545a7488e023baf7e34833c26a431734d7",
+      "remotePath": "MuScriptor-Small-GGUF/muscriptor-medium-f32.gguf",
+      "size": 1228154944,
+      "sha256": "24302a7d9c6a78c1db2ca0d29c6e48c9fddbf35ff937f56358b0b125d2250ce9"
+    },
+    {
+      "id": "muscriptor-large-f32",
+      "name": "MuScriptor Large",
+      "family": "muscriptor",
+      "task": "midi",
+      "engineMinimum": "v0.9.1",
+      "version": "1",
+      "precision": "F32",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "revision": "d10b30545a7488e023baf7e34833c26a431734d7",
+      "remotePath": "MuScriptor-Small-GGUF/muscriptor-large-f32.gguf",
+      "size": 5465656576,
+      "sha256": "570e1048c5d9c01c6a8f698d5c0bfd9d4d5927a20bfbf2bb0c2b99f17bb9c971"
+    },
+    {
       "id": "musescore-general-sf2",
       "name": "MuseScore General",
       "family": "soundfont",

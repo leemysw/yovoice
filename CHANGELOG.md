@@ -6,6 +6,7 @@
 
 ### English
 
+- Fixed the macOS app freezing with the window stuck and one CPU core at 100% (often right after switching pages) on macOS 26.0 and 26.1. That WebKit version loops forever working out styles when a page holding tooltips or menus is hidden; the app now avoids the pattern that triggers it (#275).
 - YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Settings › Models › LoRA, then click Use in Music › Advanced › LoRA to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
 - Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files it cannot map are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
 - Downloading style packs, importing and deleting LoRAs moved to a new LoRA tab under Settings › Models. The music inspector keeps only the composition and timbre LoRA pickers and their strengths; *Manage* opens the tab. Downloaded packs are listed in the pickers, and picking one applies its recommended strength and trigger word (and its other stage, if that stage has no LoRA yet).
@@ -35,9 +36,17 @@
 - Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
 - Songs with lyrics must now be shared with aligned lyrics: the *Share without lyrics* option is gone, and a song whose lyrics aren't aligned (with Auto-align, line sync or word editing) can't be shared until they are. Instrumentals are shared as before.
 - Community Music now stays in sync with the server: coming back to the page or to the window fetches the latest songs, likes and play counts without interrupting what's playing. Before, the list only changed when you changed the sort or filters.
+- *Transcribe to MIDI* now asks a few things first: which MuScriptor model to use (new optional *Medium*, 1.2 GB, and *Large*, 5.5 GB, are more accurate and slower; the largest installed is the default), whether to transcribe only the instrument groups you can hear so it doesn't invent parts, and whether to snap notes to the beat. Your choices are remembered.
+- Transcribed MIDI now follows the song's beat: the tempo, meter and key are found from the notes, bar 1 starts with the song, and a song that speeds up or slows down gets a tempo change per bar instead of drifting off the bar lines. Before, every transcription came out at one fixed tempo in 4/4.
+- A *Beats and bars* panel on transcribed score projects fixes a wrong guess: halve or double the tempo, type it, pick the meter, move the bar line a beat earlier or later, or change the snapping. Each change re-reads the original transcription, and Undo goes back one step.
+- Beats and bars now follow MuScriptor's options. When the playing speeds up and slows down, choose *Follow the playing* (a tempo change per bar) or *One tempo* (the whole song at one tempo, for a song that should be steady). A *Tidy notes* row snaps to the grid (the new default *Auto* picks the grid the notes already lean toward, from quarter notes to thirty-second notes and triplets), sets how far notes move toward it, closes short rests, and drops the empty bars before the first note. When bars are dropped, the stem preview skips the same stretch of the original so it still lines up. The CLI gets `--quantize auto`, `--quantize-strength`, `--fill-gaps`, `--trim-leading-bars`, `--fixed-tempo` and `--meter`.
+- Score projects can be exported as sheet music: *Export › Sheet music PDF (MuseScore)* in the desktop app, or `yovoice score sheets`, engraves the score with MuseScore 4 into a folder with a full score, a PDF per part, tablature for guitar and bass, MusicXML and MIDI. MuseScore 4 is not bundled; install it from musescore.org.
+- The stem studio for a transcription has a muted *Metronome* track: unmute it to hear whether the bars line up with the original.
+- `yovoice to-midi` gains `--model`, `--instruments`, `--quantize` and `--bpm`, and its output follows the detected beat too.
 
 ### 简体中文
 
+- 修复 macOS 26.0、26.1 上应用卡死、窗口不响应、一个 CPU 核满载的问题（常在切换页面后出现）。这个版本的 WebKit 在隐藏含提示或菜单的页面时，样式计算会陷入死循环；应用现在避开了触发它的写法（#275）。
 - YuE2 风格包：在“设置 › 模型 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），再在“音乐 › 高级设置 › LoRA”点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
 - 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；无法对应的文件会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
 - 下载风格包、导入和删除 LoRA 移到“设置 › 模型”新增的 LoRA 标签页。音乐检查器里只留作曲和音色两个 LoRA 下拉框和强度，点“管理”打开这个标签页。已下载的风格包直接在下拉框里选，选中时套用包的推荐强度和触发词（包里另一个阶段还没选时一起选上）。
@@ -67,6 +76,13 @@
 - YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
 - 有歌词的歌现在必须带着对齐过的歌词分享到社区：去掉了“不带歌词分享”，歌词没对齐（一键对齐、逐行校准或逐字编辑都算）时不能分享。纯音乐照常分享。
 - 社区音乐会和服务端同步了：切回这一页或窗口回到前台时会取一次最新的歌、喜欢和播放次数，不打断正在放的歌。以前只有换排序或筛选时列表才会变。
+- “转为 MIDI”开始前会先问几件事：用哪个 MuScriptor 模型（新增可选的 *Medium* 1.2 GB 和 *Large* 5.5 GB，更准也更慢；默认用装了的最大那个）、是否只转听得到的几组乐器（避免凭空多出声部）、是否把音对齐节拍。这些选择会记住。
+- 转出的 MIDI 现在跟着歌曲的节拍走：速度、拍号和调性从音符里找出，第一小节从歌曲开头算起，忽快忽慢的歌每小节带自己的速度，不再越走越偏离小节线。以前一律按固定速度、4/4 拍排。
+- 转写来的编曲作品多了“节拍与小节”面板，用来纠正判错的地方：速度减半或加倍、直接输入速度、选拍号、把小节线提前或推后一拍、改对齐方式。每次调整都重新读取原始转写，撤销可以退回一步。
+- 节拍整理对齐 MuScriptor 的选项。演奏忽快忽慢时，可以选“跟着演奏”（每小节一个速度）或“一个速度”（整首按一个速度排，适合本该稳定的歌）。新增“整理音符”一行：对齐网格（新的默认“自动”会挑音符本来最贴近的网格，从四分到三十二分音符和三连音）、对齐力度、补齐短休止、去掉开头空小节。去掉空小节后，分轨试听里的原曲也跳过同一段，仍然对得上。命令行新增 `--quantize auto`、`--quantize-strength`、`--fill-gaps`、`--trim-leading-bars`、`--fixed-tempo` 和 `--meter`。
+- 编曲作品可以导出乐谱：桌面端“导出 › 乐谱 PDF（MuseScore）”或 `yovoice score sheets` 用 MuseScore 4 排版到一个文件夹，含总谱、各声部 PDF、吉他和贝斯的六线谱、MusicXML 和 MIDI。MuseScore 4 不随 yovoice 附带，需从 musescore.org 安装。
+- 转写结果的分轨工作台多了一条默认静音的“节拍器”轨，打开就能听出小节和原曲对不对得上。
+- `yovoice to-midi` 新增 `--model`、`--instruments`、`--quantize` 和 `--bpm`，输出同样按检测到的节拍排小节。
 
 ## [0.10.0] - 2026-12-01
 

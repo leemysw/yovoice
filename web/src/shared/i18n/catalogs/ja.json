@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "テンポ（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "拍と小節"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "テンポ一定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "テンポは録音に追従"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "元に戻す"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "検出結果に戻す"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "テンポを半分に"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "テンポを倍に"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "テンポ"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍子"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自動（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小節線"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小節線を 1 拍前へ"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小節線を 1 拍後ろへ"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "{beats} 拍ずらし"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "検出どおり"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "拍は音符から推定しています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "一定のテンポで配置"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "テンポの揺れ"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "演奏に合わせる"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "一定のテンポ"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "音符の整理"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "強さ"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "短い休符を埋める"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "休符を残す"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "16 分まで"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "8 分まで"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "1 拍まで"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "冒頭の空の小節を削除"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "楽譜は原曲の {seconds} 秒から始まり、その前の空の小節は削除しました。ステムの試聴でも原曲のこの部分を飛ばします。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "楽譜 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore で浄書しています…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "トラック {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "この音声から音符が見つかりませんでした。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "このアレンジの元の採譜結果が見つからないため、拍を調整できません。"
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "楽譜の書き出しには MuseScore 4 が必要です。musescore.org からインストールするか、YOVOICE_MUSESCORE にプログラムの場所を設定してください。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore が楽譜を書き出せませんでした：{detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "MIDI に変換"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "変換"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "楽器ごとに音符を採譜し、そこから拍・拍子・調を見つけて小節を原曲に合わせます。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "モデル"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "大きいモデルほど正確ですが、時間がかかります。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "楽器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自動で判別"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "これだけ"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "聞こえる楽器を選ぶと、モデルが存在しないパートを作りにくくなります。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "鍵盤"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "ギター"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "ベース"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦楽器"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "金管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "シンセ"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "ボーカル"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "ドラム"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "グリッドに合わせる"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "合わせない · 演奏のタイミングを保つ"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "8 分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "16 分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "8 分 3 連符"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "16 分 3 連符"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "自動は音符がもともと近いグリッドを選びます。合わせると楽譜が読みやすくなり、合わせないと演奏のノリが残ります。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自動"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自動（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "4 分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "32 分音符"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "この作品で使っている LoRA は削除されました。別の LoRA を選ぶか読み込んでください。"
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "メトロノーム"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}の音量"

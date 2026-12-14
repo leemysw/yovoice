@@ -53,7 +53,7 @@ func (w *Workbench) ExportStems(id, dir string) (string, error) {
 	if len(files) == 1 {
 		return "", msg.Err(msg.ErrStemsMissing, nil)
 	}
-	folder, e := stemFolder(dir, title)
+	folder, e := exportFolder(dir, title+" Stems")
 	if e != nil {
 		return "", e
 	}
@@ -71,16 +71,16 @@ func (w *Workbench) ExportStems(id, dir string) (string, error) {
 	return folder, nil
 }
 
-// stemFolder 在 dir 下新建“<歌名> Stems”文件夹，重名时依次加 (2)、(3)……
-func stemFolder(dir, title string) (string, error) {
-	folder := filepath.Join(dir, title+" Stems")
+// exportFolder 在 dir 下新建名为 name 的文件夹（如“<歌名> Stems”），重名时依次加 (2)、(3)……
+func exportFolder(dir, name string) (string, error) {
+	folder := filepath.Join(dir, name)
 	for n := 2; ; n++ {
 		if e := os.Mkdir(folder, 0755); e == nil {
 			return folder, nil
 		} else if !os.IsExist(e) || n > 99 {
 			return "", e
 		}
-		folder = filepath.Join(dir, title+" Stems ("+strconv.Itoa(n)+")")
+		folder = filepath.Join(dir, name+" ("+strconv.Itoa(n)+")")
 	}
 }
 

@@ -99,7 +99,7 @@ yovoice to-midi song.mp3 --output song.mid
 
 - `transcribe` needs a speech recognition model: `qwen3-asr-0.6b-q8`, `qwen3-asr-1.7b-q8`, `confucius4-r2t2-q8` (30 languages) or `parakeet-tdt-0.6b-v3-q8` (25 European languages). With several installed it uses the one chosen in Settings › Models › Defaults. The output extension picks the format: `.srt`, `.vtt`, `.txt` (one line per caption) or `.json` (text, word timings and caption lines). Lines are split using the Transcribe settings in the app, and the result is also saved as a transcript you can edit in the app. Use `--audio-track 2` to select the second audio track. The CLI defaults to the first audio track. YoVoice stores the selected audio as WAV for playback in the transcript editor. Loudness normalization and vocal isolation, when enabled in Settings › General › Transcribe, affect recognition only. Vocal isolation requires BS-RoFormer or the lyric alignment model.
 - `separate` needs `htdemucs-6stems-q8` (with `bs-roformer-q8` installed, the vocals are cleaner). It writes the mix and six stems (vocals, drums, bass, guitar, piano, other) of equal length into a new “<name> Stems” folder.
-- `to-midi` needs `muscriptor-small-f32`. Write `.mid` for multi-instrument MIDI, or `.json` for a score you can edit and render with `yovoice score render`.
+- `to-midi` needs a MuScriptor model (`muscriptor-small-f32`, `muscriptor-medium-f32` or `muscriptor-large-f32`); with several installed it uses the largest, or the one given with `--model`. Write `.mid` for multi-instrument MIDI, or `.json` for a score you can edit and render with `yovoice score render`. Bars follow the beat, meter and key found in the notes (a tempo map when the song speeds up or slows down). `--instruments acoustic_piano,electric_bass,drums` transcribes only those instruments (an invalid name lists the valid ones), and `--bpm N` gives a known tempo so a half- or double-time guess is avoided. Cleanup follows MuScriptor: `--quantize` snaps notes to that many steps per beat (`1`, `2`, `3`, `4`, `6`, `8`); the default `auto` picks the grid the notes already lean toward, and `0` keeps the played timing. `--quantize-strength 0.5` moves notes only halfway to the grid. `--fill-gaps 0.25|0.5|1` stretches a note over a following rest up to that many beats, `--trim-leading-bars` drops the empty bars before the first note, `--meter N` sets the beats per bar, and `--fixed-tempo` lays the whole song out at one tempo instead of following the playing.
 - Songs for `separate` and `to-midi` can be up to 10 minutes long.
 
 ## Score
@@ -111,9 +111,12 @@ yovoice models download musescore-general-sf2
 yovoice score render score.json --output music.wav --stems stems/
 yovoice score midi score.json --output score.mid
 yovoice score from-midi song.mid --output score.json
+yovoice score sheets score.json --output-dir sheets/
 ```
 
 See [Score](score.md) for the format, mixing defaults and MIDI import rules.
+
+`score sheets` engraves sheet music with MuseScore 4, which you install yourself from musescore.org (it is not bundled). It writes the MIDI, MusicXML, a full-score PDF and one PDF per part into the directory, plus a tablature PDF for guitar and bass parts. The directory must be empty or new. Pass `--triplets` when the music is in triplets. If MuseScore is not in its usual place, set `YOVOICE_MUSESCORE` to its program.
 
 ## MCP over stdio
 

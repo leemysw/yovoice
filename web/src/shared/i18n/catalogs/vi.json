@@ -2183,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Nhịp độ (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Phách và ô nhịp"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo ổn định"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "tempo theo bản ghi"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Hoàn tác"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Về kết quả nhận diện"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Giảm nửa tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Gấp đôi tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Nhịp"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Tự động ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Vạch nhịp"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Dời vạch nhịp sớm một phách"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Dời vạch nhịp muộn một phách"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Đã dời {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Như đã nhận diện"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Được tìm từ các nốt. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "xếp theo một tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Thay đổi tempo"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Theo lúc chơi"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Một tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Sắp xếp nốt"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Mức độ"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Lấp dấu lặng ngắn"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Giữ dấu lặng"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Tới móc kép"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Tới móc đơn"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Tới một phách"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Bỏ các ô nhịp trống ở đầu"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Bản nhạc bắt đầu ở giây {seconds} của bài; các ô nhịp trống trước đó đã bị bỏ. Phần nghe thử các track cũng bỏ qua đoạn này của bản gốc."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Bản nhạc PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Đang dàn trang bằng MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Rãnh {n}"
   },
@@ -4565,6 +4658,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "Không tìm thấy nốt nhạc nào trong âm thanh này."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Bản chép nhạc gốc của bản phối này không còn nữa nên không thể chỉnh nhịp."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Xuất bản nhạc cần MuseScore 4. Hãy cài từ musescore.org, hoặc đặt YOVOICE_MUSESCORE trỏ tới chương trình."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore không tạo được bản nhạc: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Chuyển sang MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Chuyển"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Chép nốt của từng nhạc cụ, rồi tìm phách, nhịp và giọng để các ô nhịp khớp với bài hát."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Mô hình"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Mô hình càng lớn càng chính xác nhưng càng chậm."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Nhạc cụ"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Tự nhận diện"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Chỉ những nhạc cụ này"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Chọn đúng nhạc cụ bạn nghe thấy giúp mô hình không tự thêm bè."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Phím"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitar"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bass"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Dây"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Kèn đồng"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Kèn gỗ"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Giọng hát"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Trống"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Khớp theo lưới"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Tắt · giữ nhịp điệu đã chơi"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Móc đơn"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Móc kép"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Chùm ba móc đơn"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Chùm ba móc kép"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Tự động chọn lưới mà các nốt vốn đã gần nhất. Khớp lưới giúp bản nhạc gọn hơn; Tắt giữ cảm giác của lúc chơi."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Tự động"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Tự động ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Nốt đen"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Móc ba"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "LoRA mà dự án này dùng đã bị xoá. Hãy chọn hoặc nhập LoRA khác."
   },
@@ -4621,6 +4810,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Bản gốc"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Máy đếm nhịp"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Âm lượng {name}"

@@ -315,6 +315,8 @@ test('视频在上、字幕在下：空格播放暂停，字幕里打字时空�
   const editor = await seedTranscript(page, captions, 'd'.repeat(32) + '.webm');
   const video = editor.locator('video');
   await expect(video).toHaveJSProperty('readyState', 4);
+  // 现录的视频不到一秒（机器忙时只有零点几秒），放到头会自己停下，被误当成空格切换了两次；循环播放后，停下只能是空格造成的。
+  await video.evaluate((element: HTMLVideoElement) => { element.loop = true; });
   const paused = () => video.evaluate((element: HTMLVideoElement) => element.paused);
   await page.keyboard.press('Space');
   await expect.poll(paused).toBe(false);
