@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Mô hình không trả về bản nhạc nào. Hãy thử lại hoặc chỉnh lời bài hát."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "LoRA sáng tác khiến YuE2 viết ra bản nhạc bị hỏng (thiếu giọng hoặc nhịp), nên chưa bắt đầu hát. Hãy giảm cường độ LoRA sáng tác rồi thử lại."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Cần mô hình SheetSage2 để trích xuất giai điệu. Hãy tải trong Cài đặt › Mô hình › Mô hình âm nhạc."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio chỉ hiểu mô tả tiếng Anh và không hát lời."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Các từ phủ định như “no …” hay “without …” không loại được nhạc cụ và có thể làm giọng hát bị bí. Hãy ghi thẳng những nhạc cụ bạn muốn, ví dụ “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Những dòng này dài hơn hẳn các dòng khác trong cùng đoạn và có thể bị hát dồn. Bấm vào một dòng để chọn nó."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} âm tiết, các dòng khác khoảng {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Mô tả âm thanh bằng tiếng Anh, ví dụ footsteps on gravel, close perspective"

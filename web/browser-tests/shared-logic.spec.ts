@@ -7,6 +7,8 @@ import { formatCallError, formatNotice } from '../src/shared/i18n/format';
 import { alignedTimeline, alignLyrics, vocalActivity, withWords } from '../src/features/music/lyric-align';
 import { activeLyric, estimateWords, lyricRows, lyricTimeline, lyricTokens } from '../src/features/music/lyric-timing';
 import { matchScore, scoreWords, songScore, type ScoreNote } from '../src/features/music/lyric-score';
+import { lineRange, lyricMeter } from '../src/features/music/lyric-meter';
+import { negativeStyleWords } from '../src/features/music/music-draft';
 import { songLyrics, syntheticSong } from './synthetic-song';
 import { readFileSync } from 'node:fs';
 import { isUiLocale, resolveInitialUiLocale, uiLocales } from '../src/shared/i18n/locale';
@@ -238,6 +240,22 @@ test('按谱推算逐字时间：每句对到谱上的音符，句内保留长�
   expect(songScore(draft)).toBe('X:1');
   expect(songScore({ ...draft, modelOptions: { yue2: { cot: 'off' } } })).toBe('');
   expect(songScore({ ...draft, modelId: 'ace-step-1.5' })).toBe('');
+});
+
+test('歌词节拍尺：同种段落里明显偏长的行被挑出，编号与注释不影响分组和计数，少于三行的段落不比较', () => {
+  const lyrics = '[Verse 1]\n夏夜的风吹过\n街灯一盏盏亮\n(轻声)我在路口等你\n你说今晚的月亮比往常更圆更亮一些\n[verse 2]\n雨停了\n[chorus: 合唱]\n长长长长长长长长长长长长\n短';
+  const issues = lyricMeter(lyrics);
+  expect(issues.map(issue => [issue.line, issue.syllables, issue.typical])).toEqual([[4, 16, 6]]);
+  expect(lyricMeter('[verse]\nI walk along the river\nThe lights are fading slow\nAnd every single little thing I ever wanted slips away tonight')).toHaveLength(1);
+  const range = lineRange(lyrics, 4);
+  expect(lyrics.slice(range.start, range.end)).toBe('你说今晚的月亮比往常更圆更亮一些');
+});
+
+test('风格否定词计数：no / without / avoid 与中文否定词都算，no vocals 不算', () => {
+  expect(negativeStyleWords('jazz, no guitars, without synths, avoid strings')).toBe(3);
+  expect(negativeStyleWords('instrumental, no vocals, piano')).toBe(0);
+  expect(negativeStyleWords('民谣，不要鼓，没有电吉他')).toBe(2);
+  expect(negativeStyleWords('piano, nocturne, knowledge')).toBe(0);
 });
 
 test('首次启动按系统语言选择界面语言，繁体与葡语按地区归并，未知语言回退英文', () => {

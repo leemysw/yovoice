@@ -538,3 +538,41 @@ func instrumentalScore(abc string) (string, error) {
 	}
 	return converted, nil
 }
+
+// composing 判断这次生成是否让作曲 LoRA 写谱：选了作曲 LoRA、强度不为 0、没有关掉谱。
+func composing(d schema.Draft) bool {
+	options := d.ModelOptions["yue2"]
+	if id, _ := options["ar_lora"].(string); id == "" {
+		return false
+	}
+	if scale, ok := options["ar_lora_scale"].(float64); ok && scale == 0 {
+		return false
+	}
+	cot, _ := options["cot"].(string)
+	return cot != "off"
+}
+
+// planResult 是先出谱检查的结论。
+type planResult int
+
+const (
+	planUsable  planResult = iota // 谱面合方言，按这份谱演唱
+	planFlawed                    // 正文有小问题，照原样一次跑完
+	planGarbled                   // 坏在头部（缺调号、拍号、速度或整体结构），唱出来也不成样子
+)
+
+// planCheck 检查模型自己写的谱。
+func planCheck(abc string) planResult {
+	_, e := score.ParseABC(abc)
+	if e == nil {
+		return planUsable
+	}
+	var issue *score.ABCIssue
+	if errors.As(e, &issue) {
+		switch issue.Code {
+		case "header", "meter", "key", "tempo":
+			return planGarbled
+		}
+	}
+	return planFlawed
+}

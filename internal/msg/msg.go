@@ -175,8 +175,10 @@ const (
 	ErrScoreTooLong        Code = "@yovoice.error.scoreTooLong"
 	ErrMidiInvalid         Code = "@yovoice.error.midiInvalid"
 	// 旋律谱：谱面不合方言（参数含小节与声部）、引擎没有写出谱、扒谱模型未下载。
-	ErrMelodyInvalid           Code = "@yovoice.error.melodyInvalid"
-	ErrMelodyEmpty             Code = "@yovoice.error.melodyEmpty"
+	ErrMelodyInvalid Code = "@yovoice.error.melodyInvalid"
+	ErrMelodyEmpty   Code = "@yovoice.error.melodyEmpty"
+	// 用了作曲 LoRA 时模型先写出的谱坏在头部（缺调号、拍号等），没有开始演唱。
+	ErrMelodyGarbled           Code = "@yovoice.error.melodyGarbled"
 	ErrCoverModelRequired      Code = "@yovoice.error.coverModelRequired"
 	ErrMelodySoundFontRequired Code = "@yovoice.error.melodySoundFontRequired"
 	// 歌词逐字对齐：对齐模型未下载、没有可对齐的歌词、模型没有对上任何字。
@@ -321,7 +323,7 @@ func All() []Code {
 		ErrCPUBundleInvalid, ErrBackendUnsupported, ErrPlatformArch, ErrMacBackend, ErrMacAppleSilicon,
 		ErrRequestInvalid, ErrMethodUnsupported,
 		ErrVoxModeInvalid, ErrVoxTextLimits, ErrVoxReferenceRequired, ErrVoxParams,
-		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrMuseScoreMissing, ErrSheetExport, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
+		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrMelodyGarbled, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrMuseScoreMissing, ErrSheetExport, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
 		ErrAIProviderInvalid, ErrAINotConfigured, ErrAIAuth, ErrAIRateLimit, ErrAINetwork, ErrAIResponse, ErrAIModelsPath, ErrAIResultInvalid, ErrAITimeout, ErrAssistantMissing, ErrAssistantProvider,
 		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
 		ErrLocalAPIPort, ErrLocalAPIPortInUse,

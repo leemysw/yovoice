@@ -382,9 +382,33 @@ func (e *Engine) Generate(ctx context.Context, executable string, m schema.Insta
 	if err = e.start(ctx, executable, m.Path, definition, backend, performanceFirst, encoderSamples, progress, d.Runtime); err != nil {
 		return "", err
 	}
+	played := ""
+	// 用了作曲 LoRA 又没给谱时，先在同一个会话里只出谱：强度过大时模型会写出缺调号、拍号的乱谱，
+	// 在这里停下，不再花几分钟把乱谱唱出来。谱面正常就按这份谱演唱，和一次跑完等价（复现时也是把自己写的谱补进请求）；
+	// 只是正文有小问题时照原样一次跑完，不因为这道检查拦下本来能唱的歌。
+	if definition.Family == "yue2" && !d.Instrumental && strings.TrimSpace(d.Abc) == "" && composing(d) {
+		options, _ := payload["request"].(map[string]any)["options"].(map[string]any)
+		options["stop_after"] = "abc"
+		progress(msg.ActivityPlanMelody, nil)
+		planned, err := e.run(ctx, payload)
+		if err != nil {
+			return "", err
+		}
+		delete(options, "stop_after")
+		if abc, _, _ := planned.score(); abc != "" {
+			switch planCheck(abc) {
+			case planUsable:
+				d.Abc, played = abc, abc
+				if payload, err = BuildRequest(d, voice, emotion); err != nil {
+					return "", err
+				}
+			case planGarbled:
+				return "", msg.Err(msg.ErrMelodyGarbled, nil)
+			}
+		}
+	}
 	// YuE2 纯音乐：没谱时先在同一个会话里出谱，再把人声旋律移到器乐声部后生成；
 	// 返回实际演奏的谱，存进这一版，之后可以载入编辑。
-	played := ""
 	if definition.Family == "yue2" && d.Instrumental {
 		if strings.TrimSpace(d.Abc) == "" {
 			plan, _ := payload["request"].(map[string]any)["options"].(map[string]any)

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -120,5 +121,52 @@ func TestEngineLifecycle(t *testing.T) {
 		if _, err := catalog.RuntimeArchives("metal"); err == nil {
 			t.Fatal("Linux 不应接受 Metal 后端")
 		}
+	}
+}
+
+// 用了作曲 LoRA 又没给谱时先只出谱：谱头坏了就停下不唱；正文有小问题照原样一次跑完；强度为 0 时不检查。
+func TestComposingPlanGuard(t *testing.T) {
+	root := t.TempDir()
+	_, e := store.New(root)
+	must(t, e)
+	engine := New(root)
+	defer engine.Stop()
+	executable, e := os.Executable()
+	must(t, e)
+	model := filepath.Join(root, "model.gguf")
+	must(t, os.WriteFile(model, []byte("test"), 0600))
+	id := schema.NewID()
+	must(t, os.MkdirAll(AdapterDir(root), 0700))
+	must(t, os.WriteFile(filepath.Join(AdapterDir(root), id+".safetensors"), []byte("x"), 0600))
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	out := filepath.Join(root, "outputs", "song.wav")
+	generate := func(style string, scale float64) (string, bool, error) {
+		song := schema.DefaultDraft()
+		must(t, json.Unmarshal([]byte(`{"kind":"music","modelId":"yue2-3b-q8","lyrics":"[verse]\n夏夜"}`), &song))
+		song.Text = style
+		song.ModelOptions = map[string]map[string]any{"yue2": {"ar_lora": id, "ar_lora_scale": scale}}
+		planned := false
+		score, err := engine.Generate(ctx, executable, schema.InstalledModel{ID: song.ModelID, Path: model}, "cpu", false, song, "", "", out, func(code msg.Code, _ msg.Params) {
+			planned = planned || code == msg.ActivityPlanMelody
+		})
+		return score, planned, err
+	}
+	if score, planned, err := generate("city pop", 1); err != nil || !planned || score != testkit.ABC {
+		t.Fatal("谱面正常时应先出谱再按谱演唱", planned, err)
+	}
+	must(t, os.Remove(out))
+	var ce *msg.CallError
+	if _, _, err := generate("city pop, 乱谱", 1); !errors.As(err, &ce) || ce.Code != msg.ErrMelodyGarbled {
+		t.Fatal("谱头坏了应停下", err)
+	}
+	if _, err := os.Stat(out); !os.IsNotExist(err) {
+		t.Fatal("停下时不应写出音频", err)
+	}
+	if score, _, err := generate("city pop, 残谱", 1); err != nil || score == testkit.ABC || score == "" {
+		t.Fatal("正文有小问题时应照原样一次跑完", err)
+	}
+	if score, planned, err := generate("city pop, 乱谱", 0); err != nil || planned || score == testkit.ABC {
+		t.Fatal("强度为 0 时不检查", planned, err)
 	}
 }

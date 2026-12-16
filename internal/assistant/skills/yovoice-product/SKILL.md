@@ -184,6 +184,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.midiInvalid` 无法读取这个 MIDI 文件，请使用含音符的标准类型 0 或 1 MIDI。
 - `error.melodyInvalid` 旋律谱有误：{issue}
 - `error.melodyEmpty` 模型没有写出旋律谱，请重试或调整歌词。
+- `error.melodyGarbled` 作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。
 - `error.coverModelRequired` 从歌曲提取旋律需要 SheetSage2 模型，请在“设置 › 模型 › 音乐模型”中下载。
 - `error.melodySoundFontRequired` 试听旋律谱需要一个音色库，请在“设置 › 模型 › 编曲音色库”中下载。
 - `error.alignModelRequired` 请先在设置的音乐模型里下载歌词对齐模型

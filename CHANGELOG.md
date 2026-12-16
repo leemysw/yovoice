@@ -6,6 +6,9 @@
 
 ### English
 
+- YuE2 with a composition LoRA: the score is written and checked before singing. If the LoRA made YuE2 write a broken score (no key or meter), generation stops before spending minutes singing it and asks you to lower the LoRA strength. A good score is sung as before.
+- Lyric meter: lines much longer than the other lines of the same section are listed under the lyrics with their syllable count, because they tend to sound rushed. Click one to select it.
+- YuE2: the style field warns when the style piles up `no …` / `without …` / `avoid …` words, which don't keep instruments out and can make the singing sound choked. Ocho and the yovoice skill now name the instruments that play instead.
 - Fixed the macOS app freezing with the window stuck and one CPU core at 100% (often right after switching pages) on macOS 26.0 and 26.1. That WebKit version loops forever working out styles when a page holding tooltips or menus is hidden; the app now avoids the pattern that triggers it (#275).
 - YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Settings › Models › LoRA, then click Use in Music › Advanced › LoRA to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
 - Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files it cannot map are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
@@ -46,6 +49,9 @@
 
 ### 简体中文
 
+- YuE2 用作曲 LoRA 时，先写谱并检查再演唱。LoRA 让 YuE2 写出坏掉的谱（缺调号或拍号）时，在演唱前停下，不再花几分钟把乱谱唱出来，并提示调低 LoRA 强度；谱面正常时和以前一样。
+- 歌词节拍尺：比同段其他行长出一截的行会列在歌词下方并显示音节数，这样的行唱起来容易赶。点一下选中那一行。
+- YuE2：风格里堆了 `no …`、`without …`、`avoid …` 这类否定词时，风格栏会提示：这些词挡不住乐器，还可能让演唱发闷。Ocho 和 yovoice 技能改为直接写出要哪些乐器。
 - 修复 macOS 26.0、26.1 上应用卡死、窗口不响应、一个 CPU 核满载的问题（常在切换页面后出现）。这个版本的 WebKit 在隐藏含提示或菜单的页面时，样式计算会陷入死循环；应用现在避开了触发它的写法（#275）。
 - YuE2 风格包：在“设置 › 模型 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），再在“音乐 › 高级设置 › LoRA”点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
 - 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；无法对应的文件会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
