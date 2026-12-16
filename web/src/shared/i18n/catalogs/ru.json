@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Модель не вернула партитуру. Повторите попытку или измените текст песни."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "Из-за LoRA композиции YuE2 записала испорченную партитуру (нет тональности или размера), поэтому пение не началось. Уменьшите силу LoRA композиции и попробуйте снова."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Для извлечения мелодии нужна модель SheetSage2. Загрузите её в «Настройки › Модели › Музыкальные модели»."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio понимает только описания на английском и не поёт текст."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Отрицания вроде «no …» или «without …» не убирают инструмент и могут сделать вокал зажатым. Лучше перечислите нужные инструменты, например «only piano and strings»."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Эти строки заметно длиннее остальных в той же части и могут прозвучать скомканно. Нажмите на строку, чтобы выделить её."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · слогов: {count}, у остальных около {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Опишите звук на английском, например footsteps on gravel, close perspective"

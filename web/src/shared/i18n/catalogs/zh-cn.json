@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "模型没有写出旋律谱，请重试或调整歌词。"
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。"
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "从歌曲提取旋律需要 SheetSage2 模型，请在“设置 › 模型 › 音乐模型”中下载。"
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio 只理解英文描述，不演唱歌词。"
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "“no …”“without …”这类否定词挡不住乐器，还可能让演唱发闷。直接写出要哪些乐器，例如“only piano and strings”。"
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "这几行比同段其他行长出一截，唱起来可能会赶。点一下选中那一行。"
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} 个音节，同段约 {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "用英文描述你想要的音效，例如 footsteps on gravel, close perspective"

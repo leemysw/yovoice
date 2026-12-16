@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "モデルがメロディ譜を返しませんでした。再試行するか歌詞を調整してください。"
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "作曲 LoRA の影響で YuE2 が壊れた譜（調号や拍子がない）を書いたため、歌唱を始めませんでした。作曲 LoRA の強さを下げて再試行してください。"
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "曲からメロディを抽出するには SheetSage2 モデルが必要です。「設定 › モデル › 音楽モデル」でダウンロードしてください。"
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio は英語の説明のみ理解し、歌詞は歌いません。"
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "「no …」「without …」のような否定語では楽器を外せず、歌声がこもる原因になります。使いたい楽器を直接書いてください（例：「only piano and strings」）。"
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "これらの行は同じセクションの他の行よりかなり長く、詰め込んだ歌い方になるかもしれません。クリックするとその行を選択します。"
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} 音節（他は約 {typical}）"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "効果音を英語で説明してください。例：footsteps on gravel, close perspective"

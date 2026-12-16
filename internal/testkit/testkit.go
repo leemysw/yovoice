@@ -204,7 +204,15 @@ func RunFakeEngine() {
 		_, given := p.Request.Options["abc"]
 		if (p.Request.Options["cot"] != nil && p.Request.Options["cot"] != "off" && !given) || p.Request.Audio != "" {
 			artifacts, _ := result["artifacts"].([]any)
-			result["artifacts"] = append(artifacts, map[string]any{"id": "score", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(ABC)), "meta": map[string]string{"format": "abc", "truncated": "false"}})
+			// 风格含“乱谱”时谱头缺调号，含“残谱”时某小节时值不对，模拟作曲 LoRA 强度过大时写坏的谱。
+			planned := ABC
+			style, _ := p.Request.Options["style"].(string)
+			if strings.Contains(style, "乱谱") {
+				planned = strings.Replace(ABC, "K:C\n", "", 1)
+			} else if strings.Contains(style, "残谱") {
+				planned = strings.Replace(ABC, "c16|", "c8|", 1)
+			}
+			result["artifacts"] = append(artifacts, map[string]any{"id": "score", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(planned)), "meta": map[string]string{"format": "abc", "truncated": "false"}})
 		}
 		if p.Request.Options["stop_after"] != "abc" && p.Request.Audio == "" {
 			result["audio"] = base64.StdEncoding.EncodeToString(WAV())

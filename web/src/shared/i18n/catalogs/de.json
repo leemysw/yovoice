@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Das Modell hat keine Melodienoten geliefert. Versuche es erneut oder passe den Text an."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "Die Kompositions-LoRA hat YuE2 eine fehlerhafte Partitur schreiben lassen (Tonart oder Takt fehlt), deshalb wurde nicht gesungen. Verringere die Stärke der Kompositions-LoRA und versuche es erneut."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Zum Extrahieren einer Melodie wird das Modell SheetSage2 benötigt. Lade es unter Einstellungen › Modelle › Musikmodelle herunter."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio versteht nur englische Beschreibungen und singt keine Texte."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Verneinungen wie „no …“ oder „without …“ halten kein Instrument fern und können den Gesang gepresst klingen lassen. Nenne lieber die gewünschten Instrumente, z. B. „only piano and strings“."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Diese Zeilen sind deutlich länger als andere im selben Abschnitt und klingen womöglich gehetzt. Klicke auf eine, um sie auszuwählen."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} Silben, sonst etwa {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Beschreibe den Klang auf Englisch, z. B. footsteps on gravel, close perspective"

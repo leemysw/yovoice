@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "El modelo no devolvió ninguna partitura. Vuelve a intentarlo o ajusta la letra."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "La LoRA de composición hizo que YuE2 escribiera una partitura rota (sin tonalidad o compás), así que no empezó a cantar. Baja la intensidad de la LoRA de composición e inténtalo de nuevo."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Para extraer una melodía se necesita el modelo SheetSage2. Descárgalo en Ajustes › Modelos › Modelos de música."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio solo entiende descripciones en inglés y no canta letras."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Las negaciones como «no …» o «without …» no dejan fuera un instrumento y pueden ahogar la voz. Nombra los instrumentos que quieres, por ejemplo «only piano and strings»."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Estas líneas son bastante más largas que las demás de la misma sección y pueden sonar atropelladas. Haz clic en una para seleccionarla."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} sílabas, las demás unas {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Describe el sonido en inglés, p. ej. footsteps on gravel, close perspective"

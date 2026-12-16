@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "모델이 멜로디 악보를 만들지 못했습니다. 다시 시도하거나 가사를 조정하세요."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "작곡 LoRA 때문에 YuE2가 깨진 악보(조표나 박자표 없음)를 써서 노래를 시작하지 않았습니다. 작곡 LoRA 강도를 낮춘 뒤 다시 시도하세요."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "곡에서 멜로디를 추출하려면 SheetSage2 모델이 필요합니다. 설정 › 모델 › 음악 모델에서 다운로드하세요."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio는 영어 설명만 이해하며 가사를 부르지 않습니다."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "“no …”, “without …” 같은 부정어로는 악기를 뺄 수 없고 노래가 답답하게 들릴 수 있습니다. 원하는 악기를 직접 적으세요. 예: “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "이 줄들은 같은 섹션의 다른 줄보다 훨씬 길어 급하게 들릴 수 있습니다. 클릭하면 해당 줄을 선택합니다."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count}음절, 다른 줄은 약 {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "원하는 효과음을 영어로 설명하세요. 예: footsteps on gravel, close perspective"

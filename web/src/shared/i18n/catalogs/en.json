@@ -3221,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "The model returned no melody score. Try again or adjust the lyrics."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "The composition LoRA made YuE2 write a broken score (missing key or meter), so singing did not start. Lower the composition LoRA strength and try again."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Extracting a melody needs the SheetSage2 model. Download it in Settings › Models › Music models."
   },
@@ -4333,6 +4336,15 @@
   },
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio only understands English descriptions; no lyrics are sung."
+  },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Negative words like “no …” or “without …” do not keep an instrument out and can make the singing sound choked. Name the instruments you want instead, e.g. “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "These lines are much longer than others in the same section and may sound rushed. Click one to select it."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} syllables, others about {typical}"
   },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Describe the sound in English, e.g. footsteps on gravel, close perspective"

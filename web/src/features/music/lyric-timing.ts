@@ -44,7 +44,7 @@ type Item = { text: string; weight: number; instrumental?: boolean };
 // 歌词里括号括起来的是给模型的注释（音效、乐器、唱法说明），不唱也不显示：[]、()、（）、【】里的内容连同括号去掉。
 // 括号可以跨行，depth 是上一行结束时还没合上的层数；与后端对齐用的 sungLyrics 规则一致。
 const opening = '[(（【', closing = '])）】';
-function stripNotes(line: string, depth: number) {
+export function stripNotes(line: string, depth: number) {
   let text = '';
   for (const char of line) {
     if (opening.includes(char)) depth++;

@@ -49,6 +49,12 @@ export const stylePresets: readonly StylePreset[] = [
 
 export const splitTags = (style: string) => style.split(/[,，]/).map(tag => tag.trim()).filter(Boolean);
 
+// 风格里的否定词个数（no / without / avoid / 不要 / 没有 / 避免 / 去掉）。YuE2 挡不住被否定的乐器，堆多了反而让演唱发闷、咬字含糊；
+// 纯音乐常写的 no vocals 不算。
+export const negativeStyleWords = (style: string) =>
+  [...style.matchAll(/\b(?:no|without|avoid)\s+(\p{L}+)/giu)].filter(match => !/^vocal/i.test(match[1])).length
+  + (style.match(/不要|没有|避免|去掉/g)?.length ?? 0);
+
 export const isPresetActive = (preset: StylePreset, currentTags: readonly string[]) =>
   preset.tags.length > 0 && preset.tags.every(t => currentTags.includes(t));
 

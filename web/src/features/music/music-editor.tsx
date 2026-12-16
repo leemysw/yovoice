@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState, type RefObject } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
@@ -11,7 +11,8 @@ import { call, isDesktop } from '../../shared/lib/client';
 import { formatCallError } from '../../shared/i18n/format';
 import { AppDialog } from '../../shared/ui/app-dialog';
 import { isMinimaxMusic, isStableAudio, isUntitled, isYuE, musicStyleLimit, type Draft, type State, type UiLocale } from '../../shared/workbench';
-import { createMusicDraft, instrumentalSections, lyricSections, splitTags } from './music-draft';
+import { createMusicDraft, instrumentalSections, lyricSections, negativeStyleWords, splitTags } from './music-draft';
+import { lineRange, lyricMeter } from './lyric-meter';
 import { MelodyScore } from './melody-score';
 import { overflowTitle } from '../../shared/ui/overflow-title';
 import { composing, useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
@@ -109,6 +110,16 @@ export function MusicEditor({ draft, state, change, locale, onError, active }: {
   useHotkey('music.section', () => setSectionOpen(true), { enabled: active && withLyrics && !expanded });
   useHotkey('music.section', () => setSectionOpen(true), { enabled: active && withLyrics && expanded, within: expandedLyrics });
   useHotkey('music.expandLyrics', () => setExpanded(true), { enabled: active && withLyrics && !expanded });
+  // 节拍尺：同段里明显偏长的行列在歌词下面，点一下选中那一行；最多列五条，免得压住歌词。
+  const meter = useMemo(() => instrumental ? [] : lyricMeter(draft.lyrics ?? ''), [instrumental, draft.lyrics]);
+  const meterHint = (target: RefObject<HTMLTextAreaElement | null>) => meter.length ? <VStack gap={1}>
+    <small>{t('@yovoice.music.meterHint')}</small>
+    <HStack gap={1} wrap="wrap">
+      {meter.slice(0, 5).map(issue => <Button key={issue.line} size="sm" variant="ghost"
+        label={t('@yovoice.music.meterLine', { text: [...issue.text].length > 14 ? `${[...issue.text].slice(0, 14).join('')}…` : issue.text, count: issue.syllables, typical: issue.typical })}
+        onClick={() => { const element = target.current; if (!element) return; const range = lineRange(draft.lyrics ?? '', issue.line); element.focus(); element.setSelectionRange(range.start, range.end); }} />)}
+    </HStack>
+  </VStack> : null;
   const instrumentalAria = useHotkeyAria('music.instrumental'), expandKeys = useHotkeyText('music.expandLyrics'), expandAria = useHotkeyAria('music.expandLyrics');
   return <VStack className="music-editor" gap={5}>
     <VStack className="music-block" gap={3}>
@@ -152,6 +163,7 @@ export function MusicEditor({ draft, state, change, locale, onError, active }: {
         />
       </HStack>
       {stable ? <small>{t('@yovoice.music.englishPrompt')}</small> : null}
+      {yue && negativeStyleWords(draft.text) >= 2 ? <small>{t('@yovoice.music.negativeStyle')}</small> : null}
     </VStack>
     {stable ? null : <VStack className="music-block" gap={3}>
       <HStack vAlign="center" gap={2} wrap="wrap">
@@ -165,11 +177,13 @@ export function MusicEditor({ draft, state, change, locale, onError, active }: {
       </HStack>
       {instrumental && !yue ? null
         : <TextArea ref={lyrics} className="music-lyrics" label={t('@yovoice.music.lyrics')} isLabelHidden value={draft.lyrics ?? ''} maxLength={4000} rows={instrumental ? 6 : yue ? 10 : 14} hasSpellCheck={false} placeholder={t(instrumental ? '@yovoice.music.structurePlaceholder' : '@yovoice.music.lyricsPlaceholder')} onChange={value => change({ lyrics: value.slice(0, 4000) })} />}
+      {withLyrics ? meterHint(lyrics) : null}
     </VStack>}
     {expanded ? <AppDialog title={t('@yovoice.music.lyrics')} width={760} closeLabel={t('@yovoice.action.close')} onClose={() => setExpanded(false)}
       actions={sectionMenu(true)}>
       <TextArea ref={expandedLyrics} className="music-lyrics music-lyrics-expanded" label={t('@yovoice.music.lyrics')} isLabelHidden value={draft.lyrics ?? ''} maxLength={4000} rows={20} hasSpellCheck={false}
         placeholder={t(instrumental ? '@yovoice.music.structurePlaceholder' : '@yovoice.music.lyricsPlaceholder')} onChange={value => change({ lyrics: value.slice(0, 4000) })} />
+      {meterHint(expandedLyrics)}
     </AppDialog> : null}
     {/* YuE2 的流程是“歌词 → 旋律谱 → 整首歌”，谱放在歌词之后。 */}
     {yue ? <MelodyScore draft={draft} state={state} change={change} onError={onError} active={active} /> : null}
