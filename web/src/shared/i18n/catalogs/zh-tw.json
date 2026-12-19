@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "語音辨識：轉寫音訊、產生字幕 · 網易有道基於 Qwen3 ASR 1.7B 微調，30 種語言，由包內的對齊模型提供時間 · 遵循網易有道模型使用協議"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "語音辨識並區分說話者：轉寫音訊、產生帶說話者的字幕 · OpenMOSS，50 多種語言，整段一次辨識，由包內的對齊模型提供逐字時間 · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "語音辨識"
   },

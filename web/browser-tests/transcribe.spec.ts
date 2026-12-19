@@ -58,6 +58,10 @@ test('字幕编辑：合并相连文字、按逐词时间拆分、查找替换',
   expect(splitAt([{ start: 0, end: 1.9, text: '今天很好' }], 0, 2, words)).toEqual([{ start: 0, end: .9, text: '今天' }, { start: 1, end: 1.9, text: '很好' }]);
   expect(splitAt([{ start: 0, end: 4, text: 'abcd' }], 0, 1, [])).toEqual([{ start: 0, end: 1, text: 'a' }, { start: 1, end: 4, text: 'bcd' }]);
   expect(splitAt(lines, 0, 0, [])).toBeNull();
+  // 区分说话人的转写：拆开的两行都保留说话人，合并时沿用前一行的。
+  const turns = [{ start: 0, end: 1, text: '你好', speaker: 'S01' }, { start: 1, end: 2, text: '再见', speaker: 'S02' }];
+  expect(mergeNext(turns, 0)).toEqual([{ start: 0, end: 2, text: '你好再见', speaker: 'S01' }]);
+  expect(splitAt(turns, 1, 1, [])).toEqual([turns[0], { start: 1, end: 1.5, text: '再', speaker: 'S02' }, { start: 1.5, end: 2, text: '见', speaker: 'S02' }]);
   expect(findRows(lines, 'hello')).toEqual([2]);
   const replaced = replaceAll([...lines, { start: 3, end: 4, text: '你好你好' }], '你好', '您好');
   expect(replaced.count).toBe(3);
@@ -124,6 +128,20 @@ test('上传音频转写后保存为记录：编辑字幕自动保存，重新�
   await page.getByRole('menuitem', { name: '删除转写', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: '删除转写', exact: true }).click();
   await expect(page.getByTestId('transcribe-page').getByText('把录音、访谈或视频里的话转成文字')).toBeVisible();
+});
+
+test('区分说话人的模型转写：字幕行标出说话人，导出 SRT 带上说话人', async ({ page }, testInfo) => {
+  await openTranscribe(page, [{ id: 'moss-transcribe-diarize-q8', path: 'MOSS-Transcribe-Diarize-GGUF', managed: true }]);
+  await upload(page);
+  const editor = page.getByTestId('transcript-editor');
+  await expect(editor.locator('.transcribe-line')).toHaveCount(3);
+  await expect(editor.getByTestId('transcribe-speaker')).toHaveText(['S01', 'S02', 'S02']);
+  await page.screenshot({ path: testInfo.outputPath('speakers.png') });
+  const download = page.waitForEvent('download');
+  await editor.getByRole('button', { name: '导出字幕', exact: true }).click();
+  await page.getByRole('menuitem', { name: '导出 SRT', exact: true }).click();
+  await (await download).saveAs(testInfo.outputPath('采访录音.srt'));
+  expect(await readFile(testInfo.outputPath('采访录音.srt'), 'utf8')).toMatch(/^1\n00:00:00,000 --> [\d:,]+\nS01: 浏览器预览不运行识别模型\n\n2\n[\d:,]+ --> [\d:,]+\nS02: 这是模拟的转写文字\n/);
 });
 
 test('录音后直接转写：停止录音即上传，新记录自动打开；放弃录音不转写', async ({ page }) => {

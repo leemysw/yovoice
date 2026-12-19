@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Nhận dạng giọng nói để chép lời và tạo phụ đề · bản tinh chỉnh Qwen3 ASR 1.7B của NetEase Youdao, 30 ngôn ngữ, thời gian do mô hình căn chỉnh đi kèm · NetEase Youdao Model Use License"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Nhận dạng giọng nói có phân biệt người nói để chép lời và tạo phụ đề · OpenMOSS, hơn 50 ngôn ngữ, xử lý cả bản ghi trong một lượt, thời gian do mô hình căn chỉnh đi kèm · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Nhận dạng giọng nói"
   },

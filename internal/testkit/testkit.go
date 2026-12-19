@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 	"unicode"
@@ -146,6 +147,19 @@ func RunFakeEngine() {
 			// Qwen3 ASR 的会话里要配置包内的对齐模型；要求时间时整段送入，每个字 0.25 秒。
 			// Parakeet TDT 不用对齐模型，也不接受时间限制项，逐词时间里把紧跟的标点并进前一个词。
 			// Confucius4-R2T2 只给文字：加载包里的 r2t2 主文件，不接受对齐模型和时间选项，输入末尾要留 300 毫秒静音。
+			// MOSS-Transcribe-Diarize 加载包里的主文件，不带对齐模型，要求放宽生成上限；文字夹着时间与说话人标记，
+			// 分句在 speaker_turns：S01 在 1–3 秒说前半句，S02 在 40–42 秒说后半句。
+			if config.Models[0].Family == "moss_transcribe_diarize" {
+				tokens, _ := strconv.Atoi(fmt.Sprint(p.Request.Options["max_tokens"]))
+				if !strings.HasSuffix(config.Models[0].Path, "moss-transcribe-diarize-q8_0.gguf") || config.Models[0].Session != nil || tokens < 5120 {
+					http.Error(w, "MOSS 只加载主模型，要带生成上限", http.StatusBadRequest)
+					return
+				}
+				_ = json.NewEncoder(w).Encode(map[string]any{"text": "[1.00][S01]今天天气真好，[3.00][40.00][S02]我们去散步吧。[42.00]", "language": "", "speaker_turns": []any{
+					map[string]any{"start_sample": 16000, "end_sample": 48000, "speaker_id": "S01", "confidence": 0, "text": "今天天气真好，"},
+					map[string]any{"start_sample": 640000, "end_sample": 672000, "speaker_id": "S02", "confidence": 0, "text": "我们去散步吧。"}}})
+				return
+			}
 			if config.Models[0].Family == "confucius4_r2t2" {
 				if !strings.HasSuffix(config.Models[0].Path, "r2t2-q8_0.gguf") || config.Models[0].Session != nil || p.Request.Options != nil {
 					http.Error(w, "R2T2 只加载主模型，不带对齐模型和时间选项", http.StatusBadRequest)

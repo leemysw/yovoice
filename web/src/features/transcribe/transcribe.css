@@ -34,6 +34,7 @@
   .transcribe-line { position: relative; padding: var(--spacing-1) var(--spacing-2); margin-inline: calc(-1 * var(--spacing-2)); border-radius: var(--radius-inner); }
   .transcribe-line:hover, .transcribe-line:focus-within, .transcribe-line[data-playing="true"] { background: var(--color-overlay-hover); }
   .transcribe-text { min-width: 0; }
+  .transcribe-speaker { color: var(--app-muted); font-variant-numeric: tabular-nums; }
   .transcribe-time { flex-shrink: 0; min-width: calc(var(--spacing-10) * 1.75); justify-content: flex-start; font-variant-numeric: tabular-nums; color: var(--app-muted); white-space: nowrap; }
   small.transcribe-time { padding-block: calc((var(--app-editor-font) * 1.9 - var(--app-small-font) * 1.5) / 2); }
   .transcribe-line .astryx-button.transcribe-time { margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-8)) / 2); }

@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Spracherkennung für Transkripte und Untertitel · Feinabstimmung von Qwen3 ASR 1.7B durch NetEase Youdao, 30 Sprachen, Zeitangaben vom mitgelieferten Aligner · NetEase Youdao Model Use License"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Spracherkennung mit Sprecherkennzeichnung für Transkripte und Untertitel · OpenMOSS, über 50 Sprachen, ganze Aufnahme in einem Durchgang, Zeitangaben vom mitgelieferten Aligner · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Spracherkennung"
   },
