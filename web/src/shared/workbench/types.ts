@@ -168,10 +168,12 @@ export interface TranscriptResult { id: string; voiceId: string; text: string; l
 // 转写页保存的转写记录，与 Go 的 schema.Transcript 一致；字幕内容由 transcript.read 读取。
 // videoFile 是输入为可直接播放的视频时保存的原视频，用来在编辑页预览画面。
 export interface Transcript { id: string; name?: string; language?: string; duration: number; fileName: string; audioFile?: string; videoFile?: string; excerpt?: string; createdAt: string; updatedAt?: string }
-// 一行字幕，与 Go 的 schema.TranscriptCaption 一致。
-export interface TranscriptCaption { start: number; end: number; text: string }
+// 一行字幕，与 Go 的 schema.TranscriptCaption 一致；speaker 是区分说话人的模型给的编号（如 S01）。
+export interface TranscriptCaption { start: number; end: number; text: string; speaker?: string }
+// 一位说话人连续说的一句，与 Go 的 schema.TranscriptTurn 一致。
+export interface TranscriptTurn { speaker: string; start: number; end: number }
 // 字幕文件的内容，与 Go 的 schema.TranscriptContent 一致；还没编辑过时本地服务读取时按逐词时间分好行。
-export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null }
+export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null; speakers?: TranscriptTurn[] }
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
 // vocalMiddle 是人声线的中位音高（MIDI，谱面写法）；register 表示它低于 C4 或高于 A#5。

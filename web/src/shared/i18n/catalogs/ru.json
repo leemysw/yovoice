@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Распознавание речи для расшифровок и субтитров · дообученная NetEase Youdao модель Qwen3 ASR 1.7B, 30 языков, тайминг от встроенного выравнивателя · NetEase Youdao Model Use License"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Распознавание речи с разметкой говорящих для расшифровок и субтитров · OpenMOSS, более 50 языков, вся запись за один проход, тайминг от встроенного выравнивателя · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Распознавание речи"
   },

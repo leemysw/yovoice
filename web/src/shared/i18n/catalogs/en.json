@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Speech recognition for transcripts and subtitles · NetEase Youdao fine-tune of Qwen3 ASR 1.7B, 30 languages, timing from the bundled aligner · NetEase Youdao Model Use License"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Speech recognition with speaker labels for transcripts and subtitles · OpenMOSS, 50+ languages, the whole recording in one pass, timing from the bundled aligner · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Speech recognition"
   },

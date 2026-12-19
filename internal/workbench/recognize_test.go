@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"testing"
 	"yovoice/internal/audio"
 	"yovoice/internal/msg"
@@ -222,6 +223,43 @@ func TestTranscribeSpeechConfucius(t *testing.T) {
 	must(t, e)
 	if len(c.Words) != 36 || c.Words[3].Word != "气" || c.Words[12].Start < 25 || len(c.Captions) != 3 || c.Captions[1].Text != "今天天气真好，我们去散步吧" {
 		t.Fatalf("%+v", c)
+	}
+}
+
+// MOSS-Transcribe-Diarize 整段一次识别并区分说话人：文字去掉时间与说话人标记、每句一行，
+// 再按句用包里的对齐模型补上逐词时间；字幕在说话人切换处分行并标上说话人，导出时带上说话人。
+func TestTranscribeSpeechDiarize(t *testing.T) {
+	wb := recognizeWorkbench(t, true)
+	dir := filepath.Join(wb.Store.Root, "models", "MOSS-Transcribe-Diarize-GGUF")
+	must(t, os.MkdirAll(filepath.Join(dir, "MOSS-Transcribe-Diarize-GGUF"), 0700))
+	must(t, os.MkdirAll(filepath.Join(dir, "Qwen3-ForcedAligner-0.6B-GGUF"), 0700))
+	must(t, os.WriteFile(filepath.Join(dir, "MOSS-Transcribe-Diarize-GGUF", "moss-transcribe-diarize-q8_0.gguf"), nil, 0600))
+	must(t, os.WriteFile(filepath.Join(dir, "Qwen3-ForcedAligner-0.6B-GGUF", "qwen3-forced-aligner-0.6b-q8_0.gguf"), nil, 0600))
+	must(t, wb.Store.Update(func(s *schema.State) {
+		s.Models = []schema.InstalledModel{{ID: "moss-transcribe-diarize-q8", Path: dir}}
+	}, true))
+	wav := filepath.Join(t.TempDir(), "talk.wav")
+	must(t, audio.WriteMono(wav, tone(70, 24000, [2]int{25, 26}, [2]int{50, 51}), 24000))
+	b, e := os.ReadFile(wav)
+	must(t, e)
+	must(t, wb.TranscribeSpeech("访谈.wav", bytes.NewReader(b)))
+	<-wb.Done()
+	s := wb.Store.Read()
+	if s.Activity.Status != "completed" || len(s.Transcripts) != 1 || *s.Activity.ModelID != "moss-transcribe-diarize-q8" {
+		t.Fatalf("%+v", s.Activity)
+	}
+	c, e := wb.ReadTranscript(s.Transcripts[0].ID)
+	must(t, e)
+	if c.Text != "今天天气真好，\n我们去散步吧。" || len(c.Speakers) != 2 || c.Speakers[1] != (schema.TranscriptTurn{Speaker: "S02", Start: 40, End: 42}) {
+		t.Fatalf("%+v", c)
+	}
+	// 两句相距超过对齐分组的时长，各自对齐：时间从各句开头前 0.2 秒算起，每字 0.25 秒。
+	if len(c.Words) != 12 || c.Words[0].Word != "今" || c.Words[0].Start != .8 || c.Words[6].Word != "我" || c.Words[6].Start != 39.8 {
+		t.Fatalf("%+v", c.Words)
+	}
+	want := []schema.TranscriptCaption{{Start: .8, End: 2.238, Text: "今天天气真好", Speaker: "S01"}, {Start: 39.8, End: 41.238, Text: "我们去散步吧", Speaker: "S02"}}
+	if !reflect.DeepEqual(c.Captions, want) {
+		t.Fatalf("%+v", c.Captions)
 	}
 }
 

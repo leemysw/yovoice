@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "音声認識：文字起こしと字幕 · NetEase Youdao による Qwen3 ASR 1.7B の微調整版、30 言語、タイミングは同梱のアライナーで付与 · NetEase Youdao モデル使用許諾"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "話者を区別する音声認識：話者付きの文字起こしと字幕 · OpenMOSS、50 以上の言語、録音全体を一度に処理、タイミングは同梱のアライナーで付与 · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "音声認識"
   },

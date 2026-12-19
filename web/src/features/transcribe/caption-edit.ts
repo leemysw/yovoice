@@ -11,11 +11,11 @@ export function joinText(a: string, b: string): string {
   return close.test(a.at(-1)!) || close.test(b[0]) ? a + b : `${a} ${b}`;
 }
 
-// 把第 index 行与下一行合并：时间取两行的首尾，文字相连。
+// 把第 index 行与下一行合并：时间取两行的首尾，文字相连，说话人沿用前一行。
 export function mergeNext(captions: TranscriptCaption[], index: number): TranscriptCaption[] {
   const a = captions[index], b = captions[index + 1];
   if (!a || !b) return captions;
-  return [...captions.slice(0, index), { start: a.start, end: Math.max(a.end, b.end), text: joinText(a.text, b.text) }, ...captions.slice(index + 2)];
+  return [...captions.slice(0, index), { ...a, end: Math.max(a.end, b.end), text: joinText(a.text, b.text) }, ...captions.slice(index + 2)];
 }
 
 // 在第 index 行文字的 at 位置拆成两行。切开的时间优先取逐词时间：落在这一行里的词按顺序在文字中定位，
@@ -40,7 +40,7 @@ export function splitAt(captions: TranscriptCaption[], index: number, at: number
   if (last && next) { end = last.end; start = next.start; }
   // 时间保持在本行之内且前后不交叠。
   end = Math.min(Math.max(end, c.start), c.end); start = Math.min(Math.max(start, end), c.end);
-  return [...captions.slice(0, index), { start: c.start, end: round(end), text: before }, { start: round(start), end: c.end, text: after }, ...captions.slice(index + 1)];
+  return [...captions.slice(0, index), { ...c, end: round(end), text: before }, { ...c, start: round(start), text: after }, ...captions.slice(index + 1)];
 }
 
 export const removeAt = (captions: TranscriptCaption[], index: number) => captions.filter((_, i) => i !== index);

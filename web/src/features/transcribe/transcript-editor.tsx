@@ -358,14 +358,16 @@ export function TranscriptEditor({ transcript, active, onBack }: { transcript: T
     export: useHotkeyAria('transcribe.export'), prevPage: useHotkeyAria('transcribe.prevPage'), nextPage: useHotkeyAria('transcribe.nextPage'),
   };
 
+  // 用区分说话人的模型转写时，导出的 SRT 在行首写“S01: ”，WebVTT 用 <v S01> 标出说话人，复制的文字同样带上。
+  const speakers = captions.some(c => c.speaker);
   const exportAs = async (format: CaptionFormat) => {
     setError(''); setNotice('');
-    try { if (await saveCaptions(captions.filter(c => c.text.trim()), name, format)) setNotice(t('@yovoice.transcribe.saved')); }
+    try { if (await saveCaptions(captions.filter(c => c.text.trim()), name, format, speakers)) setNotice(t('@yovoice.transcribe.saved')); }
     catch (e) { setError(formatCallError(t, e)); }
   };
   const copy = async () => {
     setError('');
-    try { await navigator.clipboard.writeText(captions.map(c => c.text.trim()).filter(Boolean).join('\n')); setNotice(t('@yovoice.transcribe.copied')); }
+    try { await navigator.clipboard.writeText(captions.filter(c => c.text.trim()).map(c => c.speaker ? `${c.speaker}: ${c.text.trim()}` : c.text.trim()).join('\n')); setNotice(t('@yovoice.transcribe.copied')); }
     catch (e) { setError(formatCallError(t, e)); }
   };
   // 提示几秒后自动消失，回到保存状态。
@@ -435,6 +437,7 @@ export function TranscriptEditor({ transcript, active, onBack }: { transcript: T
                   isDisabled={!mediaSrc} onClick={() => audition(index)} />
                 : <small className="transcribe-time" title={range}>{clock(c.start)}</small>}
               <VStack className="grow transcribe-text" gap={0}>
+                {c.speaker ? <small className="transcribe-speaker" data-testid="transcribe-speaker">{c.speaker}</small> : null}
                 <CueText label={t('@yovoice.transcribe.lineText', { n: index + 1 })} value={c.text} maxLength={lineLimit}
                   onChange={text => change(editText(captions, index, text), `text:${index}`)}
                   onSplit={at => split(index, at)} onJoin={() => join(index - 1)} onJoinNext={() => join(index)} onRemove={backward => remove(index, backward)} />

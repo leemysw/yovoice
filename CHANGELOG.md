@@ -47,8 +47,10 @@
 - The stem studio for a transcription has a muted *Metronome* track: unmute it to hear whether the bars line up with the original.
 - `yovoice to-midi` gains `--model`, `--instruments`, `--quantize` and `--bpm`, and its output follows the detected beat too.
 - Settings › AI services adds Rapid-MLX, a local server for Apple silicon Macs, next to Ollama and LM Studio. It defaults to `http://127.0.0.1:8000/v1`, needs no key and syncs its model list.
+- New optional speech recognizer *MOSS-Transcribe-Diarize* (Settings › Models › Speech recognition, 2.26 GB): transcribes 50+ languages and tells speakers apart. The whole recording is recognized in one pass, so the labels (S01, S02, …) stay consistent; each subtitle line in the transcript editor shows its speaker, and SRT / WebVTT export, copy and `yovoice transcribe` include it. Lines start a new subtitle where the speaker changes (#284).
 
 ### 简体中文
+- 新增可选语音识别模型 *MOSS-Transcribe-Diarize*（设置 › 模型 › 语音识别，2.26 GB）：50 多种语言，能区分说话人。整段录音一次识别，说话人编号（S01、S02……）前后一致；转写编辑页每行字幕标出说话人，导出 SRT / WebVTT、复制文字和 `yovoice transcribe` 都会带上。说话人切换处另起一行字幕（#284）。
 
 - YuE2 用作曲 LoRA 时，先写谱并检查再演唱。LoRA 让 YuE2 写出坏掉的谱（缺调号或拍号）时，在演唱前停下，不再花几分钟把乱谱唱出来，并提示调低 LoRA 强度；谱面正常时和以前一样。
 - 歌词节拍尺：比同段其他行长出一截的行会列在歌词下方并显示音节数，这样的行唱起来容易赶。点一下选中那一行。

@@ -477,13 +477,34 @@ type TranscriptContent struct {
 	Text     string              `json:"text"`
 	Words    []LyricWord         `json:"words"`
 	Captions []TranscriptCaption `json:"captions"`
+	// Speakers 只在用区分说话人的模型转写时有：各句的说话人与起止时间，读取时据此给字幕行标上说话人。
+	Speakers []TranscriptTurn `json:"speakers,omitempty"`
 }
 
-// TranscriptCaption 是一行字幕，时间以秒计。
+// TranscriptCaption 是一行字幕，时间以秒计；Speaker 是模型给的说话人编号（如 S01），没有区分说话人时为空。
 type TranscriptCaption struct {
-	Start float64 `json:"start"`
-	End   float64 `json:"end"`
-	Text  string  `json:"text"`
+	Start   float64 `json:"start"`
+	End     float64 `json:"end"`
+	Text    string  `json:"text"`
+	Speaker string  `json:"speaker,omitempty"`
+}
+
+// TranscriptTurn 是一位说话人连续说的一句的起止时间（秒）。
+type TranscriptTurn struct {
+	Speaker string  `json:"speaker"`
+	Start   float64 `json:"start"`
+	End     float64 `json:"end"`
+}
+
+// TurnSpeaker 返回与 start–end 重叠最多的那句的说话人；都不重叠时为空。
+func TurnSpeaker(turns []TranscriptTurn, start, end float64) string {
+	speaker, best := "", 0.0
+	for _, t := range turns {
+		if overlap := min(end, t.End) - max(start, t.Start); overlap > best {
+			speaker, best = t.Speaker, overlap
+		}
+	}
+	return speaker
 }
 
 type InstalledRuntime struct {
