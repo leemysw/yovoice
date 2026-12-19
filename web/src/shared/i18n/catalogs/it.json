@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Riconoscimento vocale per trascrizioni e sottotitoli · versione affinata di Qwen3 ASR 1.7B di NetEase Youdao, 30 lingue, tempi dall’allineatore incluso · NetEase Youdao Model Use License"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Riconoscimento vocale con identificazione dei parlanti per trascrizioni e sottotitoli · OpenMOSS, oltre 50 lingue, tutta la registrazione in un solo passaggio, tempi dall’allineatore incluso · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Riconoscimento vocale"
   },

@@ -60,6 +60,13 @@ func (w *Workbench) RecognizeVoice(id string) error {
 			return e
 		}
 		text, language := heard.Text, heard.Language
+		// 区分说话人的模型每句一行；参考文本是一段连续的话，接成一行。
+		if lines := strings.Split(text, "\n"); len(lines) > 1 {
+			text = ""
+			for _, line := range lines {
+				text = joinSpeech(text, line)
+			}
+		}
 		// 参考文本最多 2000 字，超出部分截掉（样本最长 60 秒，正常不会超过）。
 		if runes := []rune(text); len(runes) > 2000 {
 			text = strings.TrimSpace(string(runes[:2000]))

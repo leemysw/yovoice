@@ -37,9 +37,11 @@ func transcribeFile(ctx context.Context, w *workbench.Workbench, input, output s
 	if err != nil {
 		return nil, err
 	}
-	captions := make([]schema.Caption, len(content.Captions))
+	// 用区分说话人的模型转写时，SRT 在行首写“S01: ”，WebVTT 用 <v S01> 标出说话人。
+	captions, speakers := make([]schema.Caption, len(content.Captions)), false
 	for i, c := range content.Captions {
-		captions[i] = schema.Caption{Start: c.Start, End: c.End, Text: c.Text}
+		captions[i] = schema.Caption{Start: c.Start, End: c.End, Text: c.Text, Speaker: c.Speaker}
+		speakers = speakers || c.Speaker != ""
 	}
 	var data []byte
 	if format := strings.TrimPrefix(strings.ToLower(filepath.Ext(output)), "."); format == "json" {
@@ -47,7 +49,7 @@ func transcribeFile(ctx context.Context, w *workbench.Workbench, input, output s
 			return nil, err
 		}
 	} else {
-		text, e := schema.FormatCaptions(captions, format, false)
+		text, e := schema.FormatCaptions(captions, format, speakers)
 		if e != nil {
 			return nil, e
 		}

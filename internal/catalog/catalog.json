@@ -1813,6 +1813,32 @@
       ]
     },
     {
+      "id": "moss-transcribe-diarize-q8",
+      "name": "MOSS-Transcribe-Diarize",
+      "family": "moss_transcribe_diarize",
+      "task": "asr",
+      "engineMinimum": "v0.9.7",
+      "version": "1",
+      "precision": "Q8",
+      "directory": "MOSS-Transcribe-Diarize-GGUF",
+      "remotePath": "MOSS-Transcribe-Diarize-GGUF/moss-transcribe-diarize-q8_0.gguf",
+      "size": 2262080416,
+      "files": [
+        {
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "revision": "6cfb9fb92f11caa4c99665eff95f9ed44daad818",
+          "path": "MOSS-Transcribe-Diarize-GGUF/moss-transcribe-diarize-q8_0.gguf",
+          "size": 1132110560,
+          "sha256": "93eea5865615e270b827752945f2dfd0f522ed673f4f551675e9013170173679"
+        },
+        {
+          "path": "Qwen3-ForcedAligner-0.6B-GGUF/qwen3-forced-aligner-0.6b-q8_0.gguf",
+          "size": 1129969856,
+          "sha256": "bf4fec616f77a20d89a649cd1c97bda269644eeb3cf906d1f7488a52d71f7cb2"
+        }
+      ]
+    },
+    {
       "id": "parakeet-tdt-0.6b-v3-q8",
       "name": "Parakeet TDT 0.6B v3",
       "family": "parakeet_tdt",

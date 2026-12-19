@@ -95,7 +95,7 @@ func (w *Workbench) ReadTranscript(id string) (schema.TranscriptContent, error) 
 		rules := w.Store.Read().Preferences.Transcribe.CaptionRules()
 		content.Captions = []schema.TranscriptCaption{}
 		for _, c := range schema.WordCaptions(content.Text, content.Words, rules) {
-			content.Captions = append(content.Captions, schema.TranscriptCaption{Start: c.Start, End: c.End, Text: c.Text})
+			content.Captions = append(content.Captions, schema.TranscriptCaption{Start: c.Start, End: c.End, Text: c.Text, Speaker: schema.TurnSpeaker(content.Speakers, c.Start, c.End)})
 		}
 	}
 	return content, e
@@ -132,7 +132,7 @@ func (w *Workbench) SaveTranscript(id string, captions []schema.TranscriptCaptio
 	}
 	for i, c := range captions {
 		if math.IsNaN(c.Start) || math.IsNaN(c.End) || c.Start < 0 || c.End < c.Start || c.End > record.Duration+1 ||
-			(i > 0 && c.Start < captions[i-1].Start) || utf8.RuneCountInString(c.Text) > maxCaptionRunes {
+			(i > 0 && c.Start < captions[i-1].Start) || utf8.RuneCountInString(c.Text) > maxCaptionRunes || len(c.Speaker) > 64 {
 			return msg.Err(msg.ErrRequestInvalid, nil)
 		}
 	}

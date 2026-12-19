@@ -3245,6 +3245,9 @@
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "语音识别：转写音频、生成字幕 · 网易有道基于 Qwen3 ASR 1.7B 微调，30 种语言，由包内的对齐模型给出时间 · 遵循网易有道模型使用协议"
   },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "语音识别并区分说话人：转写音频、生成带说话人的字幕 · OpenMOSS，50 多种语言，整段一次识别，由包内的对齐模型给出逐字时间 · Apache 2.0"
+  },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "语音识别"
   },

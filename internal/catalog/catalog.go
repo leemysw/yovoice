@@ -305,14 +305,20 @@ func IsTool(family string) bool {
 
 // RecognizerFamilies 是语音识别模型家族，按默认优先顺序排列：Qwen3 ASR 覆盖中文等 30 种语言并带对齐模型，
 // Parakeet TDT 覆盖 25 种欧洲语言、自带逐词时间，Confucius4-R2T2 是网易有道基于 Qwen3 ASR 1.7B 微调的 30 种语言模型，
-// 自身不给时间，由包内的对齐模型补上。界面的 recognizerFamilies 与此一致。
-var RecognizerFamilies = []string{"qwen3_asr", "parakeet_tdt", "confucius4_r2t2"}
+// 自身不给时间，由包内的对齐模型补上；MOSS-Transcribe-Diarize 整段一次识别并区分说话人，给出带说话人的分句时间，
+// 逐词时间同样由包内的对齐模型补上。界面的 recognizerFamilies 与此一致。
+var RecognizerFamilies = []string{"qwen3_asr", "parakeet_tdt", "confucius4_r2t2", "moss_transcribe_diarize"}
 
 // IsRecognizer 判断模型家族是否为语音识别模型。
 func IsRecognizer(family string) bool { return slices.Contains(RecognizerFamilies, family) }
 
 // AlignsSeparately 判断识别模型是否自己不给逐词时间、要在识别后用包内的 Qwen3 Forced Aligner 另行对齐。
-func AlignsSeparately(family string) bool { return family == "confucius4_r2t2" }
+func AlignsSeparately(family string) bool {
+	return family == "confucius4_r2t2" || family == "moss_transcribe_diarize"
+}
+
+// Diarizes 判断识别模型是否区分说话人：整段一次识别（说话人编号才能前后一致），按带说话人的分句给出结果。
+func Diarizes(family string) bool { return family == "moss_transcribe_diarize" }
 
 // PackageFiles 返回需要下载的文件；单文件模型只有主模型一项。
 func (m ModelPackage) PackageFiles() []ModelFile {
