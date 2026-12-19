@@ -46,6 +46,7 @@
 - Score projects can be exported as sheet music: *Export › Sheet music PDF (MuseScore)* in the desktop app, or `yovoice score sheets`, engraves the score with MuseScore 4 into a folder with a full score, a PDF per part, tablature for guitar and bass, MusicXML and MIDI. MuseScore 4 is not bundled; install it from musescore.org.
 - The stem studio for a transcription has a muted *Metronome* track: unmute it to hear whether the bars line up with the original.
 - `yovoice to-midi` gains `--model`, `--instruments`, `--quantize` and `--bpm`, and its output follows the detected beat too.
+- Settings › AI services adds Rapid-MLX, a local server for Apple silicon Macs, next to Ollama and LM Studio. It defaults to `http://127.0.0.1:8000/v1`, needs no key and syncs its model list.
 - New optional speech recognizer *MOSS-Transcribe-Diarize* (Settings › Models › Speech recognition, 2.26 GB): transcribes 50+ languages and tells speakers apart. The whole recording is recognized in one pass, so the labels (S01, S02, …) stay consistent; each subtitle line in the transcript editor shows its speaker, and SRT / WebVTT export, copy and `yovoice transcribe` include it. Lines start a new subtitle where the speaker changes (#284).
 
 ### 简体中文
@@ -91,6 +92,7 @@
 - 编曲作品可以导出乐谱：桌面端“导出 › 乐谱 PDF（MuseScore）”或 `yovoice score sheets` 用 MuseScore 4 排版到一个文件夹，含总谱、各声部 PDF、吉他和贝斯的六线谱、MusicXML 和 MIDI。MuseScore 4 不随 yovoice 附带，需从 musescore.org 安装。
 - 转写结果的分轨工作台多了一条默认静音的“节拍器”轨，打开就能听出小节和原曲对不对得上。
 - `yovoice to-midi` 新增 `--model`、`--instruments`、`--quantize` 和 `--bpm`，输出同样按检测到的节拍排小节。
+- “设置 › AI 服务”新增 Rapid-MLX（Apple 芯片 Mac 上的本地服务），与 Ollama、LM Studio 并列。默认地址 `http://127.0.0.1:8000/v1`，无需密钥，可同步模型列表。
 
 ## [0.10.0] - 2026-12-01
 

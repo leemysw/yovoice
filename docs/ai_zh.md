@@ -12,9 +12,11 @@ yovoice 可以选择接入大模型。配置 AI 服务后，右下角的“创�
 | --- | --- | --- |
 | 按量 API：DeepSeek、通义千问（百炼）、智谱 GLM、Kimi、豆包（火山方舟）、MiniMax、OpenAI、Anthropic、OpenRouter、OrcaRouter | 内置 | 需要；“从 … 获取 API 密钥”打开对应控制台 |
 | 编程套餐：Kimi Code、智谱 GLM Coding Plan、百炼 Token Plan、MiniMax Token Plan、火山方舟 Coding Plan | 内置（套餐专用地址） | 需要套餐的密钥，与按量 API 的密钥不通用 |
-| Ollama、LM Studio | 默认本机（`127.0.0.1`），可修改 | 通常不需要 |
+| Ollama、LM Studio、Rapid-MLX | 默认本机（`127.0.0.1`），可修改 | 通常不需要 |
 | ChatGPT (Codex) | 本机的 Codex CLI | 不需要；通过 Codex 用 ChatGPT 登录 |
 | 自定义 | 任意兼容地址 | 可选 |
+
+[Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) 在 Apple 芯片的 Mac 上运行模型。用 `brew install raullenchai/rapid-mlx/rapid-mlx`（或 `pip install rapid-mlx`，需 Python 3.12+）安装，在单独的终端里运行 `rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000`，然后添加 Rapid-MLX 服务并点“同步模型列表”。`--no-telemetry` 会在这次运行中关闭 Rapid-MLX 的匿名使用统计。
 
 OrcaRouter 提供免费模型，而且不用复制密钥：点“免费连接 OrcaRouter”（在设置里的 OrcaRouter 页），在浏览器登录 OrcaRouter 并同意授权。yovoice 在本机（`127.0.0.1`）接收密钥，自动添加服务、使用免费模型 `orcarouter/free` 并立即启用。免费模型高峰期可能限流，稍等一会儿重试或换一个模型即可。
 

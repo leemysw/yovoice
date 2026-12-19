@@ -189,6 +189,14 @@
     "endpoint": "local"
   },
   {
+    "key": "rapid-mlx",
+    "name": "Rapid-MLX",
+    "format": "chat_completions",
+    "baseURL": "http://127.0.0.1:8000/v1",
+    "modelsPath": "/models",
+    "endpoint": "local"
+  },
+  {
     "key": "codex",
     "name": "ChatGPT (Codex)",
     "format": "codex_cli",
