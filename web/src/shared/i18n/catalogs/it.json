@@ -5349,52 +5349,52 @@
     "defaultMessage": "Riduce la musica di sottofondo con BS-RoFormer. Richiede BS-RoFormer o il modello di allineamento dei testi e più tempo."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "Conversione del modello su questo dispositivo"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "Questo file è IndexTTS {actual}. Seleziona IndexTTS {actual} per importarlo; al momento è selezionato IndexTTS {expected}."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "Conversione del modello locale non riuscita. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "File di modelli locali"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "Cerca modelli locali"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "Modello corrispondente"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "Salta questo file"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "Importa i modelli selezionati"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "Converti checkpoint IndexTTS"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "Usa un ambiente Python locale con PyTorch 2.6 o successivo e safetensors, insieme all’eseguibile audiocpp_gguf di audio.cpp. Il file GGUF viene salvato nella cartella dei modelli e aggiunto come modello locale."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Percorso dell’eseguibile Python"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "Percorso dell’eseguibile audiocpp_gguf"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "Scegli un solo file per ogni modello."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "Nessun nuovo modello supportato trovato. Controlla la cartella selezionata o scegli direttamente un file di modello."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "Vengono esaminate al massimo 5.000 voci e mostrate 100 origini di modelli. Scegli una cartella più specifica per vederne altre."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "I modelli locali sono pronti all’uso."
   },
   "@yovoice.community.share": {
     "defaultMessage": "Condividi nella community"

@@ -33,7 +33,9 @@
   /* 资源页：整页滚动，试听播放器贴在底部；名称过长时截断，状态与辅助文字用次要色。 */
   /* 资源页在设置里占满剩余高度：工具栏固定，只有表格区域滚动，表头吸顶。 */
   .settings-page > .assets-page, .settings-page > .log-panel { overflow: hidden; scrollbar-gutter: auto; padding-block-end: var(--spacing-5); }
-  .settings-page > [role="tabpanel"] { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline-end: calc(-1 * var(--spacing-4)); padding-inline-end: var(--spacing-4); scrollbar-gutter: stable; }
+  /* 向右伸出一个 spacing-4 放滚动条，内容右边缘与标签栏对齐。Windows 的滚动条占位约 10px，内边距相应减小。 */
+  .settings-page > [role="tabpanel"] { flex: 1; width: calc(100% + var(--spacing-4)); min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline-end: calc(-1 * var(--spacing-4)); padding-inline-end: var(--spacing-4); scrollbar-gutter: stable; }
+  :root[data-os="windows"] .settings-page > [role="tabpanel"] { padding-inline-end: var(--spacing-1-5); }
   .settings-page > [role="tabpanel"] > * { flex-shrink: 0; }
   .settings-page header { display: flex; align-items: center; height: var(--spacing-10); padding-block: 0; }
   @media (max-width: 900px) {

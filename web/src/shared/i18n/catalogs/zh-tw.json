@@ -4689,7 +4689,7 @@
     "defaultMessage": "開始轉換"
   },
   "@yovoice.midi.description": {
-    "defaultMessage": "逐一樂器扒出音符，再從音符中找出節拍、拍號和調性，讓小節對上原曲。"
+    "defaultMessage": "逐一樂器扒出音符，再找出節拍、拍號和調性，讓小節對上原曲。"
   },
   "@yovoice.midi.model": {
     "defaultMessage": "模型"

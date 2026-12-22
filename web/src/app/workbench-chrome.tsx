@@ -336,8 +336,8 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
       ...(music && (currentVersion.stemOf || state.history.some(item => item.stemOf === currentVersion.id)) ? [{ label: t('@yovoice.stems.open'), endContent: songEditing && stemsKeys ? stemsKeys : undefined, onClick: () => openStems(currentVersion) }] : []),
       ...(music && !currentVersion.stemOf && state.history.some(item => item.stemOf === currentVersion.id) ? [{ label: t('@yovoice.stems.resplit'), isDisabled: busy, onClick: () => separateStems(currentVersion, true) }] : []),
       ...(music ? [{ label: t('@yovoice.stems.toMidi'), isDisabled: busy, onClick: () => transcribeMidi(currentVersion) }] : []),
-      ...adaptItems(currentVersion).map(item => ({ ...item, isDisabled: busy })),
       ...(projectKind(draft) === 'text' ? [{ label: t('@yovoice.caption.menu'), onClick: () => setCaptionTarget(currentVersion) }, { label: t('@yovoice.voice.save'), onClick: () => setVoiceEditor(currentVersion) }, { label: t('@yovoice.character.saveAs'), onClick: () => characterFromGeneration(currentVersion) }] : []),
+      ...adaptItems(currentVersion).map(item => ({ ...item, isDisabled: busy })),
     ]} /> : null}
   </HStack>;
   // 复用：音乐与音效版本把描述和参数填回当前作品；其余新建一个同参数的作品。

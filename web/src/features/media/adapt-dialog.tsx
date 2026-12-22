@@ -51,7 +51,7 @@ export function AdaptDialog({ target, title, state, openModel, onClose }: { targ
     <Button label={t('@yovoice.action.cancel')} onClick={onClose} />
     <Button label={t(`@yovoice.${group}.start`)} variant="primary" isLoading={sending} isDisabled={!ready || !!missing || state.activity?.status === 'running'} onClick={() => void start()} />
   </>}>
-    <p className="helper">{t(`@yovoice.${group}.description`)}</p>
+    <small className="helper">{t(`@yovoice.${group}.description`)}</small>
     {missing ? <HStack role="note" gap={3} vAlign="center" hAlign="between">
       <small className="helper">{t(missing.message)}</small>
       <Button size="sm" label={t('@yovoice.adapt.getModel')} onClick={() => { onClose(); openModel(missing.model); }} />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
+import { Text } from '@astryxdesign/core/Text';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import catalog from '@internal/catalog/catalog.json';
@@ -58,12 +59,13 @@ export function MidiDialog({ title, models, hearsBeats, onCancel, onStart }: { t
     <Button label={t('@yovoice.action.cancel')} onClick={onCancel} />
     <Button label={t('@yovoice.midi.start')} variant="primary" isDisabled={pick && groups.length === 0} onClick={start} />
   </>}>
-    <p className="helper">{t('@yovoice.midi.description')}</p>
+    <small className="helper">{t('@yovoice.midi.description')}</small>
     {hearsBeats ? null : <small className="helper" role="note">{t('@yovoice.midi.beatHint')}</small>}
     {models.length > 1 ? <Selector label={t('@yovoice.midi.model')} description={t('@yovoice.midi.modelHint')} value={model} width="100%"
       options={models.map(id => ({ value: id, label: `${catalog.models.find(item => item.id === id)?.name ?? id} · ${formatBytes(modelSize(id))}` }))} onChange={setModel} /> : null}
     <VStack gap={2}>
-      <SegmentedControl label={t('@yovoice.midi.instruments')} size="sm" value={pick ? 'pick' : 'auto'} onChange={value => setPick(value === 'pick')}>
+      <Text type="label" color="secondary">{t('@yovoice.midi.instruments')}</Text>
+      <SegmentedControl label={t('@yovoice.midi.instruments')} size="sm" layout="fill" value={pick ? 'pick' : 'auto'} onChange={value => setPick(value === 'pick')}>
         <SegmentedControlItem value="auto" label={t('@yovoice.midi.instrumentsAuto')} />
         <SegmentedControlItem value="pick" label={t('@yovoice.midi.instrumentsPick')} />
       </SegmentedControl>

@@ -4416,7 +4416,7 @@
     "defaultMessage": "Tiếng Anh · Giọng mặc định · 24 kHz"
   },
   "@yovoice.settings.modelDesc.drama": {
-    "defaultMessage": "Speaker and event tags · Default voice and cloning · 44.1 kHz"
+    "defaultMessage": "Nhãn người nói và sự kiện · Giọng mặc định và nhân bản · 44,1 kHz"
   },
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 ngôn ngữ · Giọng mặc định và nhân bản giọng · 44,1 kHz"
@@ -5349,52 +5349,52 @@
     "defaultMessage": "Dùng BS-RoFormer để giảm nhạc nền. Cần BS-RoFormer hoặc mô hình căn chỉnh lời bài hát và mất thêm thời gian."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "Đang chuyển đổi mô hình trên thiết bị này"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "Tệp này là IndexTTS {actual}. Hãy chọn IndexTTS {actual} để nhập; hiện đang chọn IndexTTS {expected}."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "Không chuyển đổi được mô hình cục bộ. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "Tệp mô hình cục bộ"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "Tìm mô hình cục bộ"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "Mô hình tương ứng"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "Bỏ qua tệp này"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "Nhập các mô hình đã chọn"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "Chuyển đổi checkpoint IndexTTS"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "Dùng môi trường Python cục bộ có PyTorch 2.6 trở lên và safetensors, cùng chương trình audiocpp_gguf của audio.cpp. Tệp GGUF được lưu trong thư mục mô hình và đăng ký làm mô hình cục bộ."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Đường dẫn tệp thực thi Python"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "Đường dẫn tệp thực thi audiocpp_gguf"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "Mỗi mô hình chỉ chọn một tệp."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "Không tìm thấy mô hình mới được hỗ trợ. Hãy kiểm tra thư mục đã chọn hoặc chọn trực tiếp tệp mô hình."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "Chỉ quét tối đa 5.000 mục và hiển thị 100 nguồn mô hình. Hãy chọn thư mục cụ thể hơn để xem thêm."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "Mô hình cục bộ đã sẵn sàng."
   },
   "@yovoice.community.share": {
     "defaultMessage": "Chia sẻ lên cộng đồng"

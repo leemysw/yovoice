@@ -5349,52 +5349,52 @@
     "defaultMessage": "BS-RoFormer로 배경 음악을 줄입니다. BS-RoFormer 또는 가사 정렬 모델이 필요하며 처리 시간이 늘어납니다."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "이 기기에서 모델 변환 중"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "이 파일은 IndexTTS {actual}입니다. 가져오려면 IndexTTS {actual}을(를) 선택하세요. 현재 선택된 모델은 IndexTTS {expected}입니다."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "로컬 모델을 변환하지 못했습니다. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "로컬 모델 파일"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "로컬 모델 찾기"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "해당 모델"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "이 파일 건너뛰기"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "선택한 모델 가져오기"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "IndexTTS 체크포인트 변환"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "PyTorch 2.6 이상과 safetensors가 설치된 로컬 Python 환경과 audio.cpp의 audiocpp_gguf 실행 파일을 사용합니다. GGUF는 모델 폴더에 저장되고 로컬 모델로 등록됩니다."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Python 실행 파일 경로"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "audiocpp_gguf 실행 파일 경로"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "모델마다 파일을 하나만 선택하세요."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "가져올 수 있는 새 모델을 찾지 못했습니다. 선택한 폴더를 확인하거나 모델 파일을 직접 선택하세요."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "최대 5,000개 항목을 검사하고 모델 100개까지만 표시합니다. 다른 모델을 보려면 더 구체적인 폴더를 선택하세요."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "로컬 모델을 사용할 수 있습니다."
   },
   "@yovoice.community.share": {
     "defaultMessage": "커뮤니티에 공유"
