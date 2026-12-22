@@ -40,7 +40,7 @@ Each message carries where you are: the page, the open work, the text or line yo
 
 Deleting works, takes or voices, downloading models or the engine, cleaning up storage and switching the compute device or download source are only proposed: a confirmation card appears in the chat and nothing happens until you confirm, after which the app runs the same action as its own buttons. Import and export stay in your hands. Lasting preferences you mention (favourite voice, style, pace) are remembered for later conversations and can be reviewed or deleted in Settings › Ocho. When a generation finishes or fails, or a model download ends, the assistant offers a suggestion in the corner that hands the task to it in one click; turn these tips off in Settings › Ocho.
 
-The assistant process only gets yovoice's own tools and its bundled knowledge (Skills). It cannot run commands, read or write files or browse the web, and ocho's auto memory and sub-agents are turned off.
+The assistant process gets yovoice's own tools, its bundled knowledge (Skills), and general tools for reading and writing files, running commands (including search with the bundled ripgrep) and browsing the web. It starts in its own work folder inside the app's data directory and does not ask before each command, so only ask it for things you would run yourself. ocho's auto memory, sub-agents and background tasks are turned off.
 
 ## AI compose, lyrics and melody scores
 
