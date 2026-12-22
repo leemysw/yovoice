@@ -171,6 +171,6 @@
     {"key": "minimax_music3.mem_saver", "type": "boolean", "default": true}
   ],
   "ace_music": [
-    {"key": "ace_music.mem_saver", "type": "boolean", "default": false}
+    {"key": "ace_music.mem_saver_level", "type": "number", "default": 0, "min": 0, "max": 2, "step": 1}
   ]
 }

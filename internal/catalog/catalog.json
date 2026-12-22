@@ -1102,10 +1102,10 @@
       "version": "1",
       "precision": "Q8",
       "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
-      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "revision": "61ee69f3f79198fad2618a53cb94059f6c5697f7",
       "remotePath": "ace-music-v1-flash-q8_0.gguf",
-      "size": 6772984800,
-      "sha256": "3331d5e461c145a51485c94c44be982471baca5c672ef4914790d75a405b06ee"
+      "size": 6772988896,
+      "sha256": "3b4269826d5229b4a7dfa0dabc31fed0a88217a99372372e7e0062f343fba2c6"
     },
     {
       "id": "ace-music-v1-flash-q4",
@@ -1116,10 +1116,10 @@
       "version": "1",
       "precision": "Q4",
       "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
-      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "revision": "61ee69f3f79198fad2618a53cb94059f6c5697f7",
       "remotePath": "ace-music-v1-flash-q4_0.gguf",
-      "size": 4889677376,
-      "sha256": "45ee11e0a8cb5bc0a39dfdeb7da37d93a308182008040de9fc0a68f3fad5410b"
+      "size": 4889680864,
+      "sha256": "f29daa96bcb624b4961ce24b92797cf33638bbb04cc28f921211d90a0b63a942"
     },
     {
       "id": "ace-music-v1-flash-f16",
@@ -1130,10 +1130,10 @@
       "version": "1",
       "precision": "F16",
       "repo": "audio-cpp/ACE-Music-V1-Flash-GGUF",
-      "revision": "4618a1dec5fd54190f878998135d608a9d5e00cb",
+      "revision": "61ee69f3f79198fad2618a53cb94059f6c5697f7",
       "remotePath": "ace-music-v1-flash-f16.gguf",
-      "size": 10301627360,
-      "sha256": "788040b665aed2d27c63f080d390cde61af9987bd290ebe5d79eb24997c64c1c"
+      "size": 10301631456,
+      "sha256": "b6cc18103fd0ab6292abfed3390697f4767b4ee9f6d897f8ad54a9d85cccfb92"
     },
     {
       "id": "stable-audio-3-small-music-q8",
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "yue2-rs-ftw-4.6b-q8",
-      "name": "YuE2 RS-FTW 4.6B",
+      "name": "YuE2 RS-FTW 4.6B v2",
       "family": "yue2",
       "task": "gen",
       "engineMinimum": "v0.9.9",
@@ -1470,14 +1470,14 @@
       "precision": "Q8",
       "repo": "audio-cpp/Yue2-3B-GGUF",
       "modelScope": "audio-cpp/Yue2-3B-GGUF",
-      "revision": "d9585ee6abbf6cf322c75d52c3fc849a741ba67a",
-      "remotePath": "rs-ftw-4.6b/yue2-rs-ftw-4.6b-q8_0.gguf",
-      "size": 5601740512,
-      "sha256": "6971d16500864bd38d88b7dc085e7e38015498caa4d0f9cb1f1439439cf14a8e"
+      "revision": "a27951ca5c137f25b14cdbd153a385d63e0a1a1b",
+      "remotePath": "rs-ftw-4.6b-v2/yue2-rs-ftw-4.6b-v2-q8_0.gguf",
+      "size": 5601741024,
+      "sha256": "e4091c44e0483d77e9925ddbbedfaff0cff9393a5600c116eeba7186341fc4e0"
     },
     {
       "id": "yue2-rs-ftw-4.6b-bf16",
-      "name": "YuE2 RS-FTW 4.6B",
+      "name": "YuE2 RS-FTW 4.6B v2",
       "family": "yue2",
       "task": "gen",
       "engineMinimum": "v0.9.9",
@@ -1485,10 +1485,10 @@
       "precision": "BF16",
       "repo": "audio-cpp/Yue2-3B-GGUF",
       "modelScope": "audio-cpp/Yue2-3B-GGUF",
-      "revision": "d9585ee6abbf6cf322c75d52c3fc849a741ba67a",
-      "remotePath": "rs-ftw-4.6b/yue2-rs-ftw-4.6b-bf16.gguf",
-      "size": 9542747872,
-      "sha256": "03e626b9b9745cf72123cbdb1295533462685001f3896e7b8623ec3f6300f35e"
+      "revision": "a27951ca5c137f25b14cdbd153a385d63e0a1a1b",
+      "remotePath": "rs-ftw-4.6b-v2/yue2-rs-ftw-4.6b-v2-bf16.gguf",
+      "size": 9542748384,
+      "sha256": "02c7b9cf0dcc55df4aba7b5d3085922818fbf2357bb52b53020c939f9de73601"
     },
     {
       "id": "minimax-music3-q4",

@@ -293,7 +293,7 @@ MiniMax-Music3 sings your lyrics in the style you describe; it needs lyrics and 
 
 MOSS-SoundEffect v2 in the Sound effects tab understands Chinese or English descriptions and makes up to 30 seconds at 48 kHz; advanced settings offer inference steps and guidance scale. Weights use Apache-2.0.
 
-ACE Music V1 Flash and YuE2 RS-FTW 4.6B are already in the model catalog and appear once the app's recommended engine moves to the next audio.cpp release after v0.9.8. ACE Music generates songs from a style and lyrics (leave lyrics empty for an instrumental) up to 10 minutes in 48 kHz stereo; its community license requires visible ACE Music attribution. RS-FTW is a 4.6B expansion of YuE2 that works like YuE2 3B but cannot load YuE2-3B style packs or LoRAs, and adds a separate lyrics guidance scale; its weights are CC BY-NC-SA 4.0.
+ACE Music V1 Flash and YuE2 RS-FTW 4.6B need audio.cpp v0.9.9, the engine bundled with this release. ACE Music generates songs from a style and lyrics (leave lyrics empty for an instrumental) up to 5 minutes in 48 kHz stereo; its community license requires visible ACE Music attribution. RS-FTW (v2 weights) is a 4.6B expansion of YuE2 that works like YuE2 3B but cannot load YuE2-3B style packs or LoRAs, and adds a separate lyrics guidance scale; its weights are CC BY-NC-SA 4.0. ACE Music uses a lot of memory: if it runs out, set `mem_saver_level` to 1 or 2 under Settings › Inference engine › model parameters.
 
 YuE2 needs lyrics for a vocal song, and the song length follows the lyrics. It can also work from an editable melody score:
 

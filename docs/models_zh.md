@@ -293,7 +293,7 @@ MiniMax-Music3 按你描述的风格演唱歌词，必须有歌词，没有纯�
 
 “音效”标签里的 MOSS-SoundEffect v2 能理解中文或英文描述，最长 30 秒、48 kHz；高级设置里有推理步数和引导强度。权重采用 Apache-2.0。
 
-ACE Music V1 Flash 与 YuE2 RS-FTW 4.6B 已经登记在模型目录里，等应用推荐的内核升级到 v0.9.8 之后的下一个 audio.cpp 版本就会出现。ACE Music 根据风格和歌词生成歌曲（歌词留空即纯音乐），最长 10 分钟、48 kHz 立体声；其社区许可要求在使用处注明 ACE Music。RS-FTW 是 YuE2 的 4.6B 扩展版，用法和 YuE2 3B 一样，但不能加载 YuE2-3B 的风格包和 LoRA，另有单独的歌词引导强度；权重为 CC BY-NC-SA 4.0。
+ACE Music V1 Flash 与 YuE2 RS-FTW 4.6B 需要 audio.cpp v0.9.9，即本版本内置的内核。ACE Music 根据风格和歌词生成歌曲（歌词留空即纯音乐），最长 5 分钟、48 kHz 立体声；其社区许可要求在使用处注明 ACE Music。RS-FTW（v2 权重）是 YuE2 的 4.6B 扩展版，用法和 YuE2 3B 一样，但不能加载 YuE2-3B 的风格包和 LoRA，另有单独的歌词引导强度；权重为 CC BY-NC-SA 4.0。ACE Music 占内存较多，不够时在“设置 › 推理引擎”的模型参数里把 `mem_saver_level` 调到 1 或 2。
 
 YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定。它也可以按一份可编辑的旋律谱生成：
 
