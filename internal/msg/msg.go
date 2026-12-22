@@ -85,6 +85,10 @@ const (
 	ActivityTranscribeMIDI Code = "@yovoice.activity.transcribeMidi"
 	ActivityResing         Code = "@yovoice.activity.resing"
 	ActivityReplay         Code = "@yovoice.activity.replay"
+	// 换音色（CosyVoice 3）、改词换唱（YingMusic-Singer-Plus）、听节拍（Beat This!）。
+	ActivityConvertVoice Code = "@yovoice.activity.convertVoice"
+	ActivityRelyric      Code = "@yovoice.activity.relyric"
+	ActivityTrackBeats   Code = "@yovoice.activity.trackBeats"
 
 	ErrBusy                  Code = "@yovoice.error.busy"
 	ErrProxyURL              Code = "@yovoice.error.proxyURL"
@@ -203,6 +207,14 @@ const (
 	ErrMidiModelRequired Code = "@yovoice.error.midiModelRequired"
 	ErrMidiEmpty         Code = "@yovoice.error.midiEmpty"
 	ErrMidiSourceMissing Code = "@yovoice.error.midiSourceMissing"
+	// 换音色与改词换唱：模型未下载、带伴奏的歌要先分离人声、旋律加参考音频超出模型一次能处理的长度（seconds 是上限）、歌里没有人声可以当旋律、
+	// 选的版本不能处理（分轨结果、逐句片段）。
+	ErrConvertModelRequired     Code = "@yovoice.error.convertModelRequired"
+	ErrRelyricModelRequired     Code = "@yovoice.error.relyricModelRequired"
+	ErrRelyricSeparatorRequired Code = "@yovoice.error.relyricSeparatorRequired"
+	ErrRelyricDuration          Code = "@yovoice.error.relyricDuration"
+	ErrRelyricNoVocals          Code = "@yovoice.error.relyricNoVocals"
+	ErrAdaptSource              Code = "@yovoice.error.adaptSource"
 	// 乐谱 PDF：没装 MuseScore 4（或只有更旧的版本）、MuseScore 没写出要的文件（detail 是它最后几行输出）。
 	ErrMuseScoreMissing Code = "@yovoice.error.museScoreMissing"
 	ErrSheetExport      Code = "@yovoice.error.sheetExport"
@@ -306,7 +318,8 @@ func All() []Code {
 		ActivityDownload, ActivityDownloading, ActivityVerifying, ActivityModelConverting,
 		ActivityRuntimeDownload, ActivityRuntimeExtract, ActivityEngineStart,
 		ActivityGenerate, ActivitySynthesizing, ActivityStreamingAudio, ActivitySavingAudio, ActivityRendering,
-		ActivityCompleted, ActivityCancelled, ActivityPaused, ActivityFailed, ActivityInterrupted, ActivityRelocate, ActivityPlanMelody, ActivityTranscribe, ActivitySeparateVocals, ActivityAlignLyrics, ActivityRecognize, ActivityTranscribeSpeech, ActivityAlignText, ActivitySeparateStems, ActivityTranscribeMIDI, ActivityResing, ActivityReplay,
+		ActivityCompleted, ActivityCancelled, ActivityPaused, ActivityFailed, ActivityInterrupted, ActivityRelocate, ActivityPlanMelody, ActivityTranscribe, ActivitySeparateVocals, ActivityAlignLyrics, ActivityRecognize, ActivityTranscribeSpeech, ActivityAlignText, ActivitySeparateStems, ActivityTranscribeMIDI, ActivityResing, ActivityReplay, ActivityConvertVoice, ActivityRelyric, ActivityTrackBeats,
+		ErrConvertModelRequired, ErrRelyricModelRequired, ErrRelyricSeparatorRequired, ErrRelyricDuration, ErrRelyricNoVocals, ErrAdaptSource,
 		ErrBusy, ErrProxyURL, ErrModelDirAbsolute, ErrModelDirSpace,
 		ErrDownloadHTTP, ErrDownloadRange, ErrDownloadSize, ErrDownloadIncomplete,
 		ErrDownloadStale, ErrDownloadChecksum, ErrDownloadOversized, ErrDownloadNetwork,

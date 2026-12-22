@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Neu gerendert"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Stimme ändern"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Umwandeln"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Ersetzt die sprechende Stimme durch eine aus der Referenzbibliothek. Inhalt, Tonfall und Tempo bleiben gleich."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Aufnahme"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Stimme ändern…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Stimme einer Aufnahme ändern"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Neuen Text singen"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Singen"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Singt einen neuen Text zur Originalmelodie mit einer Stimme aus der Referenzbibliothek und legt ihn wieder über die Begleitung. Melodie und Referenz zusammen höchstens etwa 3 Minuten."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Song"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Neuen Text singen…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Song mit neuem Text singen"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Neuer Songtext"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "Eine Zeile pro Phrase. Am besten passt es, wenn die Zeilen etwa so lang sind wie im Original. Chinesisch und Englisch werden unterstützt."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "Die Aufnahme enthält nur Gesang, keine Begleitung"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Modell laden"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Stimme"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "Die Referenzbibliothek ist leer. Füge zuerst eine Stimme hinzu."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Text der Referenzaufnahme"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Schreibe genau auf, was in der Referenzaufnahme gesagt wird."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Stimme geändert"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Neuer Text"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Zum Ändern der Stimme wird das Modell CosyVoice 3 gebraucht. Lade es in den Einstellungen unter Modelle herunter."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Zum Singen neuer Texte wird das Modell YingMusic-Singer-Plus gebraucht. Lade es in den Einstellungen unter Modelle herunter."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Zum Trennen des Gesangs wird das Modell BS-RoFormer gebraucht. Lade es in den Einstellungen unter Modelle herunter. Für reine Gesangsaufnahmen ist es nicht nötig."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "Melodie und Referenzaufnahme dürfen zusammen höchstens {seconds} Sekunden lang sein. Kürze zuerst den Song."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "In diesem Song ist kein Gesang zu hören, also gibt es keine Melodie zum Nachsingen. Wähle einen Song mit Gesang."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Diese Version lässt sich hier nicht verwenden. Wähle eine vollständige Sprach- oder Songversion."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Stimme wird geändert"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Neuer Text wird gesungen"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Taktschläge werden erkannt"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Hört Taktschläge und Taktstriche eines Songs heraus · wird bei der MIDI-Umwandlung automatisch genutzt"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Singt neuen Text zur Originalmelodie mit einer Referenzstimme · Chinesisch und Englisch · Lizenz mit Namensnennung plus Bedingungen der Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Aus dem Originalsong herausgehört. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Für genauere Schläge und Takte kannst du in den Einstellungen unter Modelle Beat This! herunterladen. Es wird danach automatisch genutzt."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Gleiche Komposition wird neu gerendert"
   },

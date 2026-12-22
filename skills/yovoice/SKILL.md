@@ -55,9 +55,9 @@ yovoice generate --text-file narration.txt --reference voice.wav --model index-2
 
 用户要一首歌、带人声的音乐或一段音效时，阅读[音乐参考](references/music.md)：用 ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3 或 MOSS-SoundEffect v2 的 `generate`，`--text` 写风格，歌词单独传入。
 
-## 转写、分轨与转 MIDI
+## 转写、分轨、转 MIDI、换音色与改词换唱
 
-用户要把录音或视频转成字幕（SRT / WebVTT / 文本）、把一首歌拆成人声和各乐器轨，或把歌曲扒成 MIDI 时，阅读[音频工具参考](references/tools.md)：分别用 `yovoice transcribe`、`yovoice separate`、`yovoice to-midi`。
+用户要把录音或视频转成字幕（SRT / WebVTT / 文本）、把一首歌拆成人声和各乐器轨，把歌曲扒成 MIDI、给录音换音色，或给一首歌填新词重唱时，阅读[音频工具参考](references/tools.md)：分别用 `yovoice transcribe`、`yovoice separate`、`yovoice to-midi`、`yovoice convert-voice`、`yovoice relyric`。
 
 ## 编曲配乐
 

@@ -88,7 +88,8 @@ Turn text into expressive speech, natural cloned voices, complete vocal songs, a
 | Songs and instrumentals | ACE-Step 1.5 Turbo / XL Turbo, YuE2 3B, MiniMax-Music3 (sung songs) |
 | Instrumentals and sound effects | Stable Audio 3 Small Music / Small SFX / Medium, MOSS-SoundEffect v2 |
 | Speech recognition and subtitles | Qwen3 ASR 0.6B / 1.7B, Confucius4-R2T2, Parakeet TDT 0.6B v3, MOSS-Transcribe-Diarize (with speaker labels) |
-| Stems, MIDI and lyric alignment | HTDemucs 6-stem, BS-RoFormer, MuScriptor, Lyric Aligner, SheetSage2 |
+| Stems, MIDI and lyric alignment | HTDemucs 6-stem, BS-RoFormer, MuScriptor, Beat This!, Lyric Aligner, SheetSage2 |
+| Changing a recording's voice, new lyrics for a song | CosyVoice 3, YingMusic-Singer-Plus |
 
 All models are downloaded inside the App or with the CLI. See [model selection](docs/models.md) for file sizes, hardware requirements, inputs and examples. OmniVoice, YuE2, Breeze TTS 2, Voxtral 4B TTS, Fish Audio S2 Pro and MuScriptor weights are restricted to non-commercial use; XTTS v2 and Drama 3 use their own Coqui and Fish Audio licenses; Stable Audio 3 is free below USD 1M annual revenue under the Stability AI Community License; MiniMax-Music3 uses its own community license, which asks that published music be labelled as AI-generated.
 

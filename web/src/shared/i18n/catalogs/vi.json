@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Kết xuất lại"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Đổi giọng"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Chuyển đổi"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Thay giọng nói bằng một giọng trong thư viện tham chiếu. Nội dung, ngữ điệu và nhịp nói giữ nguyên."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Bản ghi"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Đổi giọng…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Đổi giọng cho bản ghi"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Hát lời mới"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Bắt đầu hát"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Hát lời mới theo giai điệu gốc bằng một giọng trong thư viện tham chiếu, rồi ghép lại với nhạc nền. Giai điệu và âm thanh tham chiếu tổng cộng tối đa khoảng 3 phút."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Bài hát"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Hát lời mới…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Hát lời mới cho bài hát"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Lời mới"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "Mỗi dòng một câu. Khớp nhất khi độ dài mỗi dòng gần với lời gốc. Hỗ trợ tiếng Trung và tiếng Anh."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "Bản ghi chỉ có giọng hát, không có nhạc nền"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Tải mô hình"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Giọng"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "Thư viện tham chiếu đang trống. Hãy thêm một giọng trước."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Lời của âm thanh tham chiếu"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Viết đúng những gì được nói trong âm thanh tham chiếu."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Đã đổi giọng"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Lời mới"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Đổi giọng cần mô hình CosyVoice 3. Hãy tải về trong phần Mô hình ở Cài đặt."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Hát lời mới cần mô hình YingMusic-Singer-Plus. Hãy tải về trong phần Mô hình ở Cài đặt."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Tách giọng hát cần mô hình BS-RoFormer. Hãy tải về trong phần Mô hình ở Cài đặt. Bản ghi chỉ có giọng hát thì không cần."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "Giai điệu và âm thanh tham chiếu không được dài quá {seconds} giây tổng cộng. Hãy cắt ngắn bài hát trước."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "Không nghe thấy giọng hát trong bài này nên không có giai điệu để hát theo. Hãy chọn bài có giọng hát."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Không thể dùng phiên bản này. Hãy chọn một phiên bản giọng nói hoặc bài hát hoàn chỉnh."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Đang đổi giọng"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Đang hát lời mới"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Đang nghe nhịp"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Nghe ra phách và vạch nhịp của bài hát · tự động dùng khi chuyển sang MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Hát lời mới theo giai điệu gốc bằng giọng tham chiếu · tiếng Trung và tiếng Anh · giấy phép ghi công, kèm điều khoản Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Được nghe ra từ bài hát gốc. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Muốn phách và ô nhịp chính xác hơn, hãy tải Beat This! trong phần Mô hình ở Cài đặt. Sau đó mô hình sẽ được dùng tự động."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Đang kết xuất lại với cùng phần sáng tác"
   },

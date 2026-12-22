@@ -28,7 +28,7 @@ export const isYuERSFTW = (id: string) => id.startsWith('yue2-rs-ftw-');
 /** 风格描述上限：YuE2 接受成段的编配描述（乐器怎样进入、段落怎样起落），其余音乐模型保持 512 字。与后端 schema.MusicStyleLimit 一致。 */
 export const musicStyleLimit = (id: string) => isYuE(id) ? 2000 : 512;
 // 设置 › 模型按用途分子页：语音、音乐（歌曲生成、扒谱、歌词对齐、分轨）、编曲音色库和语音识别。
-const musicFamilies = new Set(['ace_step', 'ace_music', 'yue2', 'minimax_music3', 'stable_audio', 'moss_soundeffect', 'sheetsage2', 'lyric_align', 'htdemucs_6stems', 'bs_roformer', 'muscriptor']);
+const musicFamilies = new Set(['ace_step', 'ace_music', 'yue2', 'minimax_music3', 'stable_audio', 'moss_soundeffect', 'sheetsage2', 'lyric_align', 'htdemucs_6stems', 'bs_roformer', 'muscriptor', 'beat_this', 'yingmusic_singer_plus']);
 /** 语音识别模型家族，与后端 catalog.IsRecognizer 一致。 */
 export const recognizerFamilies = new Set(['qwen3_asr', 'parakeet_tdt', 'confucius4_r2t2', 'moss_transcribe_diarize']);
 // default-models 是“默认模型”子页：只放各件事默认用哪个模型的选择，不列模型。
@@ -47,7 +47,10 @@ export const isRecognizer = (id: string) => id.startsWith('qwen3-asr-') || id.st
 // 分轨模型把一个版本分成六轨，转为 MIDI 模型把版本转成编曲作品，都是可选下载的工具。
 export const isStemModel = (id: string) => id.startsWith('htdemucs-');
 export const isMidiModel = (id: string) => id.startsWith('muscriptor-');
-export const isVoiceModel = (id: string) => !isMusicModel(id) && !isSoundFont(id) && !isTranscriber(id) && !isAligner(id) && !isRecognizer(id) && !isStemModel(id) && !isMidiModel(id);
+// 节拍检测与改词换唱也是工具，不能选作作品的生成模型。
+export const isBeatModel = (id: string) => id.startsWith('beat-this-');
+export const isRelyricModel = (id: string) => id.startsWith('yingmusic-singer-');
+export const isVoiceModel = (id: string) => !isMusicModel(id) && !isSoundFont(id) && !isTranscriber(id) && !isAligner(id) && !isRecognizer(id) && !isStemModel(id) && !isMidiModel(id) && !isBeatModel(id) && !isRelyricModel(id);
 // 同名模型的不同量化归为一组，保持目录顺序。
 export function groupModels(models: ModelPackage[]) {
   const groups = new Map<string, ModelPackage[]>();

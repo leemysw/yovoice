@@ -243,9 +243,9 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 			r["text"] = xttsChinese(r["text"].(string))
 		}
 	case "fish_audio":
-		// S2 Pro 按 21.5 帧/秒生成，每段解码约占 5 MiB 显存/帧，v0.9.7 内核没有分窗解码。
-		// 引擎默认每段 200 字、按空格切分：中文一段约 50 秒，既会撞上 1024 的单段上限被截断，
-		// 解码也要 5 GB 左右。默认改为每段 120 字，并按方括号切分，不把 [whispering] 这类指令切成两半念出来。
+		// S2 Pro 按 21.5 帧/秒生成。引擎默认每段 200 字：中文一段约 50 秒，会撞上 1024 的单段上限被截断；
+		// 旧内核没有分窗解码，这么长的一段解码还要 5 GB 左右显存。默认改为每段 120 字，并按方括号切分
+		//（v0.9.7 默认按空格），不把 [whispering] 这类指令切成两半念出来。
 		if _, ok := o["text_chunk_size"]; !ok {
 			o["text_chunk_size"] = 120
 		}

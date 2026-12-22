@@ -130,7 +130,7 @@ func (w *Workbench) DeleteDraft(id string) error {
 			}
 		}
 		if d.ID == id && d.Transcription != nil {
-			candidates = append(candidates, d.Transcription.FileName)
+			candidates = append(candidates, d.Transcription.FileName, d.Transcription.BeatsFile())
 		}
 	}
 	err := w.Store.Update(func(s *schema.State) {

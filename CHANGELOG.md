@@ -36,6 +36,10 @@
 - YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
 - Inference engine upgraded to audio.cpp v0.9.9. Click Upgrade to v0.9.9 in Settings › Inference engine; downloaded models do not need downloading again.
 - New music models ACE Music V1 Flash (songs or instrumentals up to 5 minutes; requires visible ACE Music attribution; lower memory use with `mem_saver_level` under Settings › Inference engine) and YuE2 RS-FTW 4.6B v2 (a larger YuE2, non-commercial; YuE2 3B style packs and LoRAs don't load on it).
+- *Change voice*: replace the speaker in a speech take or an uploaded recording with a voice from your reference library, keeping the words, tone and timing. It uses the CosyVoice 3 download you may already have; no transcript needed. Also `yovoice convert-voice`.
+- *Sing new lyrics*: give a song new Chinese or English lyrics on the same melody, sung in a voice from your reference library over the original backing track. Needs the new optional model YingMusic-Singer-Plus (Q8 1.57 GB / F16 1.87 GB; CC BY 4.0 plus Stability AI Community License terms) and BS-RoFormer; song plus reference up to 185 seconds. Also `yovoice relyric`.
+- New optional model Beat This! (8 MB or 81 MB, MIT): *Transcribe to MIDI* hears the beats and bar lines from the song itself instead of working them out from the notes. It is used automatically once installed.
+- Fish Audio S2 Pro uses far less VRAM when decoding long passages: about 0.5 GB instead of 4.5 GB, by decoding in windows. Set *codec_window_frames* to 0 under Settings › Inference engine for the previous behaviour.
 - Fixed CosyVoice 3 skipping sentences in long text: it now splits at about 300 English characters or 80 Chinese characters instead of 600.
 - Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
 - Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
@@ -84,6 +88,10 @@
 - YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
 - 推理内核升级到 audio.cpp v0.9.9。在“设置 › 推理引擎”点“升级到 v0.9.9”即可，已下载的模型不用重新下载。
 - 新增音乐模型 ACE Music V1 Flash（歌曲或纯音乐，最长 5 分钟；使用处需注明 ACE Music；内存不够时在“设置 › 推理引擎”调 `mem_saver_level`）和 YuE2 RS-FTW 4.6B v2（更大的 YuE2，仅限非商业使用；YuE2 3B 的风格包和 LoRA 不能加载在它上面）。
+- 换音色：把语音版本或上传录音里的说话人换成参考音频库里的音色，内容、语气和节奏不变。用的就是 CosyVoice 3 模型，已下载的不用重下，也不需要原文。命令行为 `yovoice convert-voice`。
+- 改词换唱：给一首歌填上新的中文或英文歌词，按原旋律用参考音频库里的音色唱，再叠回原伴奏。需要新增的可选模型 YingMusic-Singer-Plus（Q8 1.57 GB / F16 1.87 GB；CC BY 4.0，另含 Stability AI 社区许可条款）和 BS-RoFormer；歌曲加参考音频最长 185 秒。命令行为 `yovoice relyric`。
+- 新增可选模型 Beat This!（8 MB 或 81 MB，MIT）：“转为 MIDI”直接从歌里听出节拍和小节线，不再从音符里推算。装好后自动使用。
+- Fish Audio S2 Pro 念长段落时，解码显存从约 4.5 GB 降到约 0.5 GB（分窗解码）。想恢复原来的方式，在“设置 › 推理引擎”把 *codec_window_frames* 设为 0。
 - 修复 CosyVoice 3 念长文本时漏句：分段从 600 字符改为英文约 300 字符、中文约 80 字。
 - 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
 - YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。

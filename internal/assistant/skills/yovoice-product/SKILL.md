@@ -38,6 +38,8 @@ The assistant opens with ⌘J / Ctrl+J, the launcher in the corner, or the title
 
 Speech recognizers (optional, not generation models; Settings › Models › Speech recognition): Qwen3 ASR 0.6B / 1.7B and Confucius4-R2T2 (NetEase Youdao fine-tune of Qwen3 ASR 1.7B; its bundled aligner adds the timing) — 30 languages incl. Chinese, Japanese, Korean — Parakeet TDT 0.6B v3 (25 European languages, needs engine v0.9.3), and MOSS-Transcribe-Diarize (50+ languages, needs engine v0.9.7; recognizes the whole recording in one pass and labels each subtitle line with its speaker, S01, S02 …, which SRT / WebVTT export and copy include). With several installed, the user picks one under Settings › Models › Defaults; otherwise the first installed is used. the 识别 Recognize button next to a reference transcript field, or in the voice editor, turns the selected voice sample into text. A sample with no transcript keeps the recognized text. The 语音转写 Transcribe page (sidebar) turns uploaded audio or video, or a recording made there (录音 Record), up to 1 hour and 4 GB by default (video works too; both limits and the subtitle line rules — max characters, max seconds per line, pause length — are adjustable in 设置 › 常规 › 语音转写 Settings › General › Transcribe), into text with word timing. Transcripts are saved in a list; opening one edits the subtitles (edit text, split at the cursor, merge with the next line, delete, find and replace, undo, play a line from the saved audio), saves automatically, and exports SRT / WebVTT or copies the text. 导出字幕 Export subtitles on a speech version aligns its known text to the audio (the ASR package or the lyric aligner package works) and saves SRT / WebVTT. Needs inference engine v0.9.1 or later.
 
+Changing the voice of an existing recording: 换音色 Change voice in a speech version's menu, or 给录音换音色 on the 历史生成 page for an audio file, keeps the words, tone and timing and swaps the speaker for a voice from 参考音色. It uses the CosyVoice 3 model (engine v0.9.9 or later) and needs no transcript. Neither this nor 改词换唱 can be started from chat; tell the user where to click.
+
 Hardware rule of thumb: Kokoro runs on any CPU; cloning models want 4–6 GB VRAM or 8 GB+ Apple Silicon; music models want 12 GB+ VRAM or 16 GB+ Apple Silicon. Q8 is the smallest precision with near-original quality; BF16/F16/ORIG are larger and slightly better.
 
 Recommend in this order: what the user already has installed (list_models), then the lightest model that does the job.
@@ -51,6 +53,8 @@ Recommend in this order: what the user already has installed (list_models), then
 - MOSS-SoundEffect v2 (Q8 / BF16): sound effects from a Chinese or English description, 0.1–30 s. Apache-2.0.
 - SheetSage2: extracts melody and chords from a song for YuE2 covers.
 - Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version. Without it, songs YuE2 sang from a score still get word timing from the score's notes (line starts from the detected vocals or line sync).
+- Beat This! (optional, 8 MB / 81 MB, MIT): once installed, 转为 MIDI Transcribe to MIDI hears the beats and bar lines from the song itself instead of guessing them from the notes. Nothing to switch on.
+- YingMusic-Singer-Plus (optional, Q8 / F16): 改词换唱 Sing new lyrics in a song version's menu, or 给歌曲改词换唱 on the 历史版本 page for a song file, keeps the melody and backing track and sings new Chinese or English lyrics in a voice from 参考音色. Needs BS-RoFormer (unless the recording is vocals only) and the voice's exact transcript; song plus reference at most 185 s. CC BY 4.0 plus Stability AI Community License terms.
 - SoundFonts (MuseScore General, GeneralUser GS, SGM-V2.01) render arrangements on the score page.
 - All music models need inference engine v0.9.1 or later.
 
@@ -206,6 +210,12 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.midiModelRequired` 转为 MIDI 需要 MuScriptor 模型，请先在设置的模型里下载。
 - `error.midiEmpty` 没有从这段音频里识别出音符。
 - `error.midiSourceMissing` 这个编曲的原始转写结果已经不在了，不能再调整节拍。
+- `error.convertModelRequired` 换音色需要 CosyVoice 3 模型，请先在设置的模型里下载。
+- `error.relyricModelRequired` 改词换唱需要 YingMusic-Singer-Plus 模型，请先在设置的模型里下载。
+- `error.relyricSeparatorRequired` 从歌曲里分出人声需要 BS-RoFormer 模型，请先在设置的模型里下载；录音里只有人声时可以不装。
+- `error.relyricDuration` 旋律加参考音频不能超过 {seconds} 秒，请先剪短歌曲。
+- `error.relyricNoVocals` 这首歌里没有听到人声，没有旋律可以跟着唱。请换一首有人声的歌。
+- `error.adaptSource` 这个版本不能这样处理，请选择完整的语音或歌曲版本。
 - `error.museScoreMissing` 导出乐谱需要 MuseScore 4。请从 musescore.org 安装，或用 YOVOICE_MUSESCORE 指向它的程序。
 - `error.sheetExport` MuseScore 没写出乐谱：{detail}
 - `error.adapterMissing` 这个作品用的 LoRA 已被删除，请重新选择或导入。

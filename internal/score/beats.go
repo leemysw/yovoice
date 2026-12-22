@@ -375,9 +375,70 @@ type BeatGrid struct {
 	Offset float64
 }
 
+// MinHeardBeats 是采用听出的拍点所需的最少拍数，再少就按音符推算。
+const MinHeardBeats = 8
+
+// fillBeats 补上听漏的拍：两拍相隔明显超过中位拍长时，中间按拍长等分，后面才能按拍数排小节。
+func fillBeats(beats []float64) []float64 {
+	if len(beats) < 2 {
+		return nil
+	}
+	step := beatStep(beats)
+	out := []float64{beats[0]}
+	for _, b := range beats[1:] {
+		last := out[len(out)-1]
+		if b-last < step*0.5 {
+			continue
+		}
+		parts := max(1, math.Round((b-last)/step))
+		for i := 1.0; i <= parts; i++ {
+			out = append(out, last+(b-last)*i/parts)
+		}
+	}
+	return out
+}
+
+// heardBars 用听出的小节第一拍定拍号与小节线：拍号取相邻两个第一拍之间最常见的拍数（meter 不为 0 时用指定的），
+// 小节线取多数第一拍落在的位置。
+func heardBars(beats, downbeats []float64, meter int) (int, int, bool) {
+	index := make([]int, 0, len(downbeats))
+	for _, d := range downbeats {
+		i, _ := slices.BinarySearch(beats, d)
+		if i == len(beats) || i > 0 && d-beats[i-1] < beats[i]-d {
+			i--
+		}
+		index = append(index, i)
+	}
+	if len(index) < 2 {
+		return 0, 0, false
+	}
+	if meter == 0 {
+		votes := map[int]int{}
+		for i := 1; i < len(index); i++ {
+			if n := index[i] - index[i-1]; n >= 2 && n <= 7 {
+				votes[n]++
+				if votes[n] > votes[meter] {
+					meter = n
+				}
+			}
+		}
+		if meter == 0 {
+			return 0, 0, false
+		}
+	}
+	votes, phase := make([]int, meter), 0
+	for _, i := range index {
+		if votes[i%meter]++; votes[i%meter] > votes[phase] {
+			phase = i % meter
+		}
+	}
+	return meter, phase, true
+}
+
 // DetectGrid 从乐谱里的音找出节拍网格。hint 是已知的歌曲速度（如生成时指定的 BPM），没有就给 0；
+// heard 是节拍检测模型从音频里听出的拍点，拍子和小节线以它为准，没有时从音符推算；
 // timing 里是用户的修正：速度翻倍或减半、指定速度、指定每小节拍数、把小节线前后挪几拍。
-func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGrid, bool) {
+func DetectGrid(s schema.Score, hint float64, heard schema.HeardBeats, timing schema.ScoreTiming) (BeatGrid, bool) {
 	notes := timedNotes(s)
 	if len(notes) == 0 {
 		return BeatGrid{}, false
@@ -386,9 +447,14 @@ func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGr
 	for _, n := range notes {
 		end = max(end, n.end)
 	}
-	env := envelope(notes)
-	period := estimatePeriod(env, hint)
-	tracked := trackBeats(env, period)
+	tracked := fillBeats(heard.Beats)
+	listened := len(tracked) >= MinHeardBeats
+	period := 0.0
+	if !listened {
+		env := envelope(notes)
+		period = estimatePeriod(env, hint)
+		tracked = trackBeats(env, period)
+	}
 	steady, rubato := true, false
 	if len(tracked) < 4 {
 		// 音太少跟不出拍子：按估出的速度从第一个音开始等距排。
@@ -417,7 +483,15 @@ func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGr
 		beats = extend(halved, end)
 	}
 	meter := timing.Meter
+	// 用户把拍子加倍、减半或改成别的速度后，听出的小节线不再对应拍数，回到按音符判断。
+	follow := listened && timing.Scale == 0
 	pick := func(beats []float64) int {
+		if follow {
+			if m, phase, ok := heardBars(beats, heard.Downbeats, timing.Meter); ok {
+				meter = m
+				return phase
+			}
+		}
 		evidence := downbeatEvidence(beats, notes)
 		if timing.Meter == 0 {
 			four, fourScore := phaseScore(evidence, 4)
@@ -444,6 +518,7 @@ func DetectGrid(s schema.Score, hint float64, timing schema.ScoreTiming) (BeatGr
 		for b := anchor; b < end+step; b += step {
 			even = append(even, b)
 		}
+		follow = follow && math.Abs(step/beatStep(beats)-1) < 0.1
 		beats, steady = extend(even, end), true
 		phase = pick(beats)
 	}
@@ -772,8 +847,8 @@ func DetectKey(s schema.Score) string {
 
 // Rebar 是转为 MIDI 之后的整套整理：检测节拍（按 timing 修正）、重排小节、整理音符，再标上调性。
 // raw 是模型原样给出的乐谱（固定速度、没有小节信息）；音符太少找不出拍子时原样返回。
-func Rebar(raw schema.Score, hint float64, timing schema.ScoreTiming) (schema.Score, BeatGrid, error) {
-	grid, ok := DetectGrid(raw, hint, timing)
+func Rebar(raw schema.Score, hint float64, heard schema.HeardBeats, timing schema.ScoreTiming) (schema.Score, BeatGrid, error) {
+	grid, ok := DetectGrid(raw, hint, heard, timing)
 	if !ok {
 		return raw, BeatGrid{}, nil
 	}
@@ -781,7 +856,7 @@ func Rebar(raw schema.Score, hint float64, timing schema.ScoreTiming) (schema.Sc
 	if e != nil && timing.Scale == 0 && timing.Tempo == 0 {
 		// 很快的歌按拍数会超出小节上限：按半速再排一次。
 		timing.Scale = 0.5
-		if halved, ok := DetectGrid(raw, hint, timing); ok {
+		if halved, ok := DetectGrid(raw, hint, heard, timing); ok {
 			if retimed, halved, err := Retime(raw, halved, timing); err == nil {
 				out, grid, e = retimed, halved, nil
 			}

@@ -31,6 +31,11 @@
 
 - [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3)：[MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)，使用处须显示“MiniMax-Music3”；使用者年收入超过 2000 万美元需取得 MiniMax 书面授权；公开发布的生成内容须注明由 AI 生成。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。
 
+## Beat This! 与 YingMusic-Singer-Plus
+
+- [Beat This!](https://github.com/CPJKU/beat_this)：MIT，节拍检测模型。GGUF 转换版来自 [shiwano/beat-this-gguf](https://huggingface.co/shiwano/beat-this-gguf)，模型不随应用安装包分发。
+- [YingMusic-Singer-Plus](https://github.com/ASLP-lab/YingMusic-Singer-Plus)：ASLP-lab，CC BY 4.0，改词换唱模型；其中的 Stable Audio 部分遵循 [Stability AI Community License](https://stability.ai/community-license-agreement)。GGUF 转换版来自 [audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf)，模型不随应用安装包分发。
+
 ## MOSS-SoundEffect
 
 - [MOSS-SoundEffect v2](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0)：Apache-2.0，音效生成模型。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。

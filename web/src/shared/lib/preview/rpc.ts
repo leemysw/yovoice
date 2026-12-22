@@ -554,6 +554,17 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     const score = previewTranscribed(tempo / 100, timing.meter || 4);
     return { score: { ...score, tempo, sections: undefined }, steady: false, grid: previewGrid(timing.quantize), offset: timing.trimLeading ? 2 : 0 } as T;
   }
+  // 预览不做推理：换音色和改词换唱把原版本（或示例时长）复制成一个新版本，演示入口、标签和归属。
+  if (method === 'generation.convertVoice' || method === 'generation.relyric') {
+    const { id, projectId, voiceId, name, lyrics } = data as { id: string; projectId: string; voiceId: string; name: string; lyrics?: string };
+    const source = state.history.find(item => item.id === id);
+    const settings = source?.settings ?? state.drafts.find(draft => draft.id === projectId);
+    if (!settings) throw new CallError('@yovoice.error.audioMissing');
+    state.history = [{ id: newId(), title: source?.title ?? name.replace(/\.[^.]+$/, ''), fileName: source?.fileName ?? `${newId()}.wav`, createdAt: new Date().toISOString(), duration: source?.duration ?? 10,
+      settings: { ...settings, voiceId, ...(source ? {} : { text: '' }), ...(lyrics === undefined ? {} : { lyrics }) }, adapted: lyrics === undefined ? 'voice' : 'lyrics', ...(source ? { adaptedFrom: source.id } : {}) }, ...state.history];
+    publish();
+    return true as T;
+  }
   if (method === 'midi.dismiss') { delete state.midiImport; publish(); return true as T; }
   if (method === 'model.cancel') {
     const { id } = data as { id: string };

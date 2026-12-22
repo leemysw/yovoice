@@ -38,9 +38,9 @@ const modelSize = (id: string) => catalog.models.find(model => model.id === id)?
 
 /**
  * 转为 MIDI 前的选项：装了几个 MuScriptor 时选模型（默认最大的），乐器自动识别或只转选中的几组，
- * 以及是否把音对齐到节拍网格。上次的选择记在本机。
+ * 以及是否把音对齐到节拍网格。上次的选择记在本机。hearsBeats 表示已装 Beat This!，没装时提示可以下载。
  */
-export function MidiDialog({ title, models, onCancel, onStart }: { title: string; models: string[]; onCancel: () => void; onStart: (options: MidiOptions) => void }) {
+export function MidiDialog({ title, models, hearsBeats, onCancel, onStart }: { title: string; models: string[]; hearsBeats: boolean; onCancel: () => void; onStart: (options: MidiOptions) => void }) {
   const t = useTranslator();
   const [initial] = useState(remembered);
   const largest = [...models].sort((a, b) => modelSize(b) - modelSize(a))[0];
@@ -59,6 +59,7 @@ export function MidiDialog({ title, models, onCancel, onStart }: { title: string
     <Button label={t('@yovoice.midi.start')} variant="primary" isDisabled={pick && groups.length === 0} onClick={start} />
   </>}>
     <p className="helper">{t('@yovoice.midi.description')}</p>
+    {hearsBeats ? null : <small className="helper" role="note">{t('@yovoice.midi.beatHint')}</small>}
     {models.length > 1 ? <Selector label={t('@yovoice.midi.model')} description={t('@yovoice.midi.modelHint')} value={model} width="100%"
       options={models.map(id => ({ value: id, label: `${catalog.models.find(item => item.id === id)?.name ?? id} · ${formatBytes(modelSize(id))}` }))} onChange={setModel} /> : null}
     <VStack gap={2}>

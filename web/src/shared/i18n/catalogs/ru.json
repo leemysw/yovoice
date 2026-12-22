@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Перерендерено"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Сменить голос"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Преобразовать"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Заменяет голос говорящего на голос из библиотеки образцов. Слова, интонация и темп остаются прежними."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Запись"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Сменить голос…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Сменить голос в записи"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Спеть с новым текстом"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Спеть"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Поёт новый текст на исходную мелодию голосом из библиотеки образцов и возвращает аккомпанемент. Мелодия вместе с образцом — примерно до 3 минут."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Песня"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Спеть с новым текстом…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Спеть песню с новым текстом"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Новый текст"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "По одной фразе в строке. Лучше всего, когда строки примерно такой же длины, как в оригинале. Поддерживаются китайский и английский."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "В записи только вокал, без аккомпанемента"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Скачать модель"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Голос"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "Библиотека образцов пуста. Сначала добавьте голос."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Текст образца"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Запишите дословно то, что говорят в образце."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Голос изменён"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Новый текст"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Для смены голоса нужна модель CosyVoice 3. Скачайте её в разделе «Модели» в настройках."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Чтобы спеть новый текст, нужна модель YingMusic-Singer-Plus. Скачайте её в разделе «Модели» в настройках."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Для отделения вокала нужна модель BS-RoFormer. Скачайте её в разделе «Модели» в настройках. Для записи только с вокалом она не нужна."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "Мелодия и образец вместе не могут быть длиннее {seconds} секунд. Сначала укоротите песню."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "В этой песне не слышно вокала, поэтому нет мелодии, по которой можно петь. Выберите песню с вокалом."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Эту версию нельзя использовать здесь. Выберите полную версию речи или песни."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Смена голоса"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Исполнение нового текста"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Определение ритма"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Определяет на слух доли и тактовые черты песни · используется автоматически при переводе в MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Поёт новый текст на исходную мелодию голосом из образца · китайский и английский · лицензия с указанием авторства и условия Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Определено на слух по исходной песне. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Чтобы доли и такты определялись точнее, скачайте Beat This! в разделе «Модели» в настройках. Дальше она используется автоматически."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Перерендеринг той же композиции"
   },

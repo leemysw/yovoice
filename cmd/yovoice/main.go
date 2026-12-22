@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
@@ -26,6 +27,9 @@ import (
 )
 
 var version = "dev"
+
+// audioCommands 是第一个参数为输入音频的命令。
+var audioCommands = []string{"separate", "to-midi", "transcribe", "convert-voice", "relyric"}
 
 const usage = `yovoice：独立本地语音与音乐生成，无需桌面 App。
 用法：
@@ -43,6 +47,9 @@ const usage = `yovoice：独立本地语音与音乐生成，无需桌面 App。
   yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，按检测到的节拍排小节，需要 MuScriptor）
     [--model ID] [--instruments acoustic_piano,electric_bass,drums] [--bpm N] [--meter N] [--fixed-tempo]
     [--quantize auto|0|1|2|3|4|6|8] [--quantize-strength 0-1] [--fill-gaps 0.25|0.5|1] [--trim-leading-bars]
+  yovoice convert-voice AUDIO --reference AUDIO|--voice ID --output WAV [--seed N]（把说话录音换成参考音色，需要 CosyVoice 3）
+  yovoice relyric SONG --lyrics TEXT|--lyrics-file FILE --reference AUDIO|--voice ID --reference-text TEXT --output WAV
+    [--acapella] [--seed N]（按原旋律用参考音色唱新歌词并叠回伴奏，需要 YingMusic-Singer-Plus 和 BS-RoFormer；--acapella 表示录音只有人声）
   yovoice transcribe AUDIO --output FILE.srt|.vtt|.txt|.json（语音或视频转写为字幕，需要 Qwen3 ASR）
 生成选项：--text TEXT（与 --text-file 二选一）、--voice ID（与 --reference 二选一）、
   --model ID、--seed N；IndexTTS：--language zh|en|ja|es|ar、--speed 1、--emotion-text TEXT。
@@ -124,12 +131,12 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 		}
 	}
 	// 音频工具的第一个参数是输入文件。
-	if (command == "separate" || command == "to-midi" || command == "transcribe") && len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+	if slices.Contains(audioCommands, command) && len(args) > 0 && !strings.HasPrefix(args[0], "-") {
 		operand = args[0]
 		args = args[1:]
 	}
 	switch command {
-	case "serve", "mcp", "status", "setup", "models list", "models download", "voices list", "voices import", "generate", "separate", "to-midi", "transcribe":
+	case "serve", "mcp", "status", "setup", "models list", "models download", "voices list", "voices import", "generate", "separate", "to-midi", "transcribe", "convert-voice", "relyric":
 	default:
 		return fmt.Errorf("未知命令 %q；使用 --help 查看用法", command)
 	}
@@ -153,6 +160,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	var audioTrack int
 	var midiOptions schema.MidiOptions
 	var midiBPM float64
+	var acapella bool
 	switch command {
 	case "serve", "mcp":
 		fs.DurationVar(&generationTimeout, "generation-timeout", 30*time.Minute, "单次生成最长时间，包含模型加载")
@@ -199,6 +207,17 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	case "transcribe":
 		fs.IntVar(&audioTrack, "audio-track", 1, "音轨序号，从 1 开始（默认第 1 条）")
 		fs.StringVar(&output, "output", "", "输出 .srt、.vtt、.txt，或 .json（原文、逐词时间与字幕行）")
+	case "convert-voice", "relyric":
+		fs.StringVar(&reference, "reference", "", "参考音频，常见格式自动转换")
+		fs.StringVar(&voice, "voice", "", "已有音色 ID")
+		fs.StringVar(&output, "output", "", "输出 WAV 路径，不覆盖已有文件")
+		fs.Int64Var(&seed, "seed", -1, "随机种子，-1 为自动")
+		if command == "relyric" {
+			fs.StringVar(&music.lyrics, "lyrics", "", "新歌词，每行一句")
+			fs.StringVar(&music.lyricsFile, "lyrics-file", "", "UTF-8 歌词文件")
+			fs.StringVar(&d.ReferenceText, "reference-text", "", "参考音频原文；用 --voice 时默认取音色自带的")
+			fs.BoolVar(&acapella, "acapella", false, "录音里只有人声：不分离，也不叠伴奏")
+		}
 	case "generate":
 		fs.Func("option", "模型高级选项 KEY=JSON，可重复；参数见 models list 的 generationOptions", func(value string) error {
 			key, raw, ok := strings.Cut(value, "=")
@@ -261,7 +280,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	if (command == "models download" || command == "voices import") && operand == "" {
 		return fmt.Errorf("缺少模型 ID 或文件路径")
 	}
-	if command == "separate" || command == "to-midi" || command == "transcribe" {
+	if slices.Contains(audioCommands, command) {
 		if operand == "" {
 			return fmt.Errorf("缺少音频文件路径")
 		}
@@ -273,7 +292,13 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			return fmt.Errorf("请通过 --output 指定 .mid 或 .json 文件")
 		case command == "transcribe" && ext != ".srt" && ext != ".vtt" && ext != ".txt" && ext != ".json":
 			return fmt.Errorf("请通过 --output 指定 .srt、.vtt、.txt 或 .json 文件")
-		case command == "to-midi" || command == "transcribe":
+		case (command == "convert-voice" || command == "relyric") && ext != ".wav":
+			return fmt.Errorf("请通过 --output 指定 WAV 文件")
+		case (command == "convert-voice" || command == "relyric") && (reference == "") == (voice == ""):
+			return fmt.Errorf("--reference 和 --voice 必须且只能指定一个")
+		case command == "relyric" && (music.lyrics == "") == (music.lyricsFile == ""):
+			return fmt.Errorf("--lyrics 和 --lyrics-file 必须且只能指定一个")
+		case command != "separate":
 			if _, err := os.Lstat(output); err == nil {
 				return fmt.Errorf("输出文件已存在：%s", output)
 			}
@@ -545,6 +570,47 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 		result = map[string]any{"folder": folder, "files": files}
 	case "transcribe":
 		result, err = transcribeFile(ctx, w, operand, output, audioTrack, wait)
+	case "convert-voice", "relyric":
+		request := workbench.AdaptRequest{VoiceID: voice, Name: filepath.Base(operand), Lyrics: music.lyrics, ReferenceText: d.ReferenceText, Acapella: acapella}
+		if music.lyricsFile != "" {
+			b, e := os.ReadFile(music.lyricsFile)
+			if e != nil {
+				return e
+			}
+			request.Lyrics = string(b)
+		}
+		if seed >= 0 {
+			value := int(seed)
+			request.Seed = &value
+		}
+		if reference != "" {
+			v, e := w.ImportVoice(ctx, reference, "")
+			if e != nil {
+				return e
+			}
+			request.VoiceID = v.ID
+		}
+		input, e := os.Open(operand)
+		if e != nil {
+			return e
+		}
+		defer input.Close()
+		run := w.ConvertVoice
+		if command == "relyric" {
+			run = w.Relyric
+		}
+		if err = wait(func() error { return run(request, input) }); err != nil {
+			return err
+		}
+		g := w.Store.Read().History[0]
+		path, e := w.MediaFile("outputs", g.ID)
+		if e != nil {
+			return e
+		}
+		if err = copyOutput(path, output); err != nil {
+			return err
+		}
+		result = map[string]any{"id": g.ID, "path": output, "duration": g.Duration, "voice": request.VoiceID, "seed": *g.Seed}
 	case "to-midi":
 		if !midiOptions.Valid() || midiBPM != 0 && (midiBPM < 30 || midiBPM > 300) {
 			return fmt.Errorf("--instruments、--quantize、--quantize-strength、--fill-gaps、--meter 或 --bpm 不正确，乐器可选：%s", strings.Join(schema.MidiInstruments, ","))

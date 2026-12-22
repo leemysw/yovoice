@@ -72,6 +72,12 @@ export async function coverMelodyFile(projectId: string, file: File): Promise<vo
   await call('melody.cover', { projectId, base64: await toBase64(file) });
 }
 
+// 换音色与改词换唱：处理已有版本只传编号，处理录音时把文件一起上传。
+export async function adaptAudio(kind: 'voice' | 'lyrics', request: { id: string; projectId: string; voiceId: string; lyrics?: string; referenceText?: string; acapella?: boolean }, file: File | null): Promise<void> {
+  if (file) assertUploadSize(file);
+  await call(kind === 'voice' ? 'generation.convertVoice' : 'generation.relyric', { ...request, name: file?.name ?? '', base64: file ? await toBase64(file) : '' });
+}
+
 export interface TranscribeTrack { number: number; title?: string; language?: string; codec?: string; default?: boolean }
 export interface TranscribeSelection { id: string; tracks: TranscribeTrack[] }
 

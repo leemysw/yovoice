@@ -139,6 +139,7 @@ func (o MidiOptions) Valid() bool {
 // ScoreTranscription 记录转为 MIDI 的来源：SourceID 是来源版本，FileName 是模型原样给出的 MIDI（outputs 目录），
 // Hint 是来源版本生成时的速度（没有为 0），Steady 表示检测到的拍子是匀速的（与用户的修正无关）；
 // Grid 是实际对齐到的每拍等分数（自动时为选中的网格，不对齐为 0），Offset 是去掉开头空小节后乐谱 0 拍对应原曲的秒数。
+// Heard 表示节拍是 Beat This! 从原曲音频听出来的，拍点存在原样 MIDI 旁边；否则按音符推算。
 // 改节拍时从原样 MIDI 重新排小节。
 type ScoreTranscription struct {
 	SourceID string      `json:"sourceId"`
@@ -147,7 +148,22 @@ type ScoreTranscription struct {
 	Steady   bool        `json:"steady"`
 	Grid     int         `json:"grid,omitempty"`
 	Offset   float64     `json:"offset,omitempty"`
+	Heard    bool        `json:"heard,omitempty"`
 	Timing   ScoreTiming `json:"timing"`
+}
+
+// BeatsFile 是听出的拍点所在的文件，和原样 MIDI 放在一起；节拍按音符推算时为空。
+func (t ScoreTranscription) BeatsFile() string {
+	if !t.Heard {
+		return ""
+	}
+	return t.FileName + ".beats.json"
+}
+
+// HeardBeats 是节拍检测模型从音频里听出的拍点与每小节第一拍，单位秒、从小到大；没用模型时为空。
+type HeardBeats struct {
+	Beats     []float64 `json:"beats"`
+	Downbeats []float64 `json:"downbeats"`
 }
 
 const (

@@ -100,6 +100,7 @@ func RunFakeEngine() {
 			Request struct {
 				Text     string         `json:"text"`
 				Audio    string         `json:"audio"`
+				VoiceRef string         `json:"voice_ref"`
 				Language string         `json:"language"`
 				Options  map[string]any `json:"options"`
 			} `json:"request"`
@@ -111,6 +112,27 @@ func RunFakeEngine() {
 		}
 		if strings.HasSuffix(p.Request.Text, "模拟生成失败") {
 			http.Error(w, "模拟生成失败", http.StatusInternalServerError)
+			return
+		}
+		// 以现成音频为输入的工具：节拍检测给 100 BPM 三拍子；改词换唱要带参考原文、歌词用 | 分行；换音色不带文字。
+		switch config.Models[0].Family {
+		case "beat_this":
+			_ = json.NewEncoder(w).Encode(map[string]any{"artifacts": []any{map[string]any{"id": "result", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(HeardBeats()))}}})
+			return
+		case "yingmusic_singer_plus":
+			if p.Request.Options["reference_text"] == "" || p.Request.VoiceRef == "" || p.Request.Text != "春风吹过|夜色温柔" {
+				http.Error(w, "改词换唱的输入不完整："+p.Request.Text, http.StatusBadRequest)
+				return
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"audio": base64.StdEncoding.EncodeToString(WAV())})
+			return
+		}
+		if config.Models[0].Task == "vc" {
+			if p.Request.Text != "" || p.Request.Audio == "" || p.Request.VoiceRef == "" {
+				http.Error(w, "换音色只接受录音和参考音频", http.StatusBadRequest)
+				return
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"audio": base64.StdEncoding.EncodeToString(WAV())})
 			return
 		}
 		// 歌词对齐：分离任务返回人声分轨；对齐任务把每个非空白字符记作一个字，每字 0.25 秒（16 kHz 样本数）。
@@ -235,6 +257,19 @@ func RunFakeEngine() {
 	})
 	_ = http.ListenAndServe(fmt.Sprintf("127.0.0.1:%d", config.Port), nil)
 	os.Exit(0)
+}
+
+// HeardBeats 是模拟节拍检测的结果：每 0.6 秒一拍，共 24 拍，每三拍一小节。
+func HeardBeats() string {
+	beats, downbeats := []float64{}, []float64{}
+	for i := range 24 {
+		beats = append(beats, float64(i)*0.6)
+		if i%3 == 0 {
+			downbeats = append(downbeats, float64(i)*0.6)
+		}
+	}
+	b, _ := json.Marshal(map[string]any{"beats": beats, "downbeats": downbeats})
+	return string(b)
 }
 
 // SemanticCodes 是模拟引擎导出的 YuE2 语义 token。

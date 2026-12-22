@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Rendering rifatto"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Cambia voce"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Converti"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Sostituisce la voce parlata con una della libreria di riferimenti. Parole, tono e ritmo restano gli stessi."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Registrazione"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Cambia voce…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Cambia la voce di una registrazione"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Canta un nuovo testo"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Canta"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Canta un nuovo testo sulla melodia originale con una voce della libreria di riferimenti, poi rimette la base. Melodia e riferimento: circa 3 minuti in totale."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Canzone"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Canta un nuovo testo…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Canta un nuovo testo su una canzone"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Nuovo testo"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "Una riga per frase. Il risultato è migliore se ogni riga è lunga più o meno come l’originale. Supporta cinese e inglese."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "La registrazione contiene solo la voce, senza base"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Scarica modello"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Voce"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "La libreria di riferimenti è vuota. Aggiungi prima una voce."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Testo del riferimento"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Scrivi esattamente ciò che viene detto nell’audio di riferimento."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Voce cambiata"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Nuovo testo"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Per cambiare voce serve il modello CosyVoice 3. Scaricalo in Modelli, nelle Impostazioni."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Per cantare un nuovo testo serve il modello YingMusic-Singer-Plus. Scaricalo in Modelli, nelle Impostazioni."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Per separare la voce serve il modello BS-RoFormer. Scaricalo in Modelli, nelle Impostazioni. Non serve se la registrazione contiene solo la voce."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "La melodia e l’audio di riferimento non possono superare {seconds} secondi in totale. Accorcia prima la canzone."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "In questa canzone non si sente la voce, quindi non c’è una melodia da seguire. Scegli una canzone cantata."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Questa versione non può essere usata qui. Scegli una versione completa di voce o di canzone."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Cambio della voce"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Canto del nuovo testo"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Ascolto del ritmo"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Riconosce i battiti e le stanghette di una canzone · usato automaticamente nella trascrizione in MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Canta un nuovo testo sulla melodia originale con una voce di riferimento · cinese e inglese · licenza con attribuzione più i termini della Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Ricavato ascoltando la canzone originale. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull’accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Per battiti e battute più precisi, scarica Beat This! in Modelli, nelle Impostazioni. Verrà poi usato automaticamente."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Nuovo rendering della stessa composizione"
   },
