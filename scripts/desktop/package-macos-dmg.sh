@@ -9,9 +9,17 @@ output="${2:-$PWD/artifacts/yovoice-macos-arm64.dmg}"
 mkdir -p "$(dirname "$output")"
 working=$(mktemp -d "$PWD/artifacts/.dmg-build.XXXXXX")
 mounted=false
+# 刚关闭的访达窗口或 Spotlight 可能还占着镜像，卸载会报“资源忙”（16）；隔几秒重试，不强制卸载，以免布局没写完。
+detach() {
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        if hdiutil detach "$working/mount" -quiet; then return 0; fi
+        sleep 3
+    done
+    return 1
+}
 cleanup() {
     if [[ "$mounted" == true ]]; then
-        if ! hdiutil detach "$working/mount" -quiet; then
+        if ! detach; then
             echo "卸载失败，保留临时镜像：$working" >&2
             return
         fi
@@ -60,7 +68,7 @@ APPLESCRIPT
 test -s "$working/mount/.DS_Store"
 rm -rf "$working/mount/.fseventsd" "$working/mount/.Trashes" "$working/mount/.Spotlight-V100"
 sync
-hdiutil detach "$working/mount" -quiet
+detach
 mounted=false
 hdiutil convert "$working/editable.dmg" -format UDZO -imagekey zlib-level=9 -o "$working/yovoice.dmg" -quiet
 scripts/desktop/sign-macos.sh "$working/yovoice.dmg"
