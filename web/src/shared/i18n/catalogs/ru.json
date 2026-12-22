@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Установлена"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Может не хватить видеопамяти"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Модель занимает {model}, а у видеокарты {vram}. При генерации нужно место ещё для кэшей и промежуточных результатов; если всё не помещается, дубль может идти часами или оборваться. Выберите точность поменьше."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Другие пресеты эмоций"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Темп (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Доли и такты"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "ровный темп"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "темп следует записи"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Отменить"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Вернуть найденное"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Темп вдвое медленнее"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Темп вдвое быстрее"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Темп"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Размер"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Авто ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Тактовая черта"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Сдвинуть черты на долю раньше"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Сдвинуть черты на долю позже"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Сдвиг {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Как найдено"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Найдено по нотам. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "в одном темпе"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Изменения темпа"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Следовать игре"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Один темп"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Подчистить ноты"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Сила"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Закрывать короткие паузы"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Оставить паузы"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "До шестнадцатой"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "До восьмой"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "До доли"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Убрать пустые такты в начале"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Ноты начинаются с {seconds} с песни; пустые такты перед этим убраны. Прослушивание дорожек тоже пропускает этот кусок оригинала."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Ноты в PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore верстает ноты…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Дорожка {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Модель не вернула партитуру. Повторите попытку или измените текст песни."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "Из-за LoRA композиции YuE2 записала испорченную партитуру (нет тональности или размера), поэтому пение не началось. Уменьшите силу LoRA композиции и попробуйте снова."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Для извлечения мелодии нужна модель SheetSage2. Загрузите её в «Настройки › Модели › Музыкальные модели»."
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Распознавание речи для расшифровок и субтитров · дообученная NetEase Youdao модель Qwen3 ASR 1.7B, 30 языков, тайминг от встроенного выравнивателя · NetEase Youdao Model Use License"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Распознавание речи с разметкой говорящих для расшифровок и субтитров · OpenMOSS, более 50 языков, вся запись за один проход, тайминг от встроенного выравнивателя · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Распознавание речи"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Песни, инструментал и аранжировки."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Просмотр, прослушивание и использование песен из сообщества. Публикация своих работ остаётся доступной."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Превращает аудио и видео в текст и субтитры."
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio понимает только описания на английском и не поёт текст."
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Отрицания вроде «no …» или «without …» не убирают инструмент и могут сделать вокал зажатым. Лучше перечислите нужные инструменты, например «only piano and strings»."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Эти строки заметно длиннее остальных в той же части и могут прозвучать скомканно. Нажмите на строку, чтобы выделить её."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · слогов: {count}, у остальных около {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Опишите звук на английском, например footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 языков · Голос по умолчанию и клонирование · 44,1 кГц"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ языков · указания к подаче в квадратных скобках · Голос по умолчанию и клонирование · 44,1 кГц · рекомендуется 12 ГБ+ видеопамяти. Лицензия модели разрешает только исследовательское и некоммерческое использование."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Многоязычность и диалекты · Клонирование голоса и инструкции · 24 кГц"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Для клонирования нужна точная расшифровка референсного аудио."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Пишите указания в квадратных скобках прямо в тексте, например [whispering], [laughing] или [warm and happy]; формулировка может быть любой."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 требует 6–30 секунд референсного аудио."
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "В этом аудио не найдено нот."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Исходной расшифровки этой аранжировки больше нет, поэтому доли уже не настроить."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Для экспорта нот нужен MuseScore 4. Установите его с musescore.org или укажите путь к программе в YOVOICE_MUSESCORE."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore не записал ноты: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Преобразовать в MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Преобразовать"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Расшифровывает ноты каждого инструмента, затем находит доли, размер и тональность, чтобы такты совпали с песней."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Модель"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Большие модели точнее, но медленнее."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Инструменты"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Определить автоматически"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Только эти"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Если выбрать слышимые инструменты, модель не будет придумывать лишние партии."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Клавишные"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Гитара"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Бас"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Струнные"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Медные"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Деревянные духовые"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Синтезатор"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Вокал"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Ударные"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Выравнивать по сетке"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Нет · сохранить исполнение"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Восьмые"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Шестнадцатые"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Триоли восьмыми"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Триоли шестнадцатыми"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Авто выбирает сетку, к которой ноты и так ближе всего. Выравнивание делает ноты аккуратнее; «Нет» сохраняет живость исполнения."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Авто"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Авто ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Четвертные"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Тридцать вторые"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "LoRA этого проекта удалена. Выберите или импортируйте другую."
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Оригинал"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Метроном"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Громкость: {name}"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "Загружаются аудио, текст и настройки генерации этой версии, но не образцы голоса. После проверки песня станет общедоступной."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Текст ещё не синхронизирован, поэтому на странице сообщества его не будет. Сначала его можно синхронизировать на странице воспроизведения."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Поделиться без текста"
+    "defaultMessage": "Поделиться песней с текстом можно только после синхронизации текста. Синхронизируйте его на странице воспроизведения автоматически или построчно."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "У меня есть право делиться этой песней, и я принимаю условия сообщества"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "Настройки генерации"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Опорный голос: {name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Экспорт настроек"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "кат."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Песни по стилю и тексту; без текста получится инструментал · до 10 мин · 48 кГц стерео · Лицензия сообщества ACE Music, указывайте ACE Music при использовании"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Песни с вокалом по стилю и тексту; текст обязателен, без инструменталов · Лицензия сообщества MiniMax-Music3, при публикации укажите, что это ИИ"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "Расширенная YuE2 на 4,6 млрд: целые песни по тексту и стилю, сначала нотный лист · стилевые пакеты YuE2-3B не подходят · CC BY-NC-SA 4.0, только некоммерческое использование"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Звуковые эффекты по описанию на китайском или английском · до 30 с · 48 кГц · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Длительность (секунды)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Сила мелодического ориентира"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Шаги вывода"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Сэмплер"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Глубина цикла (выше — точнее и медленнее)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Сила ориентира на текст"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (по умолчанию)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

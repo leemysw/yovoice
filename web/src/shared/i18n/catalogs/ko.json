@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "설치됨"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "VRAM이 부족할 수 있습니다"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "이 모델은 {model}, GPU VRAM은 {vram}입니다. 생성할 때는 모델 외에도 캐시와 중간 결과를 둘 공간이 필요하며, 부족하면 몇 시간이 걸리거나 도중에 실패할 수 있습니다. 더 작은 정밀도로 바꾸세요."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "감정 프리셋 더 보기"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "템포 (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "박자와 마디"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "일정한 템포"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "녹음을 따르는 템포"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "실행 취소"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "감지 결과로"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "템포 절반"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "템포 두 배"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "템포"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "박자표"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "자동 ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "마디선"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "마디선을 한 박 앞으로"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "마디선을 한 박 뒤로"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "{beats}박 이동"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "감지한 대로"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "박자는 음표에서 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "한 템포로 배치"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "템포 변화"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "연주 따라가기"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "한 템포"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "음표 정리"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "강도"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "짧은 쉼표 채우기"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "쉼표 유지"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "16분까지"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "8분까지"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "한 박까지"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "앞쪽 빈 마디 지우기"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "악보는 원곡의 {seconds}초부터 시작하며, 그 앞의 빈 마디는 지웠습니다. 스템 미리 듣기에서도 원곡의 이 부분을 건너뜁니다."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "악보 PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore로 악보를 만드는 중…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "트랙 {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "모델이 멜로디 악보를 만들지 못했습니다. 다시 시도하거나 가사를 조정하세요."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "작곡 LoRA 때문에 YuE2가 깨진 악보(조표나 박자표 없음)를 써서 노래를 시작하지 않았습니다. 작곡 LoRA 강도를 낮춘 뒤 다시 시도하세요."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "곡에서 멜로디를 추출하려면 SheetSage2 모델이 필요합니다. 설정 › 모델 › 음악 모델에서 다운로드하세요."
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "음성 인식: 받아쓰기와 자막 · NetEase Youdao가 Qwen3 ASR 1.7B를 미세 조정, 30개 언어, 시간은 포함된 정렬 모델이 제공 · NetEase Youdao 모델 사용 라이선스"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "화자를 구분하는 음성 인식: 화자가 표시된 받아쓰기와 자막 · OpenMOSS, 50개 이상 언어, 녹음 전체를 한 번에 처리, 시간은 포함된 정렬 모델이 제공 · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "음성 인식"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "노래, 연주곡, 편곡."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "커뮤니티에서 공유한 곡을 둘러보고 미리 듣고 활용합니다. 내 작품 공유에는 영향이 없습니다."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "오디오나 동영상을 텍스트와 자막으로 바꿉니다."
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio는 영어 설명만 이해하며 가사를 부르지 않습니다."
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "“no …”, “without …” 같은 부정어로는 악기를 뺄 수 없고 노래가 답답하게 들릴 수 있습니다. 원하는 악기를 직접 적으세요. 예: “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "이 줄들은 같은 섹션의 다른 줄보다 훨씬 길어 급하게 들릴 수 있습니다. 클릭하면 해당 줄을 선택합니다."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count}음절, 다른 줄은 약 {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "원하는 효과음을 영어로 설명하세요. 예: footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11개 언어 · 기본 음색과 음색 복제 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80개 이상 언어 · 대괄호 연기 지시 · 기본 음색과 음색 복제 · 44.1 kHz · VRAM 12 GB 이상 권장. 모델 라이선스상 연구 및 비상업적 용도로만 사용할 수 있습니다."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "다국어 및 방언 · 음성 복제와 연기 지시 · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "복제하려면 참조 오디오의 정확한 전사를 입력해야 합니다."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "본문에 [whispering], [laughing], [warm and happy]처럼 대괄호로 연기 지시를 쓸 수 있습니다. 정해진 목록은 없습니다."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2에는 6–30초의 참조 오디오가 필요합니다."
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "이 오디오에서 음표를 찾지 못했습니다."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "이 편곡의 원본 채보 결과가 없어 박자를 더 이상 조정할 수 없습니다."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "악보를 내보내려면 MuseScore 4가 필요합니다. musescore.org에서 설치하거나 YOVOICE_MUSESCORE에 프로그램 경로를 지정하세요."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore가 악보를 만들지 못했습니다: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "MIDI로 변환"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "변환"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "악기별로 음표를 채보한 뒤 박자, 박자표, 조성을 찾아 마디를 원곡에 맞춥니다."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "모델"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "모델이 클수록 정확하지만 느립니다."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "악기"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "자동 인식"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "이것만"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "들리는 악기를 고르면 모델이 없는 파트를 만들어 내지 않습니다."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "건반"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "기타"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "베이스"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "현악"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "금관"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "목관"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "신시사이저"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "보컬"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "드럼"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "박자에 맞추기"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "끄기 · 연주 타이밍 유지"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "8분음표"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "16분음표"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "8분 셋잇단"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "16분 셋잇단"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "자동은 음표가 원래 가장 가까운 격자를 고릅니다. 맞추면 악보가 깔끔해지고, 끄면 연주의 느낌이 남습니다."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "자동"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "자동 ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "4분음표"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "32분음표"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "이 프로젝트가 쓰던 LoRA가 삭제되었습니다. 다른 LoRA를 선택하거나 가져오세요."
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "원곡"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "메트로놈"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name} 볼륨"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "이 버전의 오디오, 가사, 생성 설정이 업로드되며 참조 음색은 포함되지 않습니다. 심사를 통과하면 공개됩니다."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "가사가 아직 맞춰지지 않아 커뮤니티 페이지에 표시되지 않습니다. 먼저 재생 화면에서 가사를 맞출 수 있어요."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "가사 없이 공유"
+    "defaultMessage": "가사가 있는 곡은 가사를 맞춘 뒤에 공유할 수 있어요. 재생 화면에서 자동으로 맞추거나 한 줄씩 맞춰 주세요."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "이 곡을 공유할 권리가 있으며 커뮤니티 약관에 동의합니다"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "생성 설정"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "참조 음색: {name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "설정 내보내기"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "번호"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "스타일과 가사로 노래 생성, 가사를 비우면 연주곡 · 최대 10분 · 48 kHz 스테레오 · ACE Music 커뮤니티 라이선스, 사용 시 ACE Music 표기 필요"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "스타일과 가사로 보컬 곡 생성, 가사 필수이며 연주곡 불가 · MiniMax-Music3 커뮤니티 라이선스, 공개 시 AI 생성임을 표시"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2의 4.6B 확장판, 가사와 스타일로 곡 전체 생성, 먼저 멜로디 악보 작성 가능 · YuE2-3B 스타일 팩 사용 불가 · CC BY-NC-SA 4.0, 비상업용만"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "중국어 또는 영어 설명으로 효과음 생성 · 최대 30초 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "길이(초)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "멜로디 가이던스 강도"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "추론 단계 수"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "샘플러"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "루프 깊이(높을수록 정교하고 느림)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "가사 가이던스 강도"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3(기본)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

@@ -47,11 +47,20 @@ func TestVersionAtLeast(t *testing.T) {
 	}
 }
 
-// 模型要求的内核版本必须能被推荐版本满足，否则用户无法通过更新内核使用该模型。
+// 提供的模型要求的内核版本必须能被推荐版本满足，否则用户无法通过更新内核使用该模型；
+// 需要更新内核的模型留在 Upcoming，推荐版本升级后自动提供。
 func TestModelEngineMinimum(t *testing.T) {
 	for _, m := range Models {
 		if m.EngineMinimum != "" && (parseVersion(m.EngineMinimum) == nil || !VersionAtLeast(EngineVersion, m.EngineMinimum)) {
 			t.Errorf("%s 的 engineMinimum %q 无效或高于推荐版本 %s", m.ID, m.EngineMinimum, EngineVersion)
+		}
+	}
+	for _, m := range Upcoming {
+		if parseVersion(m.EngineMinimum) == nil || VersionAtLeast(EngineVersion, m.EngineMinimum) {
+			t.Errorf("%s 不应留在 Upcoming：engineMinimum %q，推荐版本 %s", m.ID, m.EngineMinimum, EngineVersion)
+		}
+		if _, err := Lookup(m.ID); err == nil {
+			t.Errorf("%s 需要更新的内核，不应提供", m.ID)
 		}
 	}
 }

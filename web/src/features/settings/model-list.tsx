@@ -25,13 +25,17 @@ function downloadStatusLabel(t: (key: string) => string, downloading: boolean, r
 function modelDescription(t: (key: string) => string, model: ModelPackage) {
   if (model.family === 'soundfont') return t(({ 'generaluser-gs-sf2': '@yovoice.settings.modelDesc.soundfontGeneralUser', 'sgm-v2-sf2': '@yovoice.settings.modelDesc.soundfontSgm' } as Record<string, string>)[model.id] ?? '@yovoice.settings.modelDesc.soundfont');
   if (model.family === 'ace_step') return t('@yovoice.settings.modelDesc.music');
-  if (model.family === 'yue2') return t('@yovoice.settings.modelDesc.yue2');
+  if (model.family === 'ace_music') return t('@yovoice.settings.modelDesc.aceMusic');
+  if (model.family === 'minimax_music3') return t('@yovoice.settings.modelDesc.minimaxMusic3');
+  if (model.family === 'yue2') return t(model.id.startsWith('yue2-rs-ftw-') ? '@yovoice.settings.modelDesc.yue2RsFtw' : '@yovoice.settings.modelDesc.yue2');
+  if (model.family === 'moss_soundeffect') return t('@yovoice.settings.modelDesc.mossSfx');
   if (model.family === 'stable_audio') return t(`@yovoice.settings.modelDesc.stableAudio.${model.variant || 'music'}`);
   if (model.family === 'sheetsage2') return t('@yovoice.settings.modelDesc.sheetsage2');
   if (model.family === 'lyric_align') return t('@yovoice.settings.modelDesc.lyricAlign');
   if (model.family === 'qwen3_asr') return t('@yovoice.settings.modelDesc.recognize');
   if (model.family === 'parakeet_tdt') return t('@yovoice.settings.modelDesc.parakeet');
   if (model.family === 'confucius4_r2t2') return t('@yovoice.settings.modelDesc.confucius');
+  if (model.family === 'moss_transcribe_diarize') return t('@yovoice.settings.modelDesc.mossDiarize');
   if (model.family === 'htdemucs_6stems') return t('@yovoice.settings.modelDesc.stems');
   if (model.family === 'bs_roformer') return t('@yovoice.settings.modelDesc.vocalSplit');
   if (model.family === 'muscriptor') return t('@yovoice.settings.modelDesc.muscriptor');
@@ -47,6 +51,7 @@ function modelDescription(t: (key: string) => string, model: ModelPackage) {
   if (model.family === 'gradium_phonon') return t('@yovoice.settings.modelDesc.gradium');
   if (model.family === 'fish_drama3') return t('@yovoice.settings.modelDesc.drama');
   if (model.family === 'audio8_tts') return t('@yovoice.settings.modelDesc.audio8');
+  if (model.family === 'fish_audio') return t('@yovoice.settings.modelDesc.fish');
   if (model.family === 'cosyvoice3') return t('@yovoice.settings.modelDesc.cosyvoice');
   return model.version === '2.5' ? t('@yovoice.settings.modelDesc.25') : t('@yovoice.settings.modelDesc.basic');
 }

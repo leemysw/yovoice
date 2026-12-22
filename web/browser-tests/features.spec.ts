@@ -47,3 +47,22 @@ test('停在已隐藏功能的页面时回到语音生成', async ({ page }) => 
   await expect(page.getByTestId('nav-transcribe')).toHaveCount(0);
   await expect(page.getByTestId('nav-text')).toHaveAttribute('aria-current', 'page');
 });
+
+test('社区音乐可以单独关闭，音乐生成关闭时它的开关也一并隐藏', async ({ page }) => {
+  await seedState(page, emptyState());
+  await page.goto('/');
+  await expect(page.getByTestId('nav-community-music')).toBeVisible();
+  await page.getByTestId('nav-settings').click();
+  await page.getByRole('switch', { name: '社区音乐' }).click();
+  await expect.poll(() => saved(page)).toEqual(['community']);
+  await expect(page.getByTestId('nav-community-music')).toHaveCount(0);
+  await expect(page.getByTestId('nav-music')).toBeVisible();
+  // 音乐生成关闭时社区音乐不再单独列出；重新打开后恢复为之前的状态。
+  await page.getByRole('switch', { name: '音乐生成' }).click();
+  await expect(page.getByRole('switch', { name: '社区音乐' })).toHaveCount(0);
+  await page.getByRole('switch', { name: '音乐生成' }).click();
+  await expect(page.getByRole('switch', { name: '社区音乐' })).not.toBeChecked();
+  await page.getByRole('switch', { name: '社区音乐' }).click();
+  await expect(page.getByTestId('nav-community-music')).toBeVisible();
+  await expect.poll(() => saved(page)).toEqual([]);
+});

@@ -67,6 +67,8 @@ func New(root string) (*Workbench, error) {
 		return download.Proxy(req, preferences.ProxyURL)
 	}
 	w := &Workbench{Store: s, engine: engine.New(root), client: &http.Client{Transport: transport}, bundled: map[string]bundledRuntime{}}
+	// 内核报告的显存只随状态广播，界面据此提醒所选模型装不下。
+	w.engine.OnGPU(func(g schema.GPUMemory) { _ = w.Store.Update(func(s *schema.State) { s.GPU = &g }, false) })
 	w.assistant = assistant.New(root, assistant.Options{Tools: assistantTools, NewServer: w.newAssistantServer})
 	w.engine.Configure(s.Read().Preferences.Engine)
 	// 先找回已解压的内核再清理，避免把仍可使用的 GPU 内核当作残留删除。

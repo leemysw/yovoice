@@ -70,6 +70,16 @@ test('Audio8 TTS 默认音色不带声音描述，克隆原文必填', async ({ 
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1') ?? '{}').drafts?.[0]?.referenceText)).toBe('逐字参考原文。');
 });
 
+test('Fish Audio S2 Pro 提示方括号语气指令，高级设置用自己的参数，克隆原文必填', async ({ page }) => {
+  await openModel(page, 'fish-s2-pro-q8');
+  await expect(page.getByRole('radio', { name: '默认音色', exact: true })).toBeChecked();
+  await expect(page.getByText('正文里可以用方括号写语气')).toBeVisible();
+  await page.locator('summary').filter({ hasText: '高级设置' }).click();
+  await expect(page.getByRole('spinbutton', { name: '长文分段字数（0 为模型默认）', exact: true })).toHaveValue('120');
+  await page.getByRole('radio', { name: '音色克隆', exact: true }).click();
+  await expect(page.getByRole('textbox', { name: '参考音频原文 必填', exact: true })).toHaveAttribute('aria-required', 'true');
+});
+
 test('CosyVoice 3 填写演绎指令后停用参考原文', async ({ page }) => {
   await openModel(page, 'cosyvoice3-0.5b-q8');
   const transcript = page.getByRole('textbox', { name: '参考音频原文（可选）', exact: true });

@@ -1,6 +1,6 @@
 import { openProjectHistory, saveAsCharacter } from './project-actions';
 import { seedState } from './seed';
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { emptyState, synthesisSettings } from '../src/shared/workbench';
 
 test('角色退出保存、无修改退出、另存为和应用保留正文', async ({ page }) => {
@@ -77,21 +77,43 @@ test('角色编辑器按 Esc 关闭：没有修改直接关闭，有修改先确
   await expect(page.getByRole('heading', { name: '旁白', exact: true })).toBeVisible();
 });
 
-test('从生成记录保存参考音频，删除生成记录后仍保留素材和原文', async ({ page }, testInfo) => {
-  const state = emptyState();
-  const id = 'a'.repeat(32);
-  state.history = [{ id, title: '历史旁白', fileName: id + '.wav', createdAt: new Date().toISOString(), duration: 1, settings: { ...state.drafts[0], text: '历史片段实际的台词。' } }];
-  await page.goto('/');
-  await page.evaluate(async state => {
+// 预览模式的生成音频存在 IndexedDB：写入一秒静音 WAV，试听与导出才能读到文件。
+async function storeAudio(page: Page, fileName: string) {
+  await page.evaluate(async fileName => {
     const data = new ArrayBuffer(32044); const view = new DataView(data);
     const text = (at: number, value: string) => [...value].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
     text(0, 'RIFF'); view.setUint32(4, 32036, true); text(8, 'WAVEfmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); text(36, 'data'); view.setUint32(40, 32000, true);
     await new Promise<void>((resolve, reject) => {
       const req = indexedDB.open('voice-workbench-audio', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('audio');
-      req.onsuccess = () => { const db = req.result; const tx = db.transaction('audio', 'readwrite'); tx.objectStore('audio').put(new Blob([data], { type: 'audio/wav' }), state.history[0].fileName); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); };
+      req.onsuccess = () => { const db = req.result; const tx = db.transaction('audio', 'readwrite'); tx.objectStore('audio').put(new Blob([data], { type: 'audio/wav' }), fileName); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); };
     });
-  }, state);
+  }, fileName);
+}
+
+test('历史记录显示这一版所用的参考音色，导出的默认文件名带上音色名', async ({ page }) => {
+  const state = emptyState();
+  const id = 'a'.repeat(32), voiceId = 'c'.repeat(32);
+  state.voices = [{ id: voiceId, name: '小雨', fileName: voiceId + '.wav', duration: 6, referenceText: '你好。' }];
+  state.history = [{ id, title: '历史旁白', fileName: '20261210-120000_历史片段.wav', createdAt: new Date().toISOString(), duration: 1, settings: { ...state.drafts[0], voiceId, text: '历史片段实际的台词。' } }];
+  await page.goto('/');
+  await storeAudio(page, state.history[0].fileName);
+  await seedState(page, state); await page.reload();
+  await page.locator('.recent-projects .project-link').first().click();
+  await openProjectHistory(page);
+  await expect(page.locator('.history-item .history-meta')).toContainText('小雨');
+  await page.getByRole('button', { name: '音频操作', exact: true }).click();
+  const download = page.waitForEvent('download');
+  await page.getByRole('menuitem', { name: /^导出音频/ }).click();
+  expect((await download).suggestedFilename()).toBe('20261210-120000_历史片段_小雨.wav');
+});
+
+test('从生成记录保存参考音频，删除生成记录后仍保留素材和原文', async ({ page }, testInfo) => {
+  const state = emptyState();
+  const id = 'a'.repeat(32);
+  state.history = [{ id, title: '历史旁白', fileName: id + '.wav', createdAt: new Date().toISOString(), duration: 1, settings: { ...state.drafts[0], text: '历史片段实际的台词。' } }];
+  await page.goto('/');
+  await storeAudio(page, state.history[0].fileName);
   await seedState(page, state); await page.reload();
   await expect(page.getByRole('button', { name: '保存为参考音频', exact: true })).toHaveCount(0);
   await page.locator('.recent-projects .project-link').first().click();

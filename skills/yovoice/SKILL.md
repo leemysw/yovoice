@@ -53,7 +53,7 @@ yovoice generate --text-file narration.txt --reference voice.wav --model index-2
 
 ## 写歌与音效
 
-用户要一首歌、带人声的音乐或一段音效时，阅读[音乐参考](references/music.md)：用 ACE-Step、YuE2 或 Stable Audio 3 的 `generate`，`--text` 写风格，歌词单独传入。
+用户要一首歌、带人声的音乐或一段音效时，阅读[音乐参考](references/music.md)：用 ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3 或 MOSS-SoundEffect v2 的 `generate`，`--text` 写风格，歌词单独传入。
 
 ## 转写、分轨与转 MIDI
 

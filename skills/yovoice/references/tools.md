@@ -4,9 +4,9 @@
 
 | 命令 | 需要的模型 | 输入上限 |
 | --- | --- | --- |
-| `transcribe` | `qwen3-asr-0.6b-q8`（约 2.3 GB）、`qwen3-asr-1.7b-q8`（约 3.6 GB）、`confucius4-r2t2-q8`（约 3.6 GB）或 `parakeet-tdt-0.6b-v3-q8`（约 0.9 GB，只支持欧洲语言），装一个即可 | 默认 4 GB、60 分钟，可在 App“设置 › 常规 › 语音转写”调整 |
+| `transcribe` | `qwen3-asr-0.6b-q8`（约 2.3 GB）、`qwen3-asr-1.7b-q8`（约 3.6 GB）、`confucius4-r2t2-q8`（约 3.6 GB）、`parakeet-tdt-0.6b-v3-q8`（约 0.9 GB，只支持欧洲语言）或 `moss-transcribe-diarize-q8`（约 2.3 GB，50 多种语言，字幕每行标出说话人 S01、S02……），装一个即可 | 默认 4 GB、60 分钟，可在 App“设置 › 常规 › 语音转写”调整 |
 | `separate` | `htdemucs-6stems-q8`（42 MB）；另装 `bs-roformer-q8`（173 MB）时人声更干净 | 10 分钟 |
-| `to-midi` | `muscriptor-small-f32`（412 MB） | 10 分钟 |
+| `to-midi` | `muscriptor-small-f32`（412 MB）、`muscriptor-medium-f32`（1.2 GB）或 `muscriptor-large-f32`（5.5 GB），越大越准越慢，装一个即可 | 10 分钟 |
 
 ## 语音转写为字幕
 
@@ -37,4 +37,12 @@ yovoice to-midi song.mp3 --output song.mid --json
 yovoice to-midi song.mp3 --output song.json --json
 ```
 
-`.mid` 是多乐器 MIDI（含鼓）；`.json` 是编曲乐谱，可以按[编曲参考](score.md)修改，再用 `yovoice score render` 渲染。扒出的音符是近似结果，复杂编配会有遗漏或错音。
+`.mid` 是多乐器 MIDI（含鼓）；`.json` 是编曲乐谱，可以按[编曲参考](score.md)修改，再用 `yovoice score render` 渲染。小节按从音符里找出的节拍、拍号排好，歌曲忽快忽慢时带分段速度，`key` 是检测到的调性。扒出的音符是近似结果，复杂编配会有遗漏或错音。
+
+- 装了几个 MuScriptor 时默认用最大的，`--model muscriptor-small-f32` 指定。
+- 用户说明了编制时用 `--instruments` 只转这些乐器（逗号分隔，如 `acoustic_piano,electric_bass,drums`），能减少凭空多出的声部；写错名称时报错会列出全部可选名称。
+- 默认 `--quantize auto` 按演奏挑网格对齐；`--quantize 4` 固定对齐到十六分音符（1 四分、2 八分、3 八分三连、6 十六分三连、8 三十二分），`--quantize 0` 保留演奏时值。`--quantize-strength 0.5` 只往网格挪一半，保留一些律动。
+- 要更干净的乐谱时加 `--fill-gaps 0.25`（把十六分以内的休止并进前一个音）和 `--trim-leading-bars`（去掉开头空小节，乐谱不再从原曲 0 秒开始）。
+- 歌曲本来是一个速度、检测却跟着演奏忽快忽慢时加 `--fixed-tempo`；拍号判错时用 `--meter 3` 指定。
+- 要 PDF 乐谱时，用 `yovoice score sheets song.json --output-dir sheets/` 交给本机的 MuseScore 4 排版：写出总谱、分谱、吉他贝斯六线谱和 MusicXML。没装 MuseScore 会报错，请用户从 musescore.org 安装。
+- 知道歌曲速度（如用户给出或生成时设过 BPM）时加 `--bpm 120`，避免判成半速或倍速。

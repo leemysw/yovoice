@@ -37,7 +37,7 @@ Scores do not need the inference engine or a GPU.
 3. In the track table, change the instrument (GM program), role and target level, or turn a track off.
 4. The inspector edits tempo, meter and key, and lists when each section starts and ends so you can line them up with narration.
 5. Render music to create a mixed WAV, kept as a version of the project that you can play and export.
-6. Export saves MIDI or score JSON. To have an Agent write the score, give it the [format](#format) below or the tools in [CLI and Agents](#cli-and-agents).
+6. Export saves MIDI or score JSON. In the desktop app, *Sheet music PDF (MuseScore)* also engraves the score with MuseScore 4 into a folder: full score, one PDF per part, tablature for guitar and bass, and MusicXML. Install MuseScore 4 from musescore.org first. To have an Agent write the score, give it the [format](#format) below or the tools in [CLI and Agents](#cli-and-agents).
 7. With an [AI service](ai.md) set up, ask the assistant to write a whole arrangement from a description and a length, and keep revising it in the conversation.
 
 ## Format
@@ -106,10 +106,12 @@ Under narration you will usually lower the whole bed further on the timeline.
 yovoice score render score.json --output music.wav --stems stems/
 yovoice score midi score.json --output score.mid
 yovoice score from-midi song.mid --output score.json
+yovoice score sheets score.json --output-dir sheets/
 ```
 
 - `render` reads score JSON or MIDI and writes a mixed WAV; `--stems DIR` also writes each levelled track (`01-Piano.wav`, …). `--soundfont ID` picks another installed sound font.
 - `midi` / `from-midi` convert between score JSON and standard MIDI without a sound font.
+- `sheets` engraves with MuseScore 4 (installed separately; set `YOVOICE_MUSESCORE` if it isn't found) and writes the MIDI, MusicXML, a full-score PDF, a PDF per part and a tablature PDF for guitar and bass. The directory must be empty or new; `--triplets` suits music in triplets. stdout has `{"folder": "...", "files": [...]}`.
 - Existing files are never overwritten. On success stdout has JSON: `{"path": "...", "duration": 54.9, "bars": 22, "tracks": 7, "stems": "..."}`.
 
 The remote service's MCP exposes `render_score` with `title`, `score` and an optional `soundFont` (an installed sound font ID), returning `id`, `duration` and `downloadPath`; see the [API guide](api.md).

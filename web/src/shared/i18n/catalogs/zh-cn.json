@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "已安装"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "显存可能不够"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "这个模型 {model}，显卡显存 {vram}。除了模型本身，生成时还要放缓存和中间结果；装不下时会慢到几个小时，甚至中途失败。建议换体积更小的精度。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "更多情绪预设"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "节拍与小节"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "速度稳定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "速度跟随录音"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "撤销"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "恢复检测结果"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "速度减半"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "速度加倍"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "速度"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍号"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自动（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小节线"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小节线提前一拍"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小节线推后一拍"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "已移 {beats} 拍"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "按检测结果"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "节拍是从音符里找出来的。小节感觉不对时，先试试速度减半或加倍，再移动小节线，直到第一拍落在重拍上。调整会重新读取原始转写，覆盖对音符的修改；撤销可以找回。"
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "按一个速度排"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "速度变化"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "跟着演奏"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "一个速度"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "整理音符"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "对齐力度"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "补齐短休止"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "保留休止"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "十六分以内"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "八分以内"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "一拍以内"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "去掉开头空小节"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "乐谱从原曲 {seconds} 秒处开始，前面的空小节已去掉；分轨试听里原曲也会跳过这一段。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "乐谱 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "正在用 MuseScore 排版…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "声部 {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "模型没有写出旋律谱，请重试或调整歌词。"
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。"
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "从歌曲提取旋律需要 SheetSage2 模型，请在“设置 › 模型 › 音乐模型”中下载。"
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "语音识别：转写音频、生成字幕 · 网易有道基于 Qwen3 ASR 1.7B 微调，30 种语言，由包内的对齐模型给出时间 · 遵循网易有道模型使用协议"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "语音识别并区分说话人：转写音频、生成带说话人的字幕 · OpenMOSS，50 多种语言，整段一次识别，由包内的对齐模型给出逐字时间 · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "语音识别"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌曲、纯音乐与编曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "浏览、试听和使用社区分享的歌曲；分享作品不受影响。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "把音频或视频转成文字和字幕。"
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio 只理解英文描述，不演唱歌词。"
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "“no …”“without …”这类否定词挡不住乐器，还可能让演唱发闷。直接写出要哪些乐器，例如“only piano and strings”。"
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "这几行比同段其他行长出一截，唱起来可能会赶。点一下选中那一行。"
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} 个音节，同段约 {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "用英文描述你想要的音效，例如 footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 种语言 · 默认音色与音色克隆 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 种语言 · 方括号语气指令 · 默认音色与音色克隆 · 44.1 kHz · 建议 12 GB 以上显存。模型许可仅限研究与非商业用途。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多语言与方言 · 音色克隆与演绎指令 · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "克隆时必须填写参考音频的逐字原文。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "正文里可以用方括号写语气，如 [whispering]、[laughing]、[warm and happy]，不限固定列表。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 需要 6–30 秒的参考音频。"
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "没有从这段音频里识别出音符。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "这个编曲的原始转写结果已经不在了，不能再调整节拍。"
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "导出乐谱需要 MuseScore 4。请从 musescore.org 安装，或用 YOVOICE_MUSESCORE 指向它的程序。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore 没写出乐谱：{detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "转为 MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "开始转换"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "逐个乐器扒出音符，再从音符里找出节拍、拍号和调性，让小节对上原曲。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "模型"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "模型越大越准，也越慢。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "乐器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自动识别"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "只转这些"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "选上听得到的乐器，模型就不会凭空多出声部。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "键盘"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "吉他"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "贝斯"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦乐"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "铜管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "合成器"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "人声"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "鼓"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "对齐节拍"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "不对齐 · 保留演奏时值"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "八分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "十六分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "八分三连音"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "十六分三连音"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "自动会挑音符本来最贴近的网格。对齐后乐谱更整齐；不对齐能保留演奏的律动。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自动"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自动（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "四分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "三十二分音符"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "这个作品用的 LoRA 已被删除，请重新选择或导入。"
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "节拍器"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}音量"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "会上传这一版的音频、歌词和生成设置，不包含参考音色。审核通过后公开。"
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "歌词还没对齐，社区页不会显示歌词。可以先在播放页对齐后再分享。"
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "不带歌词分享"
+    "defaultMessage": "有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。"
   },
   "@yovoice.community.terms": {
     "defaultMessage": "我有权分享这首歌，并同意社区条款"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "生成配置"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "参考音色：{name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "导出生成配置"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "编号"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "根据风格和歌词生成歌曲，歌词留空即纯音乐 · 最长 10 分钟 · 48 kHz 立体声 · ACE Music 社区许可，使用时需注明 ACE Music"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "根据风格和歌词生成演唱的歌曲，必须有歌词，不做纯音乐 · MiniMax-Music3 社区许可，公开发布需注明由 AI 生成"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 的 4.6B 扩展版，按歌词和风格生成整首歌，可先写出旋律谱 · 不能用 YuE2-3B 的风格包 · CC BY-NC-SA 4.0，仅限非商业用途"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "根据中文或英文描述生成音效 · 最长 30 秒 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "时长（秒）"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "旋律引导强度"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "推理步数"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "采样方式"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "循环深度（越高越细致、越慢）"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "歌词引导强度"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3（默认）"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

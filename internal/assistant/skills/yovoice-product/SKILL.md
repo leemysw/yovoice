@@ -13,13 +13,13 @@ yovoice runs every model locally through its inference engine. Models and the en
 | --- | --- | --- |
 | text | 语音生成 Voice | One script read by one voice. Model, voice and advanced options sit in the right inspector. |
 | story | 故事配音 Story | Multi-speaker dubbing: speakers, lines (cues) and a timeline. Each line can be regenerated alone. Novels and subtitle files can be imported. |
-| music | 音乐 Music | Songs or instrumentals from a style prompt and lyrics (ACE-Step, YuE2), or instrumental music from an English description (Stable Audio 3). YuE2 can write an editable melody score first or extract one from a song (cover). For YuE2 the right panel also has 歌曲展开 Song shape chips (sung language, tempo, opening, development, ending) that add phrases to the style. A version's menu can separate stems or transcribe to MIDI; both results open in the 分轨工作台 stem studio (play all tracks together with mute/solo/volume; reopen via 打开分轨 Open stems, or 分轨试听 Preview tracks on a score project). Stems are a fixed six (drums, bass, vocals, guitar, piano, other; guitar/piano are weak); with the optional BS-RoFormer model vocals come out cleaner. For per-instrument parts suggest 转为 MIDI. |
+| music | 音乐 Music | Songs or instrumentals from a style prompt and lyrics (ACE-Step, YuE2), instrumental music from an English description (Stable Audio 3), or sung songs that need lyrics (MiniMax-Music3, no instrumentals). YuE2 can write an editable melody score first or extract one from a song (cover). For YuE2 the right panel also has 歌曲展开 Song shape chips (sung language, tempo, opening, development, ending) that add phrases to the style. A version's menu can separate stems or transcribe to MIDI; both results open in the 分轨工作台 stem studio (play all tracks together with mute/solo/volume; reopen via 打开分轨 Open stems, or 分轨试听 Preview tracks on a score project). Stems are a fixed six (drums, bass, vocals, guitar, piano, other; guitar/piano are weak); with the optional BS-RoFormer model vocals come out cleaner. For per-instrument parts suggest 转为 MIDI. |
 | score | 编曲 Arrangement | Multi-track score rendered through a SoundFont. |
-| sfx | 音效 Sound effects | Short sound effects from an English description (Stable Audio 3 Small SFX or Medium), default 5 s; rework or inpaint an existing take. |
+| sfx | 音效 Sound effects | Short sound effects from an English description (Stable Audio 3 Small SFX or Medium, rework or inpaint an existing take) or a Chinese or English one (MOSS-SoundEffect v2, up to 30 s), default 5 s. |
 | characters | 我的声音 Voice library | Saved characters: designed or cloned voices with a preview, reusable across works. |
 | voices | 参考音色 References | Uploaded reference recordings (≤ 20 MB, one clean speaker). Recordings longer than 60 s (up to 10 min) are trimmed automatically to the clearest 5–15 s; the crop dialog's Auto pick does the same for an existing reference. |
 | history | 历史 History | Every generated take; play, reuse settings, save as a voice. |
-| settings | 设置 Settings | Tabs: 常规 General (language, proxy, download source, storage location, 功能显示 Features: hide 故事配音 Story, 音乐生成 Music, 语音转写 Transcribe or Ocho), 模型 Models (one tab with sub-tabs 默认模型 Defaults (which speech recognizer is used, and whether lyric alignment separates vocals with BS-RoFormer or a downloaded HTDemucs 6-stem, which is faster), 语音模型 Voice models, 音乐模型 Music models (ACE-Step, YuE2, Stable Audio 3, SheetSage2, optional Lyric Aligner), 编曲音色库 SoundFonts and 语音识别模型 Speech recognition (Qwen3 ASR, Confucius4-R2T2, Parakeet); download/remove), 推理引擎 Engine (install, compute device, 运行参数 Runtime: threads, GPU device, idle unload, model session options), AI 服务 AI provider (also the model Ocho uses), 资源 Assets (files and cleanup), 日志 Logs (filter, export diagnostics), 本机接口 Local API (HTTP/MCP for other apps). |
+| settings | 设置 Settings | Tabs: 常规 General (language, proxy, download source, storage location, 功能显示 Features: hide 故事配音 Story, 音乐生成 Music, 社区音乐 Community Music (hidden with Music too; sharing still works), 语音转写 Transcribe or Ocho), 模型 Models (one tab with sub-tabs 默认模型 Defaults (which speech recognizer is used, and whether lyric alignment separates vocals with BS-RoFormer or a downloaded HTDemucs 6-stem, which is faster), 语音模型 Voice models, 音乐模型 Music models (ACE-Step, YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2, SheetSage2, optional Lyric Aligner), 编曲音色库 SoundFonts and 语音识别模型 Speech recognition (Qwen3 ASR, Confucius4-R2T2, Parakeet); download/remove), 推理引擎 Engine (install, compute device, 运行参数 Runtime: threads, GPU device, idle unload, model session options), AI 服务 AI provider (also the model Ocho uses), 资源 Assets (files and cleanup), 日志 Logs (filter, export diagnostics), 本机接口 Local API (HTTP/MCP for other apps). |
 
 The assistant opens with ⌘J / Ctrl+J, the launcher in the corner, or the title bar button.
 
@@ -36,7 +36,7 @@ The assistant opens with ⌘J / Ctrl+J, the launcher in the corner, or the title
 | Breeze TTS 2 (~3B) | Very natural Chinese/English design, cloning and voice direction; non-commercial licence; GPU recommended | Cloning needs 5–15 s clean audio and a word-for-word transcript |
 | Kokoro-82M | Fastest, tiny, CPU friendly; built-in voices only, no cloning or emotion. 1.1-zh has 100 Chinese voices. | Speaker |
 
-Speech recognizers (optional, not generation models; Settings › Models › Speech recognition): Qwen3 ASR 0.6B / 1.7B and Confucius4-R2T2 (NetEase Youdao fine-tune of Qwen3 ASR 1.7B; its bundled aligner adds the timing) — 30 languages incl. Chinese, Japanese, Korean — and Parakeet TDT 0.6B v3 (25 European languages, needs engine v0.9.3). With several installed, the user picks one under Settings › Models › Defaults; otherwise the first installed is used. the 识别 Recognize button next to a reference transcript field, or in the voice editor, turns the selected voice sample into text. A sample with no transcript keeps the recognized text. The 语音转写 Transcribe page (sidebar) turns uploaded audio or video, or a recording made there (录音 Record), up to 1 hour and 4 GB by default (video works too; both limits and the subtitle line rules — max characters, max seconds per line, pause length — are adjustable in 设置 › 常规 › 语音转写 Settings › General › Transcribe), into text with word timing. Transcripts are saved in a list; opening one edits the subtitles (edit text, split at the cursor, merge with the next line, delete, find and replace, undo, play a line from the saved audio), saves automatically, and exports SRT / WebVTT or copies the text. 导出字幕 Export subtitles on a speech version aligns its known text to the audio (the ASR package or the lyric aligner package works) and saves SRT / WebVTT. Needs inference engine v0.9.1 or later.
+Speech recognizers (optional, not generation models; Settings › Models › Speech recognition): Qwen3 ASR 0.6B / 1.7B and Confucius4-R2T2 (NetEase Youdao fine-tune of Qwen3 ASR 1.7B; its bundled aligner adds the timing) — 30 languages incl. Chinese, Japanese, Korean — Parakeet TDT 0.6B v3 (25 European languages, needs engine v0.9.3), and MOSS-Transcribe-Diarize (50+ languages, needs engine v0.9.7; recognizes the whole recording in one pass and labels each subtitle line with its speaker, S01, S02 …, which SRT / WebVTT export and copy include). With several installed, the user picks one under Settings › Models › Defaults; otherwise the first installed is used. the 识别 Recognize button next to a reference transcript field, or in the voice editor, turns the selected voice sample into text. A sample with no transcript keeps the recognized text. The 语音转写 Transcribe page (sidebar) turns uploaded audio or video, or a recording made there (录音 Record), up to 1 hour and 4 GB by default (video works too; both limits and the subtitle line rules — max characters, max seconds per line, pause length — are adjustable in 设置 › 常规 › 语音转写 Settings › General › Transcribe), into text with word timing. Transcripts are saved in a list; opening one edits the subtitles (edit text, split at the cursor, merge with the next line, delete, find and replace, undo, play a line from the saved audio), saves automatically, and exports SRT / WebVTT or copies the text. 导出字幕 Export subtitles on a speech version aligns its known text to the audio (the ASR package or the lyric aligner package works) and saves SRT / WebVTT. Needs inference engine v0.9.1 or later.
 
 Hardware rule of thumb: Kokoro runs on any CPU; cloning models want 4–6 GB VRAM or 8 GB+ Apple Silicon; music models want 12 GB+ VRAM or 16 GB+ Apple Silicon. Q8 is the smallest precision with near-original quality; BF16/F16/ORIG are larger and slightly better.
 
@@ -47,8 +47,10 @@ Recommend in this order: what the user already has installed (list_models), then
 - ACE-Step 1.5 Turbo / XL Turbo: songs or instrumentals from style (≤ 512 chars) + lyrics (≤ 4000 chars, [verse] [chorus] tags). Duration auto or 10–300 s. XL is higher quality and much larger.
 - YuE2 3B: vocal songs (length follows the lyrics) or instrumentals (writes a score, then instruments play the vocal melody; lyrics optional), non-commercial licence. Can plan an ABC melody score first or cover a song via SheetSage2 (yovoice-music skill).
 - Stable Audio 3 Small Music / Small SFX / Medium: instrumental music (Small Music, Medium) or sound effects (Small SFX) from an English description; no lyrics or vocals. Duration 1–120 s (Small) or up to 380 s (Medium), default 30 s for music and 5 s for sound effects. The 生成方式 setting can also start from an existing take of the same work: 改编 Rework (`edit` = `init_audio`, `init_noise_level` 0–1, lower stays closer) or 局部重绘 Inpaint (`edit` = `inpaint_audio`, `inpaint_start`/`inpaint_end` seconds), with `sourceGenerationId` naming the take. Stability AI Community License (free under USD 1M yearly revenue).
+- MiniMax-Music3 (Q4 / Q8): sung songs from a style description + lyrics (lyrics required, no instrumentals). Duration 10–300 s is a budget; the song may end earlier. Community licence: the name MiniMax-Music3 must be shown, and published songs must be labelled as AI-generated.
+- MOSS-SoundEffect v2 (Q8 / BF16): sound effects from a Chinese or English description, 0.1–30 s. Apache-2.0.
 - SheetSage2: extracts melody and chords from a song for YuE2 covers.
-- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version.
+- Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version. Without it, songs YuE2 sang from a score still get word timing from the score's notes (line starts from the detected vocals or line sync).
 - SoundFonts (MuseScore General, GeneralUser GS, SGM-V2.01) render arrangements on the score page.
 - All music models need inference engine v0.9.1 or later.
 
@@ -88,6 +90,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `community.rejected` 社区没有接受这次请求：{message}
 - `community.tooLarge` 这首歌超过了社区的大小上限（{limit} MB）。
 - `community.sourceInvalid` 只有完整的歌曲版本可以分享。
+- `community.lyricsUnaligned` 有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。
 - `community.reason.emailUnverified` 请先在 leemysw 账号里验证邮箱，再来分享。
 - `community.reason.dailyLimit` 今天的分享次数已用完，明天再来。
 - `community.reason.pendingLimit` 待审核的分享太多了，等审核完成后再提交。
@@ -181,6 +184,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.midiInvalid` 无法读取这个 MIDI 文件，请使用含音符的标准类型 0 或 1 MIDI。
 - `error.melodyInvalid` 旋律谱有误：{issue}
 - `error.melodyEmpty` 模型没有写出旋律谱，请重试或调整歌词。
+- `error.melodyGarbled` 作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。
 - `error.coverModelRequired` 从歌曲提取旋律需要 SheetSage2 模型，请在“设置 › 模型 › 音乐模型”中下载。
 - `error.melodySoundFontRequired` 试听旋律谱需要一个音色库，请在“设置 › 模型 › 编曲音色库”中下载。
 - `error.alignModelRequired` 请先在设置的音乐模型里下载歌词对齐模型
@@ -201,6 +205,9 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.stemsMissing` 这个版本还没有分轨，请先分离音轨。
 - `error.midiModelRequired` 转为 MIDI 需要 MuScriptor 模型，请先在设置的模型里下载。
 - `error.midiEmpty` 没有从这段音频里识别出音符。
+- `error.midiSourceMissing` 这个编曲的原始转写结果已经不在了，不能再调整节拍。
+- `error.museScoreMissing` 导出乐谱需要 MuseScore 4。请从 musescore.org 安装，或用 YOVOICE_MUSESCORE 指向它的程序。
+- `error.sheetExport` MuseScore 没写出乐谱：{detail}
 - `error.adapterMissing` 这个作品用的 LoRA 已被删除，请重新选择或导入。
 - `error.adapterInvalid` 这不是有效的 safetensors 文件，请选择 YuE2 的 LoRA 文件。
 - `error.adapterUnsupported` 这个 LoRA 改的是 YuE2 没有的层（{detail}）。为 ComfyUI 的 YuE 节点做的 LoRA 不能在这里用，请选择为 YuE2 作曲或音色阶段训练的 LoRA。

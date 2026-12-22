@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type RefObject } from 'react';
 import { call, saveText } from '../../shared/lib/client';
 import { noticeMessage } from '../../shared/lib/call-error';
-import type { Activity, AlignedWord, Generation } from '../../shared/workbench';
+import type { Activity, AlignedWord, Generation, MelodyInspection } from '../../shared/workbench';
 import { alignedTimeline, alignLyrics, withWords } from './lyric-align';
+import { scoreWords, songScore, type ScoreNote } from './lyric-score';
 import { activeLyric, lyricRows, lyricTimeline, lyricsToLrc, type LyricLine } from './lyric-timing';
 import { editableLines } from './lyric-word-editor';
 import type { SongVoice } from './use-song-analysis';
@@ -13,7 +14,8 @@ const undoRewind = 3;
 export type LyricTiming = ReturnType<typeof useLyricTiming>;
 
 // 播放页的歌词时间状态：歌词时间先按音频里的人声片段自动定位，判断不可靠时按时长估算；可以边听边逐行校准，校准结果随版本保存。
-// 每行再按人声分出逐字时间；下载了歌词对齐模型时可以一键逐字对齐，结果随版本保存，和手动校准以最近一次为准；也可以逐字编辑。
+// 每行再按人声分出逐字时间；YuE2 按谱演唱的版本改按旋律谱推算（每句起点仍按音频或校准结果，句内按音符时值）。
+// 下载了歌词对齐模型时可以一键逐字对齐，结果随版本保存，优先于推算，和手动校准以最近一次为准；也可以逐字编辑。
 // voice 是音频分析得到的人声片段；title 用于导出 LRC；读取、保存、对齐、导出失败都通过 setNotice 在页内提示。
 export function useLyricTiming({ item, versions, title, voice, duration, time, audio, stage, aligner, activity, getAligner, seek, play, setNotice }: {
   item: Generation; versions: Generation[]; title: string; voice: SongVoice | null; duration: number; time: number;
@@ -33,9 +35,23 @@ export function useLyricTiming({ item, versions, title, voice, duration, time, a
   const lyrics = item.settings.instrumental ? '' : item.settings.lyrics ?? '';
   const rows = useMemo(() => lyricRows(lyrics), [lyrics]);
   const auto = useMemo(() => voice ? alignLyrics(rows, voice.activity, voice.duration) ?? undefined : undefined, [rows, voice]);
-  // 逐字时间按音频里的人声片段分配；没有可靠的人声判断时按音节均分。
+  // 按谱演唱的版本取谱上的人声音符；谱读不出来时当作没有谱。scored 记下音符所属的谱，切换版本后旧谱的结果不再使用。
+  const abc = songScore(item.settings);
+  const [scored, setScored] = useState<{ abc: string; notes: ScoreNote[] } | null>(null);
+  useEffect(() => {
+    if (!abc) return;
+    let live = true;
+    call<MelodyInspection>('melody.inspect', { abc }).then(value => { if (live) setScored({ abc, notes: value.vocalNotes ?? [] }); }, () => { if (live) setScored({ abc, notes: [] }); });
+    return () => { live = false; };
+  }, [abc]);
+  const notes = abc && scored?.abc === abc && scored.notes.length ? scored.notes : null;
+  // 逐字时间：对齐模型的结果优先，其次按谱推算，再次按音频里的人声片段分配；没有可靠的人声判断时按音节均分。
   const fromModel = useMemo(() => aligned?.length ? alignedTimeline(rows, aligned, duration) : null, [rows, aligned, duration]);
-  const timeline = useMemo(() => fromModel ?? withWords(lyricTimeline(lyrics, duration, times ?? auto), voice?.activity), [fromModel, lyrics, duration, times, auto, voice]);
+  const fromScore = useMemo(() => {
+    const words = notes && duration > 0 ? scoreWords(rows, notes, voice?.activity, times) : null;
+    return words ? alignedTimeline(rows, words, duration) : null;
+  }, [rows, notes, voice, times, duration]);
+  const timeline = useMemo(() => fromModel ?? fromScore ?? withWords(lyricTimeline(lyrics, duration, times ?? auto), voice?.activity), [fromModel, fromScore, lyrics, duration, times, auto, voice]);
   // 校准时逐行显示，不补前奏；刚标记的一行视为当前句，下一行是待标记的目标。
   const lines: LyricLine[] = sync ? rows.map(row => ({ ...row, start: 0, end: 0 })) : edit ?? timeline;
   const current = sync ? sync.length - 1 : activeLyric(lines, time);

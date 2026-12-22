@@ -1,7 +1,7 @@
 import { createDraft, type Draft, type UiLocale } from '../../shared/workbench';
 import { seedLocale, type SeedLocale } from '../../shared/i18n/locale';
 
-export const musicModelId = 'ace-step-1.5-turbo-bf16';
+export const musicModelId = 'ace-step-1.5-turbo-q8';
 
 // 风格标签按“流派、情绪、乐器、人声”分组，值直接写入风格描述，ACE-Step 对中英文描述都能理解。
 export const styleTags = {
@@ -48,6 +48,12 @@ export const stylePresets: readonly StylePreset[] = [
 ] as const;
 
 export const splitTags = (style: string) => style.split(/[,，]/).map(tag => tag.trim()).filter(Boolean);
+
+// 风格里的否定词个数（no / without / avoid / 不要 / 没有 / 避免 / 去掉）。YuE2 挡不住被否定的乐器，堆多了反而让演唱发闷、咬字含糊；
+// 纯音乐常写的 no vocals 不算。
+export const negativeStyleWords = (style: string) =>
+  [...style.matchAll(/\b(?:no|without|avoid)\s+(\p{L}+)/giu)].filter(match => !/^vocal/i.test(match[1])).length
+  + (style.match(/不要|没有|避免|去掉/g)?.length ?? 0);
 
 export const isPresetActive = (preset: StylePreset, currentTags: readonly string[]) =>
   preset.tags.length > 0 && preset.tags.every(t => currentTags.includes(t));

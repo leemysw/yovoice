@@ -444,8 +444,37 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 	case "stems.export":
 		// 宿主选好文件夹后带着 path 转发过来；用户取消时宿主直接返回 null。
 		return w.ExportStems(p.ID, p.Path)
+	case "score.sheets":
+		// 同上，宿主选好文件夹后转发；返回新建的文件夹路径。
+		var input struct {
+			Score schema.Score `json:"score"`
+			Name  string       `json:"name"`
+			Path  string       `json:"path"`
+			Grid  int          `json:"grid"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return w.ExportSheets(ctx, input.Score, input.Name, input.Path, input.Grid)
 	case "generation.transcribeMidi":
-		return true, w.TranscribeMIDI(p.ID)
+		var input struct {
+			ID      string             `json:"id"`
+			Options schema.MidiOptions `json:"options"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return true, w.TranscribeMIDI(input.ID, input.Options)
+	case "score.retime":
+		var input struct {
+			ProjectID string             `json:"projectId"`
+			Timing    schema.ScoreTiming `json:"timing"`
+			Score     schema.Score       `json:"score"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return w.RetimeScore(input.ProjectID, input.Timing, input.Score)
 	case "midi.dismiss":
 		return true, w.DismissMidiImport(p.ID)
 	case "adapter.list":

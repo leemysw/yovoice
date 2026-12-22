@@ -42,6 +42,10 @@ type Engine struct {
 	live          atomic.Pointer[liveRuntime]
 	endpoint, key string
 	client        *http.Client
+	// gpu 是内核上次报告的显存，onGPU 在显存变化时通知界面。
+	gpuMu sync.Mutex
+	gpu   *schema.GPUMemory
+	onGPU func(schema.GPUMemory)
 }
 
 func New(root string) *Engine {
@@ -126,7 +130,7 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	family, task := definition.Family, definition.Task
 	if performanceFirst && (backend == "cuda" || backend == "cuda13") {
 		switch family {
-		case "ace_step", "qwen3_tts", "yue2", "voxcpm2", "fish_drama3":
+		case "ace_step", "qwen3_tts", "yue2", "voxcpm2", "fish_drama3", "minimax_music3":
 			sessionOptions := make(map[string]string, len(definition.SessionOptions)+1)
 			for key, value := range definition.SessionOptions {
 				sessionOptions[key] = value
@@ -242,10 +246,15 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	if err != nil {
 		return err
 	}
-	defer stderr.Close()
+	device := 0
+	if settings != nil {
+		device = settings.Device
+	}
 	c.Stdout = out
-	c.Stderr = stderr
+	// CUDA 推理时错误输出经管道转写，日志文件要等进程退出、输出写完后才能关闭。
+	c.Stderr = e.watchGPU(stderr, backend, device, definition.Size)
 	if err = c.Start(); err != nil {
+		stderr.Close()
 		return err
 	}
 	// 服务崩溃或被强制结束时不能留下推理进程：Windows 绑定作业对象，其他系统记录 PID 供下次启动清理。
@@ -270,6 +279,7 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 	diag.Log(e.root, "engine.started", "family", family, "task", task, "backend", backend, "pid", pid)
 	diag.Go(e.root, "engine.wait", func() {
 		err := c.Wait()
+		stderr.Close()
 		e.live.CompareAndSwap(live, nil)
 		event := "engine.exited"
 		if stopping.Load() {
@@ -372,9 +382,33 @@ func (e *Engine) Generate(ctx context.Context, executable string, m schema.Insta
 	if err = e.start(ctx, executable, m.Path, definition, backend, performanceFirst, encoderSamples, progress, d.Runtime); err != nil {
 		return "", err
 	}
+	played := ""
+	// 用了作曲 LoRA 又没给谱时，先在同一个会话里只出谱：强度过大时模型会写出缺调号、拍号的乱谱，
+	// 在这里停下，不再花几分钟把乱谱唱出来。谱面正常就按这份谱演唱，和一次跑完等价（复现时也是把自己写的谱补进请求）；
+	// 只是正文有小问题时照原样一次跑完，不因为这道检查拦下本来能唱的歌。
+	if definition.Family == "yue2" && !d.Instrumental && strings.TrimSpace(d.Abc) == "" && composing(d) {
+		options, _ := payload["request"].(map[string]any)["options"].(map[string]any)
+		options["stop_after"] = "abc"
+		progress(msg.ActivityPlanMelody, nil)
+		planned, err := e.run(ctx, payload)
+		if err != nil {
+			return "", err
+		}
+		delete(options, "stop_after")
+		if abc, _, _ := planned.score(); abc != "" {
+			switch planCheck(abc) {
+			case planUsable:
+				d.Abc, played = abc, abc
+				if payload, err = BuildRequest(d, voice, emotion); err != nil {
+					return "", err
+				}
+			case planGarbled:
+				return "", msg.Err(msg.ErrMelodyGarbled, nil)
+			}
+		}
+	}
 	// YuE2 纯音乐：没谱时先在同一个会话里出谱，再把人声旋律移到器乐声部后生成；
 	// 返回实际演奏的谱，存进这一版，之后可以载入编辑。
-	played := ""
 	if definition.Family == "yue2" && d.Instrumental {
 		if strings.TrimSpace(d.Abc) == "" {
 			plan, _ := payload["request"].(map[string]any)["options"].(map[string]any)
@@ -572,8 +606,8 @@ func validStem(id string) bool {
 	return true
 }
 
-// TranscribeMIDI 用 MuScriptor 把 wav 转为多乐器 MIDI（含鼓），返回 SMF 文件字节。
-func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema.InstalledModel, backend, wav string, progress func(msg.Code, msg.Params)) (midi []byte, err error) {
+// TranscribeMIDI 用 MuScriptor 把 wav 转为多乐器 MIDI（含鼓），返回 SMF 文件字节；instruments 非空时只转这些乐器。
+func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema.InstalledModel, backend, wav string, instruments []string, progress func(msg.Code, msg.Params)) (midi []byte, err error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	defer func() {
@@ -592,7 +626,11 @@ func (e *Engine) TranscribeMIDI(ctx context.Context, executable string, m schema
 		return nil, err
 	}
 	progress(msg.ActivityTranscribeMIDI, nil)
-	result, err := e.run(ctx, map[string]any{"model": "index", "request": map[string]any{"audio": wav, "options": map[string]string{"output_format": "midi"}}})
+	options := map[string]string{"output_format": "midi"}
+	if len(instruments) > 0 {
+		options["instruments"] = strings.Join(instruments, ",")
+	}
+	result, err := e.run(ctx, map[string]any{"model": "index", "request": map[string]any{"audio": wav, "options": options}})
 	if err != nil {
 		return nil, err
 	}
@@ -624,7 +662,7 @@ func packageStage(m schema.InstalledModel, prefix, family, task string) (string,
 	if err != nil {
 		return "", definition, err
 	}
-	if definition.Family != "lyric_align" && definition.Family != "qwen3_asr" && definition.Family != "confucius4_r2t2" {
+	if definition.Family != "lyric_align" && definition.Family != "qwen3_asr" && definition.Family != "confucius4_r2t2" && definition.Family != "moss_transcribe_diarize" {
 		return "", definition, msg.Err(msg.ErrModelUnsupported, nil)
 	}
 	for _, f := range definition.Files {
@@ -708,10 +746,27 @@ func (e *Engine) AlignWords(ctx context.Context, executable string, m schema.Ins
 }
 
 // Recognition 是一次语音识别的结果：文字带标点，Words 是逐词时间（只在要求时间时返回，不含标点）。
+// Turns 只有区分说话人的模型（见 catalog.Diarizes）才有：按时间顺序的分句，Text 是各句按行相连。
 type Recognition struct {
 	Text     string
 	Language string
 	Words    []AlignedWord
+	Turns    []SpeakerTurn
+}
+
+// SpeakerTurn 是一位说话人连续说的一句，时间以秒计，相对于送去识别的音频开头。
+type SpeakerTurn struct {
+	Speaker string
+	Text    string
+	Start   float64
+	End     float64
+}
+
+// diarizeTokens 是 MOSS-Transcribe-Diarize 一次最多生成的字数（token）。模型默认 5120，只够几分钟的多人对话；
+// 按每秒 10 个（文字加时间与说话人标记，留足余量）估算，至少保持默认值。上下文共 131072，
+// 音频按每秒约 12.5 个占用，60 分钟一段时两者相加仍在上限以内（转写按 catalog.Diarizes 切成至多 60 分钟一段）。
+func diarizeTokens(seconds float64) int {
+	return max(5120, int(seconds*10)+512)
 }
 
 // Recognize 用语音识别模型把一段 16 kHz 单声道语音转成文字。timestamps 为真时给出逐词时间，整段一次识别不再切块，
@@ -739,6 +794,10 @@ func (e *Engine) Recognize(ctx context.Context, executable string, m schema.Inst
 		if path, definition, err = packageStage(m, "Qwen3-ASR", "qwen3_asr", "asr"); err != nil {
 			return result, err
 		}
+	case "moss_transcribe_diarize":
+		if path, definition, err = packageStage(m, "MOSS-Transcribe-Diarize", "moss_transcribe_diarize", "asr"); err != nil {
+			return result, err
+		}
 	}
 	if definition.Family == "qwen3_asr" {
 		aligner, _, err := packageStage(m, "Qwen3-ForcedAligner", "qwen3_forced_aligner", "align")
@@ -753,7 +812,13 @@ func (e *Engine) Recognize(ctx context.Context, executable string, m schema.Inst
 	// 引擎就绪后报告“正在识别”；分段转写的调用方把它换成带段数的进度。
 	progress(msg.ActivityRecognize, nil)
 	request := map[string]any{"audio": wav, "text": ""}
-	if timestamps && !catalog.AlignsSeparately(definition.Family) {
+	if catalog.Diarizes(definition.Family) {
+		seconds, err := audio.Duration(wav)
+		if err != nil {
+			return result, err
+		}
+		request["options"] = map[string]string{"max_tokens": strconv.Itoa(diarizeTokens(seconds))}
+	} else if timestamps && !catalog.AlignsSeparately(definition.Family) {
 		// 发布包不带引擎默认的 VAD 模型，切段由调用方按停顿完成，这里整段送入。Parakeet 的时间不会超出输入，没有对应的限制项。
 		options := map[string]string{"return_timestamps": "true", "audio_chunk_mode": "none"}
 		if definition.Family == "qwen3_asr" {
@@ -766,6 +831,19 @@ func (e *Engine) Recognize(ctx context.Context, executable string, m schema.Inst
 		return result, err
 	}
 	result = Recognition{Text: strings.TrimSpace(out.Text), Language: out.Language}
+	if catalog.Diarizes(definition.Family) {
+		// 原始文字夹着“[0.00][S01]……[3.20]”这样的时间与说话人标记，文字改由各句拼成，每句一行，字幕在说话人切换处换行。
+		lines := make([]string, 0, len(out.Turns))
+		for _, t := range out.Turns {
+			text := strings.TrimSpace(t.Text)
+			if text == "" || t.EndSample < t.StartSample {
+				continue
+			}
+			lines = append(lines, text)
+			result.Turns = append(result.Turns, SpeakerTurn{Speaker: t.Speaker, Text: text, Start: float64(t.StartSample) / alignerRate, End: float64(t.EndSample) / alignerRate})
+		}
+		result.Text = strings.Join(lines, "\n")
+	}
 	for _, w := range out.Words {
 		// Parakeet 把紧跟的标点并进词里；字幕断句要靠词与词之间的标点，这里和对齐模型一样只留词本身。
 		word := strings.TrimFunc(w.Word, func(r rune) bool { return unicode.IsPunct(r) || unicode.IsSpace(r) })
@@ -792,6 +870,13 @@ type taskResult struct {
 		StartSample int64  `json:"start_sample"`
 		EndSample   int64  `json:"end_sample"`
 	} `json:"words"`
+	// Turns 是区分说话人的识别模型给出的分句，时间以输入音频的样本数计。
+	Turns []struct {
+		Speaker     string `json:"speaker_id"`
+		Text        string `json:"text"`
+		StartSample int64  `json:"start_sample"`
+		EndSample   int64  `json:"end_sample"`
+	} `json:"speaker_turns"`
 	Artifacts []struct {
 		ID      string            `json:"id"`
 		Payload string            `json:"payload"`

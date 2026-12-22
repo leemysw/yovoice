@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "インストール済み"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "VRAM が足りない可能性があります"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "このモデルは {model}、GPU の VRAM は {vram} です。生成時はモデル本体に加えてキャッシュや中間結果も必要で、収まらないと数時間かかったり途中で失敗したりします。より小さい精度に切り替えてください。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "その他の感情プリセット"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "テンポ（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "拍と小節"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "テンポ一定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "テンポは録音に追従"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "元に戻す"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "検出結果に戻す"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "テンポを半分に"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "テンポを倍に"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "テンポ"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍子"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自動（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小節線"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小節線を 1 拍前へ"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小節線を 1 拍後ろへ"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "{beats} 拍ずらし"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "検出どおり"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "拍は音符から推定しています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "一定のテンポで配置"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "テンポの揺れ"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "演奏に合わせる"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "一定のテンポ"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "音符の整理"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "強さ"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "短い休符を埋める"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "休符を残す"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "16 分まで"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "8 分まで"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "1 拍まで"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "冒頭の空の小節を削除"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "楽譜は原曲の {seconds} 秒から始まり、その前の空の小節は削除しました。ステムの試聴でも原曲のこの部分を飛ばします。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "楽譜 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "MuseScore で浄書しています…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "トラック {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "モデルがメロディ譜を返しませんでした。再試行するか歌詞を調整してください。"
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "作曲 LoRA の影響で YuE2 が壊れた譜（調号や拍子がない）を書いたため、歌唱を始めませんでした。作曲 LoRA の強さを下げて再試行してください。"
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "曲からメロディを抽出するには SheetSage2 モデルが必要です。「設定 › モデル › 音楽モデル」でダウンロードしてください。"
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "音声認識：文字起こしと字幕 · NetEase Youdao による Qwen3 ASR 1.7B の微調整版、30 言語、タイミングは同梱のアライナーで付与 · NetEase Youdao モデル使用許諾"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "話者を区別する音声認識：話者付きの文字起こしと字幕 · OpenMOSS、50 以上の言語、録音全体を一度に処理、タイミングは同梱のアライナーで付与 · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "音声認識"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌、インスト、編曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "コミュニティで共有された曲を閲覧・試聴・利用します。自分の作品の共有には影響しません。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "音声や動画を文字と字幕に変換します。"
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio は英語の説明のみ理解し、歌詞は歌いません。"
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "「no …」「without …」のような否定語では楽器を外せず、歌声がこもる原因になります。使いたい楽器を直接書いてください（例：「only piano and strings」）。"
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "これらの行は同じセクションの他の行よりかなり長く、詰め込んだ歌い方になるかもしれません。クリックするとその行を選択します。"
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} 音節（他は約 {typical}）"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "効果音を英語で説明してください。例：footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 言語 · デフォルト音声と音声クローン · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 言語 · 角かっこで演技指示 · デフォルト音声と音声クローン · 44.1 kHz · VRAM 12 GB 以上推奨。モデルのライセンスは研究および非商用利用に限られます。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多言語・方言 · 音声クローンと演技指示 · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "クローンには参照音声の正確な文字起こしが必要です。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "本文に [whispering]、[laughing]、[warm and happy] のように角かっこで演技指示を書けます。決まった一覧はありません。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 には 6～30 秒の参照音声が必要です。"
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "この音声から音符が見つかりませんでした。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "このアレンジの元の採譜結果が見つからないため、拍を調整できません。"
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "楽譜の書き出しには MuseScore 4 が必要です。musescore.org からインストールするか、YOVOICE_MUSESCORE にプログラムの場所を設定してください。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore が楽譜を書き出せませんでした：{detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "MIDI に変換"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "変換"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "楽器ごとに音符を採譜し、そこから拍・拍子・調を見つけて小節を原曲に合わせます。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "モデル"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "大きいモデルほど正確ですが、時間がかかります。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "楽器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自動で判別"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "これだけ"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "聞こえる楽器を選ぶと、モデルが存在しないパートを作りにくくなります。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "鍵盤"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "ギター"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "ベース"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦楽器"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "金管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "シンセ"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "ボーカル"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "ドラム"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "グリッドに合わせる"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "合わせない · 演奏のタイミングを保つ"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "8 分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "16 分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "8 分 3 連符"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "16 分 3 連符"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "自動は音符がもともと近いグリッドを選びます。合わせると楽譜が読みやすくなり、合わせないと演奏のノリが残ります。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自動"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自動（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "4 分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "32 分音符"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "この作品で使っている LoRA は削除されました。別の LoRA を選ぶか読み込んでください。"
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "メトロノーム"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}の音量"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "このバージョンの音声、歌詞、生成設定をアップロードします。参照音声は含まれません。審査を通過すると公開されます。"
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "歌詞がまだ同期されていないため、コミュニティページには表示されません。先に再生ページで同期できます。"
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "歌詞なしで共有"
+    "defaultMessage": "歌詞のある曲は、歌詞を同期してから共有できます。再生ページで自動同期するか、1 行ずつ同期してください。"
   },
   "@yovoice.community.terms": {
     "defaultMessage": "この曲を共有する権利があり、コミュニティ規約に同意します"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "生成設定"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "参照ボイス：{name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "設定をエクスポート"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "品番"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "スタイルと歌詞から曲を生成、歌詞を空にするとインスト · 最長 10 分 · 48 kHz ステレオ · ACE Music コミュニティライセンス、利用時は ACE Music の表記が必要"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "スタイルと歌詞から歌入りの曲を生成、歌詞が必須でインストは不可 · MiniMax-Music3 コミュニティライセンス、公開時は AI 生成と明記"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 の 4.6B 拡張版、歌詞とスタイルから曲全体を生成、先に旋律譜も作成可 · YuE2-3B のスタイルパックは使用不可 · CC BY-NC-SA 4.0、非商用のみ"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "中国語または英語の説明から効果音を生成 · 最長 30 秒 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "長さ（秒）"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "メロディのガイダンス強度"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "推論ステップ数"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "サンプラー"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "ループ深度（高いほど精細で遅い）"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "歌詞のガイダンス強度"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3（既定）"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

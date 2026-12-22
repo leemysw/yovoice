@@ -6,6 +6,10 @@
 
 ### English
 
+- YuE2 with a composition LoRA: the score is written and checked before singing. If the LoRA made YuE2 write a broken score (no key or meter), generation stops before spending minutes singing it and asks you to lower the LoRA strength. A good score is sung as before.
+- Lyric meter: lines much longer than the other lines of the same section are listed under the lyrics with their syllable count, because they tend to sound rushed. Click one to select it.
+- YuE2: the style field warns when the style piles up `no …` / `without …` / `avoid …` words, which don't keep instruments out and can make the singing sound choked. Ocho and the yovoice skill now name the instruments that play instead.
+- Fixed the macOS app freezing with the window stuck and one CPU core at 100% (often right after switching pages) on macOS 26.0 and 26.1. That WebKit version loops forever working out styles when a page holding tooltips or menus is hidden; the app now avoids the pattern that triggers it (#275).
 - YuE2 style packs: download *YuE2 Instrumental* (songs with no vocals), *YuE2 Real Audio* (a sound closer to a real recording) or *Ethio-Music-YuE2* (Ethiopian styles) under Settings › Models › LoRA, then click Use in Music › Advanced › LoRA to load them with the recommended strength. The packs are community-made and licensed CC BY-NC 4.0, so music made with them is for non-commercial use only.
 - Importing a YuE2 LoRA detects whether it is for the composition or timbre stage and lists it there. Files it cannot map are rejected with the reason instead of failing at generation. Imported LoRAs can be deleted.
 - Downloading style packs, importing and deleting LoRAs moved to a new LoRA tab under Settings › Models. The music inspector keeps only the composition and timbre LoRA pickers and their strengths; *Manage* opens the tab. Downloaded packs are listed in the pickers, and picking one applies its recommended strength and trigger word (and its other stage, if that stage has no LoRA yet).
@@ -25,9 +29,34 @@
 - If yovoice was force-quit, or the computer restarted or lost power, the next start no longer reports it as a crash or prompts you to file one. The feedback dialog and the prefilled issue call it an unclean exit; only an exit that left crash output counts as a crash.
 - XTTS v2 now speaks Chinese: the text is converted to tone-numbered pinyin first, as the original XTTS does, and numbers are read out in Chinese. Before, it produced only a few drawn-out sounds and stopped. A character with several readings can still be misread inside a word. Japanese and Korean are no longer offered for XTTS, because their speech came out wrong.
 - Share to community dialog: the community terms checkbox now stays pinned in the footer beside the Share button instead of scrolling out of view on shorter windows, and the default title uses the work's current name after renaming.
+- The model picker warns when the chosen model is close to or larger than your GPU's memory, with the model size and the memory the engine reported. A model that doesn't fit can make a take run for hours and then fail. New music works default to ACE-Step 1.5 Turbo Q8 (6.19 GB) instead of BF16 (10.09 GB), which is too big for a 10 GB card. GPU memory is read when the engine starts on CUDA.
+- History shows the reference voice each take used, and exporting a take adds the voice name to the default file name.
+- New speech model Fish Audio S2 Pro (Q8 6.32 GB / BF16 10.23 GB): default voice and voice cloning in 80+ languages, 44.1 kHz output. Write directions such as [whispering] or [laughing] in square brackets in the text; long text is never split inside a bracket. Cloning requires the reference transcript. 12 GB+ VRAM is recommended, and the weights are for research and non-commercial use only. Built with Fish Audio.
+- New music model MiniMax-Music3 (Q4 8.45 GB / Q8 13.54 GB): sung songs from a style description and lyrics, 10–300 seconds. It needs lyrics and has no instrumental mode. Its community licence asks that published songs be labelled as AI-generated.
+- New sound effect model MOSS-SoundEffect v2 (Q8 4.00 GB / BF16 6.63 GB): sound effects from a Chinese or English description, up to 30 seconds.
+- YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
+- ACE Music V1 Flash and YuE2 RS-FTW 4.6B are prepared and will appear in Settings › Models after the next engine update.
+- Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
+- Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
+- Songs with lyrics must now be shared with aligned lyrics: the *Share without lyrics* option is gone, and a song whose lyrics aren't aligned (with Auto-align, line sync or word editing) can't be shared until they are. Instrumentals are shared as before.
+- Community Music now stays in sync with the server: coming back to the page or to the window fetches the latest songs, likes and play counts without interrupting what's playing. Before, the list only changed when you changed the sort or filters.
+- *Transcribe to MIDI* now asks a few things first: which MuScriptor model to use (new optional *Medium*, 1.2 GB, and *Large*, 5.5 GB, are more accurate and slower; the largest installed is the default), whether to transcribe only the instrument groups you can hear so it doesn't invent parts, and whether to snap notes to the beat. Your choices are remembered.
+- Transcribed MIDI now follows the song's beat: the tempo, meter and key are found from the notes, bar 1 starts with the song, and a song that speeds up or slows down gets a tempo change per bar instead of drifting off the bar lines. Before, every transcription came out at one fixed tempo in 4/4.
+- A *Beats and bars* panel on transcribed score projects fixes a wrong guess: halve or double the tempo, type it, pick the meter, move the bar line a beat earlier or later, or change the snapping. Each change re-reads the original transcription, and Undo goes back one step.
+- Beats and bars now follow MuScriptor's options. When the playing speeds up and slows down, choose *Follow the playing* (a tempo change per bar) or *One tempo* (the whole song at one tempo, for a song that should be steady). A *Tidy notes* row snaps to the grid (the new default *Auto* picks the grid the notes already lean toward, from quarter notes to thirty-second notes and triplets), sets how far notes move toward it, closes short rests, and drops the empty bars before the first note. When bars are dropped, the stem preview skips the same stretch of the original so it still lines up. The CLI gets `--quantize auto`, `--quantize-strength`, `--fill-gaps`, `--trim-leading-bars`, `--fixed-tempo` and `--meter`.
+- Score projects can be exported as sheet music: *Export › Sheet music PDF (MuseScore)* in the desktop app, or `yovoice score sheets`, engraves the score with MuseScore 4 into a folder with a full score, a PDF per part, tablature for guitar and bass, MusicXML and MIDI. MuseScore 4 is not bundled; install it from musescore.org.
+- The stem studio for a transcription has a muted *Metronome* track: unmute it to hear whether the bars line up with the original.
+- `yovoice to-midi` gains `--model`, `--instruments`, `--quantize` and `--bpm`, and its output follows the detected beat too.
+- Settings › AI services adds Rapid-MLX, a local server for Apple silicon Macs, next to Ollama and LM Studio. It defaults to `http://127.0.0.1:8000/v1`, needs no key and syncs its model list.
+- New optional speech recognizer *MOSS-Transcribe-Diarize* (Settings › Models › Speech recognition, 2.26 GB): transcribes 50+ languages and tells speakers apart. The whole recording is recognized in one pass, so the labels (S01, S02, …) stay consistent; each subtitle line in the transcript editor shows its speaker, and SRT / WebVTT export, copy and `yovoice transcribe` include it. Lines start a new subtitle where the speaker changes (#284).
 
 ### 简体中文
+- 新增可选语音识别模型 *MOSS-Transcribe-Diarize*（设置 › 模型 › 语音识别，2.26 GB）：50 多种语言，能区分说话人。整段录音一次识别，说话人编号（S01、S02……）前后一致；转写编辑页每行字幕标出说话人，导出 SRT / WebVTT、复制文字和 `yovoice transcribe` 都会带上。说话人切换处另起一行字幕（#284）。
 
+- YuE2 用作曲 LoRA 时，先写谱并检查再演唱。LoRA 让 YuE2 写出坏掉的谱（缺调号或拍号）时，在演唱前停下，不再花几分钟把乱谱唱出来，并提示调低 LoRA 强度；谱面正常时和以前一样。
+- 歌词节拍尺：比同段其他行长出一截的行会列在歌词下方并显示音节数，这样的行唱起来容易赶。点一下选中那一行。
+- YuE2：风格里堆了 `no …`、`without …`、`avoid …` 这类否定词时，风格栏会提示：这些词挡不住乐器，还可能让演唱发闷。Ocho 和 yovoice 技能改为直接写出要哪些乐器。
+- 修复 macOS 26.0、26.1 上应用卡死、窗口不响应、一个 CPU 核满载的问题（常在切换页面后出现）。这个版本的 WebKit 在隐藏含提示或菜单的页面时，样式计算会陷入死循环；应用现在避开了触发它的写法（#275）。
 - YuE2 风格包：在“设置 › 模型 › LoRA”下载 *YuE2 Instrumental*（无人声的纯音乐）、*YuE2 Real Audio*（更像真实录音）或 *Ethio-Music-YuE2*（埃塞俄比亚风格），再在“音乐 › 高级设置 › LoRA”点“使用”按推荐强度挂上。风格包由社区制作，许可为 CC BY-NC 4.0，做出的音乐只能非商业使用。
 - 导入 YuE2 LoRA 时会识别它属于作曲还是音色阶段，放进对应列表；无法对应的文件会直接说明原因拒绝，不再到生成时才失败。导入的 LoRA 可以删除。
 - 下载风格包、导入和删除 LoRA 移到“设置 › 模型”新增的 LoRA 标签页。音乐检查器里只留作曲和音色两个 LoRA 下拉框和强度，点“管理”打开这个标签页。已下载的风格包直接在下拉框里选，选中时套用包的推荐强度和触发词（包里另一个阶段还没选时一起选上）。
@@ -47,6 +76,25 @@
 - yovoice 被强制结束、电脑重启或断电后，下次启动不再当作崩溃提示反馈。反馈窗口和预填的 issue 会写成“没有正常退出”，只有留下崩溃输出的才算崩溃。
 - XTTS v2 能念中文了：正文先按原版 XTTS 的做法转成带声调的拼音，数字读成中文。之前只会念出几个拖长的音就停下。多音字在词里仍可能读错。XTTS 不再提供日语和韩语，这两种语言念出来不对。
 - 分享到社区弹窗：社区条款勾选框固定在底栏“分享”按钮左侧，窗口较矮时不再被滚出视野导致看不出按钮为何置灰；作品改名后分享旧版本，默认标题改用作品当前名称。
+- 选模型时，如果所选模型接近或超过显卡显存，模型下方会提示，并给出模型大小和推理内核报告的显存。装不下的模型可能一首歌跑好几个小时，最后还失败。新建音乐作品的默认模型从 ACE-Step 1.5 Turbo BF16（10.09 GB）改为 Q8（6.19 GB），BF16 对 10 GB 显卡太大。显存在 CUDA 推理内核启动时读取。
+- 历史记录显示每一版用的参考音色，导出时默认文件名会带上音色名。
+- 新增语音模型 Fish Audio S2 Pro（Q8 6.32 GB / BF16 10.23 GB）：80 多种语言的默认音色与音色克隆，44.1 kHz 输出。正文里可用方括号写语气，如 [whispering]、[laughing]，长文分段不会切开方括号。克隆需填写参考原文。建议 12 GB 以上显存，权重仅限研究与非商业用途。Built with Fish Audio。
+- 新增音乐模型 MiniMax-Music3（Q4 8.45 GB / Q8 13.54 GB）：按风格描述和歌词生成演唱歌曲，时长 10–300 秒。必须填歌词，不能生成纯音乐。它的社区许可要求公开发布的歌曲注明由 AI 生成。
+- 新增音效模型 MOSS-SoundEffect v2（Q8 4.00 GB / BF16 6.63 GB）：用中文或英文描述生成音效，最长 30 秒。
+- YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
+- ACE Music V1 Flash 和 YuE2 RS-FTW 4.6B 已准备好，下一次引擎更新后会出现在“设置 › 模型”。
+- 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
+- YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
+- 有歌词的歌现在必须带着对齐过的歌词分享到社区：去掉了“不带歌词分享”，歌词没对齐（一键对齐、逐行校准或逐字编辑都算）时不能分享。纯音乐照常分享。
+- 社区音乐会和服务端同步了：切回这一页或窗口回到前台时会取一次最新的歌、喜欢和播放次数，不打断正在放的歌。以前只有换排序或筛选时列表才会变。
+- “转为 MIDI”开始前会先问几件事：用哪个 MuScriptor 模型（新增可选的 *Medium* 1.2 GB 和 *Large* 5.5 GB，更准也更慢；默认用装了的最大那个）、是否只转听得到的几组乐器（避免凭空多出声部）、是否把音对齐节拍。这些选择会记住。
+- 转出的 MIDI 现在跟着歌曲的节拍走：速度、拍号和调性从音符里找出，第一小节从歌曲开头算起，忽快忽慢的歌每小节带自己的速度，不再越走越偏离小节线。以前一律按固定速度、4/4 拍排。
+- 转写来的编曲作品多了“节拍与小节”面板，用来纠正判错的地方：速度减半或加倍、直接输入速度、选拍号、把小节线提前或推后一拍、改对齐方式。每次调整都重新读取原始转写，撤销可以退回一步。
+- 节拍整理对齐 MuScriptor 的选项。演奏忽快忽慢时，可以选“跟着演奏”（每小节一个速度）或“一个速度”（整首按一个速度排，适合本该稳定的歌）。新增“整理音符”一行：对齐网格（新的默认“自动”会挑音符本来最贴近的网格，从四分到三十二分音符和三连音）、对齐力度、补齐短休止、去掉开头空小节。去掉空小节后，分轨试听里的原曲也跳过同一段，仍然对得上。命令行新增 `--quantize auto`、`--quantize-strength`、`--fill-gaps`、`--trim-leading-bars`、`--fixed-tempo` 和 `--meter`。
+- 编曲作品可以导出乐谱：桌面端“导出 › 乐谱 PDF（MuseScore）”或 `yovoice score sheets` 用 MuseScore 4 排版到一个文件夹，含总谱、各声部 PDF、吉他和贝斯的六线谱、MusicXML 和 MIDI。MuseScore 4 不随 yovoice 附带，需从 musescore.org 安装。
+- 转写结果的分轨工作台多了一条默认静音的“节拍器”轨，打开就能听出小节和原曲对不对得上。
+- `yovoice to-midi` 新增 `--model`、`--instruments`、`--quantize` 和 `--bpm`，输出同样按检测到的节拍排小节。
+- “设置 › AI 服务”新增 Rapid-MLX（Apple 芯片 Mac 上的本地服务），与 Ollama、LM Studio 并列。默认地址 `http://127.0.0.1:8000/v1`，无需密钥，可同步模型列表。
 
 ## [0.10.0] - 2026-12-01
 

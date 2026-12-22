@@ -6,6 +6,9 @@ import { CallError, noticeMessage, parseCallError } from '../src/shared/lib/call
 import { formatCallError, formatNotice } from '../src/shared/i18n/format';
 import { alignedTimeline, alignLyrics, vocalActivity, withWords } from '../src/features/music/lyric-align';
 import { activeLyric, estimateWords, lyricRows, lyricTimeline, lyricTokens } from '../src/features/music/lyric-timing';
+import { matchScore, scoreWords, songScore, type ScoreNote } from '../src/features/music/lyric-score';
+import { lineRange, lyricMeter } from '../src/features/music/lyric-meter';
+import { negativeStyleWords } from '../src/features/music/music-draft';
 import { songLyrics, syntheticSong } from './synthetic-song';
 import { readFileSync } from 'node:fs';
 import { isUiLocale, resolveInitialUiLocale, uiLocales } from '../src/shared/i18n/locale';
@@ -48,6 +51,8 @@ test('参考音频需求随模型和模式变化', () => {
   expect(needs('fish-drama3-small-iq3', { voiceMode: 'clone' })).toBe(true);
   expect(needs('audio8-tts-0.6b-q8')).toBe(false);
   expect(needs('audio8-tts-0.6b-q8', { voiceMode: 'clone' })).toBe(true);
+  expect(needs('fish-s2-pro-q8')).toBe(false);
+  expect(needs('fish-s2-pro-q8', { voiceMode: 'clone' })).toBe(true);
   expect(needs('cosyvoice3-0.5b-q8')).toBe(true);
   expect(needs('voxcpm2-q8')).toBe(false);
   expect(needs('voxcpm2-q8', { voxMode: 'clone' })).toBe(true);
@@ -193,6 +198,64 @@ test('对齐模型的逐字结果放回歌词行：词被拆开或合并都能�
   // 日文、韩文按词给时间时，词里的每个字仍各有先后；对齐模型丢掉的符号不计数，全角标点不影响对应。
   const korean = alignedTimeline(lyricRows('사랑해，さくら'), [{ word: '사랑해', start: 0, end: 3 }, { word: 'さくら', start: 4, end: 7 }], 10)!;
   expect(korean[0].words!.map(word => [word.start, word.end])).toEqual([[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7]]);
+});
+
+test('按谱推算逐字时间：每句对到谱上的音符，句内保留长音与休止，起点按音频校正；谱对不上时不用', () => {
+  // 一字一音的谱：音符长短不一，句内连唱，句间休止 1 秒，器乐段落空 4 秒。
+  const rows = lyricRows(songLyrics), pattern = [.5, .25, .25, 1, .5, .5, .25, .75, .5, .5, 1.5];
+  const notes: ScoreNote[] = [], lines: number[][] = [];
+  let at = 4;
+  for (const row of rows) {
+    if (row.instrumental) { at += 4; continue; }
+    lines.push([...row.text].map(() => { const length = pattern[notes.length % pattern.length]; notes.push([at, at + length * .9]); at += length; return notes.at(-1)![0]; }));
+    at += 1;
+  }
+  // 实际演唱比谱慢 4%，整体晚 1.6 秒，每句起点再前后错开 0.1 秒。
+  const real = lines.map((times, i) => { const start = 1.6 + times[0] * 1.04 + (i % 2 ? .1 : -.1); return times.map(t => start + (t - times[0]) * 1.04); });
+  const step = .02, voiced = new Uint8Array(Math.ceil((at + 10) / step));
+  real.forEach(times => voiced.fill(1, Math.round(times[0] / step), Math.round((times.at(-1)! + .5) / step)));
+  const activity = { step, voiced, separation: 1, energy: new Float32Array(voiced.length) };
+  const expected = real.flat();
+  const errors = (words: { start: number }[] | null) => words!.map((word, k) => Math.abs(word.start - expected[k]));
+  // 按音频校正每句起点，句内照谱的节奏：长音之后的字也落在对的位置。
+  const words = scoreWords(rows, notes, activity)!;
+  expect(words.map(word => word.word).join('')).toBe(rows.map(row => row.text).join(''));
+  expect(Math.max(...errors(words))).toBeLessThan(.06);
+  for (let k = 1; k < words.length; k++) expect(words[k].start).toBeGreaterThanOrEqual(words[k - 1].end);
+  // 校准过的行开始时间直接作为每句起点。
+  let sungIndex = 0;
+  const times = rows.map(row => row.instrumental ? 0 : real[sungIndex++][0]);
+  expect(Math.max(...errors(scoreWords(rows, notes, undefined, times)))).toBeLessThan(.06);
+  // 交给 alignedTimeline 排成歌词行，每句从第一个字开始。
+  const timeline = alignedTimeline(rows, words, at + 10)!;
+  const firsts = lines.map((_, i) => lines.slice(0, i).flat().length);
+  expect(timeline.filter(line => !line.instrumental).map(line => line.start)).toEqual(firsts.map(k => words[k].start));
+  // 某句少一个音时这句按比例分配，别的句子仍逐音对上。
+  const missing = notes.filter((_, k) => k !== lines[0].length + 2);
+  const ranges = matchScore(rows, missing)!;
+  expect(ranges.filter(Boolean).map(range => range![1] - range![0])).toEqual(lines.map((times, i) => times.length - (i === 1 ? 1 : 0)));
+  // 歌词远多于谱上的音时对不上，交给原来的估算；只有 YuE2 按谱演唱的版本才用谱。
+  expect(scoreWords(lyricRows('一二三四五六七八九十\n'.repeat(6)), notes.slice(0, 8), activity)).toBeNull();
+  const draft = { ...createDraft(), modelId: 'yue2-3b', lyrics: '一二三', abc: 'X:1' };
+  expect(songScore(draft)).toBe('X:1');
+  expect(songScore({ ...draft, modelOptions: { yue2: { cot: 'off' } } })).toBe('');
+  expect(songScore({ ...draft, modelId: 'ace-step-1.5' })).toBe('');
+});
+
+test('歌词节拍尺：同种段落里明显偏长的行被挑出，编号与注释不影响分组和计数，少于三行的段落不比较', () => {
+  const lyrics = '[Verse 1]\n夏夜的风吹过\n街灯一盏盏亮\n(轻声)我在路口等你\n你说今晚的月亮比往常更圆更亮一些\n[verse 2]\n雨停了\n[chorus: 合唱]\n长长长长长长长长长长长长\n短';
+  const issues = lyricMeter(lyrics);
+  expect(issues.map(issue => [issue.line, issue.syllables, issue.typical])).toEqual([[4, 16, 6]]);
+  expect(lyricMeter('[verse]\nI walk along the river\nThe lights are fading slow\nAnd every single little thing I ever wanted slips away tonight')).toHaveLength(1);
+  const range = lineRange(lyrics, 4);
+  expect(lyrics.slice(range.start, range.end)).toBe('你说今晚的月亮比往常更圆更亮一些');
+});
+
+test('风格否定词计数：no / without / avoid 与中文否定词都算，no vocals 不算', () => {
+  expect(negativeStyleWords('jazz, no guitars, without synths, avoid strings')).toBe(3);
+  expect(negativeStyleWords('instrumental, no vocals, piano')).toBe(0);
+  expect(negativeStyleWords('民谣，不要鼓，没有电吉他')).toBe(2);
+  expect(negativeStyleWords('piano, nocturne, knowledge')).toBe(0);
 });
 
 test('首次启动按系统语言选择界面语言，繁体与葡语按地区归并，未知语言回退英文', () => {

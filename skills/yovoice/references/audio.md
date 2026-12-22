@@ -72,6 +72,10 @@ Ming 用 `--voice-mode design|clone` 选择设计或克隆，有参考音频时�
 
 Audio8 用 `--voice-mode design|clone`，design 是模型的默认音色，有参考音频时默认克隆。克隆必须同时提供参考音频和逐字原文 `--reference-text`。语言按正文自动识别，不要传 `--language`、情绪或语速参数；换句时语调不稳可用 `--option temperature=0.6` 调低温度。
 
+### Fish Audio S2 Pro
+
+S2 Pro 的用法同 Audio8：`--voice-mode design|clone`，克隆必须同时提供参考音频和逐字原文。正文里可以直接写 `[whispering]`、`[laughing]`、`[warm and happy]` 等方括号指令，原样交给模型。长文默认每段 120 字；显存 12 GB 及以下时用 Q8，不要把 `text_chunk_size` 调长。权重仅限研究与非商业用途。
+
 ### CosyVoice 3
 
 CosyVoice 3 每次都克隆，必须提供参考音频。`--reference-text` 可选：填写逐字原文更贴近参考音频，留空只取音色，正文和参考音频语言不同时也可以留空。`--voice-description` 是演绎指令，例如“请用广东话表达。”“请用尽可能快的语速说。”，填写后不使用原文，两者只给一个。语言按正文自动识别，不要传 `--language`、情绪参数或 `--speed`；语速用 `--option speed=1.2`。

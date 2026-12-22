@@ -43,7 +43,7 @@ func (w *Workbench) SeparateFile(input, dir string) (string, error) {
 		vocals = &splitter
 	}
 	title := stemFileTitle(strings.TrimSuffix(filepath.Base(input), filepath.Ext(input)))
-	folder, e := stemFolder(dir, title)
+	folder, e := exportFolder(dir, title+" Stems")
 	if e != nil {
 		return "", e
 	}
@@ -83,11 +83,14 @@ func (w *Workbench) SeparateFile(input, dir string) (string, error) {
 	return folder, nil
 }
 
-// TranscribeMIDIFile 用 MuScriptor 把一首歌转为多乐器 MIDI（含鼓）写到 output（.mid）；以 .json 结尾时写编曲乐谱 JSON，
-// 可以直接编辑后用音色库渲染。已有文件时拒绝。
-func (w *Workbench) TranscribeMIDIFile(input, output string) error {
+// TranscribeMIDIFile 用 MuScriptor 把一首歌转为多乐器 MIDI（含鼓），按检测到的节拍排好小节写到 output（.mid）；
+// 以 .json 结尾时写编曲乐谱 JSON，可以直接编辑后用音色库渲染。bpm 是已知的歌曲速度，没有给 0。已有文件时拒绝。
+func (w *Workbench) TranscribeMIDIFile(input, output string, options schema.MidiOptions, bpm float64) error {
 	if e := localInput(input); e != nil {
 		return e
+	}
+	if !options.Valid() {
+		return msg.Err(msg.ErrRequestInvalid, nil)
 	}
 	if _, e := os.Lstat(output); e == nil {
 		return msg.Err(msg.ErrRequestInvalid, nil)
@@ -95,9 +98,9 @@ func (w *Workbench) TranscribeMIDIFile(input, output string) error {
 	w.edit.Lock()
 	defer w.edit.Unlock()
 	s := w.Store.Read()
-	model, e := w.toolModel(s, "muscriptor")
+	model, e := w.midiModel(s, options.ModelID)
 	if e != nil {
-		return toolMissing(e, msg.ErrMidiModelRequired)
+		return e
 	}
 	converter, e := audio.Converter()
 	if e != nil {
@@ -118,12 +121,12 @@ func (w *Workbench) TranscribeMIDIFile(input, output string) error {
 		} else if seconds > midiSeconds {
 			return msg.Err(msg.ErrAudioDuration, nil)
 		}
-		midi, e := w.engine.TranscribeMIDI(ctx, *s.RuntimePath, model, s.Preferences.Backend, wav, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
+		midi, e := w.engine.TranscribeMIDI(ctx, *s.RuntimePath, model, s.Preferences.Backend, wav, options.Instruments, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
 		if e != nil {
 			return e
 		}
-		// 与桌面端一致先转成乐谱，再按扩展名写出 MIDI 或乐谱 JSON，和编曲页导出的文件相同。
-		sc, e := score.FromTranscribedMIDI(midi)
+		// 与桌面端一致先转成乐谱、排好小节，再按扩展名写出 MIDI 或乐谱 JSON，和编曲页导出的文件相同。
+		sc, _, e := rebarMIDI(midi, bpm, options.Timing)
 		if e != nil {
 			return e
 		}

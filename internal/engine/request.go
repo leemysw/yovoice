@@ -49,6 +49,10 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 	if m.Family == "stable_audio" {
 		return stableAudioRequest(d, voice), nil
 	}
+	switch m.Family {
+	case "minimax_music3", "ace_music", "moss_soundeffect":
+		return flowMusicRequest(d, m.Family), nil
+	}
 	if m.Family == "kokoro_tts" {
 		o, _ := d.GenerationOptions(m.Family)
 		o["speed"] = d.Speed
@@ -58,7 +62,7 @@ func BuildRequest(d schema.Draft, voice, emotion string) (map[string]any, error)
 		return map[string]any{"model": "index", "request": map[string]any{"text": d.Text, "voice_id": d.KokoroSpeaker(m), "options": o}}, nil
 	}
 	switch m.Family {
-	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts", "cosyvoice3":
+	case "ming3_tts", "voxtral_tts", "plapre", "xtts_v2", "gradium_phonon", "fish_drama3", "audio8_tts", "fish_audio", "cosyvoice3":
 		return nativeTTSRequest(d, m, voice)
 	}
 	if m.Family == "omnivoice" || m.Family == "qwen3_tts" {
@@ -237,6 +241,14 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		if r["language"] == "zh-cn" {
 			r["text"] = xttsChinese(r["text"].(string))
 		}
+	case "fish_audio":
+		// S2 Pro 按 21.5 帧/秒生成，每段解码约占 5 MiB 显存/帧，v0.9.7 内核没有分窗解码。
+		// 引擎默认每段 200 字、按空格切分：中文一段约 50 秒，既会撞上 1024 的单段上限被截断，
+		// 解码也要 5 GB 左右。默认改为每段 120 字，并按方括号切分，不把 [whispering] 这类指令切成两半念出来。
+		if _, ok := o["text_chunk_size"]; !ok {
+			o["text_chunk_size"] = 120
+		}
+		o["text_chunk_mode"] = "tag_aware"
 	case "cosyvoice3":
 		// CosyVoice 3 总要参考音频，模板按填写内容选：有演绎指导用 instruct（不看原文），
 		// 有原文用 zero_shot；都没有用 cross_lingual，只取音色，不会把空原文当成提示续写。
@@ -483,6 +495,36 @@ func stableAudioRequest(d schema.Draft, source string) map[string]any {
 	return map[string]any{"model": "index", "request": r}
 }
 
+// flowMusicRequest 构建 MiniMax-Music3、ACE Music 与 MOSS-SoundEffect 的请求：引擎的时长参数叫 duration_sec，
+// 界面显示的默认时长与引擎默认值不同，未设置时按目录默认值发送，保证听到的和看到的一致。
+func flowMusicRequest(d schema.Draft, family string) map[string]any {
+	o, _ := d.GenerationOptions(family)
+	duration, ok := o["duration_seconds"]
+	if !ok {
+		for _, option := range catalog.GenerationOptions[family] {
+			if option.Key == "duration_seconds" {
+				duration = option.Default
+			}
+		}
+	}
+	delete(o, "duration_seconds")
+	o["duration_sec"] = duration
+	if d.Seed != nil {
+		o["seed"] = *d.Seed
+	}
+	switch family {
+	case "minimax_music3":
+		o["lyrics"] = strings.TrimSpace(d.Lyrics)
+	case "ace_music":
+		// 歌词为空时 ACE Music 生成纯音乐；保存的歌词不随开关丢失。演唱语言由模型按歌词判断。
+		o["lyrics"] = strings.TrimSpace(d.Lyrics)
+		if d.Instrumental {
+			o["lyrics"] = ""
+		}
+	}
+	return map[string]any{"model": "index", "request": map[string]any{"text": strings.TrimSpace(d.Text), "options": o}}
+}
+
 func number(v any) float64 {
 	f, _ := v.(float64)
 	return f
@@ -495,4 +537,42 @@ func instrumentalScore(abc string) (string, error) {
 		return "", melodyError(e)
 	}
 	return converted, nil
+}
+
+// composing 判断这次生成是否让作曲 LoRA 写谱：选了作曲 LoRA、强度不为 0、没有关掉谱。
+func composing(d schema.Draft) bool {
+	options := d.ModelOptions["yue2"]
+	if id, _ := options["ar_lora"].(string); id == "" {
+		return false
+	}
+	if scale, ok := options["ar_lora_scale"].(float64); ok && scale == 0 {
+		return false
+	}
+	cot, _ := options["cot"].(string)
+	return cot != "off"
+}
+
+// planResult 是先出谱检查的结论。
+type planResult int
+
+const (
+	planUsable  planResult = iota // 谱面合方言，按这份谱演唱
+	planFlawed                    // 正文有小问题，照原样一次跑完
+	planGarbled                   // 坏在头部（缺调号、拍号、速度或整体结构），唱出来也不成样子
+)
+
+// planCheck 检查模型自己写的谱。
+func planCheck(abc string) planResult {
+	_, e := score.ParseABC(abc)
+	if e == nil {
+		return planUsable
+	}
+	var issue *score.ABCIssue
+	if errors.As(e, &issue) {
+		switch issue.Code {
+		case "header", "meter", "key", "tempo":
+			return planGarbled
+		}
+	}
+	return planFlawed
 }

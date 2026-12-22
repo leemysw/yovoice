@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Đã cài đặt"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Có thể không đủ bộ nhớ GPU"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Mô hình này nặng {model}, GPU của bạn có {vram}. Khi tạo còn cần chỗ cho bộ nhớ đệm và kết quả trung gian; nếu không đủ, một lần tạo có thể mất hàng giờ hoặc lỗi giữa chừng. Hãy chọn độ chính xác nhỏ hơn."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Thêm mẫu cảm xúc"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Nhịp độ (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Phách và ô nhịp"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo ổn định"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "tempo theo bản ghi"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Hoàn tác"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Về kết quả nhận diện"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Giảm nửa tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Gấp đôi tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Nhịp"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Tự động ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Vạch nhịp"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Dời vạch nhịp sớm một phách"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Dời vạch nhịp muộn một phách"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Đã dời {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Như đã nhận diện"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Được tìm từ các nốt. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "xếp theo một tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Thay đổi tempo"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Theo lúc chơi"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Một tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Sắp xếp nốt"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Mức độ"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Lấp dấu lặng ngắn"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Giữ dấu lặng"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Tới móc kép"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Tới móc đơn"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Tới một phách"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Bỏ các ô nhịp trống ở đầu"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Bản nhạc bắt đầu ở giây {seconds} của bài; các ô nhịp trống trước đó đã bị bỏ. Phần nghe thử các track cũng bỏ qua đoạn này của bản gốc."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Bản nhạc PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Đang dàn trang bằng MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Rãnh {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Mô hình không trả về bản nhạc nào. Hãy thử lại hoặc chỉnh lời bài hát."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "LoRA sáng tác khiến YuE2 viết ra bản nhạc bị hỏng (thiếu giọng hoặc nhịp), nên chưa bắt đầu hát. Hãy giảm cường độ LoRA sáng tác rồi thử lại."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Cần mô hình SheetSage2 để trích xuất giai điệu. Hãy tải trong Cài đặt › Mô hình › Mô hình âm nhạc."
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Nhận dạng giọng nói để chép lời và tạo phụ đề · bản tinh chỉnh Qwen3 ASR 1.7B của NetEase Youdao, 30 ngôn ngữ, thời gian do mô hình căn chỉnh đi kèm · NetEase Youdao Model Use License"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Nhận dạng giọng nói có phân biệt người nói để chép lời và tạo phụ đề · OpenMOSS, hơn 50 ngôn ngữ, xử lý cả bản ghi trong một lượt, thời gian do mô hình căn chỉnh đi kèm · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Nhận dạng giọng nói"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Bài hát, nhạc không lời và phối khí."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Duyệt, nghe thử và dùng lại bài hát cộng đồng chia sẻ. Việc chia sẻ tác phẩm của bạn không bị ảnh hưởng."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Chuyển âm thanh hoặc video thành văn bản và phụ đề."
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio chỉ hiểu mô tả tiếng Anh và không hát lời."
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Các từ phủ định như “no …” hay “without …” không loại được nhạc cụ và có thể làm giọng hát bị bí. Hãy ghi thẳng những nhạc cụ bạn muốn, ví dụ “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Những dòng này dài hơn hẳn các dòng khác trong cùng đoạn và có thể bị hát dồn. Bấm vào một dòng để chọn nó."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} âm tiết, các dòng khác khoảng {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Mô tả âm thanh bằng tiếng Anh, ví dụ footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 ngôn ngữ · Giọng mặc định và nhân bản giọng · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ ngôn ngữ · chỉ dẫn diễn đạt trong ngoặc vuông · Giọng mặc định và nhân bản giọng · 44,1 kHz · khuyến nghị VRAM 12 GB trở lên. Giấy phép mô hình chỉ cho phép dùng cho nghiên cứu và phi thương mại."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Đa ngôn ngữ và phương ngữ · Nhân bản giọng nói và chỉ dẫn · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "Nhân bản giọng cần bản chép chính xác của âm thanh tham chiếu."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Viết chỉ dẫn trong ngoặc vuông ngay trong văn bản, như [whispering], [laughing] hoặc [warm and happy]; diễn đạt thế nào cũng được."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 cần 6–30 giây âm thanh tham chiếu."
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "Không tìm thấy nốt nhạc nào trong âm thanh này."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Bản chép nhạc gốc của bản phối này không còn nữa nên không thể chỉnh nhịp."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Xuất bản nhạc cần MuseScore 4. Hãy cài từ musescore.org, hoặc đặt YOVOICE_MUSESCORE trỏ tới chương trình."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore không tạo được bản nhạc: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Chuyển sang MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Chuyển"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Chép nốt của từng nhạc cụ, rồi tìm phách, nhịp và giọng để các ô nhịp khớp với bài hát."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Mô hình"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Mô hình càng lớn càng chính xác nhưng càng chậm."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Nhạc cụ"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Tự nhận diện"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Chỉ những nhạc cụ này"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Chọn đúng nhạc cụ bạn nghe thấy giúp mô hình không tự thêm bè."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Phím"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitar"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bass"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Dây"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Kèn đồng"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Kèn gỗ"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Giọng hát"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Trống"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Khớp theo lưới"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "Tắt · giữ nhịp điệu đã chơi"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Móc đơn"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Móc kép"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Chùm ba móc đơn"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Chùm ba móc kép"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Tự động chọn lưới mà các nốt vốn đã gần nhất. Khớp lưới giúp bản nhạc gọn hơn; Tắt giữ cảm giác của lúc chơi."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Tự động"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Tự động ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Nốt đen"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Móc ba"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "LoRA mà dự án này dùng đã bị xoá. Hãy chọn hoặc nhập LoRA khác."
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Bản gốc"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Máy đếm nhịp"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Âm lượng {name}"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "Âm thanh, lời bài hát và thiết lập tạo của phiên bản này sẽ được tải lên, không kèm giọng tham chiếu. Bài hát được công khai sau khi duyệt."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Lời bài hát chưa được căn thời gian nên sẽ không hiện trên trang cộng đồng. Bạn có thể căn lời trên trang phát nhạc trước."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Chia sẻ không kèm lời"
+    "defaultMessage": "Bài hát có lời chỉ chia sẻ được sau khi đã căn thời gian lời. Hãy căn lời trên trang phát nhạc, tự động hoặc từng dòng."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tôi có quyền chia sẻ bài hát này và đồng ý với điều khoản cộng đồng"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "Cấu hình tạo âm thanh"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Giọng tham chiếu: {name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Xuất cấu hình"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "mã"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Tạo bài hát từ phong cách và lời; để trống lời sẽ ra nhạc không lời · tối đa 10 phút · 48 kHz stereo · Giấy phép cộng đồng ACE Music, cần ghi ACE Music khi sử dụng"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Tạo bài hát có lời từ phong cách và lời; bắt buộc có lời, không làm nhạc không lời · Giấy phép cộng đồng MiniMax-Music3, ghi rõ do AI tạo khi đăng công khai"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 bản mở rộng 4,6B: tạo cả bài từ lời và phong cách, có thể viết bản nhạc trước · không dùng được gói phong cách của YuE2-3B · CC BY-NC-SA 4.0, chỉ phi thương mại"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Tạo hiệu ứng âm thanh từ mô tả tiếng Trung hoặc tiếng Anh · tối đa 30 giây · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Thời lượng (giây)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn giai điệu"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Số bước suy luận"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Bộ lấy mẫu"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Độ sâu vòng lặp (cao hơn thì kỹ hơn, chậm hơn)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Mức hướng dẫn theo lời"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (mặc định)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

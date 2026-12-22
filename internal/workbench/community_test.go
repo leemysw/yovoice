@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 	"yovoice/internal/audio"
+	"yovoice/internal/community"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 )
@@ -106,6 +107,25 @@ func waitCommunity(t *testing.T, w *Workbench, ready func(schema.CommunityState)
 	return schema.CommunityState{}
 }
 
+func TestCommunityShareNeedsAlignedLyrics(t *testing.T) {
+	w, err := New(t.TempDir())
+	must(t, err)
+	song := schema.DefaultDraft()
+	song.Kind, song.Lyrics = "music", "[verse]\n风从海上来"
+	instrumental := song
+	instrumental.Instrumental = true
+	g := schema.Generation{ID: schema.NewID(), FileName: "song.wav", Duration: 1, Settings: song}
+	pure := schema.Generation{ID: schema.NewID(), FileName: "pure.wav", Duration: 1, Settings: instrumental}
+	must(t, w.Store.Update(func(s *schema.State) { s.History = []schema.Generation{g, pure} }, true))
+	// 有歌词的歌没带对齐过的歌词（或只有空行）不能分享；纯音乐不需要歌词，往下走到登录检查。
+	for _, lyrics := range [][]community.LyricLine{nil, {{Text: " "}}} {
+		_, err = w.CommunityShare(CommunityShareRequest{GenerationID: g.ID, Title: "夜航", License: "open", AcceptTerms: true, Lyrics: lyrics})
+		wantCode(t, err, msg.ErrCommunityLyrics)
+	}
+	_, err = w.CommunityShare(CommunityShareRequest{GenerationID: pure.ID, Title: "夜航", License: "open", AcceptTerms: true})
+	wantCode(t, err, msg.ErrCommunityLogin)
+}
+
 func TestCommunityLoginAndShare(t *testing.T) {
 	if _, e := audio.Converter(); e != nil {
 		t.Skip("没有音频转换器")
@@ -128,7 +148,8 @@ func TestCommunityLoginAndShare(t *testing.T) {
 		s.History = []schema.Generation{g, stem}
 		s.Voices = []schema.Voice{voice}
 	}, true))
-	request := CommunityShareRequest{GenerationID: g.ID, Title: "夜航", Tags: []string{"民谣"}, License: "noncommercial", AcceptTerms: true}
+	request := CommunityShareRequest{GenerationID: g.ID, Title: "夜航", Tags: []string{"民谣"}, License: "noncommercial", AcceptTerms: true,
+		Lyrics: []community.LyricLine{{Start: 0, End: 1, Text: "风从海上来"}}}
 
 	// 没登录不能分享；分轨不是完整的歌，也不能分享。
 	_, err = w.CommunityShare(request)

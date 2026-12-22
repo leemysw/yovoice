@@ -12,9 +12,11 @@ Open Settings › AI services. The left column lists added and available service
 | --- | --- | --- |
 | Pay-as-you-go APIs: DeepSeek, Qwen (Bailian), GLM, Kimi, Doubao (Ark), MiniMax, OpenAI, Anthropic, OpenRouter, OrcaRouter | Built in | Required; **Get an API key from …** opens the provider's console |
 | Coding plans: Kimi Code, GLM Coding Plan, Bailian Token Plan, MiniMax Token Plan, Volcengine Ark Coding Plan | Built in (the plan's own address) | Required; use the plan's key, not a pay-as-you-go API key |
-| Ollama, LM Studio | Defaults to this computer (`127.0.0.1`), editable | Usually not needed |
+| Ollama, LM Studio, Rapid-MLX | Defaults to this computer (`127.0.0.1`), editable | Usually not needed |
 | ChatGPT (Codex) | The Codex CLI on this computer | None; sign in with ChatGPT through Codex |
 | Custom | Any compatible address | Optional |
+
+[Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) runs models on Apple silicon Macs. Install it with `brew install raullenchai/rapid-mlx/rapid-mlx` (or `pip install rapid-mlx`, Python 3.12+), start it in its own terminal with `rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000`, then add the Rapid-MLX service and **Sync model list**. `--no-telemetry` turns off Rapid-MLX's anonymous usage statistics for that run.
 
 OrcaRouter has free models and needs no key to copy: click **Connect OrcaRouter for free** (on the OrcaRouter page in settings), sign in to OrcaRouter in your browser and approve. yovoice receives the key on this computer (`127.0.0.1`), adds the service with the free model `orcarouter/free` and uses it right away. Free models can be rate limited at busy times; wait a minute and retry, or pick another model.
 

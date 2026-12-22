@@ -1,3 +1,4 @@
+import { Banner } from '@astryxdesign/core/Banner';
 import { VStack } from '@astryxdesign/core/Layout';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { useTranslator } from '@astryxdesign/core/i18n';
@@ -11,6 +12,14 @@ export function modelChoices(models: ModelPackage[], state: State, current: stri
   if (!installed.length) return models;
   const selected = models.find(model => model.id === current);
   return selected && !installed.includes(selected) ? [selected, ...installed] : installed;
+}
+
+// 显存装不下的模型：模型文件超过内核报告的显存 85% 时返回显存字节数，否则返回 0。
+// 只比较当前后端与显卡的记录；音色库不占显存。权重之外还有缓存和中间结果，超出后驱动把数据挪到内存，生成会慢到几个小时。
+export function vramShortfall(state: State, model: ModelPackage | undefined) {
+  const gpu = state.gpu, device = state.preferences.engine?.device ?? 0;
+  if (!gpu || !model || model.family === 'soundfont' || gpu.backend !== state.preferences.backend || gpu.device !== device) return 0;
+  return model.size > gpu.bytes * 0.85 ? gpu.bytes : 0;
 }
 
 // 配音、音乐、编曲共用的模型选择器：同一模型的多种量化只列一项，已下载多个精度时在下方切换精度；末尾是“管理模型…”。
@@ -28,6 +37,7 @@ export function ModelSelector({ label, models, state, value, isDisabled, manage,
     return { value: model.id, label: name(model), description: status };
   });
   const current = groups.find(group => group.some(item => item.id === value));
+  const selected = models.find(model => model.id === value), vram = vramShortfall(state, selected);
   return <VStack gap={2}>
     <Selector label={label} isLabelHidden width="100%" className="model-selector" value={value} isDisabled={isDisabled}
       renderOption={option => <SelectorOption label={option.label} description={option.description} layout="inline" />} renderValue={option => { const model = models.find(item => item.id === option.value); return model && model.family !== 'soundfont' ? `${option.label} · ${model.precision}` : option.label; }}
@@ -36,5 +46,6 @@ export function ModelSelector({ label, models, state, value, isDisabled, manage,
     {current && current.length > 1 ? <SegmentedControl size="sm" layout="fill" label={t('@yovoice.create.precision')} value={value} isDisabled={isDisabled} onChange={onChange}>
       {current.map(model => <SegmentedControlItem onPointerEnter={overflowTitle} key={model.id} value={model.id} label={model.precision} />)}
     </SegmentedControl> : null}
+    {selected && vram ? <Banner status="warning" title={t('@yovoice.create.vramShortTitle')} description={t('@yovoice.create.vramShort', { model: formatBytes(selected.size), vram: formatBytes(vram) })} /> : null}
   </VStack>;
 }

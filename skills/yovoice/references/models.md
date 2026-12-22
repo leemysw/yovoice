@@ -20,6 +20,7 @@
 | Gradium Phonon | 英文默认音色、流噪声温度、种子、按 Token 长文分段 | 仅英文和默认音色，不能克隆；需要 v0.9.3 内核 |
 | Drama 3 / Drama3-small | 默认音色、参考克隆、说话人及事件标签、采样、种子、长文分段、CUDA 性能优先 | 克隆必须提供完整原文；Fish Audio Community License；需要 v0.9.3 内核 |
 | Audio8 TTS Realistic 0.6B | 默认音色、参考克隆、11 种语言自动识别、采样（温度 / top_p / top_k）、种子、长文分段 | 克隆必须提供完整原文；Apache-2.0；需要 v0.9.3 内核 |
+| Fish Audio S2 Pro | 默认音色、参考克隆、方括号语气指令、语言自动识别、采样（温度 / top_p / top_k）、种子、长文分段 | 克隆必须提供完整原文；建议 12 GB 以上显存；Fish Audio Research License（非商业）；需要 v0.9.7 内核 |
 | CosyVoice 3 0.5B | 参考克隆、可选原文、演绎指令（方言、情绪、语速）、语速、top_k、流匹配步数、种子、长文分段 | 始终需要参考音频；中英日韩德西法意俄及粤语自动识别；Apache-2.0；需要 v0.9.7 内核 |
 | Kokoro-82M 1.0 / 1.1-zh | 内置音色、多语言、长文分段 | 只用内置音色（`--speaker`），不能克隆；1.0 有 49 个音色，支持中文、英语、西班牙语、法语、印地语、意大利语、巴西葡萄牙语，不含日语；1.1-zh 为 100 个中文和 3 个英文音色（实验性），音色 ID 与 1.0 不通用；首次下载会一并下载约 10 MB 发音库 |
 
@@ -27,7 +28,7 @@
 
 官方 Qwen3-TTS 还有 0.6B CustomVoice；当前固定模型仓库未发布对应独立 GGUF，暂不列为可下载模型。Safetensors 多文件包未接入当前单文件 GGUF 管理流程。
 
-`yovoice models list --json` 里的 ACE-Step、YuE2、Stable Audio 3 是音乐模型，`generate` 用法见[音乐参考](music.md)；Stable Audio Small SFX 生成音效。`qwen3-asr-*`、`parakeet-tdt-*`、`confucius4-r2t2-q8`、`htdemucs-6stems-*`、`bs-roformer-q8`、`muscriptor-small-f32` 分别用于转写、分轨和转 MIDI，见[音频工具参考](tools.md)；SheetSage2 是翻唱用的扒谱模型，`lyric-align-q8` 是播放页逐字对齐歌词的可选模型，只在桌面端使用；`*-sf2` 是编曲音色库，见[编曲参考](score.md)。
+`yovoice models list --json` 里的 ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3 是音乐模型，`generate` 用法见[音乐参考](music.md)；Stable Audio Small SFX 与 MOSS-SoundEffect v2 生成音效。`qwen3-asr-*`、`parakeet-tdt-*`、`confucius4-r2t2-q8`、`moss-transcribe-diarize-q8`、`htdemucs-6stems-*`、`bs-roformer-q8`、`muscriptor-*-f32` 分别用于转写、分轨和转 MIDI，见[音频工具参考](tools.md)；SheetSage2 是翻唱用的扒谱模型，`lyric-align-q8` 是播放页逐字对齐歌词的可选模型，只在桌面端使用；`*-sf2` 是编曲音色库，见[编曲参考](score.md)。
 
 ## 下载与精度
 
@@ -75,6 +76,7 @@ Windows/Linux 后端选择见 [引擎与模型下载](setup.md)。精度影响�
 | `fish-drama3-small-iq3` | Drama3-small | IQ3_XXS | 10.46 GB |
 | `fish-drama3-q2` / `-q4` | Drama 3 | Q2_K / Q4_K_S | 17.05 / 24.60 GB |
 | `audio8-tts-0.6b-q8` / `-bf16` | Audio8 TTS Realistic 0.6B | Q8 / BF16 | 1.43 / 1.89 GB |
+| `fish-s2-pro-q8` / `-bf16` | Fish Audio S2 Pro | Q8 / BF16 | 6.32 / 10.23 GB |
 | `cosyvoice3-0.5b-q8` | CosyVoice 3 0.5B | Q8 | 2.26 GB |
 | `kokoro-82m-q8` / `-bf16` | Kokoro-82M 1.0 | Q8 / BF16 | 190 / 212 MB |
 | `kokoro-1.1-zh-q8` | Kokoro-82M 1.1-zh | Q8 | 255 MB |
@@ -84,6 +86,8 @@ Windows/Linux 后端选择见 [引擎与模型下载](setup.md)。精度影响�
 | `stable-audio-3-small-music-q8` / `-f16` | Stable Audio 3 Small Music | Q8 / F16 | 1.68 / 2.36 GB |
 | `stable-audio-3-small-sfx-q8` / `-f16` | Stable Audio 3 Small SFX（音效） | Q8 / F16 | 1.68 / 2.36 GB |
 | `stable-audio-3-medium-q8` / `-f16` | Stable Audio 3 Medium（音乐） | Q8 / F16 | 3.58 / 5.83 GB |
+| `minimax-music3-q4` / `-q8` | MiniMax-Music3（演唱歌曲） | Q4 / Q8 | 8.45 / 13.54 GB |
+| `moss-soundeffect-v2-q8` / `-bf16` | MOSS-SoundEffect v2（音效） | Q8 / BF16 | 4.00 / 6.63 GB |
 
 ## 调用方式
 
@@ -248,6 +252,10 @@ Ming 3.0 TTS 用 `--voice-mode design|clone` 选择方式（有参考音频时�
 
 `temperature` 0.05–1.95（0.8）、`top_p` 0.01–1（0.8）、`top_k` 1–200（30）、`max_tokens` 1–4096（1024，每段语义步数上限）、`text_chunk_size` 1–12000（200）。默认音色用 design；克隆用 `--reference FILE --reference-text TEXT`，原文必填。语言按正文自动识别，不接受 `--language`。
 
+### fish_audio
+
+`temperature` 0.05–1.95（0.8）、`top_p` 0.01–1（0.8）、`top_k` 1–200（30）、`max_tokens` 1–4096（1024，每段语义步数上限，约 21.5 步/秒）、`text_chunk_size` 1–12000（120，未指定时 YoVoice 也按 120 发给引擎，并固定按方括号分段）。默认音色用 design；克隆用 `--reference FILE --reference-text TEXT`，原文必填。语言按正文自动识别，不接受 `--language`。正文可写 `[whispering]` 等方括号指令。每段解码约 5 MiB 显存/帧，12 GB 及以下显卡不要把分段调长。
+
 ### cosyvoice3
 
 `speed` 0.5–2（1）、`top_k` 1–200（25）、`num_inference_steps` 1–50（10，流匹配步数）、`text_chunk_size` 1–12000（600）。必须提供 `--reference FILE`；`--reference-text` 可选，填写逐字原文时用 zero_shot 模板，不填时用 cross_lingual 只取音色；`--voice-description` 是演绎指令，使用 instruct 模板且不再使用原文，两者不能同时给。语言按正文自动识别，不接受 `--language`；种子范围 0–4294967295。
@@ -268,5 +276,6 @@ VoxCPM2 的 `stateless` 适合普通文本或参考克隆长文，跨段风格�
 - [audio.cpp Gradium Phonon 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/gradium_phonon.md)
 - [audio.cpp Drama 3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/fish_drama3.md)
 - [audio.cpp Audio8 TTS 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/audio8_tts.md)
+- [audio.cpp Fish Audio S2 Pro 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/fish_audio.md)
 - [audio.cpp CosyVoice3 文档（v0.9.7）](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/models/cosyvoice3.md)
 - [Qwen 官方模型与说话人](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)

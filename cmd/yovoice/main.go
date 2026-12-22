@@ -38,9 +38,11 @@ const usage = `yovoice：独立本地语音与音乐生成，无需桌面 App。
   yovoice voices list
   yovoice voices import FILE [--name NAME]
   yovoice generate --text-file FILE --reference AUDIO --output WAV
-  yovoice score render|midi|from-midi FILE --output FILE（编曲，详见 yovoice score --help）
+  yovoice score render|midi|from-midi FILE --output FILE、score sheets FILE --output-dir DIR（编曲与乐谱 PDF，详见 yovoice score --help）
   yovoice separate AUDIO --output-dir DIR（分成人声、鼓、贝斯、吉他、钢琴、其他六轨，需要 HTDemucs）
-  yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，需要 MuScriptor）
+  yovoice to-midi AUDIO --output FILE.mid|FILE.json（转为多乐器 MIDI 或编曲乐谱，按检测到的节拍排小节，需要 MuScriptor）
+    [--model ID] [--instruments acoustic_piano,electric_bass,drums] [--bpm N] [--meter N] [--fixed-tempo]
+    [--quantize auto|0|1|2|3|4|6|8] [--quantize-strength 0-1] [--fill-gaps 0.25|0.5|1] [--trim-leading-bars]
   yovoice transcribe AUDIO --output FILE.srt|.vtt|.txt|.json（语音或视频转写为字幕，需要 Qwen3 ASR）
 生成选项：--text TEXT（与 --text-file 二选一）、--voice ID（与 --reference 二选一）、
   --model ID、--seed N；IndexTTS：--language zh|en|ja|es|ar、--speed 1、--emotion-text TEXT。
@@ -56,6 +58,7 @@ Ming 3.0 TTS：--voice-mode design|clone、--voice-description TEXT（仅设计�
   emotion 配 --option 'emotion="happy"'，dialect 配 'dialect="cantonese|chuanyu"'，basic 配 speed / pitch / volume，
   freeform 把 --voice-description 作为自由指令；正文里可插入 [Laughter] 等副语言标签。
 Audio8 TTS：--voice-mode design|clone（design 为默认音色），克隆需 --reference-text TEXT，语言自动识别。
+Fish Audio S2 Pro：同 Audio8 TTS；正文可写 [whispering]、[laughing] 等方括号指令，长文默认每段 120 字。
 CosyVoice 3：必须有参考音频，--reference-text TEXT 可选（填写更像原声），--voice-description TEXT
   为演绎指导（如“请用广东话表达。”，此时不用原文），语言自动识别，语速用 --option speed=1.2。
 Qwen3-TTS Base：需要参考音频，--reference-text TEXT 可选；不提供原文时仅克隆音色。
@@ -63,10 +66,11 @@ Qwen3-TTS CustomVoice：--speaker Vivian、可选 --voice-description TEXT；Voi
 OmniVoice / Qwen3-TTS 支持 --language；OmniVoice 支持 --speed、--guidance-scale、--inference-steps。
 Kokoro：--speaker zf_xiaobei（v1.0）或 zf_001（v1.1-zh），语言随音色选择，无需参考音频。
 高级选项：--option 'text_chunk_size=512'、--option 'text_chunk_mode="tag_aware"'，可重复。
-音乐模型（ACE-Step、YuE2、Stable Audio）：--text 为风格描述，--lyrics TEXT 或 --lyrics-file FILE、
-  --instrumental 纯音乐；YuE2 可用 --abc-file FILE 按旋律谱生成，结果 JSON 带所用的 abc 与 seed；
-  ACE-Step 可用 --language zh 指定演唱语言；时长等用 --option，如 --option 'duration_seconds=60'。
-  Stable Audio 音效款生成音效：--text 描述声音，--option 'duration_seconds=5'。
+音乐模型（ACE-Step、ACE Music、YuE2、MiniMax-Music3、Stable Audio）：--text 为风格描述，--lyrics TEXT 或
+  --lyrics-file FILE、--instrumental 纯音乐（MiniMax-Music3 只能演唱，必须有歌词）；YuE2 可用 --abc-file FILE
+  按旋律谱生成，结果 JSON 带所用的 abc 与 seed；ACE-Step 可用 --language zh 指定演唱语言；
+  时长等用 --option，如 --option 'duration_seconds=60'。
+  Stable Audio 音效款与 MOSS-SoundEffect 生成音效：--text 描述声音，--option 'duration_seconds=5'。
 serve 同时提供 HTTP API 与 /mcp，启动前设置至少 32 字符的 YOVOICE_API_TOKEN。
 mcp 独占数据目录，无需令牌；结果返回本机 WAV 路径，upload_voice 可传本机音频路径。
 所有命令支持 --data-dir DIR、--json。stdout 输出 JSON，进度写 stderr。
@@ -147,6 +151,8 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	textFile, reference, voice, output := "", "", "", ""
 	var music musicFlags
 	var audioTrack int
+	var midiOptions schema.MidiOptions
+	var midiBPM float64
 	switch command {
 	case "serve", "mcp":
 		fs.DurationVar(&generationTimeout, "generation-timeout", 30*time.Minute, "单次生成最长时间，包含模型加载")
@@ -169,6 +175,27 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 		fs.StringVar(&output, "output-dir", "", "输出目录，在其中新建“<文件名> Stems”文件夹")
 	case "to-midi":
 		fs.StringVar(&output, "output", "", "输出 .mid，或 .json 编曲乐谱")
+		fs.StringVar(&midiOptions.ModelID, "model", "", "MuScriptor 模型 ID，默认用装了的最大的")
+		fs.Func("instruments", "只转这些乐器，逗号分隔（如 acoustic_piano,electric_bass,drums）；默认由模型判断", func(value string) error {
+			midiOptions.Instruments = strings.Split(value, ",")
+			return nil
+		})
+		midiOptions.Timing.Quantize = schema.QuantizeAuto
+		fs.Func("quantize", "把音对齐到每拍几等分：auto（默认，按演奏挑）、1、2、3、4、6、8；0 保留演奏时值", func(value string) error {
+			if value == "auto" {
+				midiOptions.Timing.Quantize = schema.QuantizeAuto
+				return nil
+			}
+			n, err := strconv.Atoi(value)
+			midiOptions.Timing.Quantize = n
+			return err
+		})
+		fs.Float64Var(&midiOptions.Timing.Strength, "quantize-strength", 1, "对齐力度 0–1：1 完全对齐，0.5 挪一半")
+		fs.Float64Var(&midiOptions.Timing.FillGaps, "fill-gaps", 0, "把不超过这么多拍的休止并进前一个音：0.25、0.5 或 1；默认保留")
+		fs.BoolVar(&midiOptions.Timing.TrimLeading, "trim-leading-bars", false, "去掉第一个音之前的空小节（乐谱不再从原曲 0 秒开始）")
+		fs.BoolVar(&midiOptions.Timing.Fixed, "fixed-tempo", false, "整首用一个速度，不跟着演奏的快慢走")
+		fs.IntVar(&midiOptions.Timing.Meter, "meter", 0, "每小节拍数 2–12；默认自动判断")
+		fs.Float64Var(&midiBPM, "bpm", 0, "已知的歌曲速度，帮助判断是否半速或倍速")
 	case "transcribe":
 		fs.IntVar(&audioTrack, "audio-track", 1, "音轨序号，从 1 开始（默认第 1 条）")
 		fs.StringVar(&output, "output", "", "输出 .srt、.vtt、.txt，或 .json（原文、逐词时间与字幕行）")
@@ -280,8 +307,9 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			gradium := strings.HasPrefix(d.ModelID, "gradium-phonon-")
 			drama := strings.HasPrefix(d.ModelID, "fish-drama3-")
 			audio8 := strings.HasPrefix(d.ModelID, "audio8-tts-")
+			fish := strings.HasPrefix(d.ModelID, "fish-s2-pro-")
 			cosy := strings.HasPrefix(d.ModelID, "cosyvoice3-")
-			native := vox || omni || qwen || kokoro || breeze || ming || voxtral || plapre || xtts || gradium || drama || audio8 || cosy
+			native := vox || omni || qwen || kokoro || breeze || ming || voxtral || plapre || xtts || gradium || drama || audio8 || fish || cosy
 			var unsupported string
 			fs.Visit(func(f *flag.Flag) {
 				if f.Name == "lyrics" || f.Name == "lyrics-file" || f.Name == "instrumental" || f.Name == "abc-file" {
@@ -293,12 +321,12 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 						unsupported = f.Name
 					}
 				}
-				if (vox || kokoro || breeze || voxtral || plapre || drama || audio8 || cosy) && f.Name == "language" || native && !omni && f.Name == "speed" || native && f.Name == "emotion-text" ||
+				if (vox || kokoro || breeze || voxtral || plapre || drama || audio8 || fish || cosy) && f.Name == "language" || native && !omni && f.Name == "speed" || native && f.Name == "emotion-text" ||
 					!vox && f.Name == "vox-mode" || !(vox || omni) && (f.Name == "guidance-scale" || f.Name == "inference-steps") ||
 					!(strings.Contains(d.ModelID, "customvoice") || kokoro || voxtral || plapre || ming) && f.Name == "speaker" ||
-					!(omni || breeze || ming || plapre || drama || audio8) && f.Name == "voice-mode" ||
+					!(omni || breeze || ming || plapre || drama || audio8 || fish) && f.Name == "voice-mode" ||
 					!(vox || omni || breeze || ming || cosy || strings.Contains(d.ModelID, "customvoice") || strings.Contains(d.ModelID, "voicedesign")) && f.Name == "voice-description" ||
-					!(vox || omni || qwen || breeze || ming || plapre || drama || audio8 || cosy) && f.Name == "reference-text" {
+					!(vox || omni || qwen || breeze || ming || plapre || drama || audio8 || fish || cosy) && f.Name == "reference-text" {
 					unsupported = f.Name
 				}
 			})
@@ -340,7 +368,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 					d.VoxMode = "continuation"
 				}
 			}
-			if (omni || breeze || ming || plapre || drama || audio8) && d.VoiceMode == "" {
+			if (omni || breeze || ming || plapre || drama || audio8 || fish) && d.VoiceMode == "" {
 				d.VoiceMode = "design"
 				if reference != "" || voice != "" {
 					d.VoiceMode = "clone"
@@ -349,7 +377,7 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 			if omni && ((d.VoiceMode == "design" && d.ReferenceText != "") || (d.VoiceMode == "clone" && d.VoiceDescription != "")) {
 				return fmt.Errorf("OmniVoice 声音设计使用 --voice-description；克隆使用参考音频和 --reference-text")
 			}
-			if (breeze || ming || plapre || drama || audio8) && d.VoiceMode == "design" && d.ReferenceText != "" {
+			if (breeze || ming || plapre || drama || audio8 || fish) && d.VoiceMode == "design" && d.ReferenceText != "" {
 				return fmt.Errorf("%s 的 --reference-text 需要 clone 模式", model.Name)
 			}
 			if cosy && d.VoiceDescription != "" && d.ReferenceText != "" {
@@ -518,7 +546,10 @@ func run(ctx context.Context, args []string, out, progress io.Writer) error {
 	case "transcribe":
 		result, err = transcribeFile(ctx, w, operand, output, audioTrack, wait)
 	case "to-midi":
-		if err = wait(func() error { return w.TranscribeMIDIFile(operand, output) }); err != nil {
+		if !midiOptions.Valid() || midiBPM != 0 && (midiBPM < 30 || midiBPM > 300) {
+			return fmt.Errorf("--instruments、--quantize、--quantize-strength、--fill-gaps、--meter 或 --bpm 不正确，乐器可选：%s", strings.Join(schema.MidiInstruments, ","))
+		}
+		if err = wait(func() error { return w.TranscribeMIDIFile(operand, output, midiOptions, midiBPM) }); err != nil {
 			return err
 		}
 		result = map[string]any{"path": output}

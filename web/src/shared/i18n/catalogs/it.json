@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Installato"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "La memoria GPU potrebbe non bastare"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Questo modello occupa {model} e la tua GPU ha {vram}. Durante la generazione servono anche cache e risultati intermedi; se non entra tutto, una ripresa può richiedere ore o fallire a metà. Scegli una precisione più piccola."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Altre emozioni predefinite"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Battiti e battute"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo costante"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "il tempo segue la registrazione"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Annulla"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Torna al rilevato"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Tempo dimezzato"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Tempo raddoppiato"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Metro"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Automatico ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Stanghetta"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Sposta le stanghette un battito prima"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Sposta le stanghette un battito dopo"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Spostato di {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Come rilevato"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Ricavato dalle note. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull'accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "su un solo tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Cambi di tempo"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Segui l'esecuzione"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Un solo tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Riordina le note"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Intensità"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Chiudi le pause brevi"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Mantieni le pause"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Fino alla semicroma"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Fino alla croma"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Fino a un movimento"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Togli le battute vuote all'inizio"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "Lo spartito parte a {seconds} s dal brano; le battute vuote prima sono state tolte. Anche l'ascolto delle tracce salta quella parte dell'originale."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Spartito PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Impaginazione con MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Traccia {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Il modello non ha restituito alcuno spartito. Riprova o modifica il testo."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "La LoRA di composizione ha fatto scrivere a YuE2 uno spartito rotto (manca la tonalità o il tempo), quindi il canto non è partito. Abbassa l’intensità della LoRA di composizione e riprova."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Per estrarre una melodia serve il modello SheetSage2. Scaricalo in Impostazioni › Modelli › Modelli musicali."
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Riconoscimento vocale per trascrizioni e sottotitoli · versione affinata di Qwen3 ASR 1.7B di NetEase Youdao, 30 lingue, tempi dall’allineatore incluso · NetEase Youdao Model Use License"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Riconoscimento vocale con identificazione dei parlanti per trascrizioni e sottotitoli · OpenMOSS, oltre 50 lingue, tutta la registrazione in un solo passaggio, tempi dall’allineatore incluso · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Riconoscimento vocale"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Canzoni, strumentali e arrangiamenti."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Sfoglia, ascolta e riutilizza i brani condivisi dalla community. La condivisione dei tuoi lavori non cambia."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Trasforma audio o video in testo e sottotitoli."
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio capisce solo descrizioni in inglese e non canta testi."
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Le negazioni come “no …” o “without …” non tengono fuori uno strumento e possono soffocare la voce. Indica invece gli strumenti che vuoi, ad esempio “only piano and strings”."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Queste righe sono molto più lunghe delle altre della stessa sezione e potrebbero suonare affrettate. Fai clic su una per selezionarla."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} sillabe, le altre circa {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Descrivi il suono in inglese, ad es. footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 lingue · Voce predefinita e clonazione · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ lingue · indicazioni di interpretazione tra parentesi quadre · Voce predefinita e clonazione · 44,1 kHz · consigliati 12 GB+ di VRAM. La licenza del modello consente solo ricerca e uso non commerciale."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilingue e dialetti · Clonazione vocale e istruzioni · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "La clonazione richiede la trascrizione esatta dell’audio di riferimento."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Scrivi le indicazioni tra parentesi quadre nel testo, ad esempio [whispering], [laughing] o [warm and happy]; va bene qualsiasi formulazione."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 richiede 6–30 secondi di audio di riferimento."
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "Non sono state trovate note in questo audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "La trascrizione originale di questo arrangiamento non c'è più, quindi non è possibile regolarne i battiti."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Per esportare gli spartiti serve MuseScore 4. Installalo da musescore.org o imposta YOVOICE_MUSESCORE sul suo programma."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore non ha scritto lo spartito: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Converti in MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Converti"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Trascrive le note di ogni strumento, poi trova battito, metro e tonalità per allineare le battute al brano."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modello"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "I modelli più grandi sono più precisi ma più lenti."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Strumenti"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Rileva automaticamente"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Solo questi"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Scegliere gli strumenti che si sentono evita che il modello inventi parti."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Tastiere"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Chitarra"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Basso"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Archi"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Ottoni"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Legni"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Synth"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Voce"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Batteria"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Allinea alla griglia"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "No · mantieni il tempo suonato"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Crome"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Semicrome"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Terzine di crome"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Terzine di semicrome"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Automatico sceglie la griglia a cui le note tendono già. Allineare rende lo spartito più ordinato; No mantiene il feeling dell'esecuzione."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Automatico"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Automatico ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Semiminime"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Biscrome"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Il LoRA usato da questo progetto è stato eliminato. Scegline o importane un altro."
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Originale"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metronomo"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Volume di {name}"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "Vengono caricati l'audio, il testo e le impostazioni di generazione di questa versione, ma non le voci di riferimento. Il brano diventa pubblico dopo la revisione."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "Il testo non è ancora sincronizzato, quindi non comparirà nella pagina della community. Puoi prima sincronizzarlo nella pagina di riproduzione."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Condividi senza testo"
+    "defaultMessage": "I brani con testo si possono condividere solo dopo averne sincronizzato il testo. Sincronizzalo nella pagina di riproduzione, in automatico o riga per riga."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Ho il diritto di condividere questo brano e accetto i termini della community"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "Configurazione di generazione"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Voce di riferimento: {name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Esporta configurazione"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Canzoni da stile e testo; senza testo esce uno strumentale · fino a 10 min · 48 kHz stereo · Licenza community ACE Music, cita ACE Music quando lo usi"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Canzoni cantate da stile e testo; testo obbligatorio, niente strumentali · Licenza community MiniMax-Music3, indica che è IA quando pubblichi"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 esteso a 4,6B: canzoni intere da testo e stile, con spartito prima · i pacchetti di stile di YuE2-3B non funzionano · CC BY-NC-SA 4.0, solo uso non commerciale"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Effetti sonori da descrizioni in cinese o inglese · fino a 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Durata (secondi)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensità della guida melodica"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Passi di inferenza"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Campionatore"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profondità del ciclo (più alta: più fine e lenta)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensità della guida del testo"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (predefinito)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

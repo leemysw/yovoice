@@ -5,7 +5,7 @@ import type { Generation } from '../../shared/workbench';
 // 随歌曲分享的一行歌词：开始、结束秒数；用对齐模型对过的还有每个字的时间。社区页按它滚动显示。
 export interface SharedLyricLine { start: number; end: number; text: string; words?: { text: string; start: number; end: number }[] }
 
-// none：没有歌词（纯音乐或没写词）；unaligned：有歌词但还没对齐，不随歌曲分享；aligned：lines 就是要分享的歌词。
+// none：没有歌词（纯音乐或没写词）；unaligned：有歌词但还没对齐，不能分享；aligned：lines 就是要分享的歌词。
 export type SharedLyrics = { state: 'none' } | { state: 'unaligned' } | { state: 'aligned'; lines: SharedLyricLine[] };
 
 const round = (seconds: number) => Math.round(seconds * 100) / 100;

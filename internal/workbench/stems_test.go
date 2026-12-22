@@ -35,7 +35,7 @@ func TestStemAndMidiValidation(t *testing.T) {
 	if err = w.SeparateStems(fresh, false); !isCode(err, msg.ErrStemModelRequired) {
 		t.Fatalf("没装分轨模型时应提示下载：%v", err)
 	}
-	if err = w.TranscribeMIDI(fresh); !isCode(err, msg.ErrMidiModelRequired) {
+	if err = w.TranscribeMIDI(fresh, schema.MidiOptions{}); !isCode(err, msg.ErrMidiModelRequired) {
 		t.Fatalf("没装扒谱模型时应提示下载：%v", err)
 	}
 	if err = w.SeparateStems("../x", false); err == nil {
@@ -51,10 +51,10 @@ func TestStemAndMidiValidation(t *testing.T) {
 	if _, err = w.SeparateFile(input, dir); !isCode(err, msg.ErrStemModelRequired) {
 		t.Fatalf("没装分轨模型时应提示下载：%v", err)
 	}
-	if err = w.TranscribeMIDIFile(input, filepath.Join(dir, "song.mid")); !isCode(err, msg.ErrMidiModelRequired) {
+	if err = w.TranscribeMIDIFile(input, filepath.Join(dir, "song.mid"), schema.MidiOptions{}, 0); !isCode(err, msg.ErrMidiModelRequired) {
 		t.Fatalf("没装扒谱模型时应提示下载：%v", err)
 	}
-	if err = w.TranscribeMIDIFile(input, input); err == nil {
+	if err = w.TranscribeMIDIFile(input, input, schema.MidiOptions{}, 0); err == nil {
 		t.Fatal("不应覆盖已有文件")
 	}
 	if entries, _ := os.ReadDir(dir); len(entries) != 1 {

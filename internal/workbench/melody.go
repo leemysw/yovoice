@@ -40,6 +40,8 @@ type MelodyInspection struct {
 	// Repeats 表示谱里有重复出现的同名段落，可以同步它们的和弦。
 	Repeats bool          `json:"repeats,omitempty"`
 	Score   *schema.Score `json:"score,omitempty"`
+	// VocalNotes 是人声线每个音在谱上的起止秒数，播放页按一字一音推算逐字歌词时间。
+	VocalNotes [][2]float64 `json:"vocalNotes,omitempty"`
 }
 
 // InspectMelody 校验并概括旋律谱；谱面有误时只返回问题。
@@ -53,7 +55,7 @@ func InspectMelody(text string) MelodyInspection {
 		return MelodyInspection{Issue: issue}
 	}
 	converted := s.Score()
-	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Score: &converted}
+	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Score: &converted, VocalNotes: s.VocalSeconds()}
 	if middle, ok := s.VocalMiddle(); ok {
 		out.VocalMiddle = middle
 		if middle < score.VocalLow {

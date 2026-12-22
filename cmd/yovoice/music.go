@@ -8,7 +8,7 @@ import (
 	"yovoice/internal/schema"
 )
 
-// musicFlags 是 generate 使用音乐模型（ACE-Step、YuE2、Stable Audio）时的参数：--text 为风格描述，歌词与旋律谱单独传入。
+// musicFlags 是 generate 使用音乐与音效模型（ACE-Step、ACE Music、YuE2、MiniMax-Music3、Stable Audio、MOSS-SoundEffect）时的参数：--text 为风格描述，歌词与旋律谱单独传入。
 type musicFlags struct {
 	lyrics, lyricsFile, abcFile string
 	instrumental                bool
@@ -57,8 +57,8 @@ func (m musicFlags) apply(fs *flag.FlagSet, d *schema.Draft, model catalog.Model
 	}
 	d.Kind, d.Title = "music", "CLI 音乐"
 	d.Instrumental = m.instrumental
-	// 音效款 Stable Audio 只做音效作品，与桌面端“音效”一致：不唱歌词。
-	if model.Family == "stable_audio" && model.Variant == "sfx" {
+	// 音效模型（音效款 Stable Audio、MOSS-SoundEffect）只做音效作品，与桌面端“音效”一致：不唱歌词。
+	if model.Variant == "sfx" {
 		d.Kind, d.Title, d.Instrumental = "sfx", "CLI 音效", true
 	}
 	// 命令行一次只导出一个文件，多候选会白白多跑几遍。

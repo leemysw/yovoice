@@ -152,6 +152,8 @@ type Draft struct {
 	Timeline    *AudioTimeline    `json:"timeline,omitempty"`
 	// Score 仅编曲作品使用，ModelID 指向渲染所用的音色库。
 	Score *Score `json:"score,omitempty"`
+	// Transcription 只在从歌曲转为 MIDI 新建的编曲作品上，由服务端写入，保存作品时沿用已存的值。
+	Transcription *ScoreTranscription `json:"transcription,omitempty"`
 }
 
 func DefaultDraft() Draft {
@@ -365,8 +367,9 @@ type Preferences struct {
 	Hotkeys *HotkeySettings `json:"hotkeys,omitempty"`
 }
 
-// OptionalFeatures 是可在设置中隐藏的功能：故事配音、音乐生成（含编曲）、语音转写与 Ocho 助手。
-var OptionalFeatures = []string{"story", "music", "transcribe", "assistant"}
+// OptionalFeatures 是可在设置中隐藏的功能：故事配音、音乐生成（含编曲）、社区音乐、语音转写与 Ocho 助手。
+// 社区音乐只隐藏浏览社区歌曲的入口；音乐生成隐藏时它也一并隐藏。
+var OptionalFeatures = []string{"story", "music", "community", "transcribe", "assistant"}
 
 // Themes 是可选的界面主题：纸白、夜墨、青岸、宣纸、苔绿、深海，与 web/src/shared/workbench/types.ts 的 appThemes 一致。
 var Themes = []string{"paper", "ink", "lagoon", "sand", "sage", "abyss"}
@@ -388,7 +391,9 @@ type State struct {
 	RuntimeVersion        *string             `json:"runtimeVersion"`
 	// Runtimes 按后端记录下载安装的内核，切换计算设备后再切回时直接复用。
 	Runtimes map[string]InstalledRuntime `json:"runtimes,omitempty"`
-	Activity *Activity                   `json:"activity"`
+	// GPU 是推理内核上次报告的显存，用于提醒模型装不下；运行时读取，不写入状态数据库。
+	GPU      *GPUMemory `json:"gpu,omitempty"`
+	Activity *Activity  `json:"activity"`
 	// ModelActivity 是模型下载或导入：不占用推理引擎，与 Activity 中的生成等操作同时进行。
 	ModelActivity  *Activity                `json:"modelActivity"`
 	ModelDownloads map[string]ModelDownload `json:"modelDownloads,omitempty"`
@@ -413,6 +418,13 @@ type State struct {
 	AssistantMemory []AssistantMemo `json:"assistantMemory,omitempty"`
 	// Community 是社区账号与进行中的登录、分享；只属于本次会话。
 	Community *CommunityState `json:"community,omitempty"`
+}
+
+// GPUMemory 是某个后端下一块显卡的显存字节数，目前只有 CUDA 内核会报告。
+type GPUMemory struct {
+	Backend string `json:"backend"`
+	Device  int    `json:"device"`
+	Bytes   int64  `json:"bytes"`
 }
 
 // MidiImport 记录转为 MIDI 新建的编曲作品：ProjectID 是新作品，SourceID 是来源版本。
@@ -465,13 +477,34 @@ type TranscriptContent struct {
 	Text     string              `json:"text"`
 	Words    []LyricWord         `json:"words"`
 	Captions []TranscriptCaption `json:"captions"`
+	// Speakers 只在用区分说话人的模型转写时有：各句的说话人与起止时间，读取时据此给字幕行标上说话人。
+	Speakers []TranscriptTurn `json:"speakers,omitempty"`
 }
 
-// TranscriptCaption 是一行字幕，时间以秒计。
+// TranscriptCaption 是一行字幕，时间以秒计；Speaker 是模型给的说话人编号（如 S01），没有区分说话人时为空。
 type TranscriptCaption struct {
-	Start float64 `json:"start"`
-	End   float64 `json:"end"`
-	Text  string  `json:"text"`
+	Start   float64 `json:"start"`
+	End     float64 `json:"end"`
+	Text    string  `json:"text"`
+	Speaker string  `json:"speaker,omitempty"`
+}
+
+// TranscriptTurn 是一位说话人连续说的一句的起止时间（秒）。
+type TranscriptTurn struct {
+	Speaker string  `json:"speaker"`
+	Start   float64 `json:"start"`
+	End     float64 `json:"end"`
+}
+
+// TurnSpeaker 返回与 start–end 重叠最多的那句的说话人；都不重叠时为空。
+func TurnSpeaker(turns []TranscriptTurn, start, end float64) string {
+	speaker, best := "", 0.0
+	for _, t := range turns {
+		if overlap := min(end, t.End) - max(start, t.Start); overlap > best {
+			speaker, best = t.Speaker, overlap
+		}
+	}
+	return speaker
 }
 
 type InstalledRuntime struct {

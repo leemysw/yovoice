@@ -15,8 +15,10 @@ func modelKind(id string) string {
 		return ""
 	}
 	switch m.Family {
-	case "ace_step", "yue2":
+	case "ace_step", "yue2", "minimax_music3", "ace_music":
 		return "music"
+	case "moss_soundeffect":
+		return "sfx"
 	case "stable_audio":
 		if m.Variant == "sfx" {
 			return "sfx"
@@ -57,7 +59,7 @@ func preferredModel(s schema.State, kind, fallback string) string {
 	}
 	switch kind {
 	case "music":
-		return "ace-step-1.5-turbo-bf16"
+		return "ace-step-1.5-turbo-q8"
 	case "sfx":
 		return "stable-audio-3-small-sfx-q8"
 	case "score":

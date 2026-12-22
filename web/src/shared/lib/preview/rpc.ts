@@ -1,7 +1,8 @@
 import catalogFile from '@internal/catalog/catalog.json';
+import engineFile from '@internal/catalog/engine.json';
 import aiPresets from '@internal/llm/presets.json';
 import audited from '@internal/desktop/audited.json';
-import { performanceSettings, newId, isRecognizer, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type CommunityItem } from '../../workbench';
+import { performanceSettings, newId, isRecognizer, isMidiModel, createDraft, type Score, type ScoreTiming, type MidiOptions, type Draft, type State, type Preferences, type Character, type SynthesisSettings, type AIProvider, type AITask, type Activity, type LocalAPIStatus, type LogFilter, type Asset, type AssetKind, type AssetResult, projectKind, modelMainFile, type MessageCode, type TranscriptCaption, type TranscriptContent, type TranscriptTurn, type CommunityItem, versionAtLeast } from '../../workbench';
 import { download } from '../client';
 import { CallError } from '../call-error';
 import { encodeError, previewExportLogs, previewLog, previewQueryLogs } from '../preview-logs';
@@ -19,8 +20,9 @@ const communityItems: CommunityItem[] = [];
 // 与 Go 服务同一份清单（internal/desktop/audited.json）：这些方法无论成败都留一条日志。
 const auditedMethods = new Set<string>(audited);
 
-// 模型目录与 Go 服务同源：桌面端由 state.get 带回，预览直接读同一份文件。
-const catalog = catalogFile.models;
+// 模型目录与 Go 服务同源：桌面端由 state.get 带回，预览直接读同一份文件；
+// 和 Go 的 catalog.Upcoming 一样，需要比推荐内核更新版本的模型暂不提供。
+const catalog = catalogFile.models.filter(model => !('engineMinimum' in model) || versionAtLeast(engineFile.version, model.engineMinimum as string));
 
 // 预览不监听端口：本机接口只记录开关与端口，用于演示设置页。
 let localApi: LocalAPIStatus = { enabled: false, port: 8080, token: 'preview'.padEnd(64, '0'), running: false };
@@ -210,7 +212,7 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
   if (method === 'generation.alignText') {
     const item = state.history.find(v => v.id === (data as { id: string }).id);
     if (!item) throw new CallError('@yovoice.error.audioMissing');
-    if (!state.models.some(m => m.id.startsWith('qwen3-asr-') || m.id.startsWith('confucius4-r2t2-') || m.id.startsWith('lyric-align-'))) throw new CallError('@yovoice.error.recognizeModelRequired');
+    if (!state.models.some(m => m.id.startsWith('qwen3-asr-') || m.id.startsWith('confucius4-r2t2-') || m.id.startsWith('moss-transcribe-diarize-') || m.id.startsWith('lyric-align-'))) throw new CallError('@yovoice.error.recognizeModelRequired');
     const letters = ['music', 'sfx', 'score'].includes(item.settings.kind ?? '') ? [] : item.settings.text.replace(/\[[^[\]\n]{1,40}\]/g, '').match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{N}']+/gu) ?? [];
     if (!letters.length) throw new CallError('@yovoice.error.alignText');
     const span = item.duration / letters.length;
@@ -240,6 +242,9 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     const words = (text.match(/\p{Script=Han}/gu) ?? []).map((word, i) => ({ word, start: +(i * .3).toFixed(3), end: +(i * .3 + .25).toFixed(3) }));
     const id = newId();
     const content: TranscriptContent = { text, words, captions: null };
+    // 选用（或只装了）区分说话人的模型时，第一句算 S01 说的，其余算 S02，演示字幕行上的说话人和带说话人导出。
+    const chosen = state.models.find(m => m.id === state.preferences.recognizeModel && isRecognizer(m.id)) ?? state.models.find(m => isRecognizer(m.id) && !m.id.startsWith('moss-transcribe-diarize-')) ?? state.models.find(m => isRecognizer(m.id));
+    if (chosen?.id.startsWith('moss-transcribe-diarize-')) content.speakers = [{ speaker: 'S01', start: 0, end: words[11].end }, { speaker: 'S02', start: words[12].start, end: words.at(-1)!.end }];
     await blobStore(id + '.json', new Blob([JSON.stringify(content)], { type: 'application/json' }));
     state.transcripts = [{ id, ...(name ? { name } : {}), language: 'Chinese', duration: +(words.length * .3).toFixed(3), fileName: id + '.json', excerpt: text.slice(0, 80), createdAt: new Date().toISOString() }, ...(state.transcripts ?? [])];
     publish(); return true as T;
@@ -257,7 +262,7 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
       if (!blob) throw new CallError('@yovoice.error.transcriptMissing');
       return JSON.parse(await blob.text()) as TranscriptContent;
     };
-    if (method === 'transcript.read') { const content = await read(); return { ...content, captions: content.captions ?? previewCaptions(content.text, content.words) } as T; }
+    if (method === 'transcript.read') { const content = await read(); return { ...content, captions: content.captions ?? previewCaptions(content.text, content.words, content.speakers) } as T; }
     if (method === 'transcript.save') {
       const list = captions ?? [];
       if (list.some((c, i) => c.start < 0 || c.end < c.start || c.end > record.duration + 1 || (i > 0 && c.start < list[i - 1].start))) throw new CallError('@yovoice.error.requestInvalid');
@@ -526,6 +531,29 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     publish();
     return true as T;
   }
+  // 预览没有转写模型：装了 MuScriptor 时用一段固定的两轨编曲代替结果，演示转写设置与“节拍与小节”面板；
+  // 当作演奏有快慢的录音，面板里能看到“跟着演奏 / 一个速度”。
+  if (method === 'generation.transcribeMidi') {
+    const { id, options } = data as { id: string; options?: MidiOptions };
+    const source = state.history.find(item => item.id === id);
+    if (!source) throw new CallError('@yovoice.error.audioMissing');
+    if (!state.models.some(model => isMidiModel(model.id))) throw new CallError('@yovoice.error.midiModelRequired');
+    const draft: Draft = { ...createDraft(false, state.preferences.uiLocale), kind: 'score', modelId: 'musescore-general-sf2', title: `${source.title} MIDI`,
+      score: previewTranscribed(1, 4), transcription: { sourceId: id, fileName: `${newId()}.transcribed.mid`, steady: false, grid: previewGrid(options?.timing?.quantize), timing: options?.timing ?? {} } };
+    state.drafts = [draft, ...state.drafts];
+    state.midiImport = { id: newId(), projectId: draft.id, sourceId: id };
+    publish();
+    return true as T;
+  }
+  // 换速度、拍号、小节线都在同一段固定结果上重排：速度按倍数或给定值，拍号决定每小节几拍；去掉开头空小节时假定去掉了两秒。
+  if (method === 'score.retime') {
+    const { projectId, timing } = data as { projectId: string; timing: ScoreTiming };
+    const draft = state.drafts.find(d => d.id === projectId);
+    if (!draft?.transcription) throw new CallError('@yovoice.error.midiSourceMissing');
+    const tempo = timing.tempo || 100 * (timing.scale || 1);
+    const score = previewTranscribed(tempo / 100, timing.meter || 4);
+    return { score: { ...score, tempo, sections: undefined }, steady: false, grid: previewGrid(timing.quantize), offset: timing.trimLeading ? 2 : 0 } as T;
+  }
   if (method === 'midi.dismiss') { delete state.midiImport; publish(); return true as T; }
   if (method === 'model.cancel') {
     const { id } = data as { id: string };
@@ -567,7 +595,8 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
 }
 
 // 预览的粗略断句：逐字时间按原文顺序取字，在句末标点处换行，分句标点前已有 8 个字以上时也换行；行尾保留问号和感叹号。
-function previewCaptions(text: string, words: { word: string; start: number; end: number }[]): TranscriptCaption[] {
+// 有说话人时每行标上与它重叠最多的那句的说话人，与后端 schema.TurnSpeaker 一致。
+function previewCaptions(text: string, words: { word: string; start: number; end: number }[], speakers: TranscriptTurn[] = []): TranscriptCaption[] {
   const lines: TranscriptCaption[] = [];
   let line = '', first = 0, w = 0;
   const flush = (last: number) => { if (line.trim() && words[first]) lines.push({ start: words[first].start, end: Math.max(words[last].end, words[first].start + .2), text: line.trim() }); line = ''; first = last + 1; };
@@ -580,5 +609,24 @@ function previewCaptions(text: string, words: { word: string; start: number; end
   }
   flush(words.length - 1);
   for (let i = 0; i + 1 < lines.length; i++) lines[i].end = Math.min(lines[i].end, lines[i + 1].start);
-  return lines;
+  return lines.map(line => {
+    let speaker = '', best = 0;
+    for (const t of speakers) { const overlap = Math.min(line.end, t.end) - Math.max(line.start, t.start); if (overlap > best) { speaker = t.speaker; best = overlap; } }
+    return speaker ? { ...line, speaker } : line;
+  });
+}
+
+// 预览里的“转写结果”：100 BPM 的钢琴与贝斯各八小节，scale 换算速度、meter 决定每小节拍数。
+// 自动对齐时预览总是挑中十六分。
+const previewGrid = (quantize?: number) => quantize === -1 ? 4 : quantize || undefined;
+
+function previewTranscribed(scale: number, meter: number): Score {
+  const beats = 32, tracks = [{ id: 'piano', name: 'Piano', program: 0, pitch: 64, step: 1 }, { id: 'bass', name: 'Bass', program: 33, pitch: 40, step: 2 }];
+  return {
+    tempo: Math.round(100 * scale), timeSignature: [meter, 4], key: 'C',
+    tracks: tracks.map(track => ({ id: track.id, name: track.name, program: track.program, notes: Array.from({ length: beats / track.step }, (_, i) => {
+      const beat = i * track.step;
+      return { bar: Math.floor(beat / meter) + 1, beat: beat % meter + 1, pitch: track.pitch + (i % 3) * 2, length: track.step, velocity: 90 };
+    }) })),
+  };
 }

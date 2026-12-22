@@ -690,6 +690,9 @@ public partial class MainWindow : Window
                 case "stems.export":
                     var stemFolder = new OpenFolderDialog { Title = HostL10n.T("导出分轨到文件夹", "Export Stems to Folder") };
                     result = stemFolder.ShowDialog(this) == true ? await service.CallAsync(method, new { id = data.GetProperty("id").GetString(), path = stemFolder.FolderName }, TimeSpan.FromMinutes(10)) : null; break;
+                case "score.sheets":
+                    var sheetFolder = new OpenFolderDialog { Title = HostL10n.T("导出乐谱 PDF 到文件夹", "Export Sheet Music to Folder") };
+                    result = sheetFolder.ShowDialog(this) == true ? await service.CallAsync(method, new { score = data.GetProperty("score"), name = data.GetProperty("name").GetString(), grid = data.TryGetProperty("grid", out var sheetGrid) ? sheetGrid.GetInt32() : 0, path = sheetFolder.FolderName }, TimeSpan.FromMinutes(10)) : null; break;
                 case "model.scan":
                 case "model.directory":
                     var folder = new OpenFolderDialog { Title = HostL10n.T("选择模型目录", "Choose Model Folder") };

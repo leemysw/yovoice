@@ -40,9 +40,19 @@ export interface Humanize { velocity?: number; timingMs?: number }
 export type ScoreRole = 'melody' | 'piano' | 'strings' | 'bass' | 'drums' | 'pad' | 'arp' | 'other';
 export interface ScoreTrack { id: string; name: string; role?: ScoreRole; program: number; drums?: boolean; level?: number; pan?: number; reverb?: number; mute?: boolean; humanize?: Humanize; dynamics?: ScoreRamp[]; notes: ScoreNote[] }
 export interface ScoreSection { name: string; start: number; end: number; tempo?: number }
+// 对转出乐谱节拍检测的修正与音符整理，全为空时按检测结果、不整理：scale 为 2 或 0.5 时拍子加倍、减半；shift 把小节线往后挪几拍；
+// fixed 整首一个速度；quantize 是每拍细分数（-1 自动挑）；strength 是对齐力度（空为 1）；fillGaps 把不超过这么多拍的休止并进前一个音；
+// trimLeading 去掉第一个音之前的空小节。
+export interface ScoreTiming { scale?: number; tempo?: number; meter?: number; shift?: number; fixed?: boolean; quantize?: number; strength?: number; fillGaps?: number; trimLeading?: boolean }
+export const quantizeAuto = -1;
+// 转为 MIDI 的来源，由服务端写入；界面只改 timing 与 score.retime 返回的 steady、grid、offset。
+// steady 是检测到的拍子是否匀速，grid 是实际对齐到的每拍等分数，offset 是去掉开头空小节后乐谱起点对应原曲的秒数。
+export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; grid?: number; offset?: number; timing: ScoreTiming }
+export interface RetimeResult { score: Score; steady: boolean; grid: number; offset: number }
+export interface MidiOptions { modelId?: string; instruments?: string[]; timing?: ScoreTiming }
 export interface Score { tempo: number; timeSignature: number[]; key?: string; sections?: ScoreSection[]; tracks: ScoreTrack[] }
 export type ProjectKind = 'text' | 'story' | 'subtitle' | 'music' | 'score' | 'sfx';
-export interface Draft extends SynthesisSettings { performance?: CharacterPerformance; id: string; title: string; text: string; kind?: ProjectKind; characterId?: string; createdAt?: string; updatedAt?: string; subtitles?: SubtitleDocument; timeline?: AudioTimeline; score?: Score }
+export interface Draft extends SynthesisSettings { performance?: CharacterPerformance; id: string; title: string; text: string; kind?: ProjectKind; characterId?: string; createdAt?: string; updatedAt?: string; subtitles?: SubtitleDocument; timeline?: AudioTimeline; score?: Score; transcription?: ScoreTranscription }
 export type ProjectPage = 'text' | 'story' | 'music' | 'score' | 'sfx';
 export interface CharacterPreview { id: string; fileName: string; duration: number; settings: SynthesisSettings; text: string }
 export interface Character { performances?: CharacterPerformance[]; id: string; name: string; settings: SynthesisSettings; demoText: string; preview?: CharacterPreview; createdAt?: string; updatedAt?: string }
@@ -118,7 +128,7 @@ export interface Preferences { downloadSource: string; backend: string; performa
 /** 改过的快捷键与快捷键开关，与 Go 的 schema.HotkeySettings 一致：bindings 只记与默认不同的命令，空字符串表示清除；off 是停用的功能区。 */
 export interface HotkeySettings { disabled?: boolean; off?: string[]; bindings?: Record<string, string> }
 // 可在设置中隐藏的功能入口：故事配音、音乐生成（含编曲与音效）与 Ocho 助手，默认全部显示。
-export const optionalFeatures = ['story', 'music', 'transcribe', 'assistant'] as const;
+export const optionalFeatures = ['story', 'music', 'community', 'transcribe', 'assistant'] as const;
 export type Feature = typeof optionalFeatures[number];
 // 界面主题，与 Go 的 schema.Themes 一致；偏好里没有 theme 时跟随系统（浅色用纸白，深色用夜墨）。
 export const appThemes = ['paper', 'ink', 'lagoon', 'sand', 'sage', 'abyss'] as const;
@@ -130,6 +140,8 @@ export interface State {
   characters: Character[]; previews: CharacterPreview[]; drafts: Draft[]; voices: Voice[]; models: InstalledModel[]; history: Generation[];
   preferences: Preferences; runtimePath: string | null; runtimeBackend: string | null; runtimeVersion: string | null; runtimes?: Record<string, { path: string; version: string }>; activity: Activity | null; modelActivity?: Activity | null;
   modelDownloads?: Record<string, { version: string; received: number; total: number; status: string }>;
+  /** 推理内核上次报告的显存（目前只有 CUDA），与 Go 的 schema.GPUMemory 一致。 */
+  gpu?: { backend: string; device: number; bytes: number };
   // 排队等下载的风格包，按加入顺序。
   queuedPacks?: string[];
   aiProviders?: AIProvider[]; aiProviderID?: string; aiTask?: AITask;
@@ -156,14 +168,16 @@ export interface TranscriptResult { id: string; voiceId: string; text: string; l
 // 转写页保存的转写记录，与 Go 的 schema.Transcript 一致；字幕内容由 transcript.read 读取。
 // videoFile 是输入为可直接播放的视频时保存的原视频，用来在编辑页预览画面。
 export interface Transcript { id: string; name?: string; language?: string; duration: number; fileName: string; audioFile?: string; videoFile?: string; excerpt?: string; createdAt: string; updatedAt?: string }
-// 一行字幕，与 Go 的 schema.TranscriptCaption 一致。
-export interface TranscriptCaption { start: number; end: number; text: string }
+// 一行字幕，与 Go 的 schema.TranscriptCaption 一致；speaker 是区分说话人的模型给的编号（如 S01）。
+export interface TranscriptCaption { start: number; end: number; text: string; speaker?: string }
+// 一位说话人连续说的一句，与 Go 的 schema.TranscriptTurn 一致。
+export interface TranscriptTurn { speaker: string; start: number; end: number }
 // 字幕文件的内容，与 Go 的 schema.TranscriptContent 一致；还没编辑过时本地服务读取时按逐词时间分好行。
-export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null }
+export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null; speakers?: TranscriptTurn[] }
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
 // vocalMiddle 是人声线的中位音高（MIDI，谱面写法）；register 表示它低于 C4 或高于 A#5。
-export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score }
+export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score; vocalNotes?: [number, number][] }
 
 // 社区状态，与 Go 的 schema.Community* 一致。登录在浏览器里确认：code 是要核对的确认码，url 是确认页。
 export interface CommunityAccount { nickname: string; email: string }

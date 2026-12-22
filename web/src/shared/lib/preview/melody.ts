@@ -6,7 +6,7 @@ export function previewInspectMelody(abc: string): MelodyInspection {
   const header = (field: string) => new RegExp(`^${field}:\\s*(.+)$`, 'm').exec(abc)?.[1].trim() ?? '';
   const tempo = Number(/=(\d+)/.exec(header('Q'))?.[1]), meter = header('M').split('/').map(Number), unit = Number(header('L').split('/')[1]);
   if (!(tempo > 0) || meter.length !== 2 || !(unit > 0)) return { issue: { code: 'header', detail: '' } };
-  const lines = abc.split('\n'), notes: ScoreNote[] = [];
+  const lines = abc.split('\n'), notes: ScoreNote[] = [], vocalNotes: [number, number][] = [];
   const steps: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, beatUnits = unit / meter[1];
   let bars = 0, chords = false, position = 0;
   for (let i = 0; i < lines.length; i++) {
@@ -21,13 +21,15 @@ export function previewInspectMelody(abc: string): MelodyInspection {
         const accidental = m[2].includes('^') ? 1 : m[2].includes('_') ? -1 : 0;
         const pitch = 60 + steps[m[3].toUpperCase()] + accidental + (m[3] === m[3].toLowerCase() ? 12 : 0) + [...m[4]].reduce((n, c) => n + (c === ',' ? -12 : 12), 0);
         notes.push({ bar: Math.floor(position / meter[0]) + 1, beat: position % meter[0] + 1, length, pitch, velocity: 90 });
+        // 预览只按 x/4 拍号换算秒数，不处理连音线。
+        vocalNotes.push([position * 60 / tempo, (position + length) * 60 / tempo]);
       }
       position += length;
     }
   }
   if (!bars) return { issue: { code: 'group', detail: '' } };
   const score = { tempo, timeSignature: [meter[0], meter[1]] as [number, number], tracks: [{ id: 'vocal', name: 'Vocal', role: 'melody' as const, program: 53, notes }] };
-  return { tempo, meter: [meter[0], meter[1]], key: header('K'), bars, seconds: bars * meter[0] * 60 / tempo, chords, score };
+  return { tempo, meter: [meter[0], meter[1]], key: header('K'), bars, seconds: bars * meter[0] * 60 / tempo, chords, score, vocalNotes };
 }
 
 // 预览端的 ABC 改写只做文本替换：去和弦、改速度；op 或 tempo 不合法时按请求无效报错。

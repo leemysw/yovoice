@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "Instalado"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "Puede que falte memoria de GPU"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "Este modelo ocupa {model} y tu GPU tiene {vram}. Al generar también necesita espacio para cachés y resultados intermedios; si no cabe, una toma puede tardar horas o fallar a medias. Elige una precisión más pequeña."
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "Más emociones predefinidas"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "Pulsos y compases"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "tempo estable"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "el tempo sigue la grabación"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "Deshacer"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "Volver a lo detectado"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "Mitad de tempo"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "Doble de tempo"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "Tempo"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "Compás"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "Automático ({meter}/4)"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "Barra de compás"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "Mover las barras un pulso antes"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "Mover las barras un pulso después"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "Desplazado {beats}"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "Como se detectó"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "Se calcula a partir de las notas. Si los compases no encajan, prueba la mitad o el doble de tempo y luego mueve la barra hasta que el primer tiempo caiga en el acento. Ajustar vuelve a leer la transcripción original y reemplaza las ediciones de notas; Deshacer las recupera."
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "a un solo tempo"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "Cambios de tempo"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "Seguir la interpretación"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "Un solo tempo"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "Ordenar notas"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "Intensidad"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "Cerrar silencios cortos"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "Mantener silencios"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "Hasta semicorchea"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "Hasta corchea"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "Hasta un pulso"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "Quitar compases vacíos al inicio"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "La partitura empieza en el segundo {seconds} de la canción; los compases vacíos anteriores se quitaron. La escucha de pistas también salta esa parte del original."
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "Partitura en PDF (MuseScore)"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "Grabando la partitura con MuseScore…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "Pista {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "El modelo no devolvió ninguna partitura. Vuelve a intentarlo o ajusta la letra."
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "La LoRA de composición hizo que YuE2 escribiera una partitura rota (sin tonalidad o compás), así que no empezó a cantar. Baja la intensidad de la LoRA de composición e inténtalo de nuevo."
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "Para extraer una melodía se necesita el modelo SheetSage2. Descárgalo en Ajustes › Modelos › Modelos de música."
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "Reconocimiento de voz para transcripciones y subtítulos · ajuste de NetEase Youdao sobre Qwen3 ASR 1.7B, 30 idiomas, tiempos del alineador incluido · NetEase Youdao Model Use License"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "Reconocimiento de voz con hablantes identificados para transcripciones y subtítulos · OpenMOSS, más de 50 idiomas, toda la grabación de una vez, tiempos del alineador incluido · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "Reconocimiento de voz"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Canciones, instrumentales y arreglos."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Explora, escucha y reutiliza canciones compartidas por la comunidad. Compartir tus obras no se ve afectado."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Convierte audio o vídeo en texto y subtítulos."
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio solo entiende descripciones en inglés y no canta letras."
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "Las negaciones como «no …» o «without …» no dejan fuera un instrumento y pueden ahogar la voz. Nombra los instrumentos que quieres, por ejemplo «only piano and strings»."
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "Estas líneas son bastante más largas que las demás de la misma sección y pueden sonar atropelladas. Haz clic en una para seleccionarla."
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} sílabas, las demás unas {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "Describe el sonido en inglés, p. ej. footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 idiomas · Voz predeterminada y clonación · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ idiomas · indicaciones de interpretación entre corchetes · Voz predeterminada y clonación · 44,1 kHz · se recomiendan 12 GB+ de VRAM. La licencia del modelo solo permite uso de investigación y no comercial."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilingüe y dialectos · Clonación de voz e instrucciones · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "La clonación requiere la transcripción exacta del audio de referencia."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Escribe indicaciones entre corchetes en el texto, como [whispering], [laughing] o [warm and happy]; sirve cualquier redacción."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 requiere entre 6 y 30 segundos de audio de referencia."
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "No se encontraron notas en este audio."
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "Ya no está la transcripción original de este arreglo, así que no se pueden ajustar sus pulsos."
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "Exportar partituras requiere MuseScore 4. Instálalo desde musescore.org o apunta YOVOICE_MUSESCORE a su programa."
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore no escribió la partitura: {detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "Convertir a MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "Convertir"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "Transcribe las notas de cada instrumento y luego busca el pulso, el compás y la tonalidad para que los compases coincidan con la canción."
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "Modelo"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "Los modelos más grandes son más precisos, pero más lentos."
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "Instrumentos"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "Detectar automáticamente"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "Solo estos"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "Elegir los instrumentos que se oyen evita que el modelo invente partes."
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "Teclados"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "Guitarra"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "Bajo"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "Cuerdas"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "Metales"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "Maderas"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "Sintetizador"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "Voz"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "Batería"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "Ajustar a la rejilla"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "No · mantener el tiempo tocado"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "Corcheas"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "Semicorcheas"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "Tresillos de corchea"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "Tresillos de semicorchea"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "Automático elige la rejilla a la que ya tienden las notas. Ajustar ordena la partitura; No conserva la sensación de la interpretación."
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "Automático"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "Automático ({grid})"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "Negras"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "Fusas"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "Se eliminó el LoRA que usa este proyecto. Elige o importa otro."
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "Original"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "Metrónomo"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "Volumen de {name}"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "Se suben el audio, la letra y los ajustes de generación de esta versión, pero no las voces de referencia. La canción se publica tras la revisión."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "La letra aún no está sincronizada, así que no aparecerá en la página de la comunidad. Puedes sincronizarla antes en la página de reproducción."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Compartir sin letra"
+    "defaultMessage": "Las canciones con letra solo se pueden compartir con la letra sincronizada. Sincronízala en la página de reproducción, automáticamente o línea a línea."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tengo derecho a compartir esta canción y acepto las condiciones de la comunidad"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "Configuración de generación"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "Voz de referencia: {name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "Exportar configuración"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Canciones a partir de estilo y letra; sin letra sale instrumental · hasta 10 min · 48 kHz estéreo · Licencia comunitaria de ACE Music, cita ACE Music al usarlo"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Canciones cantadas a partir de estilo y letra; letra obligatoria, sin instrumentales · Licencia comunitaria MiniMax-Music3, indica que es IA al publicar"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 ampliado a 4,6B: canciones completas desde letra y estilo, con partitura previa · los paquetes de estilo de YuE2-3B no sirven · CC BY-NC-SA 4.0, solo uso no comercial"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Efectos de sonido a partir de descripciones en chino o inglés · hasta 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Duración (segundos)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensidad de guía melódica"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Pasos de inferencia"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Muestreador"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profundidad de bucle (más alta, más fina y lenta)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensidad de guía de la letra"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (predeterminado)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

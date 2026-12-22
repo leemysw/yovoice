@@ -11,6 +11,7 @@
 
 - VoxCPM2：https://github.com/OpenBMB/VoxCPM ，模型不随应用分发，使用 Apache-2.0 许可：https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE 。
 - [Confucius4-R2T2](https://github.com/netease-youdao/Confucius4-R2T2)：网易有道，[网易有道模型使用协议](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)：使用者或其关联方的产品上一个自然月月活超过 1 亿，或上一年营收超过 10 亿元人民币时，须另向网易有道申请许可。GGUF 转换版来自 [davidxifeng/Confucius4-R2T2-gguf](https://huggingface.co/davidxifeng/Confucius4-R2T2-gguf)，下载时随模型保存协议原文 LICENSE / LICENSE_zh 与 NOTICE，不随应用安装包分发。本衍生品中对原始模型所做的任何修改，均未获得原始模型权利人的认可、保证或担保，原始模型权利人对与本衍生品相关的所有责任予以免责。
+- [MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)：OpenMOSS，Apache-2.0。GGUF 转换版来自 [audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf)，模型不随应用安装包分发。
 
 ## OmniVoice and Qwen3-TTS
 
@@ -25,6 +26,14 @@
 ## Stable Audio 3
 
 - [Stable Audio 3 Small Music](https://huggingface.co/stabilityai/stable-audio-3-small-music)、[Small SFX](https://huggingface.co/stabilityai/stable-audio-3-small-sfx)、[Medium](https://huggingface.co/stabilityai/stable-audio-3-medium)：[Stability AI Community License](https://huggingface.co/stabilityai/stable-audio-3-small-sfx/blob/main/LICENSE.md)，使用者及其关联方年收入低于 100 万美元时可免费使用（含商用），超过需向 Stability AI 申请企业许可；商用须向 Stability AI 登记并标注“Powered by Stability AI”。文本编码器 T5Gemma 另受 Gemma 使用条款约束。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。Powered by Stability AI.
+
+## MiniMax-Music3
+
+- [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3)：[MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)，使用处须显示“MiniMax-Music3”；使用者年收入超过 2000 万美元需取得 MiniMax 书面授权；公开发布的生成内容须注明由 AI 生成。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。
+
+## MOSS-SoundEffect
+
+- [MOSS-SoundEffect v2](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0)：Apache-2.0，音效生成模型。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。
 
 ## 编曲
 

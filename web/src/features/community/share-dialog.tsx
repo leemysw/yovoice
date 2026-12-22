@@ -45,19 +45,17 @@ export function ShareDialog({ generation, name, community, onClose }: { generati
   const [tags, setTags] = useState(() => defaultShareTags(generation.settings.text));
   const [license, setLicense] = useState('noncommercial');
   const [accepted, setAccepted] = useState(false);
-  // 有歌词时可以选择不带歌词分享：没对齐、不想对齐或歌词不想公开都能跳过。
-  const [skipLyrics, setSkipLyrics] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const fail = (e: unknown) => setError(noticeMessage(e));
-  // 对齐过的歌词随歌曲分享，社区页按它滚动显示；没对齐时提醒先去对齐，也可以选择不带歌词。
+  // 有歌词的歌必须带着对齐过的歌词分享，社区页按它滚动显示；没对齐时提示先去对齐，不能分享。
   const lyrics = sharedLyrics(generation);
   const share: CommunityShare | undefined = community?.share?.generationId === generation.id ? community.share : undefined;
   const dismiss = () => call('community.share.close').catch(fail);
   const submit = async () => {
     setBusy(true); setError('');
     try {
-      await call('community.share', { generationId: generation.id, title: title.trim(), description: description.trim(), tags: tags.split(/[,，、]/).map(tag => tag.trim()).filter(Boolean), license, acceptTerms: accepted, lyrics: lyrics.state === 'aligned' && !skipLyrics ? lyrics.lines : [] });
+      await call('community.share', { generationId: generation.id, title: title.trim(), description: description.trim(), tags: tags.split(/[,，、]/).map(tag => tag.trim()).filter(Boolean), license, acceptTerms: accepted, lyrics: lyrics.state === 'aligned' ? lyrics.lines : [] });
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
   const heading = t('@yovoice.community.share');
@@ -84,7 +82,7 @@ export function ShareDialog({ generation, name, community, onClose }: { generati
   const termsLink = t('@yovoice.community.termsLink');
   const termsAt = termsText.indexOf(termsLink);
   const [termsBefore, termsAfter] = termsAt < 0 ? [`${termsText} `, ''] : [termsText.slice(0, termsAt), termsText.slice(termsAt + termsLink.length)];
-  const ready = title.trim() !== '' && accepted && community.share?.status !== 'running';
+  const ready = title.trim() !== '' && accepted && lyrics.state !== 'unaligned' && community.share?.status !== 'running';
   // 条款勾选固定在底栏左侧，与分享按钮始终同时可见，避免窗口偏矮时被滚出表单区导致按钮灰掉却看不到原因。
   const terms = <HStack gap={2} vAlign="center">
     <CheckboxInput label={termsText} isLabelHidden value={accepted} onChange={setAccepted} />
@@ -99,8 +97,7 @@ export function ShareDialog({ generation, name, community, onClose }: { generati
       options={[{ value: 'noncommercial', label: t('@yovoice.community.licenseNoncommercial') }, { value: 'open', label: t('@yovoice.community.licenseOpen') }]} />
     <VStack gap={2}>
       <Text type="supporting" color="secondary">{t('@yovoice.community.contents')}</Text>
-      {lyrics.state === 'none' ? null : <CheckboxInput label={t('@yovoice.community.skipLyrics')} value={skipLyrics} onChange={setSkipLyrics} />}
-      {lyrics.state === 'unaligned' && !skipLyrics ? <Text type="supporting" color="secondary" role="note">{t('@yovoice.community.lyricsUnaligned')}</Text> : null}
+      {lyrics.state === 'unaligned' ? <Text type="supporting" color="secondary" role="note">{t('@yovoice.community.lyricsUnaligned')}</Text> : null}
     </VStack>
   </AppDialog>;
 }

@@ -58,6 +58,8 @@ func (w *Workbench) ExportProject(id, path string) error {
 		return msg.Err(msg.ErrDraftIDInvalid, nil)
 	}
 	pack := projectArchive{Version: 1, Draft: state.Drafts[index]}
+	// 转为 MIDI 的原样文件不进作品包，导入后的作品是普通编曲作品。
+	pack.Draft.Transcription = nil
 	generations, characters, voices := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	if pack.Draft.Timeline != nil {
 		for _, t := range pack.Draft.Timeline.Tracks {
@@ -216,6 +218,7 @@ func (w *Workbench) ImportProject(path string) (schema.Draft, error) {
 	}
 	// 旧版导出的作品包里台词可能没有 ID，按原作品 ID 补上，包内生成结果仍能对上台词。
 	pack.Draft.Normalize()
+	pack.Draft.Transcription = nil
 	files := pack.projectMedia()
 	if len(files)+1 != len(entries) {
 		return schema.Draft{}, bad

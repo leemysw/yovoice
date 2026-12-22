@@ -236,6 +236,12 @@
   "@yovoice.create.modelInstalled": {
     "defaultMessage": "已安裝"
   },
+  "@yovoice.create.vramShortTitle": {
+    "defaultMessage": "顯示記憶體可能不夠"
+  },
+  "@yovoice.create.vramShort": {
+    "defaultMessage": "這個模型 {model}，顯示卡記憶體 {vram}。除了模型本身，生成時還要放快取和中間結果；裝不下時會慢到幾個小時，甚至中途失敗。建議換體積更小的精度。"
+  },
   "@yovoice.create.moreEmotionPresets": {
     "defaultMessage": "更多情緒預設"
   },
@@ -2177,6 +2183,99 @@
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
   },
+  "@yovoice.score.timing": {
+    "defaultMessage": "節拍與小節"
+  },
+  "@yovoice.score.timingSteady": {
+    "defaultMessage": "速度穩定"
+  },
+  "@yovoice.score.timingRubato": {
+    "defaultMessage": "速度跟隨錄音"
+  },
+  "@yovoice.score.timingUndo": {
+    "defaultMessage": "復原"
+  },
+  "@yovoice.score.timingReset": {
+    "defaultMessage": "恢復偵測結果"
+  },
+  "@yovoice.score.timingHalf": {
+    "defaultMessage": "速度減半"
+  },
+  "@yovoice.score.timingDouble": {
+    "defaultMessage": "速度加倍"
+  },
+  "@yovoice.score.timingTempo": {
+    "defaultMessage": "速度"
+  },
+  "@yovoice.score.timingMeter": {
+    "defaultMessage": "拍號"
+  },
+  "@yovoice.score.timingMeterAuto": {
+    "defaultMessage": "自動（{meter}/4）"
+  },
+  "@yovoice.score.timingBarLine": {
+    "defaultMessage": "小節線"
+  },
+  "@yovoice.score.timingEarlier": {
+    "defaultMessage": "小節線提前一拍"
+  },
+  "@yovoice.score.timingLater": {
+    "defaultMessage": "小節線延後一拍"
+  },
+  "@yovoice.score.timingShift": {
+    "defaultMessage": "已移 {beats} 拍"
+  },
+  "@yovoice.score.timingShiftNone": {
+    "defaultMessage": "依偵測結果"
+  },
+  "@yovoice.score.timingHint": {
+    "defaultMessage": "節拍是從音符中找出來的。小節感覺不對時，先試試速度減半或加倍，再移動小節線，直到第一拍落在重拍上。調整會重新讀取原始轉寫，覆蓋對音符的修改；復原可以找回。"
+  },
+  "@yovoice.score.timingFixed": {
+    "defaultMessage": "按單一速度排"
+  },
+  "@yovoice.score.timingMode": {
+    "defaultMessage": "速度變化"
+  },
+  "@yovoice.score.timingFollow": {
+    "defaultMessage": "跟著演奏"
+  },
+  "@yovoice.score.timingOneTempo": {
+    "defaultMessage": "單一速度"
+  },
+  "@yovoice.score.cleanup": {
+    "defaultMessage": "整理音符"
+  },
+  "@yovoice.score.quantizeStrength": {
+    "defaultMessage": "對齊力度"
+  },
+  "@yovoice.score.fillGaps": {
+    "defaultMessage": "補齊短休止"
+  },
+  "@yovoice.score.fillGaps0": {
+    "defaultMessage": "保留休止"
+  },
+  "@yovoice.score.fillGaps25": {
+    "defaultMessage": "十六分以內"
+  },
+  "@yovoice.score.fillGaps50": {
+    "defaultMessage": "八分以內"
+  },
+  "@yovoice.score.fillGaps100": {
+    "defaultMessage": "一拍以內"
+  },
+  "@yovoice.score.trimLeading": {
+    "defaultMessage": "去掉開頭空小節"
+  },
+  "@yovoice.score.trimmedNote": {
+    "defaultMessage": "樂譜從原曲 {seconds} 秒處開始，前面的空小節已去掉；分軌試聽裡原曲也會跳過這一段。"
+  },
+  "@yovoice.score.exportSheets": {
+    "defaultMessage": "樂譜 PDF（MuseScore）"
+  },
+  "@yovoice.score.engraving": {
+    "defaultMessage": "正在用 MuseScore 排版…"
+  },
   "@yovoice.score.trackName": {
     "defaultMessage": "聲部 {n}"
   },
@@ -3122,6 +3221,9 @@
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "模型沒有寫出旋律譜，請重試或調整歌詞。"
   },
+  "@yovoice.error.melodyGarbled": {
+    "defaultMessage": "作曲 LoRA 讓 YuE2 寫出了壞掉的譜（缺調號或拍號），沒有開始演唱。請調低作曲 LoRA 的強度後重試。"
+  },
   "@yovoice.error.coverModelRequired": {
     "defaultMessage": "從歌曲擷取旋律需要 SheetSage2 模型，請在「設定 › 模型 › 音樂模型」中下載。"
   },
@@ -3142,6 +3244,9 @@
   },
   "@yovoice.settings.modelDesc.confucius": {
     "defaultMessage": "語音辨識：轉寫音訊、產生字幕 · 網易有道基於 Qwen3 ASR 1.7B 微調，30 種語言，由包內的對齊模型提供時間 · 遵循網易有道模型使用協議"
+  },
+  "@yovoice.settings.modelDesc.mossDiarize": {
+    "defaultMessage": "語音辨識並區分說話者：轉寫音訊、產生帶說話者的字幕 · OpenMOSS，50 多種語言，整段一次辨識，由包內的對齊模型提供逐字時間 · Apache 2.0"
   },
   "@yovoice.settings.recognizeModel": {
     "defaultMessage": "語音辨識"
@@ -4100,6 +4205,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "歌曲、純音樂與編曲。"
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "瀏覽、試聽和使用社群分享的歌曲；分享作品不受影響。"
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "把音訊或影片轉成文字和字幕。"
   },
@@ -4232,6 +4340,15 @@
   "@yovoice.music.englishPrompt": {
     "defaultMessage": "Stable Audio 只理解英文描述，不演唱歌詞。"
   },
+  "@yovoice.music.negativeStyle": {
+    "defaultMessage": "「no …」「without …」這類否定詞擋不住樂器，還可能讓演唱發悶。直接寫出要哪些樂器，例如「only piano and strings」。"
+  },
+  "@yovoice.music.meterHint": {
+    "defaultMessage": "這幾行比同段其他行長出一截，唱起來可能會趕。點一下選取那一行。"
+  },
+  "@yovoice.music.meterLine": {
+    "defaultMessage": "{text} · {count} 個音節，同段約 {typical}"
+  },
   "@yovoice.music.soundPlaceholder": {
     "defaultMessage": "用英文描述你想要的音效，例如 footsteps on gravel, close perspective"
   },
@@ -4304,6 +4421,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 種語言 · 預設音色與音色複製 · 44.1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ 種語言 · 方括號語氣指令 · 預設音色與音色複製 · 44.1 kHz · 建議 12 GB 以上顯示記憶體。模型授權僅限研究與非商業用途。"
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "多語言與方言 · 音色複製與演繹指令 · 24 kHz"
   },
@@ -4336,6 +4456,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "複製音色時必須填寫參考音訊的逐字原文。"
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "正文裡可以用方括號寫語氣，如 [whispering]、[laughing]、[warm and happy]，不限固定清單。"
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "XTTS v2 需要 6–30 秒的參考音訊。"
@@ -4550,6 +4673,102 @@
   "@yovoice.error.midiEmpty": {
     "defaultMessage": "沒有從這段音訊裡辨識出音符。"
   },
+  "@yovoice.error.midiSourceMissing": {
+    "defaultMessage": "這個編曲的原始轉寫結果已經不在了，無法再調整節拍。"
+  },
+  "@yovoice.error.museScoreMissing": {
+    "defaultMessage": "匯出樂譜需要 MuseScore 4。請從 musescore.org 安裝，或用 YOVOICE_MUSESCORE 指向它的程式。"
+  },
+  "@yovoice.error.sheetExport": {
+    "defaultMessage": "MuseScore 沒有寫出樂譜：{detail}"
+  },
+  "@yovoice.midi.title": {
+    "defaultMessage": "轉為 MIDI"
+  },
+  "@yovoice.midi.start": {
+    "defaultMessage": "開始轉換"
+  },
+  "@yovoice.midi.description": {
+    "defaultMessage": "逐一樂器扒出音符，再從音符中找出節拍、拍號和調性，讓小節對上原曲。"
+  },
+  "@yovoice.midi.model": {
+    "defaultMessage": "模型"
+  },
+  "@yovoice.midi.modelHint": {
+    "defaultMessage": "模型越大越準，也越慢。"
+  },
+  "@yovoice.midi.instruments": {
+    "defaultMessage": "樂器"
+  },
+  "@yovoice.midi.instrumentsAuto": {
+    "defaultMessage": "自動辨識"
+  },
+  "@yovoice.midi.instrumentsPick": {
+    "defaultMessage": "只轉這些"
+  },
+  "@yovoice.midi.instrumentsHint": {
+    "defaultMessage": "選上聽得到的樂器，模型就不會憑空多出聲部。"
+  },
+  "@yovoice.midi.group.keys": {
+    "defaultMessage": "鍵盤"
+  },
+  "@yovoice.midi.group.guitar": {
+    "defaultMessage": "吉他"
+  },
+  "@yovoice.midi.group.bass": {
+    "defaultMessage": "貝斯"
+  },
+  "@yovoice.midi.group.strings": {
+    "defaultMessage": "弦樂"
+  },
+  "@yovoice.midi.group.brass": {
+    "defaultMessage": "銅管"
+  },
+  "@yovoice.midi.group.winds": {
+    "defaultMessage": "木管"
+  },
+  "@yovoice.midi.group.synth": {
+    "defaultMessage": "合成器"
+  },
+  "@yovoice.midi.group.voice": {
+    "defaultMessage": "人聲"
+  },
+  "@yovoice.midi.group.drums": {
+    "defaultMessage": "鼓"
+  },
+  "@yovoice.midi.quantize": {
+    "defaultMessage": "對齊節拍"
+  },
+  "@yovoice.midi.quantize0": {
+    "defaultMessage": "不對齊 · 保留演奏時值"
+  },
+  "@yovoice.midi.quantize2": {
+    "defaultMessage": "八分音符"
+  },
+  "@yovoice.midi.quantize4": {
+    "defaultMessage": "十六分音符"
+  },
+  "@yovoice.midi.quantize3": {
+    "defaultMessage": "八分三連音"
+  },
+  "@yovoice.midi.quantize6": {
+    "defaultMessage": "十六分三連音"
+  },
+  "@yovoice.midi.quantizeHint": {
+    "defaultMessage": "自動會挑音符本來最貼近的網格。對齊後樂譜更整齊；不對齊能保留演奏的律動。"
+  },
+  "@yovoice.midi.quantizeAuto": {
+    "defaultMessage": "自動"
+  },
+  "@yovoice.midi.quantizeAutoPicked": {
+    "defaultMessage": "自動（{grid}）"
+  },
+  "@yovoice.midi.quantize1": {
+    "defaultMessage": "四分音符"
+  },
+  "@yovoice.midi.quantize8": {
+    "defaultMessage": "三十二分音符"
+  },
   "@yovoice.error.adapterMissing": {
     "defaultMessage": "這個作品用的 LoRA 已被刪除，請重新選擇或匯入。"
   },
@@ -4606,6 +4825,9 @@
   },
   "@yovoice.stems.original": {
     "defaultMessage": "原曲"
+  },
+  "@yovoice.stems.metronome": {
+    "defaultMessage": "節拍器"
   },
   "@yovoice.stems.volume": {
     "defaultMessage": "{name}音量"
@@ -5115,10 +5337,7 @@
     "defaultMessage": "會上傳這一版的音訊、歌詞和生成設定，不包含參考音色。審核通過後公開。"
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "歌詞還沒對齊，社群頁不會顯示歌詞。可以先在播放頁對齊後再分享。"
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "不帶歌詞分享"
+    "defaultMessage": "有歌詞的歌要先對齊歌詞才能分享。可以在播放頁一鍵對齊，或逐行校準。"
   },
   "@yovoice.community.terms": {
     "defaultMessage": "我有權分享這首歌，並同意社群條款"
@@ -6227,6 +6446,9 @@
   "@yovoice.history.configuration": {
     "defaultMessage": "生成設定"
   },
+  "@yovoice.history.voice": {
+    "defaultMessage": "參考音色：{name}"
+  },
   "@yovoice.history.exportConfiguration": {
     "defaultMessage": "匯出生成設定"
   },
@@ -6490,5 +6712,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "編號"
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "根據風格和歌詞生成歌曲，歌詞留空即純音樂 · 最長 10 分鐘 · 48 kHz 立體聲 · ACE Music 社群授權，使用時需註明 ACE Music"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "根據風格和歌詞生成演唱的歌曲，必須有歌詞，不做純音樂 · MiniMax-Music3 社群授權，公開發布需註明由 AI 生成"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 的 4.6B 擴展版，按歌詞和風格生成整首歌，可先寫出旋律譜 · 不能用 YuE2-3B 的風格包 · CC BY-NC-SA 4.0，僅限非商業用途"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "根據中文或英文描述生成音效 · 最長 30 秒 · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "時長（秒）"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "旋律引導強度"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "推理步數"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "採樣方式"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "循環深度（越高越細緻、越慢）"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "歌詞引導強度"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3（預設）"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }

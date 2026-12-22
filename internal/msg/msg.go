@@ -38,6 +38,8 @@ const (
 	ErrCommunityTooLarge Code = "@yovoice.community.tooLarge"
 	// ErrCommunitySource 表示这个版本不能分享（不是歌曲，或是分轨结果）。
 	ErrCommunitySource Code = "@yovoice.community.sourceInvalid"
+	// ErrCommunityLyrics 表示有歌词的歌还没对齐歌词：必须带着对齐过的歌词才能分享。
+	ErrCommunityLyrics Code = "@yovoice.community.lyricsUnaligned"
 	// 社区服务按原因码拒绝请求时的说明：邮箱未验证、当天次数用完、待审核太多、标签不合规、
 	// 分享包没通过检查、社区暂不可用、作品已不存在。没有对应文案的原因仍用 ErrCommunityRejected。
 	ErrCommunityEmail        Code = "@yovoice.community.reason.emailUnverified"
@@ -173,8 +175,10 @@ const (
 	ErrScoreTooLong        Code = "@yovoice.error.scoreTooLong"
 	ErrMidiInvalid         Code = "@yovoice.error.midiInvalid"
 	// 旋律谱：谱面不合方言（参数含小节与声部）、引擎没有写出谱、扒谱模型未下载。
-	ErrMelodyInvalid           Code = "@yovoice.error.melodyInvalid"
-	ErrMelodyEmpty             Code = "@yovoice.error.melodyEmpty"
+	ErrMelodyInvalid Code = "@yovoice.error.melodyInvalid"
+	ErrMelodyEmpty   Code = "@yovoice.error.melodyEmpty"
+	// 用了作曲 LoRA 时模型先写出的谱坏在头部（缺调号、拍号等），没有开始演唱。
+	ErrMelodyGarbled           Code = "@yovoice.error.melodyGarbled"
 	ErrCoverModelRequired      Code = "@yovoice.error.coverModelRequired"
 	ErrMelodySoundFontRequired Code = "@yovoice.error.melodySoundFontRequired"
 	// 歌词逐字对齐：对齐模型未下载、没有可对齐的歌词、模型没有对上任何字。
@@ -192,12 +196,16 @@ const (
 	ErrTranscriptMissing Code = "@yovoice.error.transcriptMissing"
 	ErrAlignText         Code = "@yovoice.error.alignText"
 	ErrAlignTextEmpty    Code = "@yovoice.error.alignTextEmpty"
-	// 分轨与转为 MIDI 的模型未下载、对一首分轨结果再分轨、扒出的 MIDI 没有音符。
+	// 分轨与转为 MIDI 的模型未下载、对一首分轨结果再分轨、扒出的 MIDI 没有音符、改节拍时转出的原样 MIDI 已不在。
 	ErrStemModelRequired Code = "@yovoice.error.stemModelRequired"
 	ErrStemSource        Code = "@yovoice.error.stemSource"
 	ErrStemsMissing      Code = "@yovoice.error.stemsMissing"
 	ErrMidiModelRequired Code = "@yovoice.error.midiModelRequired"
 	ErrMidiEmpty         Code = "@yovoice.error.midiEmpty"
+	ErrMidiSourceMissing Code = "@yovoice.error.midiSourceMissing"
+	// 乐谱 PDF：没装 MuseScore 4（或只有更旧的版本）、MuseScore 没写出要的文件（detail 是它最后几行输出）。
+	ErrMuseScoreMissing Code = "@yovoice.error.museScoreMissing"
+	ErrSheetExport      Code = "@yovoice.error.sheetExport"
 	// LoRA：选中的适配器文件已被删除、导入的文件不是 safetensors。
 	ErrAdapterMissing        Code = "@yovoice.error.adapterMissing"
 	ErrAdapterInvalid        Code = "@yovoice.error.adapterInvalid"
@@ -315,12 +323,12 @@ func All() []Code {
 		ErrCPUBundleInvalid, ErrBackendUnsupported, ErrPlatformArch, ErrMacBackend, ErrMacAppleSilicon,
 		ErrRequestInvalid, ErrMethodUnsupported,
 		ErrVoxModeInvalid, ErrVoxTextLimits, ErrVoxReferenceRequired, ErrVoxParams,
-		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
+		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrMelodyGarbled, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrMuseScoreMissing, ErrSheetExport, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
 		ErrAIProviderInvalid, ErrAINotConfigured, ErrAIAuth, ErrAIRateLimit, ErrAINetwork, ErrAIResponse, ErrAIModelsPath, ErrAIResultInvalid, ErrAITimeout, ErrAssistantMissing, ErrAssistantProvider,
 		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
 		ErrLocalAPIPort, ErrLocalAPIPortInUse,
 		ErrStorageInsideApp, ErrStorageTargetNotEmpty, ErrStorageSame, ErrStorageInsideData, ErrStorageRestart, ErrDataRootMissing, ErrDiskFull,
-		ErrCommunityLogin, ErrCommunityNetwork, ErrCommunityRejected, ErrCommunityTooLarge, ErrCommunitySource,
+		ErrCommunityLogin, ErrCommunityNetwork, ErrCommunityRejected, ErrCommunityTooLarge, ErrCommunitySource, ErrCommunityLyrics,
 		ErrCommunityEmail, ErrCommunityDailyLimit, ErrCommunityPendingLimit, ErrCommunityTags, ErrCommunityPackInvalid, ErrCommunityUnavailable, ErrCommunityNotFound,
 		ErrLegacyRestore, ErrJobMissing, ErrJobConflict, ErrUnknown,
 	}
