@@ -24,6 +24,7 @@
 - When a model or engine download can't reach its source (for example, the site is blocked or points to this computer), the error now names the address and suggests checking the network, proxy or hosts file, instead of showing an unknown error.
 - If yovoice was force-quit, or the computer restarted or lost power, the next start no longer reports it as a crash or prompts you to file one. The feedback dialog and the prefilled issue call it an unclean exit; only an exit that left crash output counts as a crash.
 - XTTS v2 now speaks Chinese: the text is converted to tone-numbered pinyin first, as the original XTTS does, and numbers are read out in Chinese. Before, it produced only a few drawn-out sounds and stopped. A character with several readings can still be misread inside a word. Japanese and Korean are no longer offered for XTTS, because their speech came out wrong.
+- Share to community dialog: the community terms checkbox now stays pinned in the footer beside the Share button instead of scrolling out of view on shorter windows, and the default title uses the work's current name after renaming.
 
 ### 简体中文
 
@@ -45,6 +46,7 @@
 - 下载模型或引擎时连不上下载源（比如网站被屏蔽，或被指到了本机），现在会说清连不上哪个地址，并提示检查网络、代理或 hosts，不再显示未知错误。
 - yovoice 被强制结束、电脑重启或断电后，下次启动不再当作崩溃提示反馈。反馈窗口和预填的 issue 会写成“没有正常退出”，只有留下崩溃输出的才算崩溃。
 - XTTS v2 能念中文了：正文先按原版 XTTS 的做法转成带声调的拼音，数字读成中文。之前只会念出几个拖长的音就停下。多音字在词里仍可能读错。XTTS 不再提供日语和韩语，这两种语言念出来不对。
+- 分享到社区弹窗：社区条款勾选框固定在底栏“分享”按钮左侧，窗口较矮时不再被滚出视野导致看不出按钮为何置灰；作品改名后分享旧版本，默认标题改用作品当前名称。
 
 ## [0.10.0] - 2026-12-01
 

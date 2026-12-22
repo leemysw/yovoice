@@ -101,7 +101,7 @@
   [popover]:has(> .astryx-selector-popup) { width: anchor-size(width); min-width: calc(var(--spacing-10) * 5.75); }
   .astryx-selector-popup { box-sizing: border-box; width: 100%; min-width: 0; }
   .astryx-selector[data-variant="input"] { border-color: var(--app-line); }
-  .dialog-actions > .astryx-button { min-width: calc(var(--spacing-8) * 3); }
+  .dialog-actions > .astryx-button, .dialog-actions-end > .astryx-button { min-width: calc(var(--spacing-8) * 3); }
   .astryx-app-shell-sidenav { width: var(--app-nav); min-width: 0; padding: 0; overflow: hidden; background: var(--app-paper); }
   .astryx-layout-content { min-width: 0; min-height: 0; }
   summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: start; gap: var(--spacing-2); padding-block: var(--spacing-2); }

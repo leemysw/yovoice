@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
-import { HStack } from '@astryxdesign/core/Layout';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Link } from '@astryxdesign/core/Link';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { Text } from '@astryxdesign/core/Text';
@@ -85,18 +85,22 @@ export function ShareDialog({ generation, name, community, onClose }: { generati
   const termsAt = termsText.indexOf(termsLink);
   const [termsBefore, termsAfter] = termsAt < 0 ? [`${termsText} `, ''] : [termsText.slice(0, termsAt), termsText.slice(termsAt + termsLink.length)];
   const ready = title.trim() !== '' && accepted && community.share?.status !== 'running';
-  return <AppDialog title={heading} width={440} busy={busy} error={formatNotice(t, error) || last} onClose={onClose} actions={<Button label={t('@yovoice.community.submit')} variant="primary" isLoading={busy} isDisabled={!ready} onClick={() => void submit()} />}>
+  // 条款勾选固定在底栏左侧，与分享按钮始终同时可见，避免窗口偏矮时被滚出表单区导致按钮灰掉却看不到原因。
+  const terms = <HStack gap={2} vAlign="center">
+    <CheckboxInput label={termsText} isLabelHidden value={accepted} onChange={setAccepted} />
+    <Text type="supporting" color="secondary" onClick={() => setAccepted(value => !value)}>{termsBefore}<Link href={communityTermsUrl} isExternalLink onClick={event => event.stopPropagation()}>{termsLink}</Link>{termsAfter}</Text>
+  </HStack>;
+  return <AppDialog title={heading} width={480} busy={busy} error={formatNotice(t, error) || last} onClose={onClose} footerStart={terms}
+    actions={<Button label={t('@yovoice.community.submit')} variant="primary" isLoading={busy} isDisabled={!ready} onClick={() => void submit()} />}>
     <TextInput label={t('@yovoice.community.title')} value={title} onChange={value => setTitle(value.slice(0, 80))} />
     <TextArea label={t('@yovoice.community.description')} value={description} onChange={value => setDescription(value.slice(0, 2000))} rows={2} />
     <TextInput label={t('@yovoice.community.tags')} description={t('@yovoice.community.tagsHint')} value={tags} onChange={setTags} />
     <Selector label={t('@yovoice.community.license')} value={license} onChange={setLicense} description={license === 'open' ? t('@yovoice.community.licenseHint') : undefined}
       options={[{ value: 'noncommercial', label: t('@yovoice.community.licenseNoncommercial') }, { value: 'open', label: t('@yovoice.community.licenseOpen') }]} />
-    <Text type="supporting" color="secondary">{t('@yovoice.community.contents')}</Text>
-    {lyrics.state === 'none' ? null : <CheckboxInput label={t('@yovoice.community.skipLyrics')} value={skipLyrics} onChange={setSkipLyrics} />}
-    {lyrics.state === 'unaligned' && !skipLyrics ? <Text type="supporting" color="secondary" role="note">{t('@yovoice.community.lyricsUnaligned')}</Text> : null}
-    <HStack gap={3} vAlign="center">
-      <CheckboxInput label={termsText} isLabelHidden value={accepted} onChange={setAccepted} />
-      <Text color="secondary" onClick={() => setAccepted(value => !value)}>{termsBefore}<Link href={communityTermsUrl} isExternalLink onClick={event => event.stopPropagation()}>{termsLink}</Link>{termsAfter}</Text>
-    </HStack>
+    <VStack gap={2}>
+      <Text type="supporting" color="secondary">{t('@yovoice.community.contents')}</Text>
+      {lyrics.state === 'none' ? null : <CheckboxInput label={t('@yovoice.community.skipLyrics')} value={skipLyrics} onChange={setSkipLyrics} />}
+      {lyrics.state === 'unaligned' && !skipLyrics ? <Text type="supporting" color="secondary" role="note">{t('@yovoice.community.lyricsUnaligned')}</Text> : null}
+    </VStack>
   </AppDialog>;
 }
