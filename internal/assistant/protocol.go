@@ -41,10 +41,13 @@ func (p *process) writeLine(payload any) error {
 	p.writeMu.Lock()
 	defer p.writeMu.Unlock()
 	if p.fatal != nil {
-		return p.fatal
+		return exitedError(p.fatal.Error())
 	}
-	_, err = p.stdin.Write(append(data, '\n'))
-	return err
+	// 进程刚退出、done 还没关闭时，写入会先遇到管道断开；和等待响应时发现退出报同一种错误。
+	if _, err = p.stdin.Write(append(data, '\n')); err != nil {
+		return exitedError(err.Error())
+	}
+	return nil
 }
 
 // call 发送一个 control_request 并等待对应的 control_response。
