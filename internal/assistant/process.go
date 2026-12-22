@@ -241,6 +241,10 @@ func (p *process) exitError(what string) error {
 		detail = p.fatal.Error()
 	}
 	p.writeMu.Unlock()
+	return exitedError(detail)
+}
+
+func exitedError(detail string) error {
 	return msg.Err(msg.ErrAIResponse, msg.Params{"status": 0, "detail": detail + ": assistant exited"})
 }
 
