@@ -33,10 +33,19 @@ test('改词换唱先补齐模型、歌词与原文，再存成新版本', async
   await dialog.screenshot({ path: testInfo.outputPath('relyric-dialog.png') });
   await start.click();
   await expect(dialog).toHaveCount(0);
+  // 改词换唱的版本暂不能分享到社区：播放栏和版本菜单都没有入口，原版本照常可以分享。
+  await expect(page.locator('.player .player-share')).toHaveCount(0);
   await page.getByRole('button', { name: '历史版本' }).click();
   await expect(page.locator('.history-item')).toHaveCount(2);
   await expect(page.locator('.history-item').first()).toContainText('改词换唱');
   await expect(page.locator('.history-item').first()).toContainText('春风吹过');
+  const share = page.getByRole('menuitem', { name: '分享到社区' });
+  await page.locator('.history-item').first().getByRole('button', { name: '音频操作' }).click();
+  await expect(page.getByRole('menuitem', { name: '改词换唱…' })).toBeVisible();
+  await expect(share).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.locator('.history-item').last().getByRole('button', { name: '音频操作' }).click();
+  await expect(share).toBeVisible();
 });
 
 // 换音色：历史页可以直接选一段录音，不需要先有版本，也不需要原文。

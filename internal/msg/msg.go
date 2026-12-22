@@ -38,6 +38,8 @@ const (
 	ErrCommunityTooLarge Code = "@yovoice.community.tooLarge"
 	// ErrCommunitySource 表示这个版本不能分享（不是歌曲，或是分轨结果）。
 	ErrCommunitySource Code = "@yovoice.community.sourceInvalid"
+	// ErrCommunityAdapted 表示这个版本是改词换唱的：社区还不能标注所用模型和音色来源，暂不接受分享。
+	ErrCommunityAdapted Code = "@yovoice.community.adaptedUnsupported"
 	// ErrCommunityLyrics 表示有歌词的歌还没对齐歌词：必须带着对齐过的歌词才能分享。
 	ErrCommunityLyrics Code = "@yovoice.community.lyricsUnaligned"
 	// 社区服务按原因码拒绝请求时的说明：邮箱未验证、当天次数用完、待审核太多、标签不合规、
@@ -341,7 +343,7 @@ func All() []Code {
 		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
 		ErrLocalAPIPort, ErrLocalAPIPortInUse,
 		ErrStorageInsideApp, ErrStorageTargetNotEmpty, ErrStorageSame, ErrStorageInsideData, ErrStorageRestart, ErrDataRootMissing, ErrDiskFull,
-		ErrCommunityLogin, ErrCommunityNetwork, ErrCommunityRejected, ErrCommunityTooLarge, ErrCommunitySource, ErrCommunityLyrics,
+		ErrCommunityLogin, ErrCommunityNetwork, ErrCommunityRejected, ErrCommunityTooLarge, ErrCommunitySource, ErrCommunityAdapted, ErrCommunityLyrics,
 		ErrCommunityEmail, ErrCommunityDailyLimit, ErrCommunityPendingLimit, ErrCommunityTags, ErrCommunityPackInvalid, ErrCommunityUnavailable, ErrCommunityNotFound,
 		ErrLegacyRestore, ErrJobMissing, ErrJobConflict, ErrUnknown,
 	}

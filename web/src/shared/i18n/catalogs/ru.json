@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Делиться можно только полными версиями песен."
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Версиями с новым текстом пока нельзя делиться с сообществом."
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Перед публикацией подтвердите адрес электронной почты учётной записи leemysw."
   },

@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Chỉ có thể chia sẻ phiên bản bài hát đầy đủ."
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Chưa thể chia sẻ phiên bản hát lời mới lên cộng đồng."
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Hãy xác minh email của tài khoản leemysw trước khi chia sẻ."
   },

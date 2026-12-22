@@ -102,7 +102,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const { playingCue, setPlayingCue, cueSelection, selectedCue, selectCue } = cues;
   // 正在分享到社区的版本；播放栏按钮和 Ocho 的分享提示都会打开它。
   const [shareTarget, setShareTarget] = useState<Generation | null>(null);
-  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf) ?? null) });
+  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf && !item.adapted) ?? null) });
   useEffect(() => {
     if (!ready) return;
     const removed = previousVoices.current.filter(v => !state.voices.some(next => next.id === v.id));
@@ -321,7 +321,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const playerActions = projectKind(draft) === 'story' ? undefined : <HStack gap={2} vAlign="center">
     {currentVersion ? <AudioCheckBadge check={currentVersion.check} /> : null}
     {/* 歌曲版本的主操作：分享到社区放在播放栏最前面，用主色按钮。 */}
-    {currentVersion && music && !currentVersion.stemOf ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
+    {currentVersion && music && !currentVersion.stemOf && !currentVersion.adapted ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
     {aligningSong ? <Button className="player-tool" label={t('@yovoice.music.stopAlign')} tooltip={`${formatActivity(t, activity)} · ${t('@yovoice.music.stopAlign')}`} size="sm" icon={<LoaderCircle className="generation-spinner" />} onClick={() => { void call('operation.cancel').catch(() => undefined); }} />
       : alignable && currentVersion ? <Button className="player-tool" label={t('@yovoice.music.alignAction')} tooltip={t(hasAligner ? '@yovoice.music.alignHint' : '@yovoice.music.alignGetModel')} size="sm" icon={<AudioLines />} isDisabled={hasAligner && busy} onClick={() => alignSong(currentVersion)} /> : null}
     {currentVersion ? <Button className="player-tool" label={t('@yovoice.player.reveal')} tooltip={t('@yovoice.player.reveal')} size="sm" icon={<FolderOpen />} onClick={() => { void call('media.reveal', { kind: 'outputs', id: currentVersion.id }).catch(e => onError(noticeMessage(e))); }} /> : null}

@@ -202,6 +202,9 @@ func (w *Workbench) CommunityShare(r CommunityShareRequest) (schema.CommunitySha
 		return schema.CommunityShare{}, msg.Err(msg.ErrCommunitySource, nil)
 	}
 	g := s.History[i]
+	if g.Adapted != "" {
+		return schema.CommunityShare{}, msg.Err(msg.ErrCommunityAdapted, nil)
+	}
 	// 有歌词的歌必须带着对齐过的歌词分享，不能只传音频。
 	if sungLyrics(g.Settings) != "" && !slices.ContainsFunc(r.Lyrics, func(l community.LyricLine) bool { return strings.TrimSpace(l.Text) != "" }) {
 		return schema.CommunityShare{}, msg.Err(msg.ErrCommunityLyrics, nil)

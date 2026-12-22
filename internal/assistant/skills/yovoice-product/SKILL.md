@@ -54,7 +54,7 @@ Recommend in this order: what the user already has installed (list_models), then
 - SheetSage2: extracts melody and chords from a song for YuE2 covers.
 - Lyric Aligner (optional): on the playback page, Auto-align separates the vocals and aligns the lyrics word by word to a generated song; saved with the version. Without it, songs YuE2 sang from a score still get word timing from the score's notes (line starts from the detected vocals or line sync).
 - Beat This! (optional, 8 MB / 81 MB, MIT): once installed, 转为 MIDI Transcribe to MIDI hears the beats and bar lines from the song itself instead of guessing them from the notes. Nothing to switch on.
-- YingMusic-Singer-Plus (optional, Q8 / F16): 改词换唱 Sing new lyrics in a song version's menu, or 给歌曲改词换唱 on the 历史版本 page for a song file, keeps the melody and backing track and sings new Chinese or English lyrics in a voice from 参考音色. Needs BS-RoFormer (unless the recording is vocals only) and the voice's exact transcript; song plus reference at most 185 s. CC BY 4.0 plus Stability AI Community License terms.
+- YingMusic-Singer-Plus (optional, Q8 / F16): 改词换唱 Sing new lyrics in a song version's menu, or 给歌曲改词换唱 on the 历史版本 page for a song file, keeps the melody and backing track and sings new Chinese or English lyrics in a voice from 参考音色. Needs BS-RoFormer (unless the recording is vocals only) and the voice's exact transcript; song plus reference at most 185 s. CC BY 4.0 plus Stability AI Community License terms. The resulting version cannot be shared to the community yet.
 - SoundFonts (MuseScore General, GeneralUser GS, SGM-V2.01) render arrangements on the score page.
 - All music models need inference engine v0.9.1 or later.
 
@@ -94,6 +94,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `community.rejected` 社区没有接受这次请求：{message}
 - `community.tooLarge` 这首歌超过了社区的大小上限（{limit} MB）。
 - `community.sourceInvalid` 只有完整的歌曲版本可以分享。
+- `community.adaptedUnsupported` 改词换唱的版本暂时不能分享到社区。
 - `community.lyricsUnaligned` 有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。
 - `community.reason.emailUnverified` 请先在 leemysw 账号里验证邮箱，再来分享。
 - `community.reason.dailyLimit` 今天的分享次数已用完，明天再来。

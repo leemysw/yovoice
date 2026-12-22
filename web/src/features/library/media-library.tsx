@@ -142,7 +142,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
             <Button label={t('@yovoice.history.configuration')} size="sm" variant="ghost" isIconOnly icon={<Info />} onClick={() => setDetails(item)} />
             <DropdownMenu className="audio-actions-menu" presentation="popover" alignment="end" hasChevron={false} button={{ label: t('@yovoice.history.audioActions'), size: 'sm', variant: 'ghost', isIconOnly: true, icon: <MoreHorizontal /> }} items={[
               { label: t('@yovoice.app.exportVersion'), onClick: () => exportItem(item) },
-              ...(kind === 'music' && !item.stemOf ? [{ label: t('@yovoice.community.share'), onClick: () => share(item) }] : []),
+              ...(kind === 'music' && !item.stemOf && !item.adapted ? [{ label: t('@yovoice.community.share'), onClick: () => share(item) }] : []),
               ...(quick ? [{ label: t('@yovoice.caption.menu'), onClick: () => exportCaptions(item) }, { label: t('@yovoice.voice.save'), onClick: () => editVoice(item) }, { label: t('@yovoice.character.saveAs'), onClick: () => saveCharacter(item) }] : []),
               ...(kind === 'music' && resing(item) ? [{ label: t('@yovoice.resing.action'), onClick: resing(item)! }] : []),
               ...(kind === 'music' && replay(item) ? [{ label: t('@yovoice.replay.action'), onClick: replay(item)! }] : []),

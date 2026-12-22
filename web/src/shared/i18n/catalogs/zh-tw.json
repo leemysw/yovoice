@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "只有完整的歌曲版本可以分享。"
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "改詞換唱的版本暫時不能分享到社群。"
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "請先在 leemysw 帳號中驗證電子郵件，再來分享。"
   },

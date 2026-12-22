@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Only full song versions can be shared."
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Versions with new lyrics can’t be shared to the community yet."
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Verify the email on your leemysw account before sharing."
   },

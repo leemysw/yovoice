@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "완전한 곡 버전만 공유할 수 있습니다."
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "가사를 바꿔 부른 버전은 아직 커뮤니티에 공유할 수 없습니다."
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "공유하기 전에 leemysw 계정의 이메일을 인증하세요."
   },

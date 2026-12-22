@@ -5531,6 +5531,9 @@
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Si possono condividere solo versioni complete dei brani."
   },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Le versioni con un nuovo testo non possono ancora essere condivise con la community."
+  },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Verifica l'email del tuo account leemysw prima di condividere."
   },
