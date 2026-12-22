@@ -8,4 +8,4 @@ Apply with `update_work` {"id","settings":{...}}. Requires audio.cpp v0.9.7. Out
 - Language is detected from the text: Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian and Cantonese. Do not set `synthesisLanguage`.
 - `seed`: 0-4294967295; omit or -1 for random. Generic emotion and speed fields are not used.
 
-Advanced (`modelOptions` {"cosyvoice3":{...}}): `speed` 0.5-2 (1), `top_k` 1-200 (25), `num_inference_steps` 1-50 (10, flow decoder steps), `text_chunk_size` 1-12000 (600 characters per chunk).
+Advanced (`modelOptions` {"cosyvoice3":{...}}): `speed` 0.5-2 (1), `top_k` 1-200 (25), `num_inference_steps` 1-50 (10, flow decoder steps), `text_chunk_size` 1-12000 characters per chunk (default about 300 for English and 80 for Chinese, Japanese and Korean; larger values can skip sentences).

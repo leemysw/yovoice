@@ -6,6 +6,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode"
 	"yovoice/internal/catalog"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
@@ -258,6 +259,9 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		} else if strings.TrimSpace(d.ReferenceText) != "" {
 			o["template_name"] = "zero_shot"
 		}
+		if _, ok := o["text_chunk_size"]; !ok {
+			o["text_chunk_size"] = cosyChunkSize(d.Text)
+		}
 	}
 	if d.RequiresVoice() {
 		// XTTS 只用参考音频，不接受原文；CosyVoice 3 只在 zero_shot 模板用原文。
@@ -274,6 +278,19 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		r["voice_id"] = cmp.Or(d.Speaker, m.Voices[0])
 	}
 	return map[string]any{"model": "index", "request": r}, nil
+}
+
+// cosyChunkSize 是 CosyVoice 3 默认的分段字符数。引擎默认 600，实测长段末尾会整句漏掉；
+// 上游前端的分段约为英文 300 字符、中文 80 字。中日韩文字念得慢，一个字按 4 个字符折算。
+func cosyChunkSize(text string) int {
+	total, cjk := 0, 0
+	for _, c := range text {
+		total++
+		if unicode.In(c, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul) {
+			cjk++
+		}
+	}
+	return 300 * total / max(total+3*cjk, 1)
 }
 
 // mingControlKeys 是 Ming 控制方式（上游的结构化模板）用到的选项，按所选模板改写后再发给引擎。

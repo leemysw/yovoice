@@ -36,6 +36,7 @@
 - YuE2 gains the *Guidance scale* and *Lyrics guidance scale* options under Music › Advanced; lyrics guidance scale appears once the engine supports it.
 - Inference engine upgraded to audio.cpp v0.9.9. Click Upgrade to v0.9.9 in Settings › Inference engine; downloaded models do not need downloading again.
 - New music models ACE Music V1 Flash (songs or instrumentals up to 5 minutes; requires visible ACE Music attribution; lower memory use with `mem_saver_level` under Settings › Inference engine) and YuE2 RS-FTW 4.6B v2 (a larger YuE2, non-commercial; YuE2 3B style packs and LoRAs don't load on it).
+- Fixed CosyVoice 3 skipping sentences in long text: it now splits at about 300 English characters or 80 Chinese characters instead of 600.
 - Settings › General › Features can now hide *Community music* on its own. Sharing your songs to the community still works. Hiding *Music generation* hides Community music too.
 - Songs YuE2 sang from a melody score now get word-by-word lyric timing on the playback page without the Lyric Aligner. Each line is matched to its notes in the score (YuE2 sings one syllable per note), its start is taken from the vocals heard in the song or from your line sync, and the words inside follow the notes' rhythm, keeping held notes, syncopation and rests. Auto-align still takes priority when you run it.
 - Songs with lyrics must now be shared with aligned lyrics: the *Share without lyrics* option is gone, and a song whose lyrics aren't aligned (with Auto-align, line sync or word editing) can't be shared until they are. Instrumentals are shared as before.
@@ -83,6 +84,7 @@
 - YuE2 在“音乐 › 高级”里新增*引导强度*和*歌词引导强度*；歌词引导强度要等引擎支持后才显示。
 - 推理内核升级到 audio.cpp v0.9.9。在“设置 › 推理引擎”点“升级到 v0.9.9”即可，已下载的模型不用重新下载。
 - 新增音乐模型 ACE Music V1 Flash（歌曲或纯音乐，最长 5 分钟；使用处需注明 ACE Music；内存不够时在“设置 › 推理引擎”调 `mem_saver_level`）和 YuE2 RS-FTW 4.6B v2（更大的 YuE2，仅限非商业使用；YuE2 3B 的风格包和 LoRA 不能加载在它上面）。
+- 修复 CosyVoice 3 念长文本时漏句：分段从 600 字符改为英文约 300 字符、中文约 80 字。
 - 现在可以在“设置 › 常规 › 功能显示”里单独隐藏“社区音乐”。隐藏后仍可把歌曲分享到社区。隐藏音乐生成时，社区音乐也一并隐藏。
 - YuE2 按旋律谱唱的歌，不装歌词对齐模型也有逐字歌词时间。每句歌词先对到谱上的音符（YuE2 一个音唱一个音节），句子从哪里开始以歌里听到的人声或你的逐行校准为准，句内的字按音符节奏走，长音、切分和休止都保留。用过一键对齐时仍以对齐结果为准。
 - 有歌词的歌现在必须带着对齐过的歌词分享到社区：去掉了“不带歌词分享”，歌词没对齐（一键对齐、逐行校准或逐字编辑都算）时不能分享。纯音乐照常分享。
