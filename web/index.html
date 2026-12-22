@@ -1,20 +1,29 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#ffffff"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: https://voices.workbench.local https://outputs.workbench.local; connect-src 'self' blob: ws://127.0.0.1:5173 https://voices.workbench.local https://outputs.workbench.local; object-src 'none'; base-uri 'self'; frame-src 'none'"/><title>yovoice</title>
 <style>
   /* 启动动画：在前端脚本加载前就显示，界面就绪后由 shared/lib/splash.ts 淡出移除。
-     此时设计令牌尚未加载，颜色取自纸白主题的页面底色与应用图标；系统为深色时用夜墨的底色，与默认的“跟随系统”一致。 */
-  #splash { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #F7F7F7; transition: opacity 400ms ease; }
+     画面是应用图标的一次日出：太阳从声波条后面升起，水面有圆点组成的倒影，和生成时的日出（shared/ui/dawn.tsx）同一套颜色。
+     此时设计令牌、字体与绘图脚本都没加载，只用 CSS 画；底色取自纸白主题，系统为深色时用夜墨的底色，与默认的“跟随系统”一致。 */
+  #splash { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: #F7F7F7; transition: opacity 400ms ease; }
   #splash[data-leaving="true"] { opacity: 0; pointer-events: none; }
-  #splash .tile { width: 96px; height: 96px; border-radius: 22px; background: linear-gradient(160deg, #004B51, #003F43); box-shadow: 0 10px 28px rgba(0, 63, 67, .22); display: flex; align-items: center; justify-content: center; gap: 5px; animation: splash-in 420ms cubic-bezier(.2, .8, .2, 1) both; }
-  #splash .tile i { width: 10px; height: 44px; border-radius: 5px; background: #F3EEE6; box-shadow: inset -3px 0 0 #0098A2; transform-origin: 50% 50%; animation: splash-wave 1100ms ease-in-out infinite; }
-  #splash .tile i:nth-child(1) { height: 24px; animation-delay: -880ms; }
-  #splash .tile i:nth-child(2) { height: 40px; animation-delay: -660ms; }
-  #splash .tile i:nth-child(3) { height: 58px; animation-delay: -440ms; }
-  #splash .tile i:nth-child(4) { height: 38px; animation-delay: -220ms; }
-  #splash .tile i:nth-child(5) { height: 26px; animation-delay: 0ms; }
-  #splash .name { font: 600 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .14em; color: #6B6B6B; animation: splash-in 420ms 120ms cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes splash-wave { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+  #splash .tile { position: relative; width: 148px; height: 148px; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #06323A 0%, #1B565A 40%, #8C7A62 58%, #E98A4E 68%); box-shadow: 0 18px 44px rgba(0, 63, 67, .26); animation: splash-in 420ms cubic-bezier(.2, .8, .2, 1) both; }
+  #splash .sun { position: absolute; left: 50%; top: 32px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: linear-gradient(180deg, #FFF0CF, #FF9A4A 85%); box-shadow: 0 0 34px 12px rgba(255, 176, 102, .55), 0 0 80px 34px rgba(246, 150, 90, .35); animation: splash-rise 1500ms cubic-bezier(.16, .8, .3, 1) both; }
+  #splash .bars { position: absolute; left: 0; right: 0; bottom: 48px; height: 60px; display: flex; align-items: flex-end; justify-content: center; gap: 7px; }
+  #splash .bars i { width: 12px; border-radius: 6px 6px 0 0; background: #F6F0E4; box-shadow: inset -3px 0 0 #0098A2; transform-origin: 50% 100%; animation: splash-wave 1300ms ease-in-out infinite; }
+  #splash i:nth-child(1) { height: 22px; animation-delay: -1040ms; }
+  #splash i:nth-child(2) { height: 40px; animation-delay: -780ms; }
+  #splash i:nth-child(3) { height: 60px; animation-delay: -520ms; }
+  #splash i:nth-child(4) { height: 38px; animation-delay: -260ms; }
+  #splash i:nth-child(5) { height: 24px; animation-delay: 0ms; }
+  #splash .water { position: absolute; inset: 100px 0 0; background: radial-gradient(60px 40px at 50% 0, rgba(255, 178, 110, .75), transparent), linear-gradient(180deg, #2C5B58, #052028); }
+  /* 倒影是同一组声波条倒过来压扁，再用圆点遮罩打散，越远越淡。 */
+  #splash .water .bars { bottom: auto; top: 2px; height: 60px; transform: scaleY(-.68); transform-origin: 50% 0; translate: 0 41px; }
+  #splash .water .bars i { background: #FFD9A6; box-shadow: none; }
+  #splash .water::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 1.15px, #11393C 1.6px) 50% 0 / 4px 4px; }
+  #splash .name { font: 500 21px/1 "Iowan Old Style", Newsreader, Georgia, "Times New Roman", serif; letter-spacing: .04em; color: #3C3C3E; animation: splash-in 520ms 160ms cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes splash-wave { 0%, 100% { transform: scaleY(.6); } 50% { transform: scaleY(1); } }
+  @keyframes splash-rise { from { transform: translateY(62px); } to { transform: none; } }
   @keyframes splash-in { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
-  @media (prefers-color-scheme: dark) { #splash { background: #0F0F11; } #splash .name { color: #A1A1A7; } }
-  @media (prefers-reduced-motion: reduce) { #splash .tile, #splash .tile i, #splash .name { animation: none; } }
+  @media (prefers-color-scheme: dark) { #splash { background: #0F0F11; } #splash .tile { box-shadow: 0 18px 60px rgba(233, 138, 78, .16); } #splash .name { color: #D8D6D1; } }
+  @media (prefers-reduced-motion: reduce) { #splash .tile, #splash .sun, #splash .bars i, #splash .name { animation: none; } }
 </style>
-</head><body><div id="splash" aria-hidden="true"><div class="tile"><i></i><i></i><i></i><i></i><i></i></div><div class="name">yovoice</div></div><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+</head><body><div id="splash" aria-hidden="true"><div class="tile"><div class="sun"></div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><div class="water"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="name">yovoice</div></div><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

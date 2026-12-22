@@ -3954,7 +3954,7 @@
     "defaultMessage": "Raisonnement"
   },
   "@yovoice.assistant.steps": {
-    "defaultMessage": "{count} étapes"
+    "defaultMessage": "Étapes : {count}"
   },
   "@yovoice.assistant.toolDone": {
     "defaultMessage": "Terminé"

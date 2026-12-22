@@ -10,6 +10,7 @@
 - The player waveform has a dotted reflection, and the played part of a song takes the colours of its cover. Generation progress is shown as a sunrise that rises with the real progress.
 - Each theme in Settings › General has its own small scene, and titles are set in a serif typeface bundled with the app.
 - Ocho runs on a new runtime (v0.2.0) that is steadier in long conversations and with some compatible AI services, and it brings its own file search tool.
+- The loading screen is now a small sunrise behind the sound bars of the app icon.
 - The Ocho button now sits above the player and timeline instead of covering the end of the waveform.
 
 ### 简体中文
@@ -18,6 +19,7 @@
 - 播放器波形下方有圆点组成的倒影，歌曲播过的部分用它封面的颜色；生成进度画成一次日出，太阳随真实进度升起。
 - “设置 › 常规”里每套主题有自己的小景；标题改用随应用打包的衬线字体。
 - Ocho 换上新版运行时（v0.2.0）：长对话和部分兼容接口更稳，并自带文件搜索工具。
+- 启动画面换成应用图标里的一次日出：太阳从声波条后面升起，水面有圆点倒影。
 - Ocho 入口停在播放条和时间轴上方，不再盖住波形末尾。
 
 ## [1.0.0] - 2026-12-22

@@ -2,9 +2,9 @@
 // 转写是声音的圆点收成一行行文字，一份转写一行；我的声音是水面，一个声音一圈涟漪。画法见 shared/lib/scene.ts。
 export type PageSceneKind = 'music' | 'story' | 'transcribe' | 'voices';
 
-// 左侧让给标题，底部化进纸面。
+// 左侧让给标题，底部化进纸面；有作品时页头较矮，标签页那一行再往右让一些，英文等较长的标签才不会压在画上。
 const fade = `
-float fade(vec2 p){float u=p.x/R.x;return ss(.17,.52,u)*(1.-ss(.55,.98,p.y/R.y))*(1.-.30*ss(.70,1.,u));}`;
+float fade(vec2 p){float u=p.x/R.x,tab=.21*ss(116.,138.,p.y)*(1.-ss(240.,300.,R.y));return ss(.17+tab,.52+tab,u)*(1.-ss(.55,.98,p.y/R.y))*(1.-.30*ss(.70,1.,u));}`;
 
 const music = `
 float ridge(int i,float x){float f=float(i),u=x/R.x;float b=R.y*(.36+.135*f);return b+R.y*.05-R.y*.30*(ns(vec2(u*(4.6+f*.7)+f*7.3,f*3.1+1.))-.40)-R.y*.07*sin(u*9.+f*2.1);}

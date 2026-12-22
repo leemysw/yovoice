@@ -1,8 +1,16 @@
 <p align="center">
-  <img src="desktop/icon/voice-workbench-app-icon-v1.png" width="96" alt="yovoice" />
+  <a href="https://yovoice.leemysw.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/hero-dark-zh.webp" />
+      <img src="docs/images/readme/hero-light-zh.webp" width="100%" alt="yovoice——让文字发声，把灵感谱成歌" />
+    </picture>
+  </a>
 </p>
-<h1 align="center">yovoice</h1>
-<p align="center">把文字，变成有情绪的声音</p>
+
+<p align="center"><a href="README.md">English</a> · 简体中文</p>
+
+<p align="center"><a href="https://yovoice.leemysw.com">官方网站</a> · <a href="docs/cli_zh.md">CLI 与 Agent Skill</a> · <a href="docs/api_zh.md">API / MCP 部署</a> · <a href="docs/development_zh.md">开发指南</a></p>
+
 <p align="center">
   <a href="https://yovoice.leemysw.com"><img src="https://img.shields.io/badge/website-yovoice.leemysw.com-10b981?style=flat-square" alt="官网" /></a>
   <a href="https://github.com/leemysw/yovoice/releases/latest"><img src="https://img.shields.io/github/v/release/leemysw/yovoice?style=flat-square&label=release&color=blue" alt="最新版本" /></a>
@@ -15,42 +23,12 @@
   <img src="https://img.shields.io/badge/Windows-10%2F11-0078D4?style=flat-square" alt="Windows 10/11 (x64)" />
   <img src="https://img.shields.io/badge/Linux-x64-FCC624?style=flat-square" alt="Linux (x64)" />
 </p>
-<p align="center">
-  <a href="https://www.producthunt.com/products/yovoice?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-yovoice" target="_blank" rel="noopener noreferrer">
-    <img alt="yovoice - Local-first voice, music, and score creation studio | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1293995&amp;theme=light&amp;t=1793070018670" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://macpip.com/apps/yovoice?ref=badge">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://macpip.com/badge/yovoice.svg?theme=dark" />
-      <img src="https://macpip.com/badge/yovoice.svg" height="58" alt="Listed on MacPip" />
-    </picture>
-  </a>
-</p>
-<p align="center">
-  <a href="https://www.star-history.com/leemysw/yovoice">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank" />
-      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank" width="250" height="55" />
-    </picture>
-  </a>
-  <a href="https://trendshift.io/repositories/239687?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-239687">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/239687/daily?language=TypeScript" alt="leemysw%2Fyovoice | Trendshift" width="250" height="55"/>
-  </a>
-</p>
-<p align="center"><a href="README.md">English</a> · 简体中文</p>
-
-<p align="center"><a href="https://yovoice.leemysw.com">官方网站</a> · <a href="docs/cli_zh.md">CLI 与 Agent Skill</a> · <a href="docs/api_zh.md">API / MCP 部署</a> · <a href="docs/development_zh.md">开发指南</a></p>
 
 ---
 
 yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（Local-first）声音与音乐创作工作台。
 
 在本地将文字转化为自然逼真的语音、整首带人声歌曲或多轨乐谱。支持零样本音色克隆、情绪风格控制、带歌词人声的 AI 音乐生成、多轨 MIDI 编曲渲染与音频工程管理。**完全在本地运行，无云端 API 调用，无按字/按秒扣费开销，无需复杂的 Python 环境配置**，让旁白、配音、有声内容与音乐创作更自主、更私密、更低成本。
-
-![yovoice 创作工作台，浏览器预览](docs/images/yovoice-workspace.png)
 
 ---
 
@@ -66,6 +44,19 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 
 ## 功能
 
+<p align="center">
+  <img src="docs/images/readme/voice-zh.webp" width="49%" alt="语音生成：左边写稿，右边调声音，下方是波形" />
+  <img src="docs/images/readme/story-zh.webp" width="49%" alt="故事配音：每句台词一个角色" />
+</p>
+<p align="center">
+  <img src="docs/images/readme/song-zh.webp" width="49%" alt="音乐生成：风格标签、歌词和生成的歌曲" />
+  <img src="docs/images/readme/score-zh.webp" width="49%" alt="编曲：多轨乐谱与钢琴卷帘" />
+</p>
+<p align="center">
+  <img src="docs/images/readme/transcribe-zh.webp" width="49%" alt="语音转写：录音变成文字和字幕" />
+  <img src="docs/images/readme/ocho-zh.webp" width="49%" alt="内置助手 Ocho 正在改歌词并发起生成" />
+</p>
+
 - **语音、声音设计与克隆** — 克隆参考音色、用文字设计声音、调整情绪与演绎，并在音轨上剪辑各个版本。
 - **故事配音** — 导入文本或字幕文件，为每句台词分配角色并逐句生成。
 - **语音转写与字幕** — 把音频或视频转成带时间的字幕并导出 SRT / WebVTT，自动填写参考原文，也可为语音版本导出对齐的字幕。
@@ -73,6 +64,9 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 - **编曲** — 按小节和拍写声部，或导入 MIDI、交给 Agent 写谱，用 General MIDI 音色库渲染，导出 MIDI 和分轨。详见[编曲](docs/score_zh.md)。
 - **可选 AI 服务** — 内置助手面板通过 DeepSeek、通义千问、Kimi、OpenAI、Anthropic、Ollama 或任意兼容接口对话创作：写谱写词、改台词、配音色、发起生成；密钥只保存在本机。详见[AI 服务](docs/ai_zh.md)。
 - **12 种界面语言** — 简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil)、Русский、Italiano 和 Tiếng Việt，可在设置中随时切换，无需重启。
+
+<p align="center"><img src="docs/images/readme/themes-zh.webp" width="100%" alt="同一个页面在六套内置主题里的样子" /></p>
+<p align="center"><sub>六套内置主题，有浅有深。在“设置 › 常规”里挑一套，也可以跟随系统。</sub></p>
 
 ---
 
@@ -188,6 +182,32 @@ make app-run
 ---
 
 ## Star History
+
+<p align="center">
+  <a href="https://www.producthunt.com/products/yovoice?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-yovoice" target="_blank" rel="noopener noreferrer">
+    <img alt="yovoice - Local-first voice, music, and score creation studio | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1293995&amp;theme=light&amp;t=1793070018670" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://macpip.com/apps/yovoice?ref=badge">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://macpip.com/badge/yovoice.svg?theme=dark" />
+      <img src="https://macpip.com/badge/yovoice.svg" height="58" alt="Listed on MacPip" />
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <a href="https://www.star-history.com/leemysw/yovoice">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank" />
+      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=leemysw/yovoice&type=rank" width="250" height="55" />
+    </picture>
+  </a>
+  <a href="https://trendshift.io/repositories/239687?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-239687">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/239687/daily?language=TypeScript" alt="leemysw%2Fyovoice | Trendshift" width="250" height="55"/>
+  </a>
+</p>
 
 <a href="https://www.star-history.com/?repos=leemysw%2Fyovoice&type=date&legend=bottom-right">
  <picture>
