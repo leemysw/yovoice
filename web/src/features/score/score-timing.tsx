@@ -109,6 +109,6 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
       <Switch label={t('@yovoice.score.trimLeading')} value={!!timing.trimLeading} isDisabled={pending} onChange={trimLeading => void apply({ trimLeading })} />
     </HStack>
     {offset > 0 ? <small className="helper" role="note">{t('@yovoice.score.trimmedNote', { seconds: offset.toFixed(1) })}</small> : null}
-    <small className="helper">{t('@yovoice.score.timingHint')}</small>
+    <small className="helper">{t(transcription.heard ? '@yovoice.score.timingHeardHint' : '@yovoice.score.timingHint')}</small>
   </VStack>;
 }

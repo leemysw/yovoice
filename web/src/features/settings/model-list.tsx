@@ -39,6 +39,8 @@ function modelDescription(t: (key: string) => string, model: ModelPackage) {
   if (model.family === 'htdemucs_6stems') return t('@yovoice.settings.modelDesc.stems');
   if (model.family === 'bs_roformer') return t('@yovoice.settings.modelDesc.vocalSplit');
   if (model.family === 'muscriptor') return t('@yovoice.settings.modelDesc.muscriptor');
+  if (model.family === 'beat_this') return t('@yovoice.settings.modelDesc.beatThis');
+  if (model.family === 'yingmusic_singer_plus') return t('@yovoice.settings.modelDesc.yingmusic');
   if (model.family === 'kokoro_tts') return t(model.id === 'kokoro-82m-q8' ? '@yovoice.settings.modelDesc.kokoroOfficial' : '@yovoice.settings.modelDesc.kokoro');
   if (model.family === 'omnivoice') return t('@yovoice.settings.modelDesc.omni');
   if (model.family === 'qwen3_tts') return t(`@yovoice.settings.modelDesc.qwen.${model.variant || 'base'}`);

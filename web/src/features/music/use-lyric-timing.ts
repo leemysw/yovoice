@@ -36,7 +36,8 @@ export function useLyricTiming({ item, versions, title, voice, duration, time, a
   const rows = useMemo(() => lyricRows(lyrics), [lyrics]);
   const auto = useMemo(() => voice ? alignLyrics(rows, voice.activity, voice.duration) ?? undefined : undefined, [rows, voice]);
   // 按谱演唱的版本取谱上的人声音符；谱读不出来时当作没有谱。scored 记下音符所属的谱，切换版本后旧谱的结果不再使用。
-  const abc = songScore(item.settings);
+  // 改词换唱的版本不是按这份谱唱的（上传的歌更与它无关），不用谱推算。
+  const abc = item.adapted ? '' : songScore(item.settings);
   const [scored, setScored] = useState<{ abc: string; notes: ScoreNote[] } | null>(null);
   useEffect(() => {
     if (!abc) return;

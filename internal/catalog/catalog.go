@@ -297,10 +297,10 @@ func IsMusic(family string) bool {
 	return false
 }
 
-// IsTool 判断模型家族是否只作辅助工具：扒谱（SheetSage2）、歌词对齐、语音识别、分轨（HTDemucs）和转为 MIDI（MuScriptor），
-// 不能作为作品的生成模型。
+// IsTool 判断模型家族是否只作辅助工具：扒谱（SheetSage2）、歌词对齐、语音识别、分轨（HTDemucs）、转为 MIDI（MuScriptor）、
+// 节拍检测（Beat This!）和改词换唱（YingMusic-Singer-Plus），不能作为作品的生成模型。
 func IsTool(family string) bool {
-	return family == "sheetsage2" || family == "lyric_align" || IsRecognizer(family) || family == "htdemucs_6stems" || family == "bs_roformer" || family == "muscriptor"
+	return family == "sheetsage2" || family == "lyric_align" || IsRecognizer(family) || family == "htdemucs_6stems" || family == "bs_roformer" || family == "muscriptor" || family == "beat_this" || family == "yingmusic_singer_plus"
 }
 
 // RecognizerFamilies 是语音识别模型家族，按默认优先顺序排列：Qwen3 ASR 覆盖中文等 30 种语言并带对齐模型，

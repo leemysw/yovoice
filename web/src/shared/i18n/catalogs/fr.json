@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Rendu refait"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Changer la voix"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Convertir"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Remplace la voix parlée par une voix de la bibliothèque de références. Les mots, le ton et le rythme restent les mêmes."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Enregistrement"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Changer la voix…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Changer la voix d’un enregistrement"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Chanter d’autres paroles"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Chanter"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Chante de nouvelles paroles sur la mélodie d’origine avec une voix de la bibliothèque de références, puis remet l’accompagnement. Mélodie et référence : environ 3 minutes au total."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Chanson"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Chanter d’autres paroles…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Chanter d’autres paroles sur une chanson"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Nouvelles paroles"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "Une ligne par phrase. Le résultat est meilleur quand chaque ligne a à peu près la longueur d’origine. Chinois et anglais pris en charge."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "L’enregistrement ne contient que la voix, sans accompagnement"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Télécharger"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Voix"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "La bibliothèque de références est vide. Ajoutez d’abord une voix."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Texte de la référence"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Écrivez exactement ce qui est dit dans l’audio de référence."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Voix changée"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Nouvelles paroles"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Changer la voix nécessite le modèle CosyVoice 3. Téléchargez-le dans Modèles, dans les Réglages."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Chanter d’autres paroles nécessite le modèle YingMusic-Singer-Plus. Téléchargez-le dans Modèles, dans les Réglages."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Isoler la voix nécessite le modèle BS-RoFormer. Téléchargez-le dans Modèles, dans les Réglages. Il est inutile si l’enregistrement ne contient que la voix."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "La mélodie et l’audio de référence ne peuvent pas dépasser {seconds} secondes au total. Raccourcissez d’abord la chanson."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "Aucune voix n’a été entendue dans cette chanson, il n’y a donc pas de mélodie à suivre. Choisissez une chanson avec du chant."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Cette version ne peut pas être utilisée ici. Choisissez une version complète de voix ou de chanson."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Changement de la voix"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Chant des nouvelles paroles"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Écoute du rythme"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Repère les temps et les barres de mesure d’une chanson · utilisé automatiquement pour la transcription en MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Chante de nouvelles paroles sur la mélodie d’origine avec une voix de référence · chinois et anglais · licence avec attribution, plus les conditions de la Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Repéré à l’écoute de la chanson d’origine. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu’à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d’origine et remplace les modifications de notes ; Annuler les rétablit."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Pour des temps et des mesures plus précis, téléchargez Beat This! dans Modèles, dans les Réglages. Il sera ensuite utilisé automatiquement."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Nouveau rendu de la même composition"
   },
@@ -5244,52 +5349,52 @@
     "defaultMessage": "Atténue la musique de fond avec BS-RoFormer. Nécessite BS-RoFormer ou le modèle d’alignement des paroles et prend plus de temps."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "Conversion du modèle sur cet appareil"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "Ce fichier est IndexTTS {actual}. Sélectionnez IndexTTS {actual} pour l’importer ; IndexTTS {expected} est actuellement sélectionné."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "La conversion du modèle local a échoué. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "Fichiers de modèles locaux"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "Rechercher des modèles locaux"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "Modèle correspondant"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "Ignorer ce fichier"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "Importer les modèles sélectionnés"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "Convertir un point de contrôle IndexTTS"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "Utilise un environnement Python local avec PyTorch 2.6 ou plus récent et safetensors, ainsi que l’exécutable audiocpp_gguf d’audio.cpp. Le GGUF est enregistré dans le dossier des modèles et ajouté comme modèle local."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Chemin de l’exécutable Python"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "Chemin de l’exécutable audiocpp_gguf"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "Choisissez un seul fichier par modèle."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "Aucun nouveau modèle compatible trouvé. Vérifiez le dossier choisi ou sélectionnez directement un fichier de modèle."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "La recherche se limite à 5 000 entrées et à 100 sources de modèles. Choisissez un dossier plus précis pour en voir d’autres."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "Les modèles locaux sont prêts à l’emploi."
   },
   "@yovoice.community.share": {
     "defaultMessage": "Partager avec la communauté"
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Seules les versions complètes d'une chanson peuvent être partagées."
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Les versions chantées avec d’autres paroles ne peuvent pas encore être partagées avec la communauté."
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Vérifiez l'adresse e-mail de votre compte leemysw avant de partager."

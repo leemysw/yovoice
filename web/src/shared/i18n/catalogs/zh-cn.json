@@ -4689,7 +4689,7 @@
     "defaultMessage": "开始转换"
   },
   "@yovoice.midi.description": {
-    "defaultMessage": "逐个乐器扒出音符，再从音符里找出节拍、拍号和调性，让小节对上原曲。"
+    "defaultMessage": "逐个乐器扒出音符，再找出节拍、拍号和调性，让小节对上原曲。"
   },
   "@yovoice.midi.model": {
     "defaultMessage": "模型"
@@ -4969,6 +4969,111 @@
   },
   "@yovoice.replay.label": {
     "defaultMessage": "重新渲染"
+  },
+  "@yovoice.convert.title": {
+    "defaultMessage": "换音色"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "开始转换"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "把说话声换成参考音频库里的音色，内容、语气和节奏不变。"
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "录音"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "换音色…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "给录音换音色"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "改词换唱"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "开始演唱"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "按原曲的旋律，用参考音频库里的音色唱新歌词，再叠回原伴奏。旋律加参考音频最长约 3 分钟。"
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "歌曲"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "改词换唱…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "给歌曲改词换唱"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "新歌词"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "每行一句，字数接近原词时最合拍。支持中文和英文。"
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "录音里只有人声，没有伴奏"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "去下载"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "音色"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "参考音频库还是空的，请先添加一段声音。"
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "参考音频原文"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "写下参考音频里说的话，要和声音一致。"
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "换音色"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "改词换唱"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "换音色需要 CosyVoice 3 模型，请先在设置的模型里下载。"
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "改词换唱需要 YingMusic-Singer-Plus 模型，请先在设置的模型里下载。"
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "从歌曲里分出人声需要 BS-RoFormer 模型，请先在设置的模型里下载；录音里只有人声时可以不装。"
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "旋律加参考音频不能超过 {seconds} 秒，请先剪短歌曲。"
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "这首歌里没有听到人声，没有旋律可以跟着唱。请换一首有人声的歌。"
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "这个版本不能这样处理，请选择完整的语音或歌曲版本。"
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "正在换音色"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "正在按新歌词演唱"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "正在听节拍"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "听出歌曲的节拍和小节线，转为 MIDI 时自动使用"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "按原旋律用参考音色唱新歌词 · 中文和英文 · 署名许可，另含 Stability AI 社区许可条款"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "节拍是从原曲里听出来的。小节感觉不对时，先试试速度减半或加倍，再移动小节线，直到第一拍落在重拍上。调整会重新读取原始转写，覆盖对音符的修改；撤销可以找回。"
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "想让节拍和小节更准，可以在设置的模型里下载 Beat This!，之后会自动使用。"
   },
   "@yovoice.activity.replay": {
     "defaultMessage": "正在按原作曲重新渲染"
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "只有完整的歌曲版本可以分享。"
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "改词换唱的版本暂时不能分享到社区。"
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "请先在 leemysw 账号里验证邮箱，再来分享。"

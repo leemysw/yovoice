@@ -79,6 +79,8 @@ YoVoice 在独立目录下载并校验新包，再切换登记，随后删除没
 | MuScriptor Small（可选） | — | F32 · 412 MB | 把歌曲转为多乐器 MIDI，作为编曲作品打开；需要 v0.9.1 内核 |
 | MuScriptor Medium（可选） | — | F32 · 1.2 GB | 同 Small，更准、更慢 |
 | MuScriptor Large（可选） | — | F32 · 5.5 GB | 同 Small，最准、最慢 |
+| Beat This! Small / Beat This!（可选） | — | F32 · 8 MB<br>F32 · 81 MB | 听出歌曲的节拍和小节线；“转为 MIDI”会自动使用（两个都装时用大的），不再从音符里推算；MIT；需要 v0.9.9 内核 |
+| YingMusic-Singer-Plus（可选） | — | Q8 · 1.57 GB<br>F16 · 1.87 GB | 按已有的旋律、用参考音色唱新的中文或英文歌词；CC BY 4.0，另含 Stability AI 社区许可条款；需要 v0.9.9 内核 |
 | Qwen3 ASR 0.6B（可选） | 0.6B | Q8 · 2.28 GB（含时间对齐模型） | 30 种语言的语音识别，加上 Qwen3 Forced Aligner 给出时间：用于语音转写页、“识别文字”和导出字幕；需要 v0.9.1 内核 |
 | Qwen3 ASR 1.7B（可选） | 1.7B | Q8 · 3.60 GB（含时间对齐模型） | 同样 30 种语言，比 0.6B 更准、更慢；需要 v0.9.1 内核 |
 | Parakeet TDT 0.6B v3（可选） | 0.6B | Q8 · 916 MB | 25 种欧洲语言的语音识别，自带逐词时间和标点；不支持中日韩；需要 v0.9.3 内核 |
@@ -228,7 +230,9 @@ yovoice generate --model audio8-tts-0.6b-q8 --reference voice.wav --reference-te
 
 ### Fish Audio S2 Pro
 
-Q8（6.32 GB，推荐）与 BF16（10.23 GB）。默认音色无需参考；克隆必须提供音频及完整原文。语言按正文自动识别。正文里可用方括号写语气，如 `[whispering]`、`[laughing]`、`[warm and happy]`，不限固定列表；长文分段不会把方括号切开。高级参数为 `temperature`、`top_p`、`top_k`、`max_tokens`、`text_chunk_size`。YoVoice 默认每段 120 字：每段一次解码，每帧约占 5 MiB 显存，中文每段 200 字会接近 1024 步的单段上限，解码也要 5 GB 左右。12 GB 及以下显卡用 Q8。权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途；Built with Fish Audio。
+v0.9.8 内核起默认分窗解码，长段落解码的显存从约 4.5 GB 降到约 0.5 GB。可在“设置 › 推理引擎”的模型会话参数里改窗口大小，设为 0 则整段一次解码。
+
+Q8（6.32 GB，推荐）与 BF16（10.23 GB）。默认音色无需参考；克隆必须提供音频及完整原文。语言按正文自动识别。正文里可用方括号写语气，如 `[whispering]`、`[laughing]`、`[warm and happy]`，不限固定列表；长文分段不会把方括号切开。高级参数为 `temperature`、`top_p`、`top_k`、`max_tokens`、`text_chunk_size`。YoVoice 默认每段 120 字：中文每段 200 字会接近 1024 步的单段上限而被截断。12 GB 及以下显卡用 Q8。权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途；Built with Fish Audio。
 
 ```sh
 yovoice generate --model fish-s2-pro-q8 --text "[whispering] 欢迎回来。" --output s2.wav
@@ -236,6 +240,8 @@ yovoice generate --model fish-s2-pro-q8 --reference voice.wav --reference-text "
 ```
 
 ### CosyVoice 3
+
+**换音色**：v0.9.9 内核起，同一个模型还能给现成的录音换音色。语音版本菜单里的“换音色”（历史页也可以选 20 MB 以内的录音）保留内容、语气和节奏，只把说话人换成参考音频库里的音色，不需要原文。录音最长 10 分钟，参考音频取前 30 秒。命令行用 `yovoice convert-voice`。
 
 Fun-CosyVoice3 0.5B 的 Q8（2.26 GB）。每次都克隆参考音色，所以始终需要参考音频。填写逐字原文（`--reference-text`）更贴近参考音频；不填只取音色，也适合正文和参考音频语言不同的情况。`--voice-description` 是演绎指令，如“请用广东话表达。”“请用尽可能慢的语速说。”，填写后不使用原文。语言按正文自动识别。高级参数为 `speed`（0.5–2）、`top_k`、`num_inference_steps`、`text_chunk_size`。权重采用 Apache-2.0。
 
@@ -293,7 +299,7 @@ MiniMax-Music3 按你描述的风格演唱歌词，必须有歌词，没有纯�
 
 “音效”标签里的 MOSS-SoundEffect v2 能理解中文或英文描述，最长 30 秒、48 kHz；高级设置里有推理步数和引导强度。权重采用 Apache-2.0。
 
-ACE Music V1 Flash 与 YuE2 RS-FTW 4.6B 已经登记在模型目录里，等应用推荐的内核升级到 v0.9.8 之后的下一个 audio.cpp 版本就会出现。ACE Music 根据风格和歌词生成歌曲（歌词留空即纯音乐），最长 10 分钟、48 kHz 立体声；其社区许可要求在使用处注明 ACE Music。RS-FTW 是 YuE2 的 4.6B 扩展版，用法和 YuE2 3B 一样，但不能加载 YuE2-3B 的风格包和 LoRA，另有单独的歌词引导强度；权重为 CC BY-NC-SA 4.0。
+ACE Music V1 Flash 与 YuE2 RS-FTW 4.6B 需要 audio.cpp v0.9.9，即本版本内置的内核。ACE Music 根据风格和歌词生成歌曲（歌词留空即纯音乐），最长 5 分钟、48 kHz 立体声；其社区许可要求在使用处注明 ACE Music。RS-FTW（v2 权重）是 YuE2 的 4.6B 扩展版，用法和 YuE2 3B 一样，但不能加载 YuE2-3B 的风格包和 LoRA，另有单独的歌词引导强度；权重为 CC BY-NC-SA 4.0。ACE Music 占内存较多，不够时在“设置 › 推理引擎”的模型参数里把 `mem_saver_level` 调到 1 或 2。
 
 YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定。它也可以按一份可编辑的旋律谱生成：
 
@@ -319,6 +325,10 @@ YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定
 
 安装 HTDemucs 6 轨后，音乐版本菜单里的“分离音轨”把一首歌（最长 10 分钟）分成鼓、贝斯、人声、吉他、钢琴和其他六轨，装有 BS-RoFormer（单独下载，或歌词对齐包里带的）时，人声由 BS-RoFormer 分出，HTDemucs 只拆伴奏，人声更干净、不串轨。“其他”是原曲减去其余各轨，六轨相加即还原原曲。HTDemucs 的六类是固定的，吉他和钢琴两轨效果最弱（常互相串或混进“其他”）；想要按乐器分的轨道请用“转为 MIDI”。每轨作为同一作品的版本排在原版本后面，可以试听、导出或加到时间线。分离完成后会打开“分轨工作台”（之后从版本菜单的“打开分轨”进入）：原曲和各轨并排，统一播放和播放头，每轨有波形、音量、静音和独奏；原曲默认静音作参照，独奏原曲即可和分轨对比。工作台或版本菜单里的“重新分离”在新分轨就绪后才替换旧分轨，“删除分轨”删掉分轨、保留原曲；有分轨在时间线上时两者都会被拒绝。“导出全部分轨”（在工作台里）把原混音和各轨存进新建的文件夹，按 DAW 习惯命名（如 `歌名 - 01 Vocals.wav`），各轨采样率相同、都从 0 秒开始，拖进 DAW 就是对齐的。安装 MuScriptor 后，“转为 MIDI”把一个版本扒成新的编曲作品，每种乐器一轨，打开时一并进入分轨工作台：用编曲音色库逐轨渲染，可单独试听每种乐器或和原曲对比；另有一条默认静音的“节拍器”轨，打开就能听出小节和原曲对不对得上。开始前可以选模型（装了几个时，默认最大的）、只转听得到的几组乐器（避免凭空多出声部），以及是否把音对齐节拍，这些选择会记住。节拍、拍号和调性从音符里找出，第一小节从歌曲开头算起，小节跟着歌走（忽快忽慢时带速度变化）。结果不对时，编曲页的“节拍与小节”面板可以把速度减半或加倍、直接设速度或拍号、把小节线提前或推后一拍、改对齐方式；每次调整都重新读取原始转写（会覆盖对音符的修改，撤销可找回）。在编曲页改过后可用“分轨试听”再次打开。
 
+装了 Beat This! 后，节拍和小节线直接从录音里听出来，轻柔、切分多或没有鼓的音乐也更稳；“节拍与小节”面板的修正方式不变。
+
+歌曲版本菜单里的“改词换唱”（版本记录页也可以选 20 MB 以内的歌曲文件）保留旋律、换掉歌词：BS-RoFormer 分出人声，YingMusic-Singer-Plus 按这条旋律用参考音频库里的音色唱新歌词，再按原人声的响度叠回伴奏。歌词每行一句，长度接近原词最合拍。参考音频要有逐字原文，旋律加参考音频最长 185 秒。录音本来就只有人声时勾选“录音里只有人声”，不分离也不叠伴奏。英文歌词用 eSpeak NG 注音，第一次用到时下载（和 Kokoro 共用）。结果是同一作品的新版本，暂时不能分享到社区。
+
 续写和局部重绘暂未开放。
 
 ## 编曲音色库
@@ -327,7 +337,7 @@ YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定
 
 ## 使用协议
 
-OmniVoice 权重使用 CC-BY-NC 协议，YuE2 权重使用 CC BY-NC 4.0 协议，均仅限非商业用途。MuScriptor 权重同样是 CC BY-NC；HTDemucs 是 MIT。Breeze TTS 2 权重使用 [BreezeBlue 研究与非商业许可](https://huggingface.co/BreezeBlue/Breeze-TTS-2)，生成结果同样不可商用。Fish Audio S2 Pro 权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途，商用需另向 Fish Audio 取得许可；Built with Fish Audio。IndexTTS 有独立的[模型协议](../web/public/model-license.txt)。商业使用前请确认所选模型发布方的使用条款。
+OmniVoice 权重使用 CC-BY-NC 协议，YuE2 权重使用 CC BY-NC 4.0 协议，均仅限非商业用途。MuScriptor 权重同样是 CC BY-NC；HTDemucs 和 Beat This! 是 MIT。YingMusic-Singer-Plus 是 CC BY 4.0（需署名），其中的 Stable Audio 部分遵循 Stability AI 社区许可，年收入超过 100 万美元需另外取得许可。Breeze TTS 2 权重使用 [BreezeBlue 研究与非商业许可](https://huggingface.co/BreezeBlue/Breeze-TTS-2)，生成结果同样不可商用。Fish Audio S2 Pro 权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途，商用需另向 Fish Audio 取得许可；Built with Fish Audio。IndexTTS 有独立的[模型协议](../web/public/model-license.txt)。商业使用前请确认所选模型发布方的使用条款。
 
 ## 运行参数与流式试听
 

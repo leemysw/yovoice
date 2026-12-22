@@ -6,6 +6,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode"
 	"yovoice/internal/catalog"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
@@ -242,9 +243,9 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 			r["text"] = xttsChinese(r["text"].(string))
 		}
 	case "fish_audio":
-		// S2 Pro 按 21.5 帧/秒生成，每段解码约占 5 MiB 显存/帧，v0.9.7 内核没有分窗解码。
-		// 引擎默认每段 200 字、按空格切分：中文一段约 50 秒，既会撞上 1024 的单段上限被截断，
-		// 解码也要 5 GB 左右。默认改为每段 120 字，并按方括号切分，不把 [whispering] 这类指令切成两半念出来。
+		// S2 Pro 按 21.5 帧/秒生成。引擎默认每段 200 字：中文一段约 50 秒，会撞上 1024 的单段上限被截断；
+		// 旧内核没有分窗解码，这么长的一段解码还要 5 GB 左右显存。默认改为每段 120 字，并按方括号切分
+		//（v0.9.7 默认按空格），不把 [whispering] 这类指令切成两半念出来。
 		if _, ok := o["text_chunk_size"]; !ok {
 			o["text_chunk_size"] = 120
 		}
@@ -257,6 +258,9 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 			o["template_name"], o["instruct"] = "instruct", instruct
 		} else if strings.TrimSpace(d.ReferenceText) != "" {
 			o["template_name"] = "zero_shot"
+		}
+		if _, ok := o["text_chunk_size"]; !ok {
+			o["text_chunk_size"] = cosyChunkSize(d.Text)
 		}
 	}
 	if d.RequiresVoice() {
@@ -274,6 +278,19 @@ func nativeTTSRequest(d schema.Draft, m catalog.ModelPackage, voice string) (map
 		r["voice_id"] = cmp.Or(d.Speaker, m.Voices[0])
 	}
 	return map[string]any{"model": "index", "request": r}, nil
+}
+
+// cosyChunkSize 是 CosyVoice 3 默认的分段字符数。引擎默认 600，实测长段末尾会整句漏掉；
+// 上游前端的分段约为英文 300 字符、中文 80 字。中日韩文字念得慢，一个字按 4 个字符折算。
+func cosyChunkSize(text string) int {
+	total, cjk := 0, 0
+	for _, c := range text {
+		total++
+		if unicode.In(c, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul) {
+			cjk++
+		}
+	}
+	return 300 * total / max(total+3*cjk, 1)
 }
 
 // mingControlKeys 是 Ming 控制方式（上游的结构化模板）用到的选项，按所选模板改写后再发给引擎。

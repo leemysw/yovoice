@@ -135,6 +135,7 @@
     {"key": "gradium_phonon.use_full_mimi", "type": "boolean", "default": true}
   ],
   "fish_audio": [
+    {"key": "fish_audio.codec_window_frames", "type": "number", "default": 32, "min": 0, "max": 4096, "step": 1},
     {"key": "fish_audio.mem_saver", "type": "boolean", "default": false}
   ],
   "audio8_tts": [
@@ -171,6 +172,6 @@
     {"key": "minimax_music3.mem_saver", "type": "boolean", "default": true}
   ],
   "ace_music": [
-    {"key": "ace_music.mem_saver", "type": "boolean", "default": false}
+    {"key": "ace_music.mem_saver_level", "type": "number", "default": 0, "min": 0, "max": 2, "step": 1}
   ]
 }

@@ -1100,3 +1100,23 @@ func TestYuE2RSFTWAdapters(t *testing.T) {
 		t.Fatal("RS-FTW 应拒绝 YuE2-3B 的适配器")
 	}
 }
+
+// CosyVoice 3 长段会漏句：没指定分段大小时，英文约 300 字符、中文约 80 字一段。
+func TestCosyVoice3ChunkSize(t *testing.T) {
+	d := schema.DefaultDraft()
+	d.ModelID = "cosyvoice3-0.5b-q8"
+	for text, want := range map[string][2]int{
+		strings.Repeat("A short sentence. ", 60): {300, 300},
+		strings.Repeat("今天天气很好，我们出去走走。", 20):     {70, 90},
+	} {
+		d.Text = text
+		request, err := BuildRequest(d, "voice.wav", "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		size := request["request"].(map[string]any)["options"].(map[string]any)["text_chunk_size"].(int)
+		if size < want[0] || size > want[1] {
+			t.Fatalf("分段大小 %d，应在 %v 之间", size, want)
+		}
+	}
+}

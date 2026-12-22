@@ -58,7 +58,7 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 
 - 🔒 **100% 本地离线与数据隐私**：所有模型均在本地显卡/CPU 推理，文本稿件和声音样本永远不会上传到第三方云端。
 - 💸 **零按字/按秒扣费**：无需订阅昂贵的云端 API（告别 ElevenLabs、Suno、商用配音会员计费）。
-- ⚡ **原生 C++ 极速引擎，免配 Python**：基于 [audio.cpp](https://github.com/0xShug0/audio.cpp) v0.9.7 原生构建，支持 macOS Metal 与 Windows NVIDIA CUDA 12.4/13.3 开箱即用，告别 Conda 与 PyTorch 依赖地狱。
+- ⚡ **原生 C++ 极速引擎，免配 Python**：基于 [audio.cpp](https://github.com/0xShug0/audio.cpp) v0.9.9 原生构建，支持 macOS Metal 与 Windows NVIDIA CUDA 12.4/13.3 开箱即用，告别 Conda 与 PyTorch 依赖地狱。
 - 🎛️ **全流程专业创作流**：多版本试听对比（Takes）、多轨时间轴吸附裁剪、General MIDI 音色库本地渲染与分轨导出（Stems）。
 - 🤖 **原生 MCP 与 AI Agent 协创**：接入 DeepSeek、通义千问、Claude、OpenAI 或本地 Ollama，用对话完成写歌写谱到生成的全流程，并提供 Model Context Protocol (MCP) 服务，支持在 Cursor 或 Claude Code 中直接调用。
 
@@ -87,7 +87,8 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 | 歌曲与纯音乐 | ACE-Step 1.5 Turbo / XL Turbo、YuE2 3B、MiniMax-Music3（演唱歌曲） |
 | 纯音乐与音效 | Stable Audio 3 Small Music / Small SFX / Medium、MOSS-SoundEffect v2 |
 | 语音识别与字幕 | Qwen3 ASR 0.6B / 1.7B、Confucius4-R2T2、Parakeet TDT 0.6B v3、MOSS-Transcribe-Diarize（区分说话人） |
-| 分轨、MIDI 与歌词对齐 | HTDemucs 6 轨、BS-RoFormer、MuScriptor、歌词对齐、SheetSage2 |
+| 分轨、MIDI 与歌词对齐 | HTDemucs 6 轨、BS-RoFormer、MuScriptor、Beat This!、歌词对齐、SheetSage2 |
+| 给录音换音色、改词换唱 | CosyVoice 3、YingMusic-Singer-Plus |
 
 所有模型都在 App 内或通过 CLI 下载。文件大小、硬件要求、输入要求与示例见[模型选择](docs/models_zh.md)。OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS、Fish Audio S2 Pro 和 MuScriptor 的权重仅限非商业用途；XTTS v2 和 Drama 3 分别采用 Coqui 与 Fish Audio 的许可；Stable Audio 3 采用 Stability AI 社区许可，年收入低于 100 万美元可免费使用；MiniMax-Music3 采用自己的社区许可，公开发布的作品要注明由 AI 生成。
 

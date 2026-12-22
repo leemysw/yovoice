@@ -28,6 +28,8 @@
   "generation.lyricWords",
   "generation.alignLyrics",
   "generation.separateStems",
+  "generation.convertVoice",
+  "generation.relyric",
   "generation.deleteStems",
   "stems.export",
   "generation.resing",

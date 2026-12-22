@@ -4689,7 +4689,7 @@
     "defaultMessage": "変換"
   },
   "@yovoice.midi.description": {
-    "defaultMessage": "楽器ごとに音符を採譜し、そこから拍・拍子・調を見つけて小節を原曲に合わせます。"
+    "defaultMessage": "楽器ごとに音符を採譜し、拍・拍子・調を見つけて小節を原曲に合わせます。"
   },
   "@yovoice.midi.model": {
     "defaultMessage": "モデル"
@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "再レンダリング"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "声を変える"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "変換"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "話し声を参照音声ライブラリの声に置き換えます。内容・口調・テンポはそのままです。"
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "録音"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "声を変える…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "録音の声を変える"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "歌詞を変えて歌う"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "歌う"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "元の曲のメロディーに合わせ、参照音声ライブラリの声で新しい歌詞を歌い、伴奏に重ねます。メロディーと参照音声は合わせて約 3 分までです。"
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "曲"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "歌詞を変えて歌う…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "曲の歌詞を変えて歌う"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "新しい歌詞"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "1 行に 1 フレーズ。元の歌詞と長さが近いほど自然に合います。中国語と英語に対応しています。"
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "録音はボーカルのみで、伴奏はない"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "ダウンロード"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "声"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "参照音声ライブラリが空です。先に声を追加してください。"
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "参照音声の文字起こし"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "参照音声で話している内容をそのまま書いてください。"
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "声を変更"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "歌詞を変更"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "声を変えるには CosyVoice 3 モデルが必要です。設定のモデルからダウンロードしてください。"
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "歌詞を変えて歌うには YingMusic-Singer-Plus モデルが必要です。設定のモデルからダウンロードしてください。"
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "曲からボーカルを分離するには BS-RoFormer モデルが必要です。設定のモデルからダウンロードしてください。ボーカルのみの録音なら不要です。"
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "メロディーと参照音声は合わせて {seconds} 秒までです。先に曲を短くしてください。"
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "この曲にはボーカルが聴き取れず、たどるメロディーがありません。ボーカルのある曲を選んでください。"
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "このバージョンは使えません。完全な音声または曲のバージョンを選んでください。"
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "声を変えています"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "新しい歌詞を歌っています"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "拍を聴き取っています"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "曲の拍と小節線を聴き取る · MIDI への変換時に自動で使用"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "元のメロディーを参照音声の声で新しい歌詞で歌う · 中国語と英語 · 表示ライセンス、Stability AI コミュニティライセンス条項を含む"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "拍は元の曲から聴き取っています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "拍と小節をより正確にするには、設定のモデルから Beat This! をダウンロードしてください。以後は自動で使われます。"
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "同じ作曲で再レンダリング中"
   },
@@ -5244,52 +5349,52 @@
     "defaultMessage": "BS-RoFormer で背景音楽を抑えます。BS-RoFormer または歌詞アライメントモデルが必要で、処理に時間がかかります。"
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "このデバイスでモデルを変換中"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "このファイルは IndexTTS {actual} です。IndexTTS {actual} を選んで取り込んでください。現在は IndexTTS {expected} が選ばれています。"
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "ローカルモデルを変換できませんでした。{detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "ローカルのモデルファイル"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "ローカルモデルを探す"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "対応するモデル"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "このファイルをスキップ"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "選択したモデルを取り込む"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "IndexTTS チェックポイントを変換"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "PyTorch 2.6 以降と safetensors を入れたローカルの Python 環境と、audio.cpp の audiocpp_gguf を使います。GGUF はモデルの保存先に保存され、ローカルモデルとして登録されます。"
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Python 実行ファイルのパス"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "audiocpp_gguf 実行ファイルのパス"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "1 つのモデルにつきファイルは 1 つだけ選んでください。"
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "取り込める新しいモデルは見つかりませんでした。選んだフォルダを確認するか、モデルファイルを直接選んでください。"
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "調べるのは最大 5,000 項目、表示するのは 100 件までです。ほかのモデルを探すには、範囲の狭いフォルダを選んでください。"
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "ローカルモデルを使えるようになりました。"
   },
   "@yovoice.community.share": {
     "defaultMessage": "コミュニティに共有"
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "共有できるのは曲の完全なバージョンだけです。"
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "歌詞を変えて歌ったバージョンは、まだコミュニティに共有できません。"
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "共有する前に、leemysw アカウントのメールアドレスを確認してください。"

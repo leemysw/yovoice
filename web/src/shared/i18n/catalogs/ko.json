@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "다시 렌더링"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "음색 바꾸기"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "변환"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "말소리를 참조 오디오 보관함의 음색으로 바꿉니다. 내용, 말투, 속도는 그대로입니다."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "녹음"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "음색 바꾸기…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "녹음의 음색 바꾸기"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "가사 바꿔 부르기"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "부르기"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "원곡 멜로디에 맞춰 참조 오디오 보관함의 음색으로 새 가사를 부르고 반주에 다시 얹습니다. 멜로디와 참조 오디오를 합쳐 약 3분까지 가능합니다."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "곡"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "가사 바꿔 부르기…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "곡의 가사 바꿔 부르기"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "새 가사"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "한 줄에 한 구절씩 쓰세요. 원래 가사와 길이가 비슷할수록 잘 맞습니다. 중국어와 영어를 지원합니다."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "반주 없이 보컬만 있는 녹음"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "다운로드"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "음색"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "참조 오디오 보관함이 비어 있습니다. 먼저 음성을 추가하세요."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "참조 오디오 원문"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "참조 오디오에서 말하는 내용을 그대로 적으세요."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "음색 변경"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "가사 변경"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "음색을 바꾸려면 CosyVoice 3 모델이 필요합니다. 설정의 모델에서 다운로드하세요."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "가사를 바꿔 부르려면 YingMusic-Singer-Plus 모델이 필요합니다. 설정의 모델에서 다운로드하세요."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "곡에서 보컬을 분리하려면 BS-RoFormer 모델이 필요합니다. 설정의 모델에서 다운로드하세요. 보컬만 있는 녹음이면 없어도 됩니다."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "멜로디와 참조 오디오는 합쳐서 {seconds}초를 넘을 수 없습니다. 먼저 곡을 줄이세요."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "이 곡에서 보컬이 들리지 않아 따라 부를 멜로디가 없습니다. 보컬이 있는 곡을 선택하세요."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "이 버전은 사용할 수 없습니다. 완전한 음성 또는 곡 버전을 선택하세요."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "음색을 바꾸는 중"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "새 가사로 부르는 중"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "박자를 듣는 중"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "곡의 박자와 마디선을 들어 찾음 · MIDI로 변환할 때 자동 사용"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "원곡 멜로디에 참조 음색으로 새 가사를 부름 · 중국어와 영어 · 저작자 표시 라이선스, Stability AI 커뮤니티 라이선스 조항 포함"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "박자는 원곡을 듣고 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "박자와 마디를 더 정확하게 하려면 설정의 모델에서 Beat This!를 다운로드하세요. 이후 자동으로 사용됩니다."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "같은 작곡으로 다시 렌더링하는 중"
   },
@@ -5244,52 +5349,52 @@
     "defaultMessage": "BS-RoFormer로 배경 음악을 줄입니다. BS-RoFormer 또는 가사 정렬 모델이 필요하며 처리 시간이 늘어납니다."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "이 기기에서 모델 변환 중"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "이 파일은 IndexTTS {actual}입니다. 가져오려면 IndexTTS {actual}을(를) 선택하세요. 현재 선택된 모델은 IndexTTS {expected}입니다."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "로컬 모델을 변환하지 못했습니다. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "로컬 모델 파일"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "로컬 모델 찾기"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "해당 모델"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "이 파일 건너뛰기"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "선택한 모델 가져오기"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "IndexTTS 체크포인트 변환"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "PyTorch 2.6 이상과 safetensors가 설치된 로컬 Python 환경과 audio.cpp의 audiocpp_gguf 실행 파일을 사용합니다. GGUF는 모델 폴더에 저장되고 로컬 모델로 등록됩니다."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Python 실행 파일 경로"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "audiocpp_gguf 실행 파일 경로"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "모델마다 파일을 하나만 선택하세요."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "가져올 수 있는 새 모델을 찾지 못했습니다. 선택한 폴더를 확인하거나 모델 파일을 직접 선택하세요."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "최대 5,000개 항목을 검사하고 모델 100개까지만 표시합니다. 다른 모델을 보려면 더 구체적인 폴더를 선택하세요."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "로컬 모델을 사용할 수 있습니다."
   },
   "@yovoice.community.share": {
     "defaultMessage": "커뮤니티에 공유"
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "완전한 곡 버전만 공유할 수 있습니다."
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "가사를 바꿔 부른 버전은 아직 커뮤니티에 공유할 수 없습니다."
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "공유하기 전에 leemysw 계정의 이메일을 인증하세요."

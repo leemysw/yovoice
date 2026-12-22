@@ -126,7 +126,7 @@ func (w *Workbench) TranscribeMIDIFile(input, output string, options schema.Midi
 			return e
 		}
 		// 与桌面端一致先转成乐谱、排好小节，再按扩展名写出 MIDI 或乐谱 JSON，和编曲页导出的文件相同。
-		sc, _, e := rebarMIDI(midi, bpm, options.Timing)
+		sc, _, e := rebarMIDI(midi, bpm, w.hearBeats(ctx, s, wav), options.Timing)
 		if e != nil {
 			return e
 		}

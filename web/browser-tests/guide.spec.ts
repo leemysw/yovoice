@@ -81,7 +81,7 @@ for (const uiLocale of ['en', 'zh-CN'] as const) {
       await insideWindow();
       if (step === 6) {
         // 保持当前目标不变，验证窗口缩放会重新定位；空间不足时仅说明文字滚动。
-        await page.setViewportSize({ width: 900, height: 240 });
+        await page.setViewportSize({ width: 900, height: 200 });
         await insideWindow();
         await expect.poll(() => card.locator('p').evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
       }

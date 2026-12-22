@@ -1,7 +1,7 @@
 # 第三方组件
 
 - Astryx 0.6.1：https://astryx.atmeta.com/ ，保留 npm 包中的许可。
-- audio.cpp v0.9.7：https://github.com/0xShug0/audio.cpp ，Apache-2.0，Copyright 2026 ShugoAI LLC。macOS 包内置 Metal 服务，Windows 包内置 CPU 服务及 DLL；原始 LICENSE 随 engine 目录分发；其他运行包从官方发行页下载并保留许可。
+- audio.cpp v0.9.9：https://github.com/0xShug0/audio.cpp ，Apache-2.0，Copyright 2026 ShugoAI LLC。macOS 包内置 Metal 服务，Windows 包内置 CPU 服务及 DLL；原始 LICENSE 随 engine 目录分发；其他运行包从官方发行页下载并保留许可。
 - IndexTTS：https://github.com/index-tts/index-tts ，模型不随应用分发。中文模型协议原文保存在 web/public/model-license.txt，下载和使用模型须遵守该协议。
 - React、Vite、TypeScript、Lucide、StyleX、WebView2 的许可与版权声明以对应依赖包为准。
 
@@ -30,6 +30,11 @@
 ## MiniMax-Music3
 
 - [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3)：[MiniMax-Music3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)，使用处须显示“MiniMax-Music3”；使用者年收入超过 2000 万美元需取得 MiniMax 书面授权；公开发布的生成内容须注明由 AI 生成。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。
+
+## Beat This! 与 YingMusic-Singer-Plus
+
+- [Beat This!](https://github.com/CPJKU/beat_this)：MIT，节拍检测模型。GGUF 转换版来自 [shiwano/beat-this-gguf](https://huggingface.co/shiwano/beat-this-gguf)，模型不随应用安装包分发。
+- [YingMusic-Singer-Plus](https://github.com/ASLP-lab/YingMusic-Singer-Plus)：ASLP-lab，CC BY 4.0，改词换唱模型；其中的 Stable Audio 部分遵循 [Stability AI Community License](https://stability.ai/community-license-agreement)。GGUF 转换版来自 [audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf)，模型不随应用安装包分发。
 
 ## MOSS-SoundEffect
 

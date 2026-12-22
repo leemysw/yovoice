@@ -75,7 +75,7 @@ func checkSync(t *testing.T, raw, out schema.Score, tolerance float64) {
 func TestRebarSteadyPopWithPickup(t *testing.T) {
 	// 100 BPM，第一拍在 0.37 秒（前面是一段空白或弱起）。
 	raw := rawScore(popSong(24, func(i int) float64 { return 0.37 + float64(i)*0.6 }))
-	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{})
+	out, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -114,7 +114,7 @@ func TestRebarWaltz(t *testing.T) {
 		}
 	}
 	raw := rawScore(notes)
-	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{})
+	out, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -141,7 +141,7 @@ func TestRebarFollowsTempoChanges(t *testing.T) {
 		beats = append(beats, beats[len(beats)-1]+60/bpm)
 	}
 	raw := rawScore(popSong(39, func(i int) float64 { return beats[i] }))
-	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{})
+	out, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -164,7 +164,7 @@ func TestRebarFixedTempo(t *testing.T) {
 		beats = append(beats, beats[len(beats)-1]+60/(92+20*float64(i)/160))
 	}
 	raw := rawScore(popSong(39, func(i int) float64 { return beats[i] }))
-	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{Fixed: true})
+	out, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{Fixed: true})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -197,7 +197,7 @@ func TestRebarHintAndCorrections(t *testing.T) {
 	}
 	raw := rawScore(notes)
 	for _, hint := range []float64{70, 140} {
-		out, _, e := Rebar(raw, hint, schema.ScoreTiming{})
+		out, _, e := Rebar(raw, hint, schema.HeardBeats{}, schema.ScoreTiming{})
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -205,17 +205,17 @@ func TestRebarHintAndCorrections(t *testing.T) {
 			t.Fatalf("给出速度 %g 时应检测为 %g，得到 %g", hint, hint, out.Tempo)
 		}
 	}
-	base, _, _ := Rebar(raw, 70, schema.ScoreTiming{})
-	doubled, _, _ := Rebar(raw, 70, schema.ScoreTiming{Scale: 2})
+	base, _, _ := Rebar(raw, 70, schema.HeardBeats{}, schema.ScoreTiming{})
+	doubled, _, _ := Rebar(raw, 70, schema.HeardBeats{}, schema.ScoreTiming{Scale: 2})
 	if math.Abs(doubled.Tempo-2*base.Tempo) > 1 {
 		t.Fatalf("加倍后速度应为 %g，得到 %g", 2*base.Tempo, doubled.Tempo)
 	}
-	fixed, _, e := Rebar(raw, 70, schema.ScoreTiming{Tempo: 72})
+	fixed, _, e := Rebar(raw, 70, schema.HeardBeats{}, schema.ScoreTiming{Tempo: 72})
 	if e != nil || math.Abs(fixed.Tempo-72) > 0.01 {
 		t.Fatalf("指定速度 72，得到 %g（%v）", fixed.Tempo, e)
 	}
 	// 小节线往后挪一拍：原来在第一拍的低音变到上一小节的最后一拍。
-	shifted, _, _ := Rebar(raw, 70, schema.ScoreTiming{Shift: 1})
+	shifted, _, _ := Rebar(raw, 70, schema.HeardBeats{}, schema.ScoreTiming{Shift: 1})
 	for _, n := range shifted.Tracks[1].Notes[1:] {
 		if math.Abs(n.Beat-4) > 0.02 {
 			t.Fatalf("挪动小节线后低音应在第四拍，得到第 %d 小节 %g 拍", n.Bar, n.Beat)
@@ -228,15 +228,15 @@ func TestRebarQuantize(t *testing.T) {
 	// 演奏有一点前后：拍点上下差约 10 毫秒。
 	at := func(i int) float64 { return 0.25 + float64(i)*0.5 + 0.01*math.Sin(float64(i)*1.7) }
 	raw := rawScore(popSong(16, at))
-	free, _, e := Rebar(raw, 0, schema.ScoreTiming{})
+	free, _, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{})
 	if e != nil {
 		t.Fatal(e)
 	}
-	full, grid, e := Rebar(raw, 0, schema.ScoreTiming{Quantize: 4})
+	full, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{Quantize: 4})
 	if e != nil || grid.Grid != 4 {
 		t.Fatalf("应对齐到十六分，得到 %d（%v）", grid.Grid, e)
 	}
-	half, _, e := Rebar(raw, 0, schema.ScoreTiming{Quantize: 4, Strength: 0.5})
+	half, _, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{Quantize: 4, Strength: 0.5})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -261,7 +261,7 @@ func TestRebarQuantize(t *testing.T) {
 func TestRebarAutoGrid(t *testing.T) {
 	// 鼓和和弦落在拍上，踩镲是八分：应选每拍两等分。
 	straight := rawScore(popSong(16, func(i int) float64 { return 0.25 + float64(i)*0.5 + 0.008*math.Sin(float64(i)) }))
-	out, grid, e := Rebar(straight, 0, schema.ScoreTiming{Quantize: schema.QuantizeAuto})
+	out, grid, e := Rebar(straight, 0, schema.HeardBeats{}, schema.ScoreTiming{Quantize: schema.QuantizeAuto})
 	if e != nil || grid.Grid != 2 {
 		t.Fatalf("八分节奏应选 2 等分，得到 %d（%v）", grid.Grid, e)
 	}
@@ -283,7 +283,7 @@ func TestRebarAutoGrid(t *testing.T) {
 			notes = append(notes, rawNote{1, beat, beat + 1, 40})
 		}
 	}
-	if _, grid, e = Rebar(rawScore(notes), 0, schema.ScoreTiming{Quantize: schema.QuantizeAuto}); e != nil || grid.Grid != 3 {
+	if _, grid, e = Rebar(rawScore(notes), 0, schema.HeardBeats{}, schema.ScoreTiming{Quantize: schema.QuantizeAuto}); e != nil || grid.Grid != 3 {
 		t.Fatalf("三连音应选 3 等分，得到 %d（%v）", grid.Grid, e)
 	}
 }
@@ -292,7 +292,7 @@ func TestRebarFillGapsAndTrim(t *testing.T) {
 	// 前面空了两小节；和弦在下一个和弦前 50 毫秒松开，贝斯只弹半小节。
 	at := func(i int) float64 { return 0.37 + float64(i+8)*0.6 }
 	raw := rawScore(popSong(12, at))
-	out, grid, e := Rebar(raw, 0, schema.ScoreTiming{FillGaps: 0.25, TrimLeading: true})
+	out, grid, e := Rebar(raw, 0, schema.HeardBeats{}, schema.ScoreTiming{FillGaps: 0.25, TrimLeading: true})
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -331,5 +331,40 @@ func TestDetectKey(t *testing.T) {
 	}
 	if key := DetectKey(rawScore(notes)); key != "D major" {
 		t.Fatalf("应为 D major，得到 %q", key)
+	}
+}
+
+// 有听出的拍点时以它为准：拍号和小节线取自第一拍，漏掉的拍补上；用户指定拍号仍有效。
+func TestRebarHeardBeats(t *testing.T) {
+	// 100 BPM 的三拍子，从 0.3 秒起；音符每拍一个、力度相同，单靠音符分不出小节线。
+	const step = 0.6
+	var notes []rawNote
+	var heard schema.HeardBeats
+	for i := range 48 {
+		at := 0.3 + float64(i)*step
+		notes = append(notes, rawNote{track: 2, start: at, end: at + 0.5, pitch: 60})
+		if i != 10 {
+			heard.Beats = append(heard.Beats, at)
+		}
+		if i%3 == 2 {
+			heard.Downbeats = append(heard.Downbeats, at)
+		}
+	}
+	out, grid, e := Rebar(rawScore(notes), 0, heard, schema.ScoreTiming{})
+	if e != nil {
+		t.Fatal(e)
+	}
+	if out.TimeSignature[0] != 3 || !grid.Steady || math.Abs(out.Tempo-100) > 0.5 {
+		t.Fatalf("拍号 %v、速度 %v、匀速 %v", out.TimeSignature, out.Tempo, grid.Steady)
+	}
+	if bar := grid.Beats[grid.Phase]; math.Abs(math.Mod(bar-0.3-2*step+30*step, 3*step)) > 0.03 && math.Abs(math.Mod(bar-0.3-2*step+30*step, 3*step)-3*step) > 0.03 {
+		t.Fatalf("小节线落在 %.2f 秒", bar)
+	}
+	// 指定一半速度时，三拍小节不能按听出的第一拍数成别的拍号，回到按音符判断（拿不准为 4/4）。
+	if out, _, e = Rebar(rawScore(notes), 0, heard, schema.ScoreTiming{Tempo: 50}); e != nil || out.TimeSignature[0] == 2 {
+		t.Fatal(e, out.TimeSignature)
+	}
+	if out, _, e = Rebar(rawScore(notes), 0, heard, schema.ScoreTiming{Meter: 4}); e != nil || out.TimeSignature[0] != 4 {
+		t.Fatal(e, out.TimeSignature)
 	}
 }

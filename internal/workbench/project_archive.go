@@ -461,6 +461,8 @@ func (w *Workbench) ImportProject(path string) (schema.Draft, error) {
 		if g.PatchOf = ids[g.PatchOf]; g.PatchOf == "" || len(g.PatchBars) != 2 {
 			g.PatchOf, g.PatchBars = "", nil
 		}
+		// 换音色、改词换唱的标记要保留（改词的版本不能分享）；原版本不在包里时只是不再指向它。
+		g.AdaptedFrom = ids[g.AdaptedFrom]
 		if g.Seed != nil && (*g.Seed < 0 || *g.Seed > 2147483647) {
 			g.Seed = nil
 		}

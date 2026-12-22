@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Re-rendered"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Change voice"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Convert"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Swaps the speaker for a voice from your reference library. The words, tone and timing stay the same."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Recording"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Change voice…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Change a recording's voice"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Sing new lyrics"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Start singing"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Sings new lyrics to the original melody in a voice from your reference library, then puts the backing track back. Melody plus reference can be about 3 minutes."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Song"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Sing new lyrics…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Sing new lyrics to a song"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "New lyrics"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "One line per phrase. It fits best when each line is about as long as the original. Chinese and English are supported."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "The recording is vocals only, with no backing track"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Get model"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Voice"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "Your reference library is empty. Add a voice first."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Reference transcript"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Write exactly what is said in the reference audio."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Voice changed"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "New lyrics"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Changing the voice needs the CosyVoice 3 model. Download it under Models in Settings."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Singing new lyrics needs the YingMusic-Singer-Plus model. Download it under Models in Settings."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Separating the vocals needs the BS-RoFormer model. Download it under Models in Settings. You can skip it for a vocals-only recording."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "The melody and the reference audio can't be longer than {seconds} seconds together. Trim the song first."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "No vocals were heard in this song, so there is no melody to follow. Choose a song with vocals."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "This version can't be used here. Choose a complete speech or song version."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Changing the voice"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Singing the new lyrics"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Listening for the beat"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Hears a song's beats and bar lines · used automatically when transcribing to MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Sings new lyrics to the original melody in a reference voice · Chinese and English · attribution licence plus Stability AI Community License terms"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Heard from the original song. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "For more accurate beats and bars, download Beat This! under Models in Settings. It is then used automatically."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Re-rendering with the same composition"
   },
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Only full song versions can be shared."
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Versions with new lyrics can’t be shared to the community yet."
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Verify the email on your leemysw account before sharing."

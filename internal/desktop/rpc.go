@@ -6,6 +6,7 @@ import (
 	_ "embed"
 	"encoding/base64"
 	"encoding/json"
+	"io"
 	"time"
 	"yovoice/internal/catalog"
 	"yovoice/internal/diag"
@@ -347,6 +348,26 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			return nil, msg.Err(msg.ErrRequestInvalid, nil)
 		}
 		return true, w.CoverMelody(input.ProjectID, bytes.NewReader(b))
+	case "generation.convertVoice", "generation.relyric":
+		var input struct {
+			workbench.AdaptRequest
+			Base64 string `json:"base64"`
+		}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		var upload io.Reader
+		if input.Base64 != "" {
+			b, e := base64.StdEncoding.DecodeString(input.Base64)
+			if e != nil {
+				return nil, msg.Err(msg.ErrRequestInvalid, nil)
+			}
+			upload = bytes.NewReader(b)
+		}
+		if method == "generation.relyric" {
+			return true, w.Relyric(input.AdaptRequest, upload)
+		}
+		return true, w.ConvertVoice(input.AdaptRequest, upload)
 	case "speech.transcribe":
 		var input struct {
 			Name   string `json:"name"`

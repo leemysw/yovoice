@@ -39,7 +39,7 @@ func (w *Workbench) ResingGeneration(id string, d schema.Draft, bars []int) erro
 		return msg.Err(msg.ErrAudioMissing, nil)
 	}
 	source := s.History[i]
-	if source.StemOf != "" || source.Segment != nil || !isYuE(source.Settings.ModelID) || !isYuE(d.ModelID) ||
+	if source.StemOf != "" || source.Segment != nil || source.Adapted != "" || !isYuE(source.Settings.ModelID) || !isYuE(d.ModelID) ||
 		strings.TrimSpace(source.Settings.Abc) == "" || strings.TrimSpace(d.Abc) == "" || source.Settings.ID != d.ID || yueMode(d) == "off" {
 		return msg.Err(msg.ErrResingSource, nil)
 	}

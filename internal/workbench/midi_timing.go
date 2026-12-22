@@ -1,9 +1,14 @@
 package workbench
 
 import (
+	"context"
+	"encoding/json"
 	"os"
+	"path/filepath"
 	"slices"
+	"yovoice/internal/audio"
 	"yovoice/internal/catalog"
+	"yovoice/internal/diag"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 	"yovoice/internal/score"
@@ -30,6 +35,50 @@ func (w *Workbench) midiModel(s schema.State, id string) (schema.InstalledModel,
 	return w.engineModel(s, id)
 }
 
+// beatRate 是 Beat This! 的输入采样率；提前用 ffmpeg 重采样，不依赖内核自带的简易重采样。
+const beatRate = 22050
+
+// hearBeats 装了 Beat This! 时从原曲听出节拍，装了两个用大的。没装、内核太旧或检测失败都返回空，改按音符推算。
+func (w *Workbench) hearBeats(ctx context.Context, s schema.State, input string) schema.HeardBeats {
+	var model schema.InstalledModel
+	var size int64
+	for _, m := range s.Models {
+		if p, e := catalog.Lookup(m.ID); e == nil && p.Family == "beat_this" && p.Size > size {
+			if ready, e := w.engineModel(s, m.ID); e == nil {
+				model, size = ready, p.Size
+			}
+		}
+	}
+	if size == 0 {
+		return schema.HeardBeats{}
+	}
+	heard, e := func() (schema.HeardBeats, error) {
+		dir, e := w.workDir("beats-")
+		if e != nil {
+			return schema.HeardBeats{}, e
+		}
+		defer os.RemoveAll(dir)
+		converter, e := audio.Converter()
+		if e != nil {
+			return schema.HeardBeats{}, e
+		}
+		wav := filepath.Join(dir, "mono.wav")
+		if e = audio.ConvertTrack(ctx, converter, input, wav, 0, 1, beatRate, midiSeconds); e != nil {
+			return schema.HeardBeats{}, e
+		}
+		return w.engine.TrackBeats(ctx, *s.RuntimePath, model, s.Preferences.Backend, wav, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
+	}()
+	if e != nil {
+		diag.Log(w.Store.Root, "beats.failed", "model_id", model.ID, "error", diag.Error(e))
+		return schema.HeardBeats{}
+	}
+	diag.Log(w.Store.Root, "beats.tracked", "model_id", model.ID, "beats", len(heard.Beats), "downbeats", len(heard.Downbeats))
+	if len(heard.Beats) < score.MinHeardBeats {
+		return schema.HeardBeats{}
+	}
+	return heard
+}
+
 // tempoHint 是来源版本生成时用的速度：编曲渲染的版本看乐谱，ACE-Step 看 bpm 选项，YuE2 看旋律谱的 Q:；都没有时为 0。
 func tempoHint(g schema.Generation) float64 {
 	d := g.Settings
@@ -50,12 +99,13 @@ func tempoHint(g schema.Generation) float64 {
 }
 
 // rebarMIDI 读模型原样给出的 MIDI，按节拍排小节并整理音符；返回乐谱和这次排出的结果（匀速、网格、开头偏移）。
-func rebarMIDI(midi []byte, hint float64, timing schema.ScoreTiming) (schema.Score, RetimeResult, error) {
+// heard 是节拍检测模型从原曲听出的拍点，没有时按音符推算。
+func rebarMIDI(midi []byte, hint float64, heard schema.HeardBeats, timing schema.ScoreTiming) (schema.Score, RetimeResult, error) {
 	raw, e := score.FromTranscribedMIDI(midi)
 	if e != nil {
 		return schema.Score{}, RetimeResult{}, e
 	}
-	sc, grid, e := score.Rebar(raw, hint, timing)
+	sc, grid, e := score.Rebar(raw, hint, heard, timing)
 	return sc, RetimeResult{Steady: !grid.Rubato, Grid: grid.Grid, Offset: grid.Offset}, e
 }
 
@@ -93,7 +143,16 @@ func (w *Workbench) RetimeScore(projectID string, timing schema.ScoreTiming, cur
 	if e != nil {
 		return RetimeResult{}, msg.Err(msg.ErrMidiSourceMissing, nil)
 	}
-	sc, result, e := rebarMIDI(midi, transcription.Hint, timing)
+	var heard schema.HeardBeats
+	if name := transcription.BeatsFile(); name != "" {
+		// 拍点文件不在了就退回按音符推算，不影响继续编辑。
+		if path, e := w.Store.MediaPath("outputs", name); e == nil {
+			if b, e := os.ReadFile(path); e == nil {
+				_ = json.Unmarshal(b, &heard)
+			}
+		}
+	}
+	sc, result, e := rebarMIDI(midi, transcription.Hint, heard, timing)
 	if e != nil {
 		return RetimeResult{}, e
 	}

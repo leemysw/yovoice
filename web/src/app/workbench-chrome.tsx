@@ -5,7 +5,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack, Layout } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
-import { PanelLeft, PanelRight, AudioLines, Check, Disc3, FolderOpen, History, LoaderCircle, MoreHorizontal, Share2 } from 'lucide-react';
+import { PanelLeft, PanelRight, AudioLines, Check, Disc3, FolderOpen, History, LoaderCircle, MoreHorizontal, Share2, Upload } from 'lucide-react';
 import { NewProject, Projects, useNewProject } from '../features/library/projects';
 import { MediaLibrary } from '../features/library/media-library';
 import { CharacterEditor, CharacterLibrary } from '../features/library/characters';
@@ -20,7 +20,7 @@ import { Player } from '../features/media/player';
 import { call, exportOutput, isDesktop } from '../shared/lib/client';
 import { noticeMessage } from '../shared/lib/call-error';
 import { formatActivity } from '../shared/i18n/format';
-import { isAligner, isYuE, projectKind, createDraft, requiresVoice, generationVoiceName, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, type MidiOptions, preferredModel, newId, isMidiModel } from '../shared/workbench';
+import { isAligner, isYuE, projectKind, createDraft, requiresVoice, generationVoiceName, synthesisSettings, type Draft, type EngineInfo, type State, type ModelPackage, type Voice, type Generation, type Track, type MidiOptions, preferredModel, newId, isMidiModel, isBeatModel } from '../shared/workbench';
 // 助手（含形象与点阵动画）首屏后再加载，不占主包。
 const AssistantDock = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantDock })));
 const AssistantTitleButton = lazy(() => import('../features/assistant/assistant-dock').then(module => ({ default: module.AssistantTitleButton })));
@@ -41,6 +41,7 @@ import { InspectorSlot } from './inspector-slot';
 import { WorkbenchOverlays, type VoicePickerMode } from './workbench-overlays';
 import { CaptionDialog } from '../features/media/caption-dialog';
 import { MidiDialog } from '../features/music/midi-dialog';
+import { AdaptDialog, type AdaptTarget } from '../features/media/adapt-dialog';
 import { VersionExportDialog } from '../features/media/version-export-dialog';
 import { ShareDialog } from '../features/community/share-dialog';
 import { coverJpeg } from '../features/music/song-cover';
@@ -101,7 +102,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const { playingCue, setPlayingCue, cueSelection, selectedCue, selectCue } = cues;
   // 正在分享到社区的版本；播放栏按钮和 Ocho 的分享提示都会打开它。
   const [shareTarget, setShareTarget] = useState<Generation | null>(null);
-  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf) ?? null) });
+  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf && !item.adapted) ?? null) });
   useEffect(() => {
     if (!ready) return;
     const removed = previousVoices.current.filter(v => !state.voices.some(next => next.id === v.id));
@@ -135,6 +136,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   // 正在导出字幕的语音版本。
   const [captionTarget, setCaptionTarget] = useState<Generation | null>(null);
   const [midiTarget, setMidiTarget] = useState<Generation | null>(null);
+  const [adaptTarget, setAdaptTarget] = useState<AdaptTarget | null>(null);
   const [exportTarget, setExportTarget] = useState<Generation | null>(null);
   const pendingStems = useRef<{ sourceId: string; old: Set<string> } | null>(null);
   const [nowPlaying, setNowPlaying] = useState<Generation | null>(null);
@@ -227,11 +229,18 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   // 原混音和全部分轨按 DAW 习惯命名后导出到所选文件夹，由宿主弹出文件夹选择框。
   const exportStems = (item: Generation) => run(() => call('stems.export', { id: item.id }));
   // 局部重唱：按当前作品的谱和歌词，只重唱这一版里改动的小节，其余部分保持原样。
-  const canResing = (item: Generation) => music && isYuE(draft.modelId) && isYuE(item.settings.modelId) && item.settings.id === draft.id && !item.stemOf && !item.segment && !!item.settings.abc?.trim() && !!draft.abc?.trim();
+  const canResing = (item: Generation) => music && !item.adapted && isYuE(draft.modelId) && isYuE(item.settings.modelId) && item.settings.id === draft.id && !item.stemOf && !item.segment && !!item.settings.abc?.trim() && !!draft.abc?.trim();
   const resing = (item: Generation) => run(async () => { await persistDraft(draft); await call('generation.resing', { id: item.id, draft }); });
   // 精确复现：作曲与唱法不变，只用新的种子重新渲染音色；步数取作品当前设置，先 8 步定稿、再调高步数出最终版。
   const canReplay = (item: Generation) => music && !!item.semantic && isYuE(item.settings.modelId) && !item.stemOf;
   const replay = (item: Generation) => run(() => call('generation.replay', { id: item.id, steps: Number(draft.modelOptions?.yue2?.num_inference_steps) || 0 }));
+  // 语音版本可以换音色，带歌词的歌曲版本可以改词换唱；配音作品、分轨和纯音乐没有这一项。
+  const adaptKind = (settings: Generation['settings']): AdaptTarget['kind'] | undefined => projectKind(settings) === 'text' ? 'voice' : projectKind(settings) === 'music' ? 'lyrics' : undefined;
+  const adaptItems = (item: Generation) => {
+    const kind = adaptKind(item.settings);
+    if (!kind || item.stemOf || item.segment || item.settings.instrumental) return [];
+    return [{ label: t(kind === 'voice' ? '@yovoice.convert.action' : '@yovoice.relyric.action'), onClick: () => setAdaptTarget({ kind, item, projectId: item.settings.id }) }];
+  };
   const midiImport = state.midiImport;
   useEffect(() => {
     if (!midiImport) return;
@@ -312,7 +321,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const playerActions = projectKind(draft) === 'story' ? undefined : <HStack gap={2} vAlign="center">
     {currentVersion ? <AudioCheckBadge check={currentVersion.check} /> : null}
     {/* 歌曲版本的主操作：分享到社区放在播放栏最前面，用主色按钮。 */}
-    {currentVersion && music && !currentVersion.stemOf ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
+    {currentVersion && music && !currentVersion.stemOf && !currentVersion.adapted ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
     {aligningSong ? <Button className="player-tool" label={t('@yovoice.music.stopAlign')} tooltip={`${formatActivity(t, activity)} · ${t('@yovoice.music.stopAlign')}`} size="sm" icon={<LoaderCircle className="generation-spinner" />} onClick={() => { void call('operation.cancel').catch(() => undefined); }} />
       : alignable && currentVersion ? <Button className="player-tool" label={t('@yovoice.music.alignAction')} tooltip={t(hasAligner ? '@yovoice.music.alignHint' : '@yovoice.music.alignGetModel')} size="sm" icon={<AudioLines />} isDisabled={hasAligner && busy} onClick={() => alignSong(currentVersion)} /> : null}
     {currentVersion ? <Button className="player-tool" label={t('@yovoice.player.reveal')} tooltip={t('@yovoice.player.reveal')} size="sm" icon={<FolderOpen />} onClick={() => { void call('media.reveal', { kind: 'outputs', id: currentVersion.id }).catch(e => onError(noticeMessage(e))); }} /> : null}
@@ -328,6 +337,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
       ...(music && !currentVersion.stemOf && state.history.some(item => item.stemOf === currentVersion.id) ? [{ label: t('@yovoice.stems.resplit'), isDisabled: busy, onClick: () => separateStems(currentVersion, true) }] : []),
       ...(music ? [{ label: t('@yovoice.stems.toMidi'), isDisabled: busy, onClick: () => transcribeMidi(currentVersion) }] : []),
       ...(projectKind(draft) === 'text' ? [{ label: t('@yovoice.caption.menu'), onClick: () => setCaptionTarget(currentVersion) }, { label: t('@yovoice.voice.save'), onClick: () => setVoiceEditor(currentVersion) }, { label: t('@yovoice.character.saveAs'), onClick: () => characterFromGeneration(currentVersion) }] : []),
+      ...adaptItems(currentVersion).map(item => ({ ...item, isDisabled: busy })),
     ]} /> : null}
   </HStack>;
   // 复用：音乐与音效版本把描述和参数填回当前作品；其余新建一个同参数的作品。
@@ -381,12 +391,13 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
           </VStack> : null}
           {(['voices', 'history'] as const).filter(destination => visited.has(destination)).map(destination => <VStack key={destination} id={destination === 'voices' ? 'reference-library-panel' : undefined} className="page-panel" gap={0} style={{ display: page === destination ? 'flex' : 'none' }}><PageBoundary name={destination}>
             <MediaLibrary page={destination} project={draft} controls={destination === 'voices' ? libraryTabs : <HStack gap={2} vAlign="center">
+              {adaptKind(draft) ? <Button size="sm" icon={<Upload />} label={t(music ? '@yovoice.relyric.upload' : '@yovoice.convert.upload')} onClick={() => setAdaptTarget({ kind: adaptKind(draft)!, projectId: draft.id })} /> : null}
               <Button size="sm" label={t('@yovoice.history.backProject')} tooltip={withHotkey(t('@yovoice.history.backProject'), backKeys, undefined)} aria-keyshortcuts={backAria} onClick={() => { setPreviewTrack(null); setPage('create'); }} />
             </HStack>} state={state}
               query={destination === 'voices' ? voiceQuery : historyQuery} onQueryChange={destination === 'voices' ? setVoiceQuery : setHistoryQuery}
               track={page === destination ? previewTrack : null} audition={audition} stop={() => setPreviewTrack(null)} suspended={page !== destination || voicePicker !== null || !!voiceEditor || !!nowPlaying}
               addVoice={() => setVoicePicker('add')} editVoice={setVoiceEditor} exportCaptions={setCaptionTarget} saveCharacter={characterFromGeneration} onError={onError}
-              reuse={reuseGeneration} exportItem={exportVersion} share={setShareTarget} play={setNowPlaying} separate={separateStems} transcribe={transcribeMidi} openStems={openStems} resing={item => canResing(item) ? () => resing(item) : undefined} replay={item => canReplay(item) ? () => replay(item) : undefined} />
+              reuse={reuseGeneration} exportItem={exportVersion} share={setShareTarget} play={setNowPlaying} separate={separateStems} transcribe={transcribeMidi} openStems={openStems} resing={item => canResing(item) ? () => resing(item) : undefined} replay={item => canReplay(item) ? () => replay(item) : undefined} adapt={adaptItems} />
           </PageBoundary></VStack>)}
         </>}
 
@@ -397,7 +408,8 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     {exportTarget ? <PageBoundary name="version-export"><VersionExportDialog generation={exportTarget} name={exportFileName(exportTarget)} tags={exportTags(exportTarget)} onClose={() => setExportTarget(null)} /></PageBoundary> : null}
     {studio ? <PageBoundary name="stem-studio"><Suspense fallback={null}><StemStudio target={studio} history={state.history} project={studio.kind === 'midi' ? (studio.projectId === draft.id ? draft : state.drafts.find(item => item.id === studio.projectId)) : undefined}
       onClose={() => setStudio(null)} onExport={exportStems} onResplit={source => separateStems(source, true)} onDeleteStems={deleteStems} busy={busy} openSoundFonts={() => { setStudio(null); openSettings('musescore-general-sf2'); }} /></Suspense></PageBoundary> : null}
-    {midiTarget ? <PageBoundary name="midi-options"><MidiDialog title={midiTarget.settings.title.trim() || versionName(midiTarget)} models={midiModels} onCancel={() => setMidiTarget(null)} onStart={options => startMidi(midiTarget, options)} /></PageBoundary> : null}
+    {midiTarget ? <PageBoundary name="midi-options"><MidiDialog title={midiTarget.settings.title.trim() || versionName(midiTarget)} models={midiModels} hearsBeats={state.models.some(model => isBeatModel(model.id))} onCancel={() => setMidiTarget(null)} onStart={options => startMidi(midiTarget, options)} /></PageBoundary> : null}
+    {adaptTarget ? <PageBoundary name="adapt"><AdaptDialog target={adaptTarget} title={adaptTarget.item ? adaptTarget.item.settings.title.trim() || versionName(adaptTarget.item) : undefined} state={state} openModel={id => openSettings(id, 'models')} onClose={() => setAdaptTarget(null)} /></PageBoundary> : null}
     {captionTarget ? <PageBoundary name="caption-export"><CaptionDialog state={state} generation={captionTarget} name={versionName(captionTarget)} onClose={() => setCaptionTarget(null)} /></PageBoundary> : null}
     {creator.input}
     <PageBoundary name="hotkey-cheatsheet"><HotkeyCheatsheet page={page} disabled={!!state.preferences.hotkeys?.disabled} customize={() => openSettings(undefined, 'hotkeys')} /></PageBoundary>

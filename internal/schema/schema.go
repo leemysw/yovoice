@@ -249,6 +249,11 @@ type Generation struct {
 	Semantic bool `json:"semantic,omitempty"`
 	// ReplayOf 是精确复现所依据的版本 ID：作曲与唱法相同，只换了渲染的种子或步数；普通版本为空。
 	ReplayOf string `json:"replayOf,omitempty"`
+	// Adapted 表示这一版由现成音频处理得来：voice 是换音色，lyrics 是改词换唱；AdaptedFrom 是所用的版本 ID，用的是上传的录音时为空。
+	// Settings 沿用所属作品的，只把音色和歌词换成这次用的，其中的模型仍是作品的模型；AdaptedModel 才是实际唱出、念出这一版的模型。
+	Adapted      string `json:"adapted,omitempty"`
+	AdaptedFrom  string `json:"adaptedFrom,omitempty"`
+	AdaptedModel string `json:"adaptedModel,omitempty"`
 }
 
 // AudioCheck 是不用模型的音频体检：整体响度、真峰值与发现的问题。

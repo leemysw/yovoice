@@ -15,6 +15,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -126,6 +127,30 @@ func (e *Engine) stop() {
 		_ = os.Remove(pidPath(e.root))
 	}
 }
+
+// declaresSession 判断内核随附的模型说明里有没有声明某个会话参数。
+func declaresSession(executable, family, name string) bool {
+	b, err := os.ReadFile(filepath.Join(filepath.Dir(executable), "model_specs", family+".json"))
+	if err != nil {
+		return false
+	}
+	var spec struct {
+		Options struct {
+			Session []struct {
+				Name string `json:"name"`
+			} `json:"session"`
+		} `json:"options"`
+	}
+	if json.Unmarshal(b, &spec) != nil {
+		return false
+	}
+	return slices.ContainsFunc(spec.Options.Session, func(o struct {
+		Name string `json:"name"`
+	}) bool {
+		return o.Name == name
+	})
+}
+
 func (e *Engine) start(ctx context.Context, executable, model string, definition catalog.ModelPackage, backend string, performanceFirst bool, encoderSamples int, progress func(msg.Code, msg.Params), configurations ...*schema.RuntimeSettings) error {
 	family, task := definition.Family, definition.Task
 	if performanceFirst && (backend == "cuda" || backend == "cuda13") {
@@ -138,6 +163,11 @@ func (e *Engine) start(ctx context.Context, executable, model string, definition
 			sessionOptions[family+".perf_mode"] = "cuda_perf"
 			definition.SessionOptions = sessionOptions
 		}
+	}
+	// S2 Pro 默认整段一次解码，显存随长度增长（约 5 MiB/帧），12 GB 显卡念长段会失败；分窗后约 0.5 GB，声音不变。
+	// v0.9.8 起才有这个参数，旧内核没声明就不传；用户在设置里改过的值在下面覆盖。
+	if family == "fish_audio" && declaresSession(executable, family, "codec_window_frames") {
+		definition.SessionOptions = map[string]string{"fish_audio.codec_window_frames": "32"}
 	}
 	if task == "" {
 		task = "tts"

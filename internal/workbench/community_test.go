@@ -141,11 +141,12 @@ func TestCommunityLoginAndShare(t *testing.T) {
 	song.VoiceID = ptr(voice.ID)
 	g := schema.Generation{ID: schema.NewID(), Title: "夜航", FileName: "song.wav", Duration: 1, Settings: song}
 	stem := schema.Generation{ID: schema.NewID(), FileName: "stem.wav", Duration: 1, Settings: song, StemOf: g.ID, Stem: "vocals"}
+	adapted := schema.Generation{ID: schema.NewID(), FileName: "adapted.wav", Duration: 1, Settings: song, Adapted: "lyrics", AdaptedFrom: g.ID}
 	must(t, os.WriteFile(filepath.Join(root, "outputs", g.FileName), wav(), 0600))
 	must(t, os.WriteFile(filepath.Join(root, "voices", voice.FileName), wav(), 0600))
 	must(t, w.Store.Update(func(s *schema.State) {
 		s.Drafts = append(s.Drafts, song)
-		s.History = []schema.Generation{g, stem}
+		s.History = []schema.Generation{g, stem, adapted}
 		s.Voices = []schema.Voice{voice}
 	}, true))
 	request := CommunityShareRequest{GenerationID: g.ID, Title: "夜航", Tags: []string{"民谣"}, License: "noncommercial", AcceptTerms: true,
@@ -168,6 +169,11 @@ func TestCommunityLoginAndShare(t *testing.T) {
 	}
 	_, err = w.CommunityShare(CommunityShareRequest{GenerationID: stem.ID, Title: "分轨", License: "open", AcceptTerms: true})
 	wantCode(t, err, msg.ErrCommunitySource)
+	// 改词换唱的版本暂不能分享，对齐过歌词也一样。
+	blocked := request
+	blocked.GenerationID = adapted.ID
+	_, err = w.CommunityShare(blocked)
+	wantCode(t, err, msg.ErrCommunityAdapted)
 
 	_, err = w.CommunityShare(request)
 	must(t, err)

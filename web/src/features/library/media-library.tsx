@@ -23,13 +23,13 @@ import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../share
 // 版本记录一次先渲染的条数，更早的点“显示更早的”再展开，记录很多时打开页面和状态推送都不用重建整张列表。
 const historyBatch = 30;
 
-export function MediaLibrary({ page, state, query, onQueryChange, track, audition, stop, suspended, addVoice, editVoice, exportCaptions, saveCharacter, reuse, exportItem, share, play, separate, transcribe, openStems, resing, replay, onError, controls, project }: {
+export function MediaLibrary({ page, state, query, onQueryChange, track, audition, stop, suspended, addVoice, editVoice, exportCaptions, saveCharacter, reuse, exportItem, share, play, separate, transcribe, openStems, resing, replay, adapt, onError, controls, project }: {
   controls?: ReactNode; project: Draft;
   page: 'voices' | 'history'; state: State; query: string; onQueryChange: (value: string) => void;
   track: Track | null; audition: (track: Track) => void; stop: () => void; suspended: boolean;
   addVoice: () => void; editVoice: (item: Voice | Generation) => void; saveCharacter: (item: Generation) => void; reuse: (item: Generation) => void;
   exportItem: (item: Generation) => void; share: (item: Generation) => void; play: (item: Generation) => void; exportCaptions: (item: Generation) => void;
-  separate: (item: Generation, replace?: boolean) => void; transcribe: (item: Generation) => void; openStems: (item: Generation) => void; resing: (item: Generation) => (() => void) | undefined; replay: (item: Generation) => (() => void) | undefined;
+  separate: (item: Generation, replace?: boolean) => void; transcribe: (item: Generation) => void; openStems: (item: Generation) => void; resing: (item: Generation) => (() => void) | undefined; replay: (item: Generation) => (() => void) | undefined; adapt: (item: Generation) => { label: string; onClick: () => void }[];
   onError: (message: string) => void;
 }) {
   const t = useTranslator();
@@ -124,7 +124,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
       // 历史也用票根：音乐与编曲是唱片（点唱片中心试听，播放时转动），语音是写着正文的磁带（试听时卷轴转动）。
       : filteredHistory.slice(0, shownCount).map((item, index) => {
         const name = heading(item), selected = track?.id === item.id;
-        const version = t('@yovoice.app.historyVersion', { n: versions.get(item.id) ?? 0 }) + (item.stem ? ` · ${t(`@yovoice.stems.name.${item.stem}`)}` : '') + (item.patchBars?.length === 2 ? ` · ${t('@yovoice.resing.label', { from: item.patchBars[0], to: item.patchBars[1] })}` : '') + (item.replayOf ? ` · ${t('@yovoice.replay.label')}` : '');
+        const version = t('@yovoice.app.historyVersion', { n: versions.get(item.id) ?? 0 }) + (item.stem ? ` · ${t(`@yovoice.stems.name.${item.stem}`)}` : '') + (item.patchBars?.length === 2 ? ` · ${t('@yovoice.resing.label', { from: item.patchBars[0], to: item.patchBars[1] })}` : '') + (item.replayOf ? ` · ${t('@yovoice.replay.label')}` : '') + (item.adapted ? ` · ${t(`@yovoice.adapt.label.${item.adapted}`)}` : '');
         const date = formatDateTime(item.createdAt, locale, 'log'), voiceName = generationVoiceName(state.voices, item);
         const listen = () => audition({ id: item.id, name: item.title, fileName: item.fileName, kind: 'outputs', subtitle: t('@yovoice.app.subtitleOutput') });
         const firstLyric = item.settings.lyrics?.split('\n').map(line => line.trim()).find(line => line && !/^\[[^\]]*\]$/.test(line));
@@ -133,7 +133,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
           cover={quick ? <TapeCover seed={item.id} title={name} />
             : kind === 'sfx' ? <WaveRing seed={item.id} duration={item.duration}><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></WaveRing>
             : <RecordCover seed={item.id} interactive><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></RecordCover>}
-          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{quick ? null : <b>{version}</b>}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
+          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{!quick ? <b>{version}</b> : item.adapted ? <b>{t(`@yovoice.adapt.label.${item.adapted}`)}</b> : null}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
           title={<h3 onPointerEnter={overflowTitle} data-full-text={item.settings.text}>{name}</h3>} excerpt={excerpt}
           stub={<TicketStamp value={formatTime(item.duration)} unit={t('@yovoice.library.duration')} />}
           actions={<>
@@ -142,7 +142,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
             <Button label={t('@yovoice.history.configuration')} size="sm" variant="ghost" isIconOnly icon={<Info />} onClick={() => setDetails(item)} />
             <DropdownMenu className="audio-actions-menu" presentation="popover" alignment="end" hasChevron={false} button={{ label: t('@yovoice.history.audioActions'), size: 'sm', variant: 'ghost', isIconOnly: true, icon: <MoreHorizontal /> }} items={[
               { label: t('@yovoice.app.exportVersion'), onClick: () => exportItem(item) },
-              ...(kind === 'music' && !item.stemOf ? [{ label: t('@yovoice.community.share'), onClick: () => share(item) }] : []),
+              ...(kind === 'music' && !item.stemOf && !item.adapted ? [{ label: t('@yovoice.community.share'), onClick: () => share(item) }] : []),
               ...(quick ? [{ label: t('@yovoice.caption.menu'), onClick: () => exportCaptions(item) }, { label: t('@yovoice.voice.save'), onClick: () => editVoice(item) }, { label: t('@yovoice.character.saveAs'), onClick: () => saveCharacter(item) }] : []),
               ...(kind === 'music' && resing(item) ? [{ label: t('@yovoice.resing.action'), onClick: resing(item)! }] : []),
               ...(kind === 'music' && replay(item) ? [{ label: t('@yovoice.replay.action'), onClick: replay(item)! }] : []),
@@ -150,6 +150,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
               ...(kind === 'music' && (item.stemOf || separated.has(item.id)) ? [{ label: t('@yovoice.stems.open'), onClick: () => openStems(item) }] : []),
               ...(kind === 'music' && !item.stemOf && separated.has(item.id) ? [{ label: t('@yovoice.stems.resplit'), onClick: () => separate(item, true) }] : []),
               ...(kind === 'music' ? [{ label: t('@yovoice.stems.toMidi'), onClick: () => transcribe(item) }] : []),
+              ...adapt(item),
               { label: t(kind === 'music' ? '@yovoice.music.reuseTake' : '@yovoice.app.reuseSettings'), onClick: () => reuse(item) },
             ]} />
             <MediaActions item={{ id: item.id, kind: 'outputs', name: item.title }} beforeDelete={stop} onError={onError} />

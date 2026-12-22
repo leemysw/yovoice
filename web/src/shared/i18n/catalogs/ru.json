@@ -4970,6 +4970,111 @@
   "@yovoice.replay.label": {
     "defaultMessage": "Перерендерено"
   },
+  "@yovoice.convert.title": {
+    "defaultMessage": "Сменить голос"
+  },
+  "@yovoice.convert.start": {
+    "defaultMessage": "Преобразовать"
+  },
+  "@yovoice.convert.description": {
+    "defaultMessage": "Заменяет голос говорящего на голос из библиотеки образцов. Слова, интонация и темп остаются прежними."
+  },
+  "@yovoice.convert.file": {
+    "defaultMessage": "Запись"
+  },
+  "@yovoice.convert.action": {
+    "defaultMessage": "Сменить голос…"
+  },
+  "@yovoice.convert.upload": {
+    "defaultMessage": "Сменить голос в записи"
+  },
+  "@yovoice.relyric.title": {
+    "defaultMessage": "Спеть с новым текстом"
+  },
+  "@yovoice.relyric.start": {
+    "defaultMessage": "Спеть"
+  },
+  "@yovoice.relyric.description": {
+    "defaultMessage": "Поёт новый текст на исходную мелодию голосом из библиотеки образцов и возвращает аккомпанемент. Мелодия вместе с образцом — примерно до 3 минут."
+  },
+  "@yovoice.relyric.file": {
+    "defaultMessage": "Песня"
+  },
+  "@yovoice.relyric.action": {
+    "defaultMessage": "Спеть с новым текстом…"
+  },
+  "@yovoice.relyric.upload": {
+    "defaultMessage": "Спеть песню с новым текстом"
+  },
+  "@yovoice.relyric.lyrics": {
+    "defaultMessage": "Новый текст"
+  },
+  "@yovoice.relyric.lyricsHint": {
+    "defaultMessage": "По одной фразе в строке. Лучше всего, когда строки примерно такой же длины, как в оригинале. Поддерживаются китайский и английский."
+  },
+  "@yovoice.relyric.acapella": {
+    "defaultMessage": "В записи только вокал, без аккомпанемента"
+  },
+  "@yovoice.adapt.getModel": {
+    "defaultMessage": "Скачать модель"
+  },
+  "@yovoice.adapt.voice": {
+    "defaultMessage": "Голос"
+  },
+  "@yovoice.adapt.noVoice": {
+    "defaultMessage": "Библиотека образцов пуста. Сначала добавьте голос."
+  },
+  "@yovoice.adapt.reference": {
+    "defaultMessage": "Текст образца"
+  },
+  "@yovoice.adapt.referenceHint": {
+    "defaultMessage": "Запишите дословно то, что говорят в образце."
+  },
+  "@yovoice.adapt.label.voice": {
+    "defaultMessage": "Голос изменён"
+  },
+  "@yovoice.adapt.label.lyrics": {
+    "defaultMessage": "Новый текст"
+  },
+  "@yovoice.error.convertModelRequired": {
+    "defaultMessage": "Для смены голоса нужна модель CosyVoice 3. Скачайте её в разделе «Модели» в настройках."
+  },
+  "@yovoice.error.relyricModelRequired": {
+    "defaultMessage": "Чтобы спеть новый текст, нужна модель YingMusic-Singer-Plus. Скачайте её в разделе «Модели» в настройках."
+  },
+  "@yovoice.error.relyricSeparatorRequired": {
+    "defaultMessage": "Для отделения вокала нужна модель BS-RoFormer. Скачайте её в разделе «Модели» в настройках. Для записи только с вокалом она не нужна."
+  },
+  "@yovoice.error.relyricDuration": {
+    "defaultMessage": "Мелодия и образец вместе не могут быть длиннее {seconds} секунд. Сначала укоротите песню."
+  },
+  "@yovoice.error.relyricNoVocals": {
+    "defaultMessage": "В этой песне не слышно вокала, поэтому нет мелодии, по которой можно петь. Выберите песню с вокалом."
+  },
+  "@yovoice.error.adaptSource": {
+    "defaultMessage": "Эту версию нельзя использовать здесь. Выберите полную версию речи или песни."
+  },
+  "@yovoice.activity.convertVoice": {
+    "defaultMessage": "Смена голоса"
+  },
+  "@yovoice.activity.relyric": {
+    "defaultMessage": "Исполнение нового текста"
+  },
+  "@yovoice.activity.trackBeats": {
+    "defaultMessage": "Определение ритма"
+  },
+  "@yovoice.settings.modelDesc.beatThis": {
+    "defaultMessage": "Определяет на слух доли и тактовые черты песни · используется автоматически при переводе в MIDI"
+  },
+  "@yovoice.settings.modelDesc.yingmusic": {
+    "defaultMessage": "Поёт новый текст на исходную мелодию голосом из образца · китайский и английский · лицензия с указанием авторства и условия Stability AI Community License"
+  },
+  "@yovoice.score.timingHeardHint": {
+    "defaultMessage": "Определено на слух по исходной песне. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  },
+  "@yovoice.midi.beatHint": {
+    "defaultMessage": "Чтобы доли и такты определялись точнее, скачайте Beat This! в разделе «Модели» в настройках. Дальше она используется автоматически."
+  },
   "@yovoice.activity.replay": {
     "defaultMessage": "Перерендеринг той же композиции"
   },
@@ -5244,52 +5349,52 @@
     "defaultMessage": "BS-RoFormer приглушает фоновую музыку. Требуется BS-RoFormer или модель выравнивания текста песни, обработка занимает больше времени."
   },
   "@yovoice.activity.modelConverting": {
-    "defaultMessage": "Converting model on this device"
+    "defaultMessage": "Преобразование модели на этом устройстве"
   },
   "@yovoice.error.localModelVersion": {
-    "defaultMessage": "This file is IndexTTS {actual}. Select IndexTTS {actual} to import it. The current slot is IndexTTS {expected}."
+    "defaultMessage": "Это файл IndexTTS {actual}. Чтобы импортировать его, выберите IndexTTS {actual}; сейчас выбрана IndexTTS {expected}."
   },
   "@yovoice.error.modelConversion": {
-    "defaultMessage": "Local model conversion failed. {detail}"
+    "defaultMessage": "Не удалось преобразовать локальную модель. {detail}"
   },
   "@yovoice.settings.localSources": {
-    "defaultMessage": "Local model files"
+    "defaultMessage": "Локальные файлы моделей"
   },
   "@yovoice.settings.scanLocalModels": {
-    "defaultMessage": "Scan for local models"
+    "defaultMessage": "Найти локальные модели"
   },
   "@yovoice.settings.localModelChoice": {
-    "defaultMessage": "Model mapping"
+    "defaultMessage": "Соответствующая модель"
   },
   "@yovoice.settings.skipModel": {
-    "defaultMessage": "Skip this file"
+    "defaultMessage": "Пропустить этот файл"
   },
   "@yovoice.settings.importSelection": {
-    "defaultMessage": "Import selected models"
+    "defaultMessage": "Импортировать выбранные модели"
   },
   "@yovoice.settings.convertCheckpoint": {
-    "defaultMessage": "Convert IndexTTS checkpoint"
+    "defaultMessage": "Преобразовать контрольную точку IndexTTS"
   },
   "@yovoice.settings.converterToolsHint": {
-    "defaultMessage": "Use a local Python environment with PyTorch 2.6 or newer and safetensors, and an audio.cpp audiocpp_gguf executable. The GGUF is saved in your model download folder and linked as a local model."
+    "defaultMessage": "Нужны локальная среда Python с PyTorch 2.6 или новее и safetensors, а также программа audiocpp_gguf из audio.cpp. Файл GGUF сохраняется в папке моделей и добавляется как локальная модель."
   },
   "@yovoice.settings.pythonPath": {
-    "defaultMessage": "Python executable path"
+    "defaultMessage": "Путь к исполняемому файлу Python"
   },
   "@yovoice.settings.ggufToolPath": {
-    "defaultMessage": "audiocpp_gguf executable path"
+    "defaultMessage": "Путь к исполняемому файлу audiocpp_gguf"
   },
   "@yovoice.settings.modelMappingConflict": {
-    "defaultMessage": "Choose only one file per model slot."
+    "defaultMessage": "Для каждой модели выберите только один файл."
   },
   "@yovoice.settings.modelScanEmpty": {
-    "defaultMessage": "No new supported models were found. Check the selected folder or choose a model file directly."
+    "defaultMessage": "Новых поддерживаемых моделей не найдено. Проверьте выбранную папку или укажите файл модели напрямую."
   },
   "@yovoice.settings.modelScanLimited": {
-    "defaultMessage": "Only the first 5,000 entries or 100 model sources are shown. Select a more specific folder to see others."
+    "defaultMessage": "Проверяется не более 5000 элементов и показывается до 100 источников моделей. Чтобы увидеть остальные, выберите более конкретную папку."
   },
   "@yovoice.settings.localModelImported": {
-    "defaultMessage": "Local models are ready to use."
+    "defaultMessage": "Локальные модели готовы к использованию."
   },
   "@yovoice.community.share": {
     "defaultMessage": "Поделиться в сообществе"
@@ -5425,6 +5530,9 @@
   },
   "@yovoice.community.sourceInvalid": {
     "defaultMessage": "Делиться можно только полными версиями песен."
+  },
+  "@yovoice.community.adaptedUnsupported": {
+    "defaultMessage": "Версиями с новым текстом пока нельзя делиться с сообществом."
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Перед публикацией подтвердите адрес электронной почты учётной записи leemysw."

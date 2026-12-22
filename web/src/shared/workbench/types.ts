@@ -47,7 +47,7 @@ export interface ScoreTiming { scale?: number; tempo?: number; meter?: number; s
 export const quantizeAuto = -1;
 // 转为 MIDI 的来源，由服务端写入；界面只改 timing 与 score.retime 返回的 steady、grid、offset。
 // steady 是检测到的拍子是否匀速，grid 是实际对齐到的每拍等分数，offset 是去掉开头空小节后乐谱起点对应原曲的秒数。
-export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; grid?: number; offset?: number; timing: ScoreTiming }
+export interface ScoreTranscription { sourceId: string; fileName: string; hint?: number; steady: boolean; grid?: number; offset?: number; heard?: boolean; timing: ScoreTiming }
 export interface RetimeResult { score: Score; steady: boolean; grid: number; offset: number }
 export interface MidiOptions { modelId?: string; instruments?: string[]; timing?: ScoreTiming }
 export interface Score { tempo: number; timeSignature: number[]; key?: string; sections?: ScoreSection[]; tracks: ScoreTrack[] }
@@ -75,7 +75,7 @@ export interface LogFilter { level?: string; module?: string; text?: string; sin
 export interface LogPage { entries: LogEntry[]; total: number; modules: string[] }
 /** 反馈问题用的诊断摘要：最近一次异常退出（应用服务没有正常退出，或推理引擎意外退出）、最近的错误码与预填好的 issue 地址。 */
 export interface DiagnosticReport { crash?: { time: string; kind: 'service' | 'ended' | 'engine'; family?: string }; problems: { time: string; event: string; code?: string }[]; issueUrl: string }
-export interface Generation { segment?: GenerationSegment; id: string; title: string; fileName: string; createdAt: string; duration: number; settings: Draft; lyricTimes?: number[]; gene?: string; lyricWords?: AlignedWord[]; textWords?: AlignedWord[]; check?: AudioCheck; seed?: number; stemOf?: string; stem?: StemName; patchOf?: string; patchBars?: number[]; semantic?: boolean; replayOf?: string }
+export interface Generation { segment?: GenerationSegment; id: string; title: string; fileName: string; createdAt: string; duration: number; settings: Draft; lyricTimes?: number[]; gene?: string; lyricWords?: AlignedWord[]; textWords?: AlignedWord[]; check?: AudioCheck; seed?: number; stemOf?: string; stem?: StemName; patchOf?: string; patchBars?: number[]; semantic?: boolean; replayOf?: string; adapted?: 'voice' | 'lyrics'; adaptedFrom?: string; adaptedModel?: string }
 /** HTDemucs 6-stem 的分轨名；分轨结果是同一作品里 stemOf 指向原版本的版本。 */
 export type StemName = 'drums' | 'bass' | 'other' | 'vocals' | 'guitar' | 'piano';
 /** 生成后的测量体检：整体响度（LUFS）、真峰值（dBTP）与发现的问题。 */
