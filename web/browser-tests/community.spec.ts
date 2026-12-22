@@ -66,7 +66,8 @@ test('有歌词的歌没对齐歌词时不能分享', async ({ page }) => {
   const draft = { ...createMusicDraft('zh-CN'), id: 'f'.repeat(32), title: '晚风', lyrics: '[verse]\n晚风吹过街角\n灯一盏盏亮起' };
   const state = emptyState();
   state.drafts = [draft];
-  state.history = [{ id: 'song', title: draft.title, fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 8, settings: draft }];
+  state.history = [{ id: 'song', title: '未命名作品', fileName: 'song.wav', createdAt: '2026-09-15T12:00:00Z', duration: 8, settings: { ...draft, title: '未命名作品' } }];
+  await page.setViewportSize({ width: 1024, height: 680 });
   await page.addInitScript(() => { window.open = () => null; });
   await page.goto('/');
   await seedState(page, state); await page.reload();
@@ -74,10 +75,16 @@ test('有歌词的歌没对齐歌词时不能分享', async ({ page }) => {
   await page.locator('.player .transport').getByRole('button', { name: '分享到社区', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: '分享到社区' });
   await dialog.getByRole('button', { name: '登录' }).click();
+  // 作品改名后，默认标题取作品当前名称，不再沿用生成时的旧快照标题。
   await expect(dialog.getByRole('textbox', { name: '标题' })).toHaveValue('晚风');
+  // 矮窗口下，条款勾选固定在底栏，与分享按钮始终同时落在弹窗可视区域内。
+  const terms = dialog.getByRole('checkbox', { name: /同意社区条款/ });
+  const submit = dialog.getByRole('button', { name: '分享', exact: true });
+  await expect(terms).toBeInViewport();
+  await expect(submit).toBeInViewport();
   // 提示先去对齐歌词；不能选择不带歌词，同意条款后也不能分享。
   await expect(dialog.getByRole('note')).toContainText('要先对齐歌词才能分享');
   await expect(dialog.getByRole('checkbox', { name: '不带歌词分享' })).toHaveCount(0);
-  await dialog.getByRole('checkbox', { name: /同意社区条款/ }).check();
-  await expect(dialog.getByRole('button', { name: '分享', exact: true })).toBeDisabled();
+  await terms.check();
+  await expect(submit).toBeDisabled();
 });
