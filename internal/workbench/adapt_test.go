@@ -23,8 +23,9 @@ func packagedTools(t *testing.T) {
 	dir := filepath.Join(filepath.Dir(executable), "tools")
 	must(t, os.Mkdir(dir, 0700))
 	t.Cleanup(func() { _ = os.RemoveAll(dir) })
-	must(t, os.Symlink(ffmpeg, filepath.Join(dir, "ffmpeg")))
-	must(t, os.Symlink(prober, filepath.Join(dir, "ffprobe")))
+	// Windows 上可执行文件带 .exe，沿用原文件的扩展名。
+	must(t, os.Symlink(ffmpeg, filepath.Join(dir, "ffmpeg"+filepath.Ext(ffmpeg))))
+	must(t, os.Symlink(prober, filepath.Join(dir, "ffprobe"+filepath.Ext(prober))))
 }
 
 // adaptWorkbench 准备一个语音版本、一个歌曲版本和两个音色（后一个带原文），models 是要装上的工具模型。
@@ -98,7 +99,7 @@ func TestAdaptGenerations(t *testing.T) {
 		return s.History[0]
 	}
 	g := finish(w.ConvertVoice(AdaptRequest{ID: speech.ID, VoiceID: voice.ID, Seed: &seed}, nil))
-	if g.Adapted != "voice" || g.AdaptedFrom != speech.ID || g.Settings.ID != speech.Settings.ID || g.Settings.ModelID != speech.Settings.ModelID || g.Settings.Text != "你好" || *g.Settings.VoiceID != voice.ID || *g.Seed != 7 || g.Duration <= 0 {
+	if g.Adapted != "voice" || g.AdaptedFrom != speech.ID || g.AdaptedModel != "cosyvoice3-0.5b-q8" || g.Settings.ID != speech.Settings.ID || g.Settings.ModelID != speech.Settings.ModelID || g.Settings.Text != "你好" || *g.Settings.VoiceID != voice.ID || *g.Seed != 7 || g.Duration <= 0 {
 		t.Fatalf("%+v", g)
 	}
 	g = finish(w.ConvertVoice(AdaptRequest{ProjectID: speech.Settings.ID, VoiceID: voice.ID, Name: "采访.wav"}, bytes.NewReader(wav())))
@@ -106,7 +107,7 @@ func TestAdaptGenerations(t *testing.T) {
 		t.Fatalf("%+v", g)
 	}
 	g = finish(w.Relyric(AdaptRequest{ID: song.ID, VoiceID: voice.ID, Lyrics: "[Verse]\n春风吹过\n\n夜色温柔\n", Acapella: true}, nil))
-	if g.Adapted != "lyrics" || g.Settings.Lyrics != "[Verse]\n春风吹过\n\n夜色温柔" || g.Settings.ModelID != "yue2-3b-q8" || g.Settings.ID != song.Settings.ID {
+	if g.Adapted != "lyrics" || g.AdaptedModel != "yingmusic-singer-plus-q8" || g.Settings.Lyrics != "[Verse]\n春风吹过\n\n夜色温柔" || g.Settings.ModelID != "yue2-3b-q8" || g.Settings.ID != song.Settings.ID {
 		t.Fatalf("%+v", g)
 	}
 	// 带伴奏的歌要先分离人声，没装分离模型时提示下载。

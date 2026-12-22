@@ -561,7 +561,7 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
     const settings = source?.settings ?? state.drafts.find(draft => draft.id === projectId);
     if (!settings) throw new CallError('@yovoice.error.audioMissing');
     state.history = [{ id: newId(), title: source?.title ?? name.replace(/\.[^.]+$/, ''), fileName: source?.fileName ?? `${newId()}.wav`, createdAt: new Date().toISOString(), duration: source?.duration ?? 10,
-      settings: { ...settings, voiceId, ...(source ? {} : { text: '' }), ...(lyrics === undefined ? {} : { lyrics }) }, adapted: lyrics === undefined ? 'voice' : 'lyrics', ...(source ? { adaptedFrom: source.id } : {}) }, ...state.history];
+      settings: { ...settings, voiceId, ...(source ? {} : { text: '' }), ...(lyrics === undefined ? {} : { lyrics }) }, adapted: lyrics === undefined ? 'voice' : 'lyrics', adaptedModel: lyrics === undefined ? 'cosyvoice3-0.5b-q8' : 'yingmusic-singer-plus-q8', ...(source ? { adaptedFrom: source.id } : {}) }, ...state.history];
     publish();
     return true as T;
   }

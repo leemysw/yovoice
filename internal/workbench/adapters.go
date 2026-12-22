@@ -314,6 +314,10 @@ func settlePackFile(temp, dest, part string) (int64, error) {
 		return 0, err
 	}
 	if file.Verbatim() {
+		// Windows 不能给打开着的文件改名，先关上；defer 再关一次无妨。
+		if err = f.Close(); err != nil {
+			return 0, err
+		}
 		return info.Size(), os.Rename(temp, dest)
 	}
 	return copyAdapter(dest, func(out io.Writer) error { return file.WritePart(out, f, part) })

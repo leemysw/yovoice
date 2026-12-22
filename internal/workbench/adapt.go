@@ -141,7 +141,7 @@ func (w *Workbench) adapt(a adaptSource, r AdaptRequest, kind string, activity m
 			return e
 		}
 		g := schema.Generation{ID: id, Title: a.title, FileName: file, CreatedAt: time.Now().UTC(), Duration: duration, Settings: a.settings, Seed: &seed,
-			Adapted: kind, AdaptedFrom: r.ID, Check: w.checkAudio(path, projectKind(a.settings), id)}
+			Adapted: kind, AdaptedFrom: r.ID, AdaptedModel: model.ID, Check: w.checkAudio(path, projectKind(a.settings), id)}
 		if e = w.Store.Update(func(s *schema.State) { s.History = append([]schema.Generation{g}, s.History...) }, true); e != nil {
 			_ = os.Remove(path)
 			return e

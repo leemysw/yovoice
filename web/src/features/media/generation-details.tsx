@@ -8,9 +8,11 @@ import { download, exportName } from '../../shared/lib/client';
 import { formatDateTime } from '../../shared/i18n/format';
 import { formatTime, type Generation } from '../../shared/workbench';
 
+// 换音色、改词换唱的版本显示实际用的模型，不是作品里选的那个。
 export function generationModelLabel(item: Generation) {
-  const model = catalog.models.find(model => model.id === item.settings.modelId);
-  return model ? `${model.name} · ${model.precision}` : item.settings.modelId || '—';
+  const id = item.adaptedModel || item.settings.modelId;
+  const model = catalog.models.find(model => model.id === id);
+  return model ? `${model.name} · ${model.precision}` : id || '—';
 }
 
 // 只读生成记录的配置快照，不拿当前草稿、角色或模型默认值补齐历史。

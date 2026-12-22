@@ -133,7 +133,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
           cover={quick ? <TapeCover seed={item.id} title={name} />
             : kind === 'sfx' ? <WaveRing seed={item.id} duration={item.duration}><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></WaveRing>
             : <RecordCover seed={item.id} interactive><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></RecordCover>}
-          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{quick ? null : <b>{version}</b>}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
+          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{!quick ? <b>{version}</b> : item.adapted ? <b>{t(`@yovoice.adapt.label.${item.adapted}`)}</b> : null}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
           title={<h3 onPointerEnter={overflowTitle} data-full-text={item.settings.text}>{name}</h3>} excerpt={excerpt}
           stub={<TicketStamp value={formatTime(item.duration)} unit={t('@yovoice.library.duration')} />}
           actions={<>

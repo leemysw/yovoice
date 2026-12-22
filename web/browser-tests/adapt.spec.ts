@@ -39,6 +39,7 @@ test('改词换唱先补齐模型、歌词与原文，再存成新版本', async
   await expect(page.locator('.history-item')).toHaveCount(2);
   await expect(page.locator('.history-item').first()).toContainText('改词换唱');
   await expect(page.locator('.history-item').first()).toContainText('春风吹过');
+  await expect(page.locator('.history-item').first()).toContainText('YingMusic');
   const share = page.getByRole('menuitem', { name: '分享到社区' });
   await page.locator('.history-item').first().getByRole('button', { name: '音频操作' }).click();
   await expect(page.getByRole('menuitem', { name: '改词换唱…' })).toBeVisible();
@@ -68,4 +69,7 @@ test('历史页上传录音换音色', async ({ page }, testInfo) => {
   await expect(dialog).toHaveCount(0);
   await expect(page.locator('.history-item')).toHaveCount(1);
   await expect(page.locator('.history-item')).toContainText('采访');
+  // 历史里能看出这条换过音色，标的是实际用的模型。
+  await expect(page.locator('.history-item')).toContainText('换音色');
+  await expect(page.locator('.history-item')).toContainText('CosyVoice');
 });
