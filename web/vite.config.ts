@@ -19,14 +19,25 @@ function stripLocaleDescriptions(): Plugin {
   };
 }
 
+// 标题字体只打包 woff2：桌面壳与支持的浏览器都认它，旧格式 woff 会让安装包多出一倍的字体。
+function woff2Only(): Plugin {
+  return {
+    name: 'yovoice:woff2-only',
+    enforce: 'pre',
+    transform: (code, id) => /@fontsource[^?]*\.css/.test(id) ? { code: code.replace(/,\s*url\([^)]+\.woff\) format\('woff'\)/g, ''), map: null } : undefined,
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), stripLocaleDescriptions()],
+  plugins: [react(), stripLocaleDescriptions(), woff2Only()],
   base: './',
   resolve: { alias: { '@internal': internalDir } },
   server: { port: 5173, strictPort: true, fs: { allow: ['.', internalDir] } },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    // 字体分片再小也单独成文件：内容安全策略只允许同源字体，不接受 data: 地址。
+    assetsInlineLimit: file => file.endsWith('.woff2') ? false : undefined,
     rollupOptions: {
       output: {
         // 稳定的 React 运行时独立缓存，业务改动无需重新加载这一部分。

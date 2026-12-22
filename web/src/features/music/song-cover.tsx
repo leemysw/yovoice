@@ -12,6 +12,12 @@ export function coverPalette(item: CoverSource) {
   return { hue, accent };
 }
 
+// 波形播过部分的两种颜色：同一组色相，取在深浅主题上都看得清的明度。
+export function coverTint(item: CoverSource): [string, string] {
+  const { hue, accent } = coverPalette(item);
+  return [`hsl(${Math.round(hue)} 62% 54%)`, `hsl(${Math.round(accent)} 66% 52%)`];
+}
+
 // 响度起伏第一次要用时由后端算出来并随版本保存，算好后版本记录会带着它更新，封面跟着重画。
 // 同一个版本只请求一次；还没算出来时先按身份画一张。
 const asked = new Set<string>();

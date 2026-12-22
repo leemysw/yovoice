@@ -40,6 +40,7 @@
   .community-music-gauges dd { margin: 0; color: var(--app-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .community-music-liner { min-width: 0; min-height: 0; contain: size; }
+  .community-music-liner h2 { font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); letter-spacing: 0; }
   .community-music-liner > :not(.community-music-lyrics) { flex-shrink: 0; }
   .community-music-cover { flex: none; width: calc(var(--spacing-12) * 2.2); }
   .community-music-cover .song-cover { border-radius: var(--radius-element); box-shadow: var(--shadow-med); }

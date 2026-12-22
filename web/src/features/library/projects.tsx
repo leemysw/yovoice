@@ -139,7 +139,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
     finally { setBusy(false); }
   }
   return <>
-    <LibraryPage title={title ?? t(`@yovoice.project.${kind}`)} controls={controls} layout="tickets" actions={create}
+    <LibraryPage title={title ?? t(`@yovoice.project.${kind}`)} controls={controls} layout="tickets" actions={create} scene={kind === 'story' ? 'story' : 'music'} count={drafts.filter(d => projectKind(d) === kind).length}
       query={query} onQueryChange={setQuery} searchLabel={t('@yovoice.project.search')} hasItems={drafts.some(d => projectKind(d) === kind)} hasResults={filtered.length > 0}
       noResults={t('@yovoice.library.noSearchResults')}
       empty={<LibraryEmpty art={kind === 'text' ? <TapeCover seed={`empty-${kind}`} title={t(`@yovoice.project.${kind}`)} /> : kind === 'sfx' ? <WaveRing seed={`empty-${kind}`} duration={5}><AudioWaveform /></WaveRing> : <RecordCover seed={`empty-${kind}`} title={t(`@yovoice.project.${kind}`)} />} title={t('@yovoice.project.empty')} action={create} />}>

@@ -10,6 +10,26 @@
   .library-content:not(.empty-state) { margin-inline-end: calc(-1 * var(--spacing-6)); padding-inline-end: var(--spacing-6); }
   .library-content > * { flex-shrink: 0; }
   .library-heading { min-height: var(--spacing-10); }
+  /* 页头的画（page-scenes.ts）：铺在整块内容区最上面，左侧和底部化进纸面。标题上方多留一段给画，列表往下滚时收起。 */
+  .page-panel:has(.library-scene) { position: relative; isolation: isolate; }
+  .library-scene { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: calc(var(--spacing-12) * 4); opacity: 0; pointer-events: none; transition: opacity var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-standard); }
+  .library-scene[data-scene="painted"] { opacity: 1; }
+  .library-page[data-tabs] > .library-scene { height: calc(var(--spacing-12) * 4.75); }
+  .library-page[data-scenic] { padding-top: calc(var(--spacing-12) + var(--spacing-3)); transition: padding-top var(--duration-medium) var(--ease-standard); }
+  .library-page[data-scrolled] { padding-top: var(--spacing-5); }
+  .library-page[data-scrolled] > .library-scene { opacity: .55; translate: 0 calc(-1 * var(--spacing-10)); }
+  /* 压在画上的按钮要有实底。 */
+  .library-page[data-scenic] .library-heading .astryx-button[data-variant="secondary"] { background: var(--app-white); }
+  /* 空列表：画放大成主角，文字落在画化开的地方；没有 WebGL2 时画不出来，仍用原来的封面实物。 */
+  .library-page[data-scenic="hero"]:not(:has(> .library-scene[data-scene="unsupported"])) {
+    --library-hero: min(calc(var(--spacing-12) * 10), 54vh);
+    > .library-scene { height: var(--library-hero); }
+    .empty-state { padding-block-start: max(0px, calc(var(--library-hero) - var(--spacing-12) * 3.5)); }
+    .empty-art { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .library-page[data-scenic], .library-scene { transition: none; }
+  }
   .library-controls { min-height: var(--spacing-10); justify-content: center; }
   .history-meta { color: var(--app-muted); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
   .history-meta b { color: var(--app-ink); font-weight: var(--font-weight-bold); }
@@ -24,10 +44,10 @@
   @media (prefers-reduced-motion: reduce) {
     .library-entry { transition: none; }
   }
-  .library-entry h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-weight: var(--font-weight-bold); }
+  .library-entry h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); }
   .library-entry .time { white-space: nowrap; color: var(--app-muted); font-family: var(--app-mono); font-size: var(--font-size-xs); }
   .empty-state { padding-block: calc(var(--spacing-8) * 2); text-align: center; color: var(--app-muted); }
-  .empty-state h2 { color: var(--app-ink); }
+  .empty-state h2 { color: var(--app-ink); font-family: var(--app-title-family); font-size: var(--font-size-xl); }
   .empty-state p { font-size: var(--app-ui-font); }
   .empty-art { scale: 1.5; margin-block: var(--spacing-10) var(--spacing-8); animation: empty-float var(--duration-slow-max) ease-in-out infinite alternate; }
   .empty-ring-mark { width: var(--spacing-12); height: var(--spacing-12); border-radius: var(--radius-full); background: var(--app-white); color: var(--app-ink); box-shadow: var(--shadow-low); }
@@ -127,9 +147,10 @@
   min-height: 0;
   background: transparent;
   box-shadow: none;
+  font-family: var(--app-title-family);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -.01em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
 }
 .project-library-row .project-title:hover { background: transparent; box-shadow: none; text-decoration: none; }
 .project-title::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-container); }

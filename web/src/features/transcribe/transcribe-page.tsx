@@ -180,7 +180,7 @@ export function TranscribePage({ state, openSettings, active = false }: { state:
     {selection ? <AudioTrackDialog key={selection.id} name={selection.name} tracks={selection.tracks} onCancel={cancelSelection} onSelect={track => void selectTrack(track)} /> : null}
     <LibraryPage title={t('@yovoice.transcribe.title')} actions={transcripts.length ? <HStack className="transcribe-actions" gap={3} vAlign="center">{message ? notice : null}{sources('sm')}</HStack> : undefined}
       query={query} onQueryChange={setQuery} searchLabel={t('@yovoice.transcribe.search')} noResults={t('@yovoice.library.noSearchResults')}
-      searchRef={search} searchKeys={searchKeys} searchAria={searchAria}
+      searchRef={search} searchKeys={searchKeys} searchAria={searchAria} scene="transcribe" count={transcripts.length}
       hasItems={transcripts.length > 0 || !!task} hasSearch={transcripts.length > 0} hasResults={shown.length > 0 || !!task} layout="tickets"
       empty={<LibraryEmpty
         art={<WaveRing seed="empty-transcript" duration={30}><HStack className="empty-ring-mark" gap={0} hAlign="center" vAlign="center"><Captions /></HStack></WaveRing>}

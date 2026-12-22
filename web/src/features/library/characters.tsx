@@ -167,7 +167,7 @@ export function CharacterLibrary({ state, catalog, create, edit, apply, onError,
   const searchKeys = useHotkeyText('voices.search'), searchAria = useHotkeyAria('voices.search');
   const createButton = <Button label={t('@yovoice.character.create')} tooltip={withHotkey(t('@yovoice.character.create'), newKeys, undefined)} aria-keyshortcuts={newAria} size="sm" icon={<Plus />} onClick={create} />;
   return <>
-    <LibraryPage title={t('@yovoice.nav.library')} controls={controls} layout="tickets" pageRef={page} searchRef={search}
+    <LibraryPage title={t('@yovoice.nav.library')} controls={controls} layout="tickets" pageRef={page} searchRef={search} scene="voices" count={characters.length}
       searchKeys={searchKeys} searchAria={searchAria}
       actions={characters.length ? createButton : undefined}
       query={query} onQueryChange={setQuery} searchLabel={t('@yovoice.character.search')}

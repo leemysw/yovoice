@@ -3,7 +3,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { Check, ChevronRight, ChevronUp, LoaderCircle } from 'lucide-react';
+import { Check, ChevronRight, ChevronUp } from 'lucide-react';
 import { Selector } from '../../shared/selector';
 import definitions from '@internal/catalog/generation_options.json';
 import { formatActivity } from '../../shared/i18n/format';
@@ -13,7 +13,7 @@ import { ModelSelector } from '../create/model-selector';
 import { ModelOptions } from '../create/model-options';
 import { YueAdapters } from './yue-adapters';
 import { applyPresetTags, durationPresets, isPresetActive, musicLanguages, splitTags, stylePresets, styleTags, tagHintKey, toggleStyleTag, yueStyleTags } from './music-draft';
-import { useElapsed } from '../../shared/lib/use-elapsed';
+import { GenerationStatus } from '../../shared/ui/generation-status';
 import { StableAudioControls, stableAudioOptions, stableAudioReady } from './stable-audio-controls';
 import { sfxDurationPresets } from '../sfx/sfx-draft';
 import { FlowMusicDuration } from './flow-music-controls';
@@ -30,7 +30,6 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
   const t = useTranslator();
   const busy = state.activity?.status === 'running';
   const generating = busy && state.activity?.kind === 'generate' && state.activity.projectId === draft.id;
-  const elapsed = useElapsed(generating, state.activity?.startedAt);
   const [moreStyles, setMoreStyles] = useState(false);
   const [tuneStyles, setTuneStyles] = useState(false);
   const options = draft.modelOptions?.ace_step ?? {};
@@ -88,11 +87,8 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
       {/* 生成与取消是两个不同的按钮（key 不同）：鼠标点了“生成”后焦点不会留在原地变成“取消生成”，再按空格不会误取消。 */}
       {generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} onClick={cancel} width="100%" />
         : <Button key="generate" label={t(stable || flow === 'moss_soundeffect' ? '@yovoice.music.generateAudio' : yue && draft.abc?.trim() ? '@yovoice.music.generateFromMelody' : '@yovoice.music.generate')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || !draft.text.trim() || ((yue && !draft.instrumental || vocalOnly) && !draft.lyrics?.trim()) || (stable && !stableAudioReady(draft, state.history))} onClick={generate} />}
-      {generating ? <HStack className="generation-status" gap={2} vAlign="center">
-        <LoaderCircle size={14} className="generation-spinner" aria-hidden="true" />
-        <small className="grow" role="status">{state.activity ? formatActivity(t, state.activity) : ''}</small>
-        <small className="generation-elapsed" aria-label={t('@yovoice.create.elapsed')}>{formatTime(elapsed)}</small>
-      </HStack> : engineOutdated ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.music.engineRequired', { version: model?.engineMinimum })}</small><Button size="sm" label={t('@yovoice.music.updateEngine')} onClick={upgradeEngine} /></HStack> : null}
+      {generating && state.activity ? <GenerationStatus activity={state.activity} label={formatActivity(t, state.activity)} />
+        : engineOutdated ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.music.engineRequired', { version: model?.engineMinimum })}</small><Button size="sm" label={t('@yovoice.music.updateEngine')} onClick={upgradeEngine} /></HStack> : null}
     </VStack></MorphFrame>
     <VStack className="inspector-scroll" gap={5}>
       {header}

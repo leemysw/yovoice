@@ -10,6 +10,9 @@ import './shared/theme/yovoice-lagoon.css';
 import './shared/theme/yovoice-sand.css';
 import './shared/theme/yovoice-sage.css';
 import './shared/theme/yovoice-abyss.css';
+// 标题用的衬线字体，按用到的字分片加载。
+import '@fontsource/noto-serif-sc/600.css';
+import '@fontsource-variable/newsreader/opsz.css';
 import './app/styles.css';
 import { reportDesktop } from './shared/lib/bridge';
 import { RootBoundary } from './shared/ui/page-boundary';

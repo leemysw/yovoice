@@ -53,6 +53,12 @@
 - [Misaki](https://github.com/hexgrad/misaki)：Apache-2.0；[jieba](https://github.com/fxsjy/jieba) 和 [pypinyin](https://github.com/mozillazg/python-pinyin)：MIT。模型中的字词发音映射由这些组件生成，对应许可内嵌在模型资源中。
 - [go-pinyin v0.21.0](https://github.com/mozillazg/go-pinyin/tree/v0.21.0)：MIT，Copyright (c) 2016 mozillazg，纯 Go 汉字转拼音，编译进 yovoice 服务与 CLI，XTTS v2 念中文前用它把正文转成拼音，见[原始许可](https://github.com/mozillazg/go-pinyin/blob/v0.21.0/LICENSE)。
 
+## 标题字体
+
+- [Noto Serif SC](https://github.com/notofonts/noto-cjk)：SIL Open Font License 1.1，Copyright (c) Google Inc. / Adobe，标题用的中文衬线字体，经 `@fontsource/noto-serif-sc` 随应用打包。
+- [Newsreader](https://github.com/productiontype/Newsreader)：SIL Open Font License 1.1，Copyright 2020 The Newsreader Project Authors，标题用的西文衬线字体，经 `@fontsource-variable/newsreader` 随应用打包。
+- 许可原文在 `web/public/licenses/noto-serif-sc.txt` 与 `web/public/licenses/newsreader.txt`，随应用分发。
+
 ## MCP
 
 - [MCP Go SDK v1.8.0](https://github.com/modelcontextprotocol/go-sdk/tree/v1.8.0)：官方 Model Context Protocol 实现，Apache-2.0 / MIT，见[原始许可](https://github.com/modelcontextprotocol/go-sdk/blob/v1.8.0/LICENSE)。

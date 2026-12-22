@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### English
+
+- The Music, Stories, Transcribe and My voices pages have artwork that grows with your work: a note for each song, a lantern boat for each story, a line of text for each transcript and a ripple for each voice. An empty page shows it full size, and it folds away as you scroll down.
+- The player waveform has a dotted reflection, and the played part of a song takes the colours of its cover. Generation progress is shown as a sunrise that rises with the real progress.
+- Each theme in Settings › General has its own small scene, and titles are set in a serif typeface bundled with the app.
+- The Ocho button now sits above the player and timeline instead of covering the end of the waveform.
+
+### 简体中文
+
+- 音乐生成、故事配音、语音转写和我的声音的页头有了会随作品变多的画：一首歌一个音符，一个故事一条点灯的小船，一份转写一行字，一个声音一圈涟漪。空页面里画会放大，列表往下滚时收起。
+- 播放器波形下方有圆点组成的倒影，歌曲播过的部分用它封面的颜色；生成进度画成一次日出，太阳随真实进度升起。
+- “设置 › 常规”里每套主题有自己的小景；标题改用随应用打包的衬线字体。
+- Ocho 入口停在播放条和时间轴上方，不再盖住波形末尾。
+
 ## [1.0.0] - 2026-12-22
 
 ### English

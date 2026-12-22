@@ -109,7 +109,7 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
     actions={voices && count > 0 ? voiceActions : voices ? undefined : controls}
     pageRef={voices ? pageRef : undefined} searchRef={voices ? searchRef : undefined} searchKeys={voices ? searchKeys : undefined} searchAria={voices ? searchAria : undefined}
     query={query} onQueryChange={onQueryChange} searchLabel={t(voices ? '@yovoice.library.searchVoices' : quick ? '@yovoice.library.searchGenerations' : '@yovoice.library.searchHistory')}
-    hasItems={count > 0} hasResults={(voices ? filteredVoices : filteredHistory).length > 0} layout="tickets"
+    scene={voices ? 'voices' : undefined} count={count} hasItems={count > 0} hasResults={(voices ? filteredVoices : filteredHistory).length > 0} layout="tickets"
     noResults={t('@yovoice.library.noSearchResults')}
     empty={<LibraryEmpty icon={<Clock3 />} art={voices ? <WaveRing seed="empty-voice" duration={12}><HStack className="empty-ring-mark" gap={0} hAlign="center" vAlign="center"><Mic /></HStack></WaveRing> : undefined} title={t(voices ? '@yovoice.library.emptyVoicesTitle' : quick ? '@yovoice.library.emptyGenerationsTitle' : '@yovoice.library.emptyHistoryTitle')}
       action={voices ? addButton(t('@yovoice.library.addFirstVoice')) : null} />}>

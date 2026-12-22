@@ -27,7 +27,7 @@
   .content-frame { height: 100%; min-height: 0; }
   .settings-page,.library-page { flex: 1; padding: var(--spacing-5) var(--spacing-10) var(--spacing-10); width: 100%; max-width: calc(var(--spacing-10) * 24); margin-inline: auto; overflow: hidden; min-height: 0; }
   .library-page > .library-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .settings-page h1,.library-page h1 { font-size: var(--font-size-2xl); }
+  .settings-page h1,.library-page h1 { font-family: var(--app-title-family); font-size: var(--font-size-4xl); font-weight: var(--font-weight-semibold); line-height: 1.2; letter-spacing: 0; }
   .workbench .lucide:not(.voice-mark) { stroke-width: 1.6; }
   .settings-page > *,.library-page > * { flex-shrink: 0; }
   /* 资源页：整页滚动，试听播放器贴在底部；名称过长时截断，状态与辅助文字用次要色。 */
