@@ -45,6 +45,7 @@ test('应用更新：发现新版本提示下载进度，就绪后查看更新�
   await expect(notice).toContainText('新版本 0.3.0 已准备好，重启即可更新');
   await expect(sidebar.getByRole('button', { name: '重启并更新' })).toBeVisible();
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '关于', exact: true }).click();
   await expect(page.getByTestId('update-status')).toHaveText('0.3.0 已准备好');
   await notice.getByRole('button', { name: '重启并更新' }).click();
   expect(await page.evaluate(() => window.__workbenchUpdateCalls)).toEqual(['app.update.install']);
@@ -59,6 +60,7 @@ test('应用更新：设置页检查更新、失败重试与更新后的新功�
   await page.goto('/');
   await push(page, { status: 'latest', checkedAt: '2026-10-12T08:00:00Z' });
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '关于', exact: true }).click();
   const status = page.getByTestId('update-status');
   await expect(status).toContainText('已是最新版本');
   await page.getByRole('button', { name: '检查更新', exact: true }).click();

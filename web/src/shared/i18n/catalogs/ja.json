@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "アプリのデータディレクトリ / models"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "診断"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "ダウンロード未完了"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "モデルやランタイムのダウンロード、AI サービスに使用されます。"
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "環境設定"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "追加済み"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "{name} の役割"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "診断"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "問題を報告するときに添付してください。"
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "名前、精度、用途で検索"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "データフォルダーが見つからないか、利用できません：{path}。外付けドライブにある場合は再接続してください。フォルダーが削除された場合は、yovoice を終了して再度開き、続け方を選んでください。"
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "ディスクがいっぱいのため、変更を保存できませんでした。ディスクの空き容量を増やすか、設定 › 一般 › ストレージ で残留ファイルを削除するかデータフォルダーを大きなドライブに移動してから、もう一度お試しください。"
+    "defaultMessage": "ディスクがいっぱいのため、変更を保存できませんでした。ディスクの空き容量を増やすか、設定 › ストレージ で残留ファイルを削除するかデータフォルダーを大きなドライブに移動してから、もう一度お試しください。"
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "データディレクトリが移動されました。続ける前に yovoice を完全に終了して再度開いてください。"
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "ログ"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "ログを表示"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "アプリ"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "生成と認識"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "接続"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "データ"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "情報"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "使用容量"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "キャッシュ"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "認識前の処理"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "ファイルの上限"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "改行"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "時刻"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho は編集中の作品を把握し、削除・ダウンロード・設定変更の前に確認します。"
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "動作"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "先回りの提案"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "文字起こし"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "ファイルの上限と字幕の改行方法です。改行の設定は新しい文字起こしと、まだ編集していない文字起こしに適用されます。"
+    "defaultMessage": "新しい文字起こしと、まだ編集していない文字起こしに適用されます。"
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "ファイル上限（MB）"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "文字を認識できませんでした。音声がはっきり入っているか確認してください"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "音声・動画ファイルは {size} 未満にしてください。上限は「設定 › 一般 › 文字起こし」で変更できます。"
+    "defaultMessage": "音声・動画ファイルは {size} 未満にしてください。上限は「設定 › 文字起こし」で変更できます。"
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "音声・動画の長さは {minutes} 分以内にしてください。上限は「設定 › 一般 › 文字起こし」で変更できます。"
+    "defaultMessage": "音声・動画の長さは {minutes} 分以内にしてください。上限は「設定 › 文字起こし」で変更できます。"
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "この文字起こしは削除されたか、字幕ファイルが見つかりません"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "外観"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "テーマ"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "ワークベンチ全体の配色をすぐに切り替えます。オープニングアニメーションはブランドカラーのままです。"
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "システムに合わせる"

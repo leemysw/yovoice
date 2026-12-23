@@ -40,7 +40,7 @@
   * { scrollbar-width: none; }
   *::-webkit-scrollbar { display: none; }
   /* 主要的纵向滚动区保留一条细的浅色滚动条，提示内容还能往下滚、也方便拖动；标准属性生效时 Chromium 不再采用上面的 ::-webkit-scrollbar。 */
-  :is(.inspector-scroll, .recent-projects, .assistant-body, .assistant-history-list, .library-page > .library-content, .settings-page > [role="tabpanel"], .music-editor, .score-editor, .subtitle-editor, .ai-detail) { scrollbar-width: thin; scrollbar-color: var(--color-border-emphasized) transparent; }
+  :is(.inspector-scroll, .recent-projects, .assistant-body, .assistant-history-list, .library-page > .library-content, .settings-content > [role="tabpanel"], .settings-nav, .music-editor, .score-editor, .subtitle-editor, .ai-detail) { scrollbar-width: thin; scrollbar-color: var(--color-border-emphasized) transparent; }
   body, input, textarea, button { font-family: var(--app-font); }
   body { -webkit-font-smoothing: antialiased; color: var(--app-ink); background: var(--app-paper); font-size: var(--app-ui-font); }
   h1,h2,h3,h4,p { margin: 0; }

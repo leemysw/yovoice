@@ -14,6 +14,7 @@ test('设置里切换主题立即生效、保存到偏好，刷新后保持；�
   // 默认跟随系统，浅色系统下是纸白。
   await expect(root(page)).toHaveAttribute('data-astryx-theme', 'yovoice-paper');
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '外观', exact: true }).click();
   const options = page.getByTestId('theme-options');
   await expect(options.getByRole('checkbox', { name: '跟随系统' })).toBeChecked();
   await expect(options.getByRole('checkbox')).toHaveCount(7);
@@ -37,6 +38,7 @@ test('设置里切换主题立即生效、保存到偏好，刷新后保持；�
 
   // 回到跟随系统：偏好里不再记录主题，系统换成深色时改用夜墨。
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '外观', exact: true }).click();
   await pick(page, '跟随系统');
   await expect.poll(() => saved(page)).toBe('system');
   await expect(root(page)).toHaveAttribute('data-astryx-theme', 'yovoice-paper');

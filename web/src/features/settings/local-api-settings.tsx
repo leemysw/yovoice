@@ -13,7 +13,7 @@ import { formatCallError } from '../../shared/i18n/format';
 import type { LocalAPIStatus } from '../../shared/workbench';
 import { SettingsGroup, SettingsRow } from '../../shared/ui/settings-group';
 
-// 设置 › 通用里的“本机接口”：在 127.0.0.1 上开放 HTTP / MCP 接口，供本机其他软件调用语音生成。
+// 设置 › 本机接口：在 127.0.0.1 上开放 HTTP / MCP 接口，供本机其他软件调用语音生成。
 export function LocalAPISettings({ run }: { run: (task: () => Promise<unknown>) => void }) {
   const t = useTranslator();
   const [status, setStatus] = useState<LocalAPIStatus | null>(null);
@@ -28,7 +28,7 @@ export function LocalAPISettings({ run }: { run: (task: () => Promise<unknown>) 
   const load = () => call<LocalAPIStatus>('localApi.get').then(next => { setStatus(next); setPort(String(next.port)); setLoadError(null); }).catch(setLoadError);
   useEffect(() => { void call<LocalAPIStatus>('localApi.get').then(next => { setStatus(next); setPort(String(next.port)); }).catch(setLoadError); }, []);
   if (!status) {
-    return loadError ? <SettingsGroup title={t('@yovoice.settings.localApi')}>
+    return loadError ? <SettingsGroup>
       <SettingsRow label={t('@yovoice.settings.localApiEnabled')} hint={formatCallError(t, parseCallError(loadError))}>
         <Button size="sm" label={t('@yovoice.app.pageError.retry')} icon={<RefreshCw size={16} />} onClick={() => { void load(); }} />
       </SettingsRow>
@@ -56,7 +56,7 @@ export function LocalAPISettings({ run }: { run: (task: () => Promise<unknown>) 
   const address = `http://127.0.0.1:${status.port}`;
   const hint = status.error ? formatCallError(t, parseCallError(status.error))
     : status.running ? t('@yovoice.settings.localApiRunning', { url: status.url ?? address }) : t('@yovoice.settings.localApiOff');
-  return <SettingsGroup title={t('@yovoice.settings.localApi')} description={t('@yovoice.settings.localApiIntro')}>
+  return <SettingsGroup description={t('@yovoice.settings.localApiIntro')}>
     <SettingsRow label={t('@yovoice.settings.localApiEnabled')} hint={<Text type="inherit" color="inherit" data-testid="local-api-status" data-running={String(status.running)}>{hint}</Text>}>
       {status.running ? <StatusDot variant="success" label={t('@yovoice.settings.localApiRunningShort')} /> : status.error ? <StatusDot variant="error" label={t('@yovoice.settings.localApiFailed')} /> : null}
       <Switch label={t('@yovoice.settings.localApiEnabled')} isLabelHidden value={status.enabled} isLoading={toggling} isDisabled={toggling} onChange={enabled => { setToggling(true); save('localApi.save', { enabled, port: Number(port.trim()) }); }} />

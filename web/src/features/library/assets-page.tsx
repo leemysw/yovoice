@@ -171,10 +171,10 @@ export function AssetsPage({ state, active, run, onError, openProject }: {
   // 一行工具栏：搜索与筛选在左，合计与刷新在右；表格区域自己滚动，表头、分页和试听条固定。
   return <VStack className="settings-panel assets-page" gap={3} data-testid="assets-page" id="assets-panel" role="tabpanel" aria-label={t('@yovoice.nav.assets')}>
     <HStack className="asset-toolbar" gap={2} vAlign="center" wrap="wrap">
-      <TextInput size="sm" label={t('@yovoice.assets.search')} isLabelHidden value={text} onChange={filter(setText)} placeholder={t('@yovoice.assets.searchPlaceholder')} width="calc(var(--spacing-10) * 5)" />
-      <Selector size="sm" label={t('@yovoice.assets.col.kind')} isLabelHidden value={kind} onChange={filter(setKind)} width="calc(var(--spacing-10) * 3.5)"
+      <TextInput size="sm" label={t('@yovoice.assets.search')} isLabelHidden value={text} onChange={filter(setText)} placeholder={t('@yovoice.assets.searchPlaceholder')} width="calc(var(--spacing-10) * 4)" />
+      <Selector size="sm" label={t('@yovoice.assets.col.kind')} isLabelHidden value={kind} onChange={filter(setKind)} width="calc(var(--spacing-10) * 3)"
         options={[{ value: '', label: t('@yovoice.assets.allKinds') }, ...kinds.map(value => ({ value, label: totals.byKind.has(value) ? `${kindLabel(value)} · ${totals.byKind.get(value)!.count}` : kindLabel(value) }))]} />
-      <Selector size="sm" label={t('@yovoice.assets.col.project')} isLabelHidden value={project} onChange={filter(setProject)} width="calc(var(--spacing-10) * 4)"
+      <Selector size="sm" label={t('@yovoice.assets.col.project')} isLabelHidden value={project} onChange={filter(setProject)} width="calc(var(--spacing-10) * 3.5)"
         options={[{ value: '', label: t('@yovoice.assets.allProjects') }, ...projects.filter(([, title]) => title).map(([value, label]) => ({ value, label })), ...(projects.some(([, title]) => !title) ? [{ value: '-', label: t('@yovoice.assets.sourceMissing') }] : [])]} />
       <Selector size="sm" label={t('@yovoice.assets.usage')} isLabelHidden value={usage} onChange={filter(setUsage)} width="calc(var(--spacing-10) * 3)"
         options={[{ value: '', label: t('@yovoice.assets.usage.all') }, { value: 'unused', label: t('@yovoice.assets.status.unused') }, { value: 'used', label: t('@yovoice.assets.status.used') }]} />

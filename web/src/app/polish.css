@@ -28,7 +28,7 @@ p, small, .subtitle, .helper, .assistant-answer, .assistant-notice, .assistant-n
 浏览器不支持滚动驱动动画时保持原样（无渐隐）。
 Windows 上 WebView2/Chrome 合成这层蒙版时会把整块可视区画成黑色，只剩渐隐处透出内容，因此在 Windows 上不加渐隐。 */
 @supports (animation-timeline: scroll()) {
-  :root:not([data-os="windows"]) :is(.inspector-scroll, .recent-projects, .assistant-body, .assistant-history-list, .library-page > .library-content, .settings-page > [role="tabpanel"], .music-editor, .score-editor, .subtitle-editor, .ai-detail) {
+  :root:not([data-os="windows"]) :is(.inspector-scroll, .recent-projects, .assistant-body, .assistant-history-list, .library-page > .library-content, .settings-content > [role="tabpanel"], .settings-nav, .music-editor, .score-editor, .subtitle-editor, .ai-detail) {
     animation: app-fade-top linear both, app-fade-bottom linear both;
     animation-timeline: scroll(self block), scroll(self block);
     animation-range: 0 var(--app-fade-size), calc(100% - var(--app-fade-size)) 100%;

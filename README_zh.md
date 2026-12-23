@@ -66,7 +66,7 @@ yovoice 是一款适用于 macOS、Windows 和 Linux 的开源、本地优先（
 - **12 种界面语言** — 简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil)、Русский、Italiano 和 Tiếng Việt，可在设置中随时切换，无需重启。
 
 <p align="center"><img src="docs/images/readme/themes-zh.webp" width="100%" alt="同一个页面在六套内置主题里的样子" /></p>
-<p align="center"><sub>六套内置主题，有浅有深。在“设置 › 常规”里挑一套，也可以跟随系统。</sub></p>
+<p align="center"><sub>六套内置主题，有浅有深。在“设置 › 外观”里挑一套，也可以跟随系统。</sub></p>
 
 ---
 

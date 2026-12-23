@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "Cartella dati dell’app / models"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Diagnostica"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Download incompleto"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Usato per scaricare modelli e runtime e per i servizi IA."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Preferenze"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Aggiunti"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Ruolo per {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Diagnostica"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Allegali quando segnali un problema."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Cerca per nome, precisione o uso"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "La cartella dei dati manca o non è disponibile: {path}. Se si trova su un’unità esterna, ricollegala; se la cartella è stata eliminata, chiudi e riapri yovoice per scegliere come procedere."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "Il disco è pieno, quindi la modifica non è stata salvata. Libera spazio su disco, oppure usa Impostazioni › Generali › Archiviazione per pulire i file residui o spostare la cartella dei dati su un’unità più grande, poi riprova."
+    "defaultMessage": "Il disco è pieno, quindi la modifica non è stata salvata. Libera spazio su disco, oppure usa Impostazioni › Archiviazione per pulire i file residui o spostare la cartella dei dati su un’unità più grande, poi riprova."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "La cartella dei dati è stata spostata. Chiudi completamente yovoice e riaprilo prima di continuare."
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Log"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "Visualizza log"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "App"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Generazione"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Connessioni"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Dati"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "Informazioni"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Spazio usato"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Cache"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Prima del riconoscimento"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "Limiti dei file"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Interruzioni di riga"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Ora"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho vede cosa stai modificando e chiede prima di eliminare, scaricare o cambiare impostazioni."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Comportamento"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Suggerimenti proattivi"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "Trascrizione"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "Limiti dei file e suddivisione dei sottotitoli in righe. Le impostazioni delle righe valgono per le nuove trascrizioni e per quelle non ancora modificate."
+    "defaultMessage": "Si applica alle nuove trascrizioni e a quelle non ancora modificate."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Dimensione massima (MB)"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "Nessun parlato riconosciuto. Verifica che l’audio contenga una voce chiara"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "I file audio o video devono essere inferiori a {size}. Puoi modificare il limite in Impostazioni › Generali › Trascrizione."
+    "defaultMessage": "I file audio o video devono essere inferiori a {size}. Puoi modificare il limite in Impostazioni › Trascrizione."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "L’audio o il video deve durare al massimo {minutes} minuti. Puoi modificare il limite in Impostazioni › Generali › Trascrizione."
+    "defaultMessage": "L’audio o il video deve durare al massimo {minutes} minuti. Puoi modificare il limite in Impostazioni › Trascrizione."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "Questa trascrizione è stata eliminata o manca il file dei sottotitoli"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Aspetto"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Tema"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Cambia subito i colori di tutto lo spazio di lavoro. L’animazione iniziale mantiene i colori del marchio."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Come il sistema"

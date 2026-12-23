@@ -8,7 +8,7 @@
 
 - The Music, Stories, Transcribe and My voices pages have artwork that grows with your work: a note for each song, a lantern boat for each story, a line of text for each transcript and a ripple for each voice. An empty page shows it full size, and it folds away as you scroll down.
 - The player waveform has a dotted reflection, and the played part of a song takes the colours of its cover. Generation progress is shown as a sunrise that rises with the real progress.
-- Each theme in Settings › General has its own small scene, and titles are set in a serif typeface bundled with the app.
+- Each theme in Settings › Appearance has its own small scene, and titles are set in a serif typeface bundled with the app.
 - Ocho runs on a new runtime (v0.2.0) that is steadier in long conversations and with some compatible AI services, and it brings its own file search tool.
 - The loading screen shows a still line that unfolds into the ribbon from the app icon.
 - The Ocho button now sits above the player and timeline instead of covering the end of the waveform.
@@ -20,6 +20,7 @@
 - When listening to a melody score, the melody now plays on guitar by default; you can also pick voice, piano, strings or woodwinds.
 - Arrangement tracks group the bars an instrument plays into one coloured block, so you can see where it comes in and stops, and levels are small faders instead of numbers.
 - The arrangement tracks show bar numbers, an icon for each instrument family and clearer colours, and an empty arrangement opens on an illustrated page with ways to begin. The Beats and bars panel is one line until you open it, and its settings line up in two columns.
+- Settings is regrouped, with a side navigation in place of the row of tabs. Appearance, Transcribe, Local API, Storage and About have their own pages, and Storage shows what takes up space as a bar. The artwork above is a row of faders; when you change pages, the sun rolls to the one you opened.
 - Community Music draws the groove under the stylus as a set of fine lines that rise with the song, with the turns just played receding behind it, and tags sit on one quiet line.
 - Fixed: when Ocho finished writing while a project was still opening or saving, the editor could keep showing the old content.
 - The lyrics box fills the window. History rows keep only play and a menu, recent projects show what kind they are, and lyrics in Community Music are easier to read.
@@ -28,7 +29,7 @@
 
 - 音乐生成、故事配音、语音转写和我的声音的页头有了会随作品变多的画：一首歌一个音符，一个故事一条点灯的小船，一份转写一行字，一个声音一圈涟漪。空页面里画会放大，列表往下滚时收起。
 - 播放器波形下方有圆点组成的倒影，歌曲播过的部分用它封面的颜色；生成进度画成一次日出，太阳随真实进度升起。
-- “设置 › 常规”里每套主题有自己的小景；标题改用随应用打包的衬线字体。
+- “设置 › 外观”里每套主题有自己的小景；标题改用随应用打包的衬线字体。
 - Ocho 换上新版运行时（v0.2.0）：长对话和部分兼容接口更稳，并自带文件搜索工具。
 - 启动画面换成一条静止的线，展开后折成应用图标里的那条丝带。
 - Ocho 入口停在播放条和时间轴上方，不再盖住波形末尾。
@@ -40,6 +41,7 @@
 - 试听旋律谱默认用吉他弹旋律，也可以换成人声、钢琴、弦乐或木管。
 - 编曲轨道把连着演奏的小节合成一个色块，每个声部从哪里进、到哪里停一眼可见；电平从数字改成小推子。
 - 编曲轨道标出小节号，图标按乐器族区分，声部颜色更好认；空的编曲打开是一页插画，写明怎么开始；“节拍与小节”平时只占一行，点“调整”展开成对齐的两列。
+- 设置页重新分组，左侧导航代替一排标签。外观、语音转写、本机接口、存储和关于各自成页，存储用一条占用条显示空间花在哪。页头是一排推子，换页时太阳滚到打开的那一页。
 - 社区音乐唱针下的波形改成一组细纹，随歌声起伏，刚放过的几圈退在后面；标签收成一行小字。
 - 修复：作品刚打开、还在保存时 Ocho 正好写完，编辑器可能停在旧内容。
 - 歌词框随窗口撑满；历史记录每行只留试听和菜单；最近作品前面有类型图标；社区音乐的歌词更清楚。

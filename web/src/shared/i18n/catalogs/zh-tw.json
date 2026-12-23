@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "應用程式資料目錄 / models"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "診斷記錄檔"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "下載未完成"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "下載模型、核心和存取 AI 服務時使用。"
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "偏好設定"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "已新增"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "{name} 的角色"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "診斷"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "回報問題時可附上記錄。"
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "搜尋名稱、精度或用途"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "資料目錄已不存在或無法存取：{path}。如果位於外接磁碟上請重新連接；若目錄已被刪除，請結束後重新開啟 yovoice 選擇處理方式。"
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "磁碟空間不足，內容未能儲存。請清理磁碟空間，或在「設定 › 一般 › 儲存空間」中清理殘留、將資料目錄遷移到空間更大的磁碟後重試。"
+    "defaultMessage": "磁碟空間不足，內容未能儲存。請清理磁碟空間，或在「設定 › 儲存空間」中清理殘留、將資料目錄遷移到空間更大的磁碟後重試。"
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "資料目錄已遷移，請完全結束 yovoice 並重新開啟後再繼續操作。"
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "日誌"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "查看日誌"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "應用程式"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "生成與辨識"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "連線"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "資料"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "關於"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "占用空間"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "快取"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "辨識前處理"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "檔案上限"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "斷句"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "時間"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho 能看到你正在編輯的作品，刪除、下載和修改設定前會先確認。"
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "行為"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "主動提示"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "語音轉寫"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "轉寫的檔案上限與字幕斷句方式。斷句參數用於新的轉寫，以及尚未編輯過的轉寫。"
+    "defaultMessage": "用於新的轉寫，以及還沒編輯過的轉寫。"
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "檔案上限（MB）"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "沒有辨識出文字，請確認音訊裡有清晰的人聲"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "音訊或影片檔案需小於 {size}。可以在「設定 › 一般 › 語音轉寫」中調整上限。"
+    "defaultMessage": "音訊或影片檔案需小於 {size}。可以在「設定 › 語音轉寫」中調整上限。"
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "音訊或影片長度需在 {minutes} 分鐘以內。可以在「設定 › 一般 › 語音轉寫」中調整上限。"
+    "defaultMessage": "音訊或影片長度需在 {minutes} 分鐘以內。可以在「設定 › 語音轉寫」中調整上限。"
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "這份轉寫已刪除或字幕檔遺失"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "外觀"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "主題"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "切換整個工作台的配色，立即生效；開場動畫保持品牌色。"
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "跟隨系統"

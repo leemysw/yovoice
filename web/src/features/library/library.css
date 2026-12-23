@@ -55,6 +55,9 @@
     .empty-art { animation: none; }
   }
   .empty-icon svg { width: var(--spacing-10); height: var(--spacing-10); stroke-width: 1; }
+  /* 右侧的合计与按钮放不下时整组换到下一行，不挤压、不盖住筛选。 */
+  .asset-toolbar > .grow { flex: 1 0 auto; }
+  .asset-toolbar .asset-muted { white-space: nowrap; }
   .asset-table { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
   /* 列宽按内容撑开：pixel() 只当下限，名称列吃剩余宽度并保持截断，各语言的表头、类型和状态都不被截断。 */
   .asset-table table { table-layout: auto; }
