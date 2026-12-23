@@ -33,8 +33,10 @@ test('导入新作品、统一角色映射、逐句分配和重载持久化', as
   await page.reload();
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '故事配音', exact: true }).click();
-  await page.locator('.editor-status').getByLabel('字幕文件').setInputFiles({ name: '对话.vtt', mimeType: 'text/vtt', buffer: Buffer.from('WEBVTT\n\n00:00.000 --> 00:01.000\n<v Alice>你好\n\n00:01.000 --> 00:02.000\n<v Bob>再见') });
+  await page.locator('.story-start').getByLabel('字幕文件').setInputFiles({ name: '对话.vtt', mimeType: 'text/vtt', buffer: Buffer.from('WEBVTT\n\n00:00.000 --> 00:01.000\n<v Alice>你好\n\n00:01.000 --> 00:02.000\n<v Bob>再见') });
+  // 空故事里导入字幕：填进当前这个作品，不留下一个空的。
   await expect(page.getByLabel('作品名称')).toHaveValue('对话');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).drafts.filter((d: { kind?: string }) => d.kind === 'story').length)).toBe(1);
   await page.getByRole('button', { name: '说话人设置', exact: true }).click();
   const speaker = page.getByRole('combobox', { name: '说话人 1 (Alice)', exact: true });
   await speaker.click();
@@ -77,8 +79,8 @@ test('导入新作品、统一角色映射、逐句分配和重载持久化', as
   await expect(page.getByText('已保存', { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('subtitle-editor-narrow.png') });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).drafts);
-  expect(saved).toHaveLength(3);
-  expect(saved[2].text).toBe(state.drafts[0].text);
+  expect(saved).toHaveLength(2);
+  expect(saved[1].text).toBe(state.drafts[0].text);
   expect(saved[0].subtitles.speakers[0].settings.voiceDescription).toBe('温柔');
   expect(saved[0].subtitles.cues[1].speakerId).toBe(saved[0].subtitles.speakers[2].id);
   await page.locator('.editor-status').getByLabel('字幕文件').setInputFiles({ name: 'bad.srt', mimeType: 'text/plain', buffer: Buffer.from('invalid') });

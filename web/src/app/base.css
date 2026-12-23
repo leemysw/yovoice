@@ -81,6 +81,8 @@
   .astryx-button[data-size="sm"] svg { width: calc(var(--spacing-3) + var(--spacing-0-5)); height: calc(var(--spacing-3) + var(--spacing-0-5)); flex-shrink: 0; }
   .astryx-button[data-size="md"] svg, .astryx-button:not([data-size]) svg { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; }
   .astryx-dropdown-menu-item svg, [role="menuitem"] svg, [role="menu"] svg { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; stroke-width: 1.5; }
+  /* 搜索框的放大镜和按钮图标一样大，颜色退到辅助文字一档。 */
+  .astryx-text-input > .lucide { flex-shrink: 0; width: var(--spacing-4); height: var(--spacing-4); color: var(--app-muted); }
   .astryx-text-area-control { border: 0; background: var(--app-surface); border-radius: var(--radius-container); padding: var(--spacing-3); resize: none; box-shadow: none; }
   .astryx-text-area textarea { line-height: 1.8; font-family: var(--app-font); font-size: var(--app-ui-font); }
   .astryx-segmented-control { width: 100%; padding: calc(var(--spacing-1) / 2); border-radius: var(--radius-element); background: var(--app-surface); border: var(--border-width) solid var(--app-line); }

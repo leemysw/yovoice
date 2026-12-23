@@ -12,6 +12,10 @@
 - Ocho runs on a new runtime (v0.2.0) that is steadier in long conversations and with some compatible AI services, and it brings its own file search tool.
 - The loading screen shows a still line that unfolds into the ribbon from the app icon.
 - The Ocho button now sits above the player and timeline instead of covering the end of the waveform.
+- When a model or the inference engine is missing, a ticket under the Generate button names it and takes you to the download. The model and engine now come before reference audio.
+- A new story opens on a moonlit lake with three ways to begin: write the first line, import a book or import subtitles. Subtitles go into the open story instead of a new one.
+- Story timeline clips show their full waveform, coloured by speaker.
+- The lyrics box fills the window. History rows keep only play and a menu, recent projects show what kind they are, and lyrics in Community Music are easier to read.
 
 ### 简体中文
 
@@ -21,6 +25,10 @@
 - Ocho 换上新版运行时（v0.2.0）：长对话和部分兼容接口更稳，并自带文件搜索工具。
 - 启动画面换成一条静止的线，展开后折成应用图标里的那条丝带。
 - Ocho 入口停在播放条和时间轴上方，不再盖住波形末尾。
+- 缺模型或推理引擎时，生成按钮下方有一张小票写明缺哪个，点一下就去下载；现在先补模型和引擎，再选参考音频。
+- 新故事打开是一片月夜湖面，可以写第一句、导入小说或导入字幕；导入的字幕直接填进当前故事，不再另建作品。
+- 故事时间线上的片段显示完整波形，并按说话人分颜色。
+- 歌词框随窗口撑满；历史记录每行只留试听和菜单；最近作品前面有类型图标；社区音乐的歌词更清楚。
 
 ## [1.0.0] - 2026-12-22
 

@@ -22,7 +22,7 @@ test('新建五种作品、取消导入、卡片菜单与重命名独立保存',
   await page.getByTestId('nav-new').press('Enter');
   await page.getByRole('menuitem', { name: '故事配音', exact: true }).click();
   await page.getByLabel('作品名称').fill('雨夜故事');
-  await page.getByRole('button', { name: '新增台词', exact: true }).click();
+  await page.getByRole('button', { name: '写第一句', exact: true }).click();
   await page.getByLabel('第 1 句台词').fill('第一句。第二句。');
   await page.getByLabel('第 1 句台词').evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(4, 4));
   await page.getByLabel('第 1 句台词').press('Enter');

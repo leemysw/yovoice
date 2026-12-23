@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { Plus, Save } from 'lucide-react';
@@ -15,8 +15,10 @@ const MusicInspector = lazy(() => import('../features/music/music-inspector').th
 const ScoreInspector = lazy(() => import('../features/score/score-inspector').then(module => ({ default: module.ScoreInspector })));
 
 // 工作区右侧的检查器：按作品类型挑选编曲、音乐/音效或语音检查器；语音检查器顶部带角色与演绎的选择。
-export function InspectorSlot({ draft, setDraft, change, state, catalog, generate, run, openSettings, setShowInspector, advanced, setAdvanced, cues, selectedCharacter, setVoicePicker, audition, createVoice, openCharacter, applyCharacter, characterSelectorId }: Pick<DraftSession, 'draft' | 'setDraft' | 'change'> & {
-  state: State; catalog: ModelPackage[]; generate: () => void; run: (action: () => Promise<unknown>) => void; openSettings: (modelId?: string, requested?: string) => void;
+export function InspectorSlot({ draft, setDraft, change, state, catalog, generate, gap, run, openSettings, setShowInspector, advanced, setAdvanced, cues, selectedCharacter, setVoicePicker, audition, createVoice, openCharacter, applyCharacter, characterSelectorId }: Pick<DraftSession, 'draft' | 'setDraft' | 'change'> & {
+  state: State; catalog: ModelPackage[]; generate: () => void;
+  /** 还缺模型或引擎时，生成按钮下方的说明。 */
+  gap: ReactNode; run: (action: () => Promise<unknown>) => void; openSettings: (modelId?: string, requested?: string) => void;
   setShowInspector: (show: boolean) => void; advanced: boolean; setAdvanced: (value: boolean) => void;
   cues: Pick<StoryCueEditing, 'activeCue' | 'activeSpeaker' | 'selectedCue' | 'inspectorDraft' | 'changeSpeaker'>; selectedCharacter: string | null;
   setVoicePicker: (picker: 'voice' | 'emotion') => void; audition: (value: Track) => void;
@@ -34,7 +36,7 @@ export function InspectorSlot({ draft, setDraft, change, state, catalog, generat
   const performances = currentCharacter?.performances ?? [];
   // 选择角色快捷键只给语音生成作品，故事不提示。
   const characterAria = useHotkeyAria('create.character');
-  return <Suspense fallback={null}>{scoring ? <ScoreInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} close={() => setShowInspector(false)} /> : music || soundEffects ? <MusicInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} upgradeEngine={() => openSettings(draft.modelId, 'engine')} manageLora={() => openSettings(draft.modelId, 'lora-models')} close={() => setShowInspector(false)} advanced={advanced} setAdvanced={setAdvanced} soundEffects={soundEffects} /> : <Inspector libraryActions={<VStack gap={2}>
+  return <Suspense fallback={null}>{scoring ? <ScoreInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} gap={gap} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} close={() => setShowInspector(false)} /> : music || soundEffects ? <MusicInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} gap={gap} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} manageLora={() => openSettings(draft.modelId, 'lora-models')} close={() => setShowInspector(false)} advanced={advanced} setAdvanced={setAdvanced} soundEffects={soundEffects} /> : <Inspector libraryActions={<VStack gap={2}>
     {activeSpeaker ? <HStack gap={2} vAlign="center"><SpeakerAvatar seed={activeSpeaker.characterId ?? `${draft.id}:${activeSpeaker.id}`} /><h3>{activeSpeaker.sourceName || t('@yovoice.subtitle.speaker', { n: draft.subtitles!.speakers.indexOf(activeSpeaker) + 1 })}</h3></HStack> : null}
     <Selector id={characterSelectorId} aria-keyshortcuts={draft.subtitles ? undefined : characterAria} label={t('@yovoice.character.choose')} isLabelHidden placeholder={t('@yovoice.character.choose')} value={activeSpeaker?.characterId ?? selectedCharacter ?? ''}
       options={[...state.characters.map(c => ({ value: c.id, label: c.name })), ...(state.characters.length ? [{ type: 'divider' as const }] : []), { value: 'new-voice', label: t('@yovoice.character.new'), icon: Plus }, { value: 'save-voice', label: t('@yovoice.character.saveAs'), icon: Save }]}
@@ -46,5 +48,5 @@ export function InspectorSlot({ draft, setDraft, change, state, catalog, generat
         if (activeSpeaker) setDraft(current => ({ ...current, subtitles: { ...current.subtitles!, cues: current.subtitles!.cues.map((cue, index) => index === selectedCue ? { ...cue, performance } : cue) } }));
         else if (currentCharacter) change({ ...performanceSettings(currentCharacter.settings, performance), performance });
       }} /> : null}
-  </VStack>} catalog={catalog} close={() => setShowInspector(false)} draft={inspectorDraft} state={state} change={changeSpeaker} chooseVoice={() => setVoicePicker('voice')} chooseEmotion={() => setVoicePicker('emotion')} play={audition} generate={generate} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(inspectorDraft.modelId)} advanced={advanced} setAdvanced={setAdvanced} generateHotkey={projectKind(draft) === 'story' ? 'story.generate' : 'create.generate'} />}</Suspense>;
+  </VStack>} catalog={catalog} close={() => setShowInspector(false)} draft={inspectorDraft} state={state} change={changeSpeaker} chooseVoice={() => setVoicePicker('voice')} chooseEmotion={() => setVoicePicker('emotion')} play={audition} generate={generate} gap={gap} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(inspectorDraft.modelId)} advanced={advanced} setAdvanced={setAdvanced} generateHotkey={projectKind(draft) === 'story' ? 'story.generate' : 'create.generate'} />}</Suspense>;
 }

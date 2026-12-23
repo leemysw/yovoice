@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode, type Ref, type UIEvent } from 'react';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { TextInput } from '@astryxdesign/core/TextInput';
+import { useTranslator } from '@astryxdesign/core/i18n';
 import { Search } from 'lucide-react';
 import { withHotkey } from '../../shared/hotkeys/hotkeys';
 import { SceneCanvas } from '../../shared/ui/scene-canvas';
@@ -44,6 +45,7 @@ export function Ticket({ cover, coverClassName = '', eyebrow, title, excerpt, ac
   cover: ReactNode; coverClassName?: string; eyebrow?: ReactNode; title: ReactNode; excerpt?: string; actions?: ReactNode;
   stub?: ReactNode; stubActions?: ReactNode; className?: string; index?: number; itemId?: string; selected?: boolean; onSelect?: () => void;
 }) {
+  const t = useTranslator();
   return <HStack className={`library-entry ticket ${className}`} gap={0} style={{ '--ticket-index': Math.min(index, 10) } as CSSProperties}
     data-ticket-id={itemId} data-selected={onSelect ? !!selected : undefined} onPointerDown={onSelect} onFocus={onSelect}>
     <HStack className="ticket-main grow" gap={4} vAlign="center">
@@ -51,7 +53,7 @@ export function Ticket({ cover, coverClassName = '', eyebrow, title, excerpt, ac
       <VStack className="grow ticket-body" gap={1}>
         {eyebrow ? <small className="eyebrow">{eyebrow}</small> : null}
         {title}
-        {excerpt ? <p className="project-excerpt">「{excerpt}」</p> : null}
+        {excerpt ? <p className="project-excerpt">{t('@yovoice.library.excerpt', { text: excerpt })}</p> : null}
       </VStack>
       {actions ? <HStack className="library-entry-actions ticket-inline-actions" gap={1} vAlign="center">{actions}</HStack> : null}
     </HStack>
@@ -62,9 +64,9 @@ export function Ticket({ cover, coverClassName = '', eyebrow, title, excerpt, ac
   </HStack>;
 }
 
-// 存根上的大号数字和下面一行小字。
-export function TicketStamp({ value, unit }: { value: ReactNode; unit: ReactNode }) {
-  return <VStack className="ticket-stamp" gap={0} hAlign="center"><b className="ticket-day">{value}</b><small className="eyebrow">{unit}</small></VStack>;
+// 存根上的大号数字和下面一行小字；一百分钟以上的时长多一位，用小一号的字。
+export function TicketStamp({ value, unit }: { value: string | number; unit: ReactNode }) {
+  return <VStack className="ticket-stamp" gap={0} hAlign="center"><b className="ticket-day" data-long={String(value).length > 5 || undefined}>{value}</b><small className="eyebrow">{unit}</small></VStack>;
 }
 
 /** 在页面里点一下卡片封面上的试听按钮：试听与停止的状态都在播放器里，这样空格和点按的效果完全一致。 */

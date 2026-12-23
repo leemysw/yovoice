@@ -1,3 +1,4 @@
+import { deleteFromHistory } from './project-actions';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { seedState } from './seed';
 import { emptyState } from '../src/shared/workbench';
@@ -275,7 +276,7 @@ test('音乐历史版本：工具栏进入历史页，播放页、复用和删�
   await expect(page.locator('.music-take-row')).toHaveCount(0);
   const transport = page.locator('.player .transport');
   await expect(transport.getByRole('button', { name: '打开位置', exact: true })).toBeVisible();
-  // 分享到社区是播放栏上的主按钮，不再收在菜单里。
+  // 分享到社区直接放在播放栏上，不收在菜单里。
   await expect(transport.getByRole('button', { name: '分享到社区', exact: true })).toBeVisible();
   await transport.getByRole('button', { name: '音频操作', exact: true }).click();
   // 菜单项右侧可能带快捷键徽标（⌘E、⇧⌘S），只比对名称开头。
@@ -293,7 +294,8 @@ test('音乐历史版本：工具栏进入历史页，播放页、复用和删�
   await expect(rows.nth(1).locator('.ticket-stamp')).toContainText('0:30');
 
   // 播放页：滚动歌词按段落估算时间，器乐间隔显示为省略号，关闭后回到历史页。
-  await rows.nth(1).getByRole('button', { name: '在播放页打开 style v2', exact: true }).click();
+  await rows.nth(1).getByRole('button', { name: '音频操作', exact: true }).click();
+  await page.getByRole('menuitem', { name: '播放页', exact: true }).click();
   const playing = page.getByRole('dialog', { name: `${draft.title} · 播放页` });
   await expect(playing).toBeVisible();
   await expect(playing.getByRole('list', { name: '歌词' }).getByRole('listitem')).toHaveText(['• • •', '第二版的第一句', '第二版的第二句']);
@@ -315,24 +317,24 @@ test('音乐历史版本：工具栏进入历史页，播放页、复用和删�
 
   // 复用这一版：风格和歌词写回当前作品，回到创作页。
   await rows.nth(1).getByRole('button', { name: '音频操作', exact: true }).click();
-  await expect(page.getByRole('menuitem')).toHaveText(['导出音频', '分享到社区', '分离音轨', '转为 MIDI', '改词换唱…', '复用这一版的风格和歌词']);
+  await expect(page.getByRole('menuitem')).toHaveText(['播放页', '导出音频', '分享到社区', '分离音轨', '转为 MIDI', '改词换唱…', '复用这一版的风格和歌词', '生成配置', '重命名', '打开位置', '删除音频']);
   await page.getByRole('menuitem', { name: '复用这一版的风格和歌词', exact: true }).click();
   await expect(page.getByLabel('风格', { exact: true })).toHaveValue('style v2');
   await expect(page.getByLabel('歌词', { exact: true })).toHaveValue(/第二版的第一句/);
 
   // 删除只在历史页：取消不删，确认后列表减少。
   await transport.getByRole('button', { name: '历史版本', exact: true }).click();
-  await rows.nth(2).getByRole('button', { name: `删除音频${draft.title}`, exact: true }).click();
+  await deleteFromHistory(page, rows.nth(2));
   const dialog = page.getByRole('dialog', { name: '删除这条音频？' });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: '取消', exact: true }).click();
   await expect(rows).toHaveCount(3);
-  await rows.nth(2).getByRole('button', { name: `删除音频${draft.title}`, exact: true }).click();
+  await deleteFromHistory(page, rows.nth(2));
   await page.getByRole('dialog').getByRole('button', { name: '删除音频', exact: true }).click();
   await expect(rows).toHaveCount(2);
   await expect(rows.locator('.history-meta b')).toHaveText(['版本 2', '版本 1']);
   for (let n = 2; n > 0; n--) {
-    await rows.first().getByRole('button', { name: `删除音频${draft.title}`, exact: true }).click();
+    await deleteFromHistory(page, rows.first());
     await page.getByRole('dialog').getByRole('button', { name: '删除音频', exact: true }).click();
     await expect(rows).toHaveCount(n - 1);
   }

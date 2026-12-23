@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Gérer les modèles…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Téléchargez le modèle pour générer"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Téléchargez la banque de sons pour le rendu"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Installez le moteur d’inférence pour générer"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Mettez à jour le moteur d’inférence pour générer"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Nécessite {version} ou ultérieur"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Installer"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Longueur maximale de génération"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Ajouter une réplique"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Commencez par la première réplique"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Vous pouvez aussi importer un livre et le découper en chapitres et en rôles, ou importer des sous-titres en gardant leurs temps."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Écrire la première réplique"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Voix personnalisée"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Ce modèle nécessite le moteur d’inférence {version} ou ultérieur. Mettez à jour le moteur dans les Paramètres."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "La génération musicale nécessite le moteur d’inférence {version} ou ultérieur."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Mettre à jour le moteur"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "Banque de sons"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Le rendu nécessite la banque de sons ({size})."
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
@@ -2455,6 +2476,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "interprétations"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "« {text} »"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "interprétation"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "durée"
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Lecture en cours · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Ouvrir {name} dans Lecture en cours"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Fermer Lecture en cours"

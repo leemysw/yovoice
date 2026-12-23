@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Quản lý mô hình…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Tải mô hình để tạo"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Tải SoundFont để kết xuất"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Cài công cụ suy luận để tạo"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Cập nhật công cụ suy luận để tạo"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Cần {version} trở lên"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Cài đặt"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Độ dài tạo tối đa"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Thêm dòng"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Bắt đầu từ câu thoại đầu tiên"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Bạn cũng có thể nhập sách rồi chia chương và vai, hoặc nhập phụ đề và giữ nguyên thời gian."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Viết câu đầu tiên"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Giọng tùy chỉnh"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Mô hình này cần công cụ suy luận {version} trở lên. Hãy cập nhật công cụ trong Cài đặt."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Tạo nhạc cần công cụ suy luận {version} trở lên."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Cập nhật công cụ"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "SoundFont"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Cần SoundFont ({size}) để kết xuất."
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "Nhịp độ (BPM)"
@@ -2454,6 +2475,12 @@
     "defaultMessage": "Có thay đổi chưa lưu"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "cách thể hiện"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "cách thể hiện"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Đang phát · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Mở {name} trong Đang phát"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Đóng Đang phát"

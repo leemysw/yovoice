@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Gestisci modelli…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Scarica il modello per generare"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Scarica il sound font per il rendering"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Installa il motore di inferenza per generare"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Aggiorna il motore di inferenza per generare"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Richiede {version} o successivo"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Installa"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Lunghezza massima di generazione"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Aggiungi battuta"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Inizia dalla prima battuta"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Oppure importa un libro e dividilo in capitoli e ruoli, o importa i sottotitoli mantenendo i loro tempi."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Scrivi la prima battuta"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Voce personalizzata"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Questo modello richiede il motore di inferenza {version} o successivo. Aggiorna il motore nelle Impostazioni."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "La generazione musicale richiede il motore di inferenza {version} o successivo."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Aggiorna motore"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "Sound font"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Il rendering richiede il sound font ({size})."
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
@@ -2455,6 +2476,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "stili"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "«{text}»"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "stile"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "durata"
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "In riproduzione · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Apri {name} nella schermata di riproduzione"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Chiudi In riproduzione"

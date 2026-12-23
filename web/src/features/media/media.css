@@ -45,7 +45,18 @@
   .multitrack-clip { width: 100%; height: 100%; min-width: 0; overflow: hidden; justify-content: start; cursor: grab; border-color: var(--color-border); border-radius: var(--radius-inner); padding-block: 0 var(--spacing-5); font-size: var(--font-size-xs); }
   .multitrack-clip[aria-pressed="true"] { outline: var(--border-width) solid var(--app-wave); outline-offset: calc(var(--border-width) * -1); background: color-mix(in srgb, var(--app-wave) 8%, var(--color-background-surface)); }
   .multitrack-clip .subtitle-avatar { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; }
-  .multitrack-clip .clip-waveform { position: absolute; inset: 50% 0 0; width: 100%; height: 50%; opacity: 0.4; stroke: var(--color-text-secondary); pointer-events: none; }
+  /* 带上 [data-size]：小号按钮统一把图标定成 14px（base.css），波形要盖过那条规则铺满整段。 */
+  .multitrack-clip[data-size] .clip-waveform { position: absolute; inset: 50% 0 0; width: 100%; height: 50%; opacity: 0.75; stroke: var(--clip-voice, var(--color-icon-gray)); pointer-events: none; }
+  /* 波形横向拉伸到片段宽度，线宽不跟着变，长短片段的疏密看起来一致。 */
+  .multitrack-clip .clip-waveform line { vector-effect: non-scaling-stroke; stroke-width: calc(var(--border-width) * 1.5); stroke-linecap: round; }
+  /* 不是台词的片段没有头像，图标位让给标题。 */
+  .multitrack-clip:not([data-voice]) span:has(> .clip-waveform) { width: 0; margin-inline-end: calc(var(--spacing-2) * -1); }
+  .multitrack-clip[data-voice="0"] { --clip-voice: var(--color-icon-orange); }
+  .multitrack-clip[data-voice="1"] { --clip-voice: var(--color-icon-blue); }
+  .multitrack-clip[data-voice="2"] { --clip-voice: var(--color-icon-teal); }
+  .multitrack-clip[data-voice="3"] { --clip-voice: var(--color-icon-purple); }
+  .multitrack-clip[data-voice="4"] { --clip-voice: var(--color-icon-pink); }
+  .multitrack-clip[data-voice="5"] { --clip-voice: var(--color-icon-green); }
   .multitrack-clip[data-unavailable] { background: var(--color-error-muted); }
   .multitrack-trim.astryx-button { position: absolute; top: 0; bottom: 0; width: min(var(--spacing-3), 30%); min-width: 0; height: 100%; padding: 0; border-radius: var(--radius-inner); color: var(--color-text-primary); cursor: ew-resize; touch-action: none; opacity: 0; }
   .multitrack-trim[data-edge="start"] { left: 0; }

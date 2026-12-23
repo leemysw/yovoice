@@ -65,13 +65,13 @@
   /* 歌词：跟着播放滚动，当前句最亮，离得越远越淡；有逐字时间时字从左往右亮起来。点一句从那里放。 */
   .community-music-lyrics { position: relative; flex: 1; min-height: 0; margin: 0; padding: var(--spacing-4) 0 40%; list-style: none; overflow-y: auto; scrollbar-width: none;
     mask-image: linear-gradient(to bottom, transparent, black var(--spacing-4), black 70%, transparent); }
-  .community-music-lyrics li { padding-block: var(--spacing-1); color: color-mix(in srgb, var(--app-ink) 42%, transparent); font-size: var(--font-size-lg); line-height: 1.45; cursor: pointer;
+  .community-music-lyrics li { padding-block: var(--spacing-1); color: color-mix(in srgb, var(--app-ink) 62%, transparent); font-size: var(--font-size-lg); line-height: 1.45; cursor: pointer;
     transition: color var(--duration-fast) var(--ease-standard); }
-  .community-music-lyrics li:hover { color: color-mix(in srgb, var(--app-ink) 72%, transparent); }
+  .community-music-lyrics li:hover { color: color-mix(in srgb, var(--app-ink) 82%, transparent); }
   .community-music-lyrics li[data-current] { color: var(--app-ink); font-weight: var(--font-weight-medium); }
-  .community-music-lyrics li[data-current]:has(.community-music-word) { color: color-mix(in srgb, var(--app-ink) 42%, transparent); }
+  .community-music-lyrics li[data-current]:has(.community-music-word) { color: color-mix(in srgb, var(--app-ink) 62%, transparent); }
   .community-music-word { color: transparent; -webkit-background-clip: text; background-clip: text; background-size: 200% 100%;
-    background-image: linear-gradient(90deg, var(--app-ink) 50%, color-mix(in srgb, var(--app-ink) 42%, transparent) 50%);
+    background-image: linear-gradient(90deg, var(--app-ink) 50%, color-mix(in srgb, var(--app-ink) 62%, transparent) 50%);
     background-position: calc(100% - var(--community-music-fill) * 100%) 0; }
   .community-music-lyrics li:not([data-current]) .community-music-word { color: inherit; background: none; }
   .community-music-nolyrics { color: var(--app-muted); font-size: var(--app-small-font); }

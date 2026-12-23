@@ -38,8 +38,10 @@ export function ClipRegion({ t, clip: c, track, value, history, draft, audioSour
   const key = Timeline.sourceKey(c);
   const source = audioSources.get(key);
   const segment = history.find(g => g.id === c.generationId)?.segment;
+  // 同一位说话人的波形同一种颜色，一眼看出谁在什么时候说话；六种颜色轮着用，不是台词的音频不上色。
+  const voice = segment ? (draft.subtitles?.speakers.findIndex(speaker => speaker.id === segment.speakerId) ?? -1) % 6 : -1;
   return <HStack className="multitrack-region" gap={0} data-clip-id={c.id} data-selected={selectedIds.includes(c.id)} style={{ left: `${c.start / scale * 100}%`, width: `${c.duration / scale * 100}%`, opacity: track.muted ? 0.5 : 1 }}>
-    <Button size="sm" variant="secondary" className="multitrack-clip" data-unavailable={unavailable[key] || undefined} label={source?.title ?? t('@yovoice.timeline.missing')} aria-pressed={selectedIds.includes(c.id)}
+    <Button size="sm" variant="secondary" className="multitrack-clip" data-voice={voice < 0 ? undefined : voice} data-unavailable={unavailable[key] || undefined} label={source?.title ?? t('@yovoice.timeline.missing')} aria-pressed={selectedIds.includes(c.id)}
       icon={<>{segment ? <SpeakerAvatar seed={`${draft.id}:${segment.speakerId}`} /> : null}{peaks[key] ? <ClipWaveform clip={c} peaks={peaks[key]} wave={waves.current.get(key)!} /> : null}</>}
       onPointerDown={e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || track.locked) return;

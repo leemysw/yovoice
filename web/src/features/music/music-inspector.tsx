@@ -7,7 +7,7 @@ import { Check, ChevronRight, ChevronUp } from 'lucide-react';
 import { Selector } from '../../shared/selector';
 import definitions from '@internal/catalog/generation_options.json';
 import { formatActivity } from '../../shared/i18n/format';
-import { flowMusicFamily, formatTime, isMinimaxMusic, isMusicModel, isSfxModel, isSfxOnlyModel, isStableAudio, isYuE, isYuERSFTW, modelEngineReady, musicStyleLimit, type Draft, type ModelPackage, type State } from '../../shared/workbench';
+import { flowMusicFamily, formatTime, isMinimaxMusic, isMusicModel, isSfxModel, isSfxOnlyModel, isStableAudio, isYuE, isYuERSFTW, musicStyleLimit, type Draft, type ModelPackage, type State } from '../../shared/workbench';
 import { AdvancedSettings, SeedInput } from '../create/shared-controls';
 import { ModelSelector } from '../create/model-selector';
 import { ModelOptions } from '../create/model-options';
@@ -23,9 +23,9 @@ import { MorphFrame } from '../../shared/ui/morph-frame';
 const optionValues = (key: string) => definitions.ace_step.find(spec => spec.key === key)?.values ?? [];
 
 // 音乐检查器：常用的时长、演唱语言与风格预设放在右侧面板中，参照情绪预设的层级结构。
-export function MusicInspector({ draft, state, catalog, change, generate, cancel, settings, upgradeEngine, manageLora, advanced, setAdvanced, header, soundEffects = false }: {
+export function MusicInspector({ draft, state, catalog, change, generate, gap, cancel, settings, manageLora, advanced, setAdvanced, header, soundEffects = false }: {
   draft: Draft; state: State; catalog: ModelPackage[]; change: (patch: Partial<Draft>) => void; header?: ReactNode;
-  generate: () => void; cancel: () => void; settings: () => void; upgradeEngine: () => void; manageLora: () => void; close?: () => void; advanced: boolean; setAdvanced: (value: boolean) => void; soundEffects?: boolean;
+  generate: () => void; gap?: ReactNode; cancel: () => void; settings: () => void; manageLora: () => void; close?: () => void; advanced: boolean; setAdvanced: (value: boolean) => void; soundEffects?: boolean;
 }) {
   const t = useTranslator();
   const busy = state.activity?.status === 'running';
@@ -62,7 +62,6 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
     }
     change({ modelId });
   };
-  const engineOutdated = !!state.runtimePath && !modelEngineReady(state, model);
   const tags = splitTags(draft.text);
   const groups = Object.keys(styleTags) as (keyof typeof styleTags)[];
   const yueGroups = Object.keys(yueStyleTags) as (keyof typeof yueStyleTags)[];
@@ -88,7 +87,7 @@ export function MusicInspector({ draft, state, catalog, change, generate, cancel
       {generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} onClick={cancel} width="100%" />
         : <Button key="generate" label={t(stable || flow === 'moss_soundeffect' ? '@yovoice.music.generateAudio' : yue && draft.abc?.trim() ? '@yovoice.music.generateFromMelody' : '@yovoice.music.generate')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || !draft.text.trim() || ((yue && !draft.instrumental || vocalOnly) && !draft.lyrics?.trim()) || (stable && !stableAudioReady(draft, state.history))} onClick={generate} />}
       {generating && state.activity ? <GenerationStatus activity={state.activity} label={formatActivity(t, state.activity)} />
-        : engineOutdated ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.music.engineRequired', { version: model?.engineMinimum })}</small><Button size="sm" label={t('@yovoice.music.updateEngine')} onClick={upgradeEngine} /></HStack> : null}
+        : gap}
     </VStack></MorphFrame>
     <VStack className="inspector-scroll" gap={5}>
       {header}

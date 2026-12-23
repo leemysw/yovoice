@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "モデルを管理…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "モデルをダウンロードすると生成できます"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "サウンドフォントをダウンロードするとレンダリングできます"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "推論エンジンをインストールすると生成できます"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "推論エンジンを更新すると生成できます"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "{version} 以降が必要です"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "インストール"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "最大生成長"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "行を追加"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "最初のセリフから始めましょう"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "小説を取り込んで章と役に分けたり、字幕を取り込んで元の時間のまま吹き替えたりもできます。"
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "最初のセリフを書く"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "カスタムボイス"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "このモデルには推論エンジン {version} 以降が必要です。設定でエンジンを更新してください。"
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "音楽生成には推論エンジン {version} 以降が必要です。"
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "エンジンを更新"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "サウンドフォント"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "レンダリングにはサウンドフォント（{size}）が必要です。"
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "テンポ（BPM）"
@@ -2454,6 +2475,12 @@
     "defaultMessage": "未保存の変更"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "スタイル"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "「{text}」"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "スタイル"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "再生中 · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "{name} を再生画面で開く"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "再生画面を閉じる"

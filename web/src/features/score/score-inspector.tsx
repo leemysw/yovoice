@@ -5,7 +5,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { Selector } from '../../shared/selector';
 import { formatActivity } from '../../shared/i18n/format';
-import { formatBytes, formatTime, isSoundFont, type Draft, type ModelPackage, type Score, type State } from '../../shared/workbench';
+import { formatTime, isSoundFont, type Draft, type ModelPackage, type Score, type State } from '../../shared/workbench';
 import { ModelSelector } from '../create/model-selector';
 import { emptyScore, noteCount, scoreDuration } from './score-draft';
 import { GenerationStatus } from '../../shared/ui/generation-status';
@@ -14,17 +14,15 @@ import { MorphFrame } from '../../shared/ui/morph-frame';
 const meters = [[4, 4], [3, 4], [2, 4], [6, 8], [12, 8]];
 
 // 编曲检查器只放设置：渲染、音色库、速度拍号与调性；段落显示在轨道区的标尺上。
-export function ScoreInspector({ draft, state, catalog, change, generate, cancel, settings, header }: {
+export function ScoreInspector({ draft, state, catalog, change, generate, gap, cancel, settings, header }: {
   draft: Draft; state: State; catalog: ModelPackage[]; change: (patch: Partial<Draft>) => void; header?: ReactNode;
-  generate: () => void; cancel: () => void; settings: () => void; close?: () => void;
+  generate: () => void; gap?: ReactNode; cancel: () => void; settings: () => void; close?: () => void;
 }) {
   const t = useTranslator();
   const score = draft.score ?? emptyScore();
   const busy = state.activity?.status === 'running';
   const generating = busy && state.activity?.kind === 'generate' && state.activity.projectId === draft.id;
   const fonts = catalog.filter(model => isSoundFont(model.id));
-  const font = fonts.find(model => model.id === draft.modelId);
-  const installed = state.models.some(model => model.id === draft.modelId);
   const update = (patch: Partial<Score>) => change({ score: { ...score, ...patch } });
   const empty = noteCount(score) === 0;
   return <VStack as="aside" className="inspector score-inspector" gap={0}>
@@ -33,8 +31,7 @@ export function ScoreInspector({ draft, state, catalog, change, generate, cancel
       {generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} onClick={cancel} width="100%" />
         : <Button key="generate" label={t('@yovoice.score.render')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || empty} onClick={generate} />}
       {generating && state.activity ? <GenerationStatus activity={state.activity} label={formatActivity(t, state.activity)} />
-        : !installed && font ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.score.soundFontRequired', { size: formatBytes(font.size) })}</small><Button size="sm" label={t('@yovoice.score.downloadSoundFont')} onClick={settings} /></HStack>
-        : null}
+        : gap}
     </VStack></MorphFrame>
     <VStack className="inspector-scroll" gap={5}>
       {header}

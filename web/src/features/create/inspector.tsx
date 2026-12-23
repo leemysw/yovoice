@@ -55,12 +55,12 @@ const advancedFields = [
   ['lengthPenalty', '@yovoice.create.lengthPenalty', -2, 2, 0.1],
 ] as const;
 
-export function Inspector({ draft, state, catalog, change, chooseVoice, chooseEmotion, play, generate, cancel, settings, advanced, setAdvanced, embedded = false, libraryActions, generationAction, allowModelManagement = true, generateHotkey = 'create.generate' }: {
+export function Inspector({ draft, state, catalog, change, chooseVoice, chooseEmotion, play, generate, gap, cancel, settings, advanced, setAdvanced, embedded = false, libraryActions, generationAction, allowModelManagement = true, generateHotkey = 'create.generate' }: {
   embedded?: boolean; libraryActions?: ReactNode; generationAction?: ReactNode; allowModelManagement?: boolean;
   /** 生成按钮提示里显示的快捷键命令（语音生成与故事各有一条）。 */
   generateHotkey?: string;
   draft: Draft; state: State; catalog: ModelPackage[]; change: (patch: Partial<Draft>) => void; chooseVoice: () => void; chooseEmotion: () => void;
-  play: (track: Track) => void; generate: () => void; cancel: () => void; settings: () => void; close?: () => void; advanced: boolean; setAdvanced: (v: boolean) => void;
+  play: (track: Track) => void; generate: () => void; gap?: ReactNode; cancel: () => void; settings: () => void; close?: () => void; advanced: boolean; setAdvanced: (v: boolean) => void;
 }) {
   const t = useTranslator();
   const voice = state.voices.find(v => v.id === draft.voiceId); const emotion = state.voices.find(v => v.id === draft.emotionVoiceId);
@@ -82,7 +82,7 @@ export function Inspector({ draft, state, catalog, change, chooseVoice, chooseEm
     {/* 生成与取消是两个不同的按钮（key 不同）：鼠标点了“生成”后焦点不会留在原地变成“取消生成”，再按空格不会误取消。 */}
     {!embedded ? <MorphFrame><VStack className="generation-action" gap={3}>
       {generationAction ?? (generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} tooltip={withHotkey(t('@yovoice.create.cancelGenerate'), cancelKeys, undefined)} aria-keyshortcuts={cancelAria} onClick={cancel} width="100%" /> : <Button key="generate" label={t('@yovoice.create.generate')} tooltip={withHotkey(t('@yovoice.create.generate'), generateKeys, undefined)} variant="primary" width="100%" aria-keyshortcuts={generateAria} isDisabled={busy || !(draft.subtitles ? draft.subtitles.cues.some(cue => cue.text.trim()) : draft.text.trim())} onClick={generate} />)}
-      {!generationAction ? <EngineStatus activity={generating ? state.activity : null} modelId={draft.modelId} /> : null}
+      {generationAction ? null : gap && !generating ? gap : <EngineStatus activity={generating ? state.activity : null} modelId={draft.modelId} />}
     </VStack></MorphFrame>
     : null}
     <VStack className={embedded ? undefined : "inspector-scroll"} gap={5}>

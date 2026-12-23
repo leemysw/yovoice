@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Управление моделями…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Для генерации скачайте модель"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Для рендеринга скачайте звуковой банк"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Для генерации установите движок инференса"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Для генерации обновите движок инференса"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Нужна версия {version} или новее"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Установить"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Макс. длина генерации"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Добавить реплику"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Начните с первой реплики"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Можно также импортировать книгу и разбить её на главы и роли или импортировать субтитры с их временем."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Написать первую реплику"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Свой голос"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Этой модели нужен движок инференса {version} или новее. Обновите движок в настройках."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Для генерации музыки нужен движок инференса {version} или новее."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Обновить движок"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "Звуковой банк"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Для рендеринга нужен звуковой банк ({size})."
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "Темп (BPM)"
@@ -2454,6 +2475,12 @@
     "defaultMessage": "Несохранённые изменения"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "исполн."
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "«{text}»"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "исполн."
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Сейчас играет · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Открыть {name} в «Сейчас играет»"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Закрыть «Сейчас играет»"

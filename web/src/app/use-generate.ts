@@ -1,7 +1,7 @@
 import { liveAudioPlayer, prepareLivePlayback } from '../features/media/live-audio-player';
 import { call } from '../shared/lib/client';
 import { useHotkey } from '../shared/hotkeys/hotkeys';
-import { modelEngineReady, projectKind, requiresVoice, runtimeStatus, runtimeUsable, type Draft, type EngineInfo, type ModelPackage, type State } from '../shared/workbench';
+import { generationGap, projectKind, requiresVoice, type Draft, type EngineInfo, type ModelPackage, type State } from '../shared/workbench';
 import type { DraftSession } from './use-draft-session';
 import type { VoicePickerMode } from './workbench-overlays';
 import { kindHidden } from './use-workbench-navigation';
@@ -12,10 +12,13 @@ export function generateCommand(draft: Draft): string {
   return kind === 'story' ? 'story.generate' : kind === 'music' ? 'music.generate' : kind === 'score' ? 'score.render' : kind === 'sfx' ? 'sfx.generate' : 'create.generate';
 }
 
-// 生成前的校验与启动：缺参考音频、模型或推理引擎时先引导到对应位置；生成快捷键只在编辑页生效。
+// 生成前的校验与启动：缺模型、推理引擎或参考音频时先引导到对应位置；生成快捷键只在编辑页生效。
 export function useGenerate({ state, engine, catalog, draft, page, openSettings, run, persistDraft, setVoicePicker }: Pick<DraftSession, 'draft' | 'persistDraft'> & {
   state: State; engine: EngineInfo; catalog: ModelPackage[]; page: string; openSettings: (modelId?: string, requested?: string) => void; run: (action: () => Promise<unknown>) => void; setVoicePicker: (picker: VoicePickerMode) => void;
 }) {
+  // 还缺的模型或引擎：生成按钮下方写明，点生成与点那里的按钮去同一个地方。
+  const gap = generationGap(state, engine, catalog, draft);
+  const resolveGap = () => { if (gap) openSettings(gap.modelId, gap.need === 'model' ? 'models' : 'engine'); };
   const generate = () => {
     if (state.activity?.status === 'running') return;
     const start = () => {
@@ -26,21 +29,9 @@ export function useGenerate({ state, engine, catalog, draft, page, openSettings,
         catch (error) { if (streaming) liveAudioPlayer.stop(); throw error; }
       });
     };
-    // 还没准备好时：缺参考音频直接打开声音选择，缺模型或推理引擎跳到设置里对应的页面。
-    if (draft.subtitles) {
-      const missing = draft.subtitles.speakers.map(s => ({ ...draft, ...s.settings })).find(d => !state.models.some(m => m.id === d.modelId));
-      if (missing || !runtimeUsable(runtimeStatus(state, engine))) { openSettings(missing?.modelId ?? draft.modelId, missing ? 'models' : 'engine'); return; }
-      start(); return;
-    }
-    // 编曲只需要音色库，不经过推理引擎。
-    if (projectKind(draft) === 'score') {
-      if (!state.models.some(m => m.id === draft.modelId)) { openSettings(draft.modelId, 'models'); return; }
-      start(); return;
-    }
-    if (requiresVoice(draft) &&!state.voices.some(voice => voice.id === draft.voiceId)) { setVoicePicker('voice'); return; }
-    if (!runtimeUsable(runtimeStatus(state, engine)) || !state.models.some(m => m.id === draft.modelId) || !modelEngineReady(state, catalog.find(m => m.id === draft.modelId))) {
-      openSettings(draft.modelId, !state.models.some(m => m.id === draft.modelId) ? 'models' : 'engine'); return;
-    }
+    // 还没准备好时：先补模型和推理引擎（跳到设置里对应的页面），都齐了再要参考音频；故事的参考音频跟着各个角色走。
+    if (gap) { resolveGap(); return; }
+    if (!draft.subtitles && requiresVoice(draft) && !state.voices.some(voice => voice.id === draft.voiceId)) { setVoicePicker('voice'); return; }
     start();
   };
   // 生成快捷键（默认 ⌘↵ / Ctrl+Enter）按作品类型对应不同的命令，只在编辑页生效；对话框或角色编辑器打开时不响应。
@@ -53,5 +44,5 @@ export function useGenerate({ state, engine, catalog, draft, page, openSettings,
   useHotkey('music.generate', shortcut, { enabled: editing && command === 'music.generate' });
   useHotkey('score.render', shortcut, { enabled: editing && command === 'score.render' });
   useHotkey('sfx.generate', shortcut, { enabled: editing && command === 'sfx.generate' });
-  return generate;
+  return { generate, gap, resolveGap };
 }

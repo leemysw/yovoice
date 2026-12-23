@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "管理模型…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "先下載模型，才能生成"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "先下載音色庫，才能渲染"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "先安裝推論引擎，才能生成"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "先更新推論引擎，才能生成"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "需要 {version} 或更高版本"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "安裝"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "最大生成長度"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "新增台詞"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "從第一句台詞開始"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "也可以匯入小說，分好章節和角色；或者匯入字幕，依原本的時間配音。"
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "寫第一句"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "自訂聲音"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "此模型需要 {version} 以上的推論核心，請在設定中更新核心。"
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "音樂生成需要 {version} 以上的推論核心。"
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "更新核心"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "音色庫"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "渲染前需要先下載音色庫（{size}）。"
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
@@ -2454,6 +2475,12 @@
     "defaultMessage": "有未儲存的變更"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "種演繹"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "「{text}」"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "種演繹"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "{title} · 播放頁"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "在播放頁開啟 {name}"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "關閉播放頁"

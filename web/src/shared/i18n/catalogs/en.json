@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Manage models…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Download the model to generate"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Download the sound font to render"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Install the inference engine to generate"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Update the inference engine to generate"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Needs {version} or later"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Install"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Max generation length"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Add line"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Start with the first line"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Or import a book and split it into chapters and roles, or import subtitles and keep their timing."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Write the first line"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Custom voice"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "This model needs inference engine {version} or later. Update the engine in Settings."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Music generation needs inference engine {version} or later."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Update engine"
   },
@@ -2176,9 +2200,6 @@
   },
   "@yovoice.score.soundFont": {
     "defaultMessage": "Sound font"
-  },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Rendering needs the sound font ({size})."
   },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
@@ -2455,6 +2476,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "styles"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "style"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "length"
@@ -2848,9 +2875,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Now playing · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Open {name} in Now playing"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Close Now playing"
