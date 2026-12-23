@@ -31,6 +31,11 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   const readout = view.getByRole('group', { name: '唱针读数' });
   await expect(readout).toContainText('YV-00001');
   await expect(readout).not.toContainText('00:00 /');
+  // 唱针那道纹路随声音起伏，圆点始终落在它上面；身后是放过的几圈。
+  const grooves = readout.locator('svg path');
+  await expect(grooves).toHaveCount(7);
+  await expect(grooves.last()).toHaveAttribute('data-now');
+  await expect.poll(async () => (await grooves.last().getAttribute('d'))!.split('L').length).toBeGreaterThan(100);
   await page.screenshot({ path: testInfo.outputPath('playing.png') });
 
   // 点歌词里的一句，从那句开始放。

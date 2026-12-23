@@ -30,6 +30,8 @@ const modes: Mode[] = ['order', 'shuffle', 'repeat'];
 const coverSeed = (song: CommunitySong) => song.cover_seed || song.id;
 const coverMood = (song: CommunitySong) => song.cover_seed ? undefined : song.tags?.[0];
 const artOf = (song: CommunitySong) => coverArt(coverSeed(song), song.duration, song.gene || undefined, coverMood(song));
+// 标签是分享时填的原文，显示时去掉末尾的标点；三个词以上连写的（folk-rock-anthem）拆开，lo-fi 这类固定写法不动。
+const tagText = (tag: string) => { const text = tag.replace(/[\s.,;:!。，；：！]+$/, ''); return text.split('-').length > 2 ? text.replaceAll('-', ' ') : text; };
 
 function SongArt({ song, size }: { song: CommunitySong; size: number }) {
   return <CoverCanvas seed={coverSeed(song)} duration={song.duration} gene={song.gene || undefined} mood={coverMood(song)} size={size} />;
@@ -393,7 +395,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
                   aria-label={t('@yovoice.communityMusic.like')} aria-pressed={isLiked} onClick={() => void toggleLike(current)} />
                 <span className="community-music-plays" title={t('@yovoice.communityMusic.plays')} aria-label={`${t('@yovoice.communityMusic.plays')} ${current.play_count}`}><Play size={13} aria-hidden />{current.play_count}</span>
               </HStack>
-              {current.tags?.length ? <HStack gap={1} wrap="wrap" className="community-music-tags">{current.tags.map(name => <span key={name}>{name}</span>)}</HStack> : null}
+              {current.tags?.length ? <p className="community-music-tags" title={current.tags.map(tagText).join(' · ')}>{current.tags.map(name => <span key={name}>{tagText(name)}</span>)}</p> : null}
             </VStack>
           </HStack>
           {current.description ? <p className="community-music-desc">{current.description}</p> : null}
@@ -424,7 +426,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
           <SegmentedControlItem value="hot" label={t('@yovoice.communityMusic.sortHot')} />
         </SegmentedControl>
         <Selector size="sm" label={t('@yovoice.communityMusic.filter')} isLabelHidden value={tag} onChange={setTag} width="calc(var(--spacing-10) * 4)"
-          options={[{ value: '', label: t('@yovoice.communityMusic.allTags') }, ...(tag && !tags.includes(tag) ? [tag] : []).concat(tags).map(name => ({ value: name, label: name }))]} />
+          options={[{ value: '', label: t('@yovoice.communityMusic.allTags') }, ...(tag && !tags.includes(tag) ? [tag] : []).concat(tags).map(name => ({ value: name, label: tagText(name) }))]} />
         <TextInput size="sm" label={t('@yovoice.communityMusic.search')} isLabelHidden placeholder={t('@yovoice.communityMusic.search')} startIcon={<Search />} hasClear value={query} onChange={setQuery} width="calc(var(--spacing-10) * 5)" />
         <Button size="sm" variant={mine ? 'secondary' : 'ghost'} icon={<UserRound />} label={t('@yovoice.communityMusic.mine')} aria-pressed={mine}
           onClick={() => { if (account) setMine(value => !value); else setLoginHint(true); }} />

@@ -1,154 +1,87 @@
-import { useEffect, useLayoutEffect, useRef, type PointerEvent } from 'react';
+import { useMemo, type PointerEvent } from 'react';
 import { HStack } from '@astryxdesign/core/Layout';
-import { useThemeColors } from '../../shared/theme/themes';
-import type { Score, ScoreNote, ScoreRole, ScoreTrack } from '../../shared/workbench';
-import { barTempo, beatsPerBar, scoreBars, scoreDuration, scoreRoles } from './score-draft';
-import { useFocusedTrack } from './score-focus';
+import { SceneCanvas } from '../../shared/ui/scene-canvas';
+import type { Score, ScoreNote } from '../../shared/workbench';
+import { beatsPerBar, scoreDuration, scoreSeconds } from './score-draft';
 
-// 太矮时画不开，留白。
-const minHeight = 96;
+// 全曲图景：整首歌画成一片五线谱的山。四道山脊从远到近是主旋律和其余声部，山势就是音高的起伏；
+// 主旋律响着的地方，山脊上落着音符；太阳停在播放位置，走过的音符亮起来。
+// 只取平滑后的走势，不逐个画音：转写出来的乐谱音符又碎又密，照实画会散成一片点。
 
-type Placed = { x: number; end: number; y: number; velocity: number; length: number; pitch: number };
+const columns = 16, ridges = 4;
+// 曲首和曲尾离画的边缘留一点空，太阳不会贴边。
+const inset = .04;
 
-// 每小节的起始秒数先算好，音符再多也只查表。
-function timeline(score: Score) {
-  const per = beatsPerBar(score), starts = [0];
-  for (let bar = 1; bar <= scoreBars(score) + 1; bar++) starts.push(starts[bar - 1] + (bar === 1 ? 0 : per * 60 / barTempo(score, bar - 1)));
-  return (position: number) => { const bar = Math.min(starts.length - 1, Math.floor(position / per) + 1); return starts[bar] + (position - (bar - 1) * per) * 60 / barTempo(score, bar); };
+// 着色器：N[k] 是第 k 列四道山脊的高度（0.15 表示这里没有声音），T 是播放进度，小于 0 表示还没播放。
+// 标题和按钮占着最上面 100px，太阳和山都画在它们下面，窗口再矮也不会躲到按钮后面。
+const shader = `
+float cv(int i,float x){float f=clamp(x,0.,.9999)*15.;int k=int(f);f=fract(f);float a=N[max(k-1,0)][i],b=N[k][i],c=N[min(k+1,15)][i],d=N[min(k+2,15)][i];return b+.5*f*(c-a+f*(2.*a-5.*b+4.*c-d+f*(3.*(b-c)+d-a)));}
+float top(){return min(100.,R.y*.4);}
+float ridge(int i,float x){float f=float(i),u=x/R.x;return top()+(R.y-top())*(.40+.155*f-(.25-.03*f)*cv(i,u)-.05*(ns(vec2(u*3.+f*5.,f*3.+2.))-.5));}
+vec4 art(vec2 p){float h=R.y-top(),y=p.y/R.y,u=p.x/R.x,now=${inset.toFixed(2)}+${(1 - inset * 2).toFixed(2)}*T;
+ vec3 c=mix(L(0xcbd5f2,0x10142c),L(0xffdcc4,0x4a2140),ss(.05,.6,y+.2*(u-.7)));
+ float su=T<0.?.72:now;vec2 sc=vec2(R.x*su,top()+h*(.15+.08*pow(abs(su-.5)*2.,2.)));c=mix(c,L(0xffc9a0,0xb4472f),G(p,sc,vec2(R.y*.9,R.y*.5))*.75);
+ vec2 q=rot(-.42)*(p-sc);float r=h*.12;float d=max(el(q,vec2(r*1.12,r*.80)),-el(rot(-.75)*q,vec2(r*.72,r*.36)));
+ c=mix(c,mix(H(0xf5702e),H(0xd63a1f),ss(-r,r,p.y-sc.y)),ss(.7,-.7,d));
+ vec3 cr[4]=vec3[](L(0xf2b8ab,0x6b3350),L(0xb58fbd,0x4a2f63),L(0x7f78bd,0x2f2f66),L(0x475aa6,0x1b2450));
+ for(int i=0;i<4;i++){float yy=ridge(i,p.x),dy=p.y-yy;if(dy>-1.){vec3 k=cr[i];float mist=ss(h*.05,h*.3,dy);k=mix(k,mix(P,L(0xffe6da,0x2a1c3c),.35),mist*.9);
+  float sl=ridge(i,p.x+1.)-yy;for(int j=1;j<=4;j++){float ld=abs(dy-float(j)*h*.021)/sqrt(1.+sl*sl);k=mix(k,L(0xfff6ee,0xe9cfc4),.6*ss(.95,.25,ld)*(1.-mist));}c=mix(c,k,ss(-.7,.7,dy));}}
+ for(int k=1;k<15;k++){float x=R.x*float(k)/15.;if(N[k].x<=.16||ridge(1,x)<ridge(0,x)+h*.035)continue;vec2 b=vec2(x,ridge(0,x)+h*.021*float(k%3)),e=p-b;float rr=h*.019;
+  float dn=min(el(rot(-.35)*e,vec2(rr*1.3,rr*.95)),cap(p,b+vec2(rr*1.12,-rr*.2),b+vec2(rr*1.12,-h*.11),.75));bool lit=T>=0.&&x<=R.x*now;c=mix(c,lit?L(0xd9421c,0xff8a4c):L(0x4b2146,0xffe3d0),ss(.6,-.6,dn));}
+ float f=ss(.02,.45,u+.55*ss(.18,.42,y))*(1.-ss(.62,.97,y))*ss(0.,.12,u+ss(.3,.5,y)*.06);return vec4(c,f);}`;
+
+const mean = (notes: ScoreNote[]) => notes.reduce((sum, n) => sum + n.pitch, 0) / notes.length;
+
+// 四道山脊各由哪些音组成：第一道是主旋律，其余声部从高到低并成三道；声部不够时把音最多的一组按音高对半分开。
+function groups(score: Score): ScoreNote[][] {
+  const voices = score.tracks.filter(track => !track.drums && track.role !== 'drums' && track.notes.length).sort((a, b) => mean(b.notes) - mean(a.notes));
+  // 只有鼓时，用鼓点的高低画。
+  if (!voices.length) voices.push(...score.tracks.filter(track => track.notes.length));
+  const lead = voices.find(track => track.role === 'melody') ?? voices[0];
+  if (!lead) return [];
+  const rest = voices.filter(track => track !== lead), size = Math.max(1, Math.ceil(rest.length / (ridges - 1)));
+  const out = [lead.notes];
+  for (let i = 0; i < rest.length; i += size) out.push(rest.slice(i, i + size).flatMap(track => track.notes));
+  while (out.length < ridges) {
+    const from = out.length > 1 ? 1 : 0;
+    let widest = from;
+    for (let i = from; i < out.length; i++) if (out[i].length > out[widest].length) widest = i;
+    const sorted = [...out[widest]].sort((a, b) => b.pitch - a.pitch), half = Math.ceil(sorted.length / 2);
+    out.splice(widest, 1, sorted.slice(0, half), sorted.length > 1 ? sorted.slice(half) : sorted);
+  }
+  return out;
 }
 
-// 穿过各个音的平滑曲线：同时响的几个音只取最高的一个，停顿较长就断开。
-function thread(context: CanvasRenderingContext2D, notes: Placed[], breakAt: number, sustain: boolean) {
-  const tops: Placed[] = [];
-  for (const n of notes) { const last = tops.at(-1); if (last && n.x - last.x < 1) { if (n.y < last.y) tops[tops.length - 1] = n; } else tops.push(n); }
-  context.beginPath();
-  tops.forEach((n, i) => {
-    const last = tops[i - 1];
-    if (!last || n.x - last.end > breakAt) context.moveTo(n.x, n.y);
-    else { const from = sustain ? Math.min(last.end, n.x) - (n.x - last.x) * .35 : last.x, middle = (from + n.x) / 2; if (sustain) context.lineTo(from, last.y); context.bezierCurveTo(middle, last.y, middle, n.y, n.x, n.y); }
-    const next = tops[i + 1];
-    if (sustain && (!next || next.x - n.end > breakAt)) context.lineTo(n.end, n.y);
-  });
-  context.stroke();
-}
-
-// 每种角色有自己的笔触：铺底是一块块淡色，弦乐是一条流动的带子，低音是粗线，旋律是串起来的圆，琶音和钢琴是散点，鼓落在最底下。
-function drawTrack(context: CanvasRenderingContext2D, role: ScoreRole, notes: Placed[], unit: number) {
-  const capsule = (n: Placed, height: number) => { context.beginPath(); context.roundRect(n.x, n.y - height / 2, Math.max(height, n.end - n.x - 1), height, height / 2); context.fill(); };
-  const dot = (x: number, y: number, radius: number) => { context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2); context.fill(); };
-  const alpha = context.globalAlpha, tone = (value: number) => { context.globalAlpha = alpha * value; };
-  context.lineCap = context.lineJoin = 'round';
-  if (role === 'pad') {
-    // 一起按下的和弦画成一整块，里面留着各个音的细线。
-    for (let i = 0; i < notes.length;) {
-      let j = i, top = notes[i].y, bottom = top, end = notes[i].end;
-      while (j < notes.length && notes[j].x - notes[i].x < 1) { top = Math.min(top, notes[j].y); bottom = Math.max(bottom, notes[j].y); end = Math.max(end, notes[j].end); j++; }
-      const inset = unit * 3.5;
-      tone(.13); context.beginPath(); context.roundRect(notes[i].x, top - inset, Math.max(2, end - notes[i].x - 1), bottom - top + inset * 2, unit * 2); context.fill();
-      i = j;
-    }
-    tone(.4); for (const n of notes) capsule(n, Math.max(.75, unit * .35));
-  } else if (role === 'strings') {
-    context.lineWidth = unit * 3; tone(.3); thread(context, notes, unit * 20, true);
-    context.lineWidth = Math.max(.75, unit * .4); tone(.7); thread(context, notes, unit * 20, true);
-  } else if (role === 'bass') {
-    for (const n of notes) { tone(.4 + n.velocity * .4); capsule(n, unit * 2.2); }
-  } else if (role === 'melody') {
-    context.lineWidth = Math.max(1, unit * .5); tone(.55); thread(context, notes, unit * 26, false);
-    // 圆的大小跟着时值，也不超过到下一个音的距离，密集的乐句不会糊成一团；长音外面多一圈光。
-    notes.forEach((n, i) => {
-      const room = Math.min(...[notes[i + 1]?.x - n.x, n.x - notes[i - 1]?.x].filter(gap => gap > 1), Infinity);
-      const radius = Math.max(unit * .9, Math.min(unit * (.9 + Math.sqrt(Math.min(8, n.length)) * 1.25), room * .42));
-      if (n.length >= 1.5) { tone(.12); dot(n.x, n.y, radius * 2.2); }
-      tone(.75 + n.velocity * .25); dot(n.x, n.y, radius);
+// 每一列附近响着的音按时值和远近加权平均，得到 0.15–1 的高度。
+function outline(score: Score) {
+  const total = Math.max(1, scoreDuration(score)), per = beatsPerBar(score), spread = .028;
+  const curves = groups(score).map(notes => {
+    const placed = notes.map(n => ({ at: scoreSeconds(score, n.bar, n.beat) / total + n.length / per * (scoreSeconds(score, n.bar + 1) - scoreSeconds(score, n.bar)) / total / 2, length: n.length, pitch: n.pitch }));
+    const raw = Array.from({ length: columns }, (_, k) => {
+      const at = (k / (columns - 1) - inset) / (1 - inset * 2);
+      let weight = 0, sum = 0;
+      for (const n of placed) { const near = Math.exp(-((n.at - at) ** 2) / (2 * spread ** 2)) * n.length; weight += near; sum += near * n.pitch; }
+      return weight > .02 ? sum / weight : undefined;
     });
-  } else if (role === 'drums') {
-    for (const n of notes) {
-      if (n.pitch <= 36) { tone(.7); dot(n.x, n.y, unit * 1.3); }
-      else if (n.pitch <= 40) { tone(.7); context.lineWidth = Math.max(.75, unit * .4); context.beginPath(); context.arc(n.x, n.y, unit * 1.1, 0, Math.PI * 2); context.stroke(); }
-      else { tone(.35 + n.velocity * .3); dot(n.x, n.y, unit * .5); }
-    }
-  } else if (role === 'other') {
-    for (const n of notes) { tone(.3 + n.velocity * .4); capsule(n, Math.max(1, unit * .9)); }
-  } else {
-    for (const n of notes) { tone(.35 + n.velocity * .55); dot(n.x, n.y, unit * (role === 'arp' ? .65 : 1)); }
-  }
-  context.globalAlpha = alpha;
+    const heard = raw.filter(value => value !== undefined), low = Math.min(...heard), high = Math.max(...heard);
+    return raw.map(value => value === undefined ? .15 : .2 + .8 * (value - low) / Math.max(4, high - low));
+  });
+  return Array.from({ length: columns }, (_, k) => curves.map(curve => curve[k]));
 }
 
-// 先画大块的，再画细的，旋律压在最上面。
-const order: ScoreRole[] = ['pad', 'strings', 'bass', 'drums', 'other', 'piano', 'arp', 'melody'];
-
-function paint(canvas: HTMLCanvasElement, score: Score, colors: Record<string, string>, dark: boolean, focused?: string) {
-  const ratio = window.devicePixelRatio || 1, width = canvas.clientWidth, height = canvas.clientHeight;
-  canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-  const context = canvas.getContext('2d');
-  if (!context || !width || height < minHeight) return;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  // 颜色像套印一样叠起来：浅底越叠越深，深底越叠越亮。
-  context.globalCompositeOperation = dark ? 'lighter' : 'multiply';
-  const seconds = timeline(score), total = Math.max(1, scoreDuration(score)), per = beatsPerBar(score);
-  const unit = Math.max(1.4, Math.min(3.2, height / 110)), margin = unit * 8;
-  const isDrums = (track: ScoreTrack) => !!track.drums || track.role === 'drums';
-  const pitches = score.tracks.filter(track => !isDrums(track)).flatMap(track => track.notes.map(n => n.pitch));
-  const drums = score.tracks.some(track => isDrums(track) && track.notes.length);
-  const low = pitches.reduce((a, b) => Math.min(a, b), 127), high = pitches.reduce((a, b) => Math.max(a, b), 0);
-  // 各声部按真实音高叠在一起；鼓没有音高，单独留出底下一窄条。
-  const floor = height - margin - (drums ? height * .14 : 0), semitone = (floor - margin) / Math.max(30, high - low), middle = (low + high) / 2, center = (floor + margin) / 2;
-  const x = (position: number) => margin + seconds(position) / total * (width - margin * 2);
-  const place = (n: ScoreNote, drum: boolean): Placed => {
-    const start = (n.bar - 1) * per + n.beat - 1;
-    const y = drum ? height - margin - (n.pitch <= 36 ? 0 : n.pitch <= 40 ? height * .035 : height * .075) : center - (n.pitch - middle) * semitone;
-    return { x: x(start), end: x(start + n.length), y, velocity: n.velocity / 127, length: n.length, pitch: n.pitch };
-  };
-  const roleOf = (track: ScoreTrack): ScoreRole => isDrums(track) ? 'drums' : track.role ?? 'other';
-  for (const track of [...score.tracks].sort((a, b) => order.indexOf(roleOf(a)) - order.indexOf(roleOf(b)))) {
-    if (!track.notes.length) continue;
-    const role = roleOf(track);
-    context.fillStyle = context.strokeStyle = colors[track.role ?? 'other'];
-    context.globalAlpha = focused ? track.id === focused ? 1 : .12 : track.mute ? .12 : 1;
-    drawTrack(context, role, track.notes.map(n => place(n, role === 'drums')).sort((a, b) => a.x - b.x), unit);
-  }
+/** 画本身：铺在编辑区背后，和空编曲的开头页同一个位置。纯装饰，同样的信息在底部轨道区都能读到。 */
+export function ScoreScene({ score, time }: { score: Score; time?: number }) {
+  const points = useMemo(() => outline(score), [score]);
+  // 进度分成小格，太阳走一格才重画一次。
+  const progress = time ? Math.round(Math.min(1, time / Math.max(1, scoreDuration(score))) * 600) / 600 : -1;
+  return <SceneCanvas className="start-scene" shader={shader} points={points} time={progress} />;
 }
 
-/**
- * 全曲图景：把所有声部按真实音高和时间画在一张画里，整首歌的起伏一眼看完，每首都不一样。
- * 播放时已经过去的部分是实色、后面的变淡，点一下跳到那里；指针停在底部某个声部上，画里只留它清楚。
- * 纯图形，同样的信息在底部轨道区都能读到，不进无障碍树。
- */
+/** 编辑区剩下的空白：渲染后点一下，跳到画里那个位置对应的时间。 */
 export function ScorePanorama({ score, playhead, seek }: { score: Score; playhead?: { time: number; playing: boolean }; seek?: (time: number) => void }) {
-  const base = useRef<HTMLCanvasElement>(null), played = useRef<HTMLCanvasElement>(null), probes = useRef<HTMLElement>(null);
-  const { dark, paper } = useThemeColors();
-  const focused = useFocusedTrack();
-  const known = score.tracks.some(track => track.id === focused) ? focused : undefined;
-  const total = Math.max(1, scoreDuration(score));
-  const started = !!playhead && playhead.time > 0;
-  const draw = useRef(() => {});
-  useLayoutEffect(() => {
-    draw.current = () => {
-      if (!base.current || !played.current || !probes.current) return;
-      const colors = Object.fromEntries([...probes.current.children].map(probe => [(probe as HTMLElement).dataset.role!, getComputedStyle(probe).color]));
-      paint(base.current, score, colors, dark, known);
-      played.current.width = base.current.width; played.current.height = base.current.height;
-      if (base.current.width && base.current.height) played.current.getContext('2d')?.drawImage(base.current, 0, 0);
-    };
-    draw.current();
-  }, [score, known, dark, paper]);
-  useEffect(() => {
-    const element = base.current;
-    if (!element) return;
-    const observer = new ResizeObserver(() => draw.current());
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
   const seekAt = (event: PointerEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    seek?.(Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * total);
+    const rect = event.currentTarget.closest('.writing')!.getBoundingClientRect();
+    seek?.(Math.max(0, Math.min(1, ((event.clientX - rect.left) / rect.width - inset) / (1 - inset * 2))) * scoreDuration(score));
   };
-  const rest = `${100 - Math.min(1, (playhead?.time ?? 0) / total) * 100}%`;
-  return <HStack className="score-panorama" gap={0} aria-hidden="true" data-started={started} data-seekable={!!playhead} onPointerDown={playhead ? seekAt : undefined}>
-    <canvas ref={base} />
-    <canvas ref={played} style={{ clipPath: `inset(0 ${started ? rest : '0'} 0 0)` }} />
-    <HStack ref={probes} className="score-panorama-colors" gap={0}>{scoreRoles.map(role => <i key={role} data-role={role} />)}</HStack>
-  </HStack>;
+  return <HStack className="score-panorama" gap={0} aria-hidden="true" data-started={!!playhead && playhead.time > 0} data-seekable={!!playhead} onPointerDown={playhead ? seekAt : undefined}>{null}</HStack>;
 }

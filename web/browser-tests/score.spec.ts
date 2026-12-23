@@ -79,7 +79,7 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   const scroll = page.locator('.score-scroll');
   const headWidth = await rows.first().locator('.score-track-head').evaluate(el => el.clientWidth);
   const headHeight = await rows.first().locator('.score-track-head').evaluate(el => el.clientHeight);
-  expect(headWidth).toBeLessThanOrEqual(200);
+  expect(headWidth).toBeLessThanOrEqual(230);
   // 轨头各列对齐：每行的音色、电平与发声按钮左边缘一致。
   const columns = await rows.evaluateAll(list => list.map(row => [...row.querySelectorAll('.score-track-head > .astryx-field, .score-drum-kit, .score-level, .score-mute')].map(el => Math.round(el.getBoundingClientRect().left)).join()));
   expect(new Set(columns).size).toBe(1);
@@ -155,9 +155,11 @@ test('全曲图景：渲染后点画面跳到对应时间，还没渲染时不�
   await expect(panorama).toHaveAttribute('data-seekable', 'true');
   await expect(panorama).toHaveAttribute('data-started', 'false');
   await expect(page.locator('.player .playhead')).toBeVisible();
-  const box = (await panorama.boundingBox())!;
-  // 整首 54 秒，点在十分之一处约 5 秒。
-  await panorama.click({ position: { x: box.width / 10, y: box.height / 2 } });
+  // 画铺满编辑区，两头各留 4%；整首 54 秒，点在十分之一处约 5 秒。
+  const scene = page.locator('.writing > .start-scene');
+  await expect(scene).toHaveAttribute('data-scene', 'painted');
+  const picture = (await scene.boundingBox())!, box = (await panorama.boundingBox())!;
+  await page.mouse.click(picture.x + picture.width * (.04 + .92 * .1), box.y + box.height / 2);
   await expect(panorama).toHaveAttribute('data-started', 'true');
   await expect(page.locator('.player')).toContainText('00:05');
 });

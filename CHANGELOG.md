@@ -16,10 +16,11 @@
 - A new story opens on a moonlit lake with three ways to begin: write the first line, import a book or import subtitles. Subtitles go into the open story instead of a new one.
 - Each speaker in a story has one colour, shared by the avatar, the dot beside each line and the timeline. The dot is filled when a line has audio, half filled when it needs updating and hollow when it has none.
 - Story timeline rows are a third slimmer: each clip is a single strip with its full waveform in the speaker's colour, and adding audio is a small plus at the end of the row.
-- Arrangements draw the whole song as one picture made from your notes, with its own strokes for melody, pads, strings, bass and drums. Point at a track to pick it out; once rendered, the picture fills in as it plays and you can click it to jump.
+- Arrangements draw the whole song as a range of staff-line hills that follow the pitch of your melody and backing parts. Once rendered, the sun travels with playback and lights the notes it passes; click the picture to jump.
 - When listening to a melody score, the melody now plays on guitar by default; you can also pick voice, piano, strings or woodwinds.
 - Arrangement tracks group the bars an instrument plays into one coloured block, so you can see where it comes in and stops, and levels are small faders instead of numbers.
 - The arrangement tracks show bar numbers, an icon for each instrument family and clearer colours, and an empty arrangement opens on an illustrated page with ways to begin. The Beats and bars panel is one line until you open it, and its settings line up in two columns.
+- Community Music draws the groove under the stylus as a set of fine lines that rise with the song, with the turns just played receding behind it, and tags sit on one quiet line.
 - Fixed: when Ocho finished writing while a project was still opening or saving, the editor could keep showing the old content.
 - The lyrics box fills the window. History rows keep only play and a menu, recent projects show what kind they are, and lyrics in Community Music are easier to read.
 
@@ -35,10 +36,11 @@
 - 新故事打开是一片月夜湖面，可以写第一句、导入小说或导入字幕；导入的字幕直接填进当前故事，不再另建作品。
 - 故事里每位说话人有自己的颜色，头像、台词前的圆点和时间线用同一种；圆点实心是已生成，半圆是待更新，空心是未生成。
 - 时间线每行矮了三分之一：一个片段就是一条波形，按说话人分颜色；添加音频收成行尾的加号。
-- 编曲把整首歌画成一张画：直接由音符画出，旋律、铺底、弦乐、低音和鼓各有笔触。指着哪个声部，画里就只留它清楚；渲染后随播放点亮，点一下跳到那里。
+- 编曲把整首歌画成一片五线谱的山，山势跟着旋律和其余声部的音高起伏。渲染后太阳随播放走过，经过的音符亮起来，点一下跳到那里。
 - 试听旋律谱默认用吉他弹旋律，也可以换成人声、钢琴、弦乐或木管。
 - 编曲轨道把连着演奏的小节合成一个色块，每个声部从哪里进、到哪里停一眼可见；电平从数字改成小推子。
 - 编曲轨道标出小节号，图标按乐器族区分，声部颜色更好认；空的编曲打开是一页插画，写明怎么开始；“节拍与小节”平时只占一行，点“调整”展开成对齐的两列。
+- 社区音乐唱针下的波形改成一组细纹，随歌声起伏，刚放过的几圈退在后面；标签收成一行小字。
 - 修复：作品刚打开、还在保存时 Ocho 正好写完，编辑器可能停在旧内容。
 - 歌词框随窗口撑满；历史记录每行只留试听和菜单；最近作品前面有类型图标；社区音乐的歌词更清楚。
 

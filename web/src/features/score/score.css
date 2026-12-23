@@ -6,14 +6,9 @@
   .score-editor > :not(.score-panorama) { flex-shrink: 0; }
   .score-editor-title { font-size: var(--app-ui-font); }
   .score-summary { color: var(--app-muted); font-variant-numeric: tabular-nums; }
-  /* 全曲图景：占满编辑区剩下的高度，高度不够时自动留白。两层同样的画，上层按播放进度裁开，播放时下层变淡。 */
-  .score-panorama { position: relative; flex: 1 1 0; min-height: 0; }
-  .score-panorama canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .score-panorama canvas:first-child { opacity: 0; transition: opacity var(--duration-medium) var(--ease-standard); }
-  .score-panorama[data-started="true"] canvas:first-child { opacity: .32; }
+  /* 画铺在整个编辑区背后（.start-scene），这里只是标题下面能点的空白。 */
+  .score-panorama { flex: 1 1 0; min-height: 0; }
   .score-panorama[data-seekable="true"] { cursor: pointer; }
-  .score-panorama-colors { position: absolute; visibility: hidden; }
-  .score-panorama-colors i { color: var(--role); transition: none; }
   /* 转出乐谱的节拍与小节：浅底面板，控件一行排开，窄时换行。 */
   .score-timing { padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
   .score-timing:has([aria-expanded="true"]) { padding-block-end: var(--spacing-4); }
@@ -34,7 +29,7 @@
   .score-arrangement[data-readonly] .score-track-head > .score-role-dot { flex: none; margin-inline: var(--spacing-1); }
   /* 编曲轨道视图：单行轨头固定宽度，轨道向右延伸贴紧检查器，右侧音块与段落标尺共用时间轴。 */
   /* 轨道区放在底部全宽面板里，与下方播放器同宽，横向贯穿检查器下方。 */
-  .score-arrangement { min-width: 0; flex: none; max-height: 45vh; margin: var(--spacing-2) var(--spacing-3) 0; --score-head: calc(var(--spacing-10) * 5); border: var(--border-width) solid var(--app-line); border-radius: var(--radius-container); background: var(--app-white); overflow: hidden; }
+  .score-arrangement { min-width: 0; flex: none; max-height: 45vh; margin: var(--spacing-2) var(--spacing-3) 0; --score-head: calc(var(--spacing-10) * 5.75); border: var(--border-width) solid var(--app-line); border-radius: var(--radius-container); background: var(--app-white); overflow: hidden; }
   .score-scroll { width: 100%; min-width: 0; min-height: 0; overflow-x: auto; overflow-y: auto; overscroll-behavior-x: contain; }
   .score-content { position: relative; min-width: 100%; }
   .score-playhead { position: absolute; top: 0; bottom: 0; width: var(--border-width); margin-left: calc(var(--border-width) / -2); background: var(--app-ink); pointer-events: none; z-index: 1; transition: left var(--duration-fast) linear; }
@@ -91,14 +86,14 @@
   .score-track[data-muted="true"] .score-lane { opacity: .25; }
   .score-track[data-muted="true"] .score-role-button .score-role-dot { fill: transparent; }
   /* 声部颜色：浅色主题的图标色很深，彼此分不清，和边框色调匀（与故事的说话人颜色同一做法）。 */
-  :is(.score-arrangement, .score-panorama) [data-role="melody"] { --role: var(--color-icon-orange); }
-  :is(.score-arrangement, .score-panorama) [data-role="piano"] { --role: color-mix(in srgb, var(--color-icon-blue) 60%, var(--color-border-blue)); }
-  :is(.score-arrangement, .score-panorama) [data-role="strings"] { --role: color-mix(in srgb, var(--color-icon-purple) 60%, var(--color-border-purple)); }
-  :is(.score-arrangement, .score-panorama) [data-role="bass"] { --role: color-mix(in srgb, var(--color-icon-teal) 60%, var(--color-border-teal)); }
-  :is(.score-arrangement, .score-panorama) [data-role="drums"] { --role: color-mix(in srgb, var(--color-icon-pink) 60%, var(--color-border-pink)); }
-  :is(.score-arrangement, .score-panorama) [data-role="pad"] { --role: color-mix(in srgb, var(--color-icon-green) 60%, var(--color-border-green)); }
-  :is(.score-arrangement, .score-panorama) [data-role="arp"] { --role: color-mix(in srgb, var(--color-icon-yellow) 60%, var(--color-border-yellow)); }
-  :is(.score-arrangement, .score-panorama) [data-role="other"] { --role: color-mix(in srgb, var(--color-icon-gray) 70%, var(--color-background-surface)); }
+  .score-arrangement [data-role="melody"] { --role: var(--color-icon-orange); }
+  .score-arrangement [data-role="piano"] { --role: color-mix(in srgb, var(--color-icon-blue) 60%, var(--color-border-blue)); }
+  .score-arrangement [data-role="strings"] { --role: color-mix(in srgb, var(--color-icon-purple) 60%, var(--color-border-purple)); }
+  .score-arrangement [data-role="bass"] { --role: color-mix(in srgb, var(--color-icon-teal) 60%, var(--color-border-teal)); }
+  .score-arrangement [data-role="drums"] { --role: color-mix(in srgb, var(--color-icon-pink) 60%, var(--color-border-pink)); }
+  .score-arrangement [data-role="pad"] { --role: color-mix(in srgb, var(--color-icon-green) 60%, var(--color-border-green)); }
+  .score-arrangement [data-role="arp"] { --role: color-mix(in srgb, var(--color-icon-yellow) 60%, var(--color-border-yellow)); }
+  .score-arrangement [data-role="other"] { --role: color-mix(in srgb, var(--color-icon-gray) 70%, var(--color-background-surface)); }
   .score-track-head > .astryx-field { flex: none; width: var(--spacing-6); min-width: 0; }
   .score-track-head .score-instrument.astryx-selector { min-width: 0; min-height: var(--spacing-6); padding: 0 var(--spacing-1); gap: var(--spacing-0-5); color: var(--app-muted); }
   .score-instrument > button { flex: none; min-width: 0; padding: 0; }
