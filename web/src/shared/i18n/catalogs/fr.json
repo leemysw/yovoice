@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Comme détecté"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Déduit des notes. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu'à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d'origine et remplace les modifications de notes ; Annuler les rétablit."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Ajuster"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "posé sur un seul tempo"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Chante de nouvelles paroles sur la mélodie d’origine avec une voix de référence · chinois et anglais · licence avec attribution, plus les conditions de la Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Repéré à l’écoute de la chanson d’origine. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu’à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d’origine et remplace les modifications de notes ; Annuler les rétablit."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Pour des temps et des mesures plus précis, téléchargez Beat This! dans Modèles, dans les Réglages. Il sera ensuite utilisé automatiquement."

@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Como se detectó"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Se calcula a partir de las notas. Si los compases no encajan, prueba la mitad o el doble de tempo y luego mueve la barra hasta que el primer tiempo caiga en el acento. Ajustar vuelve a leer la transcripción original y reemplaza las ediciones de notas; Deshacer las recupera."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Ajustar"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "a un solo tempo"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Canta una letra nueva sobre la melodía original con una voz de referencia · chino e inglés · licencia con atribución más los términos de la Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Se detecta escuchando la canción original. Si los compases no encajan, prueba la mitad o el doble de tempo y luego mueve la barra hasta que el primer tiempo caiga en el acento. Ajustar vuelve a leer la transcripción original y reemplaza las ediciones de notas; Deshacer las recupera."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Para que los pulsos y compases sean más precisos, descarga Beat This! en Modelos, dentro de Ajustes. Después se usa automáticamente."

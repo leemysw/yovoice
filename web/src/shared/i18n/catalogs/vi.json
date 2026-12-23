@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Như đã nhận diện"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Được tìm từ các nốt. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Điều chỉnh"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "xếp theo một tempo"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Hát lời mới theo giai điệu gốc bằng giọng tham chiếu · tiếng Trung và tiếng Anh · giấy phép ghi công, kèm điều khoản Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Được nghe ra từ bài hát gốc. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Muốn phách và ô nhịp chính xác hơn, hãy tải Beat This! trong phần Mô hình ở Cài đặt. Sau đó mô hình sẽ được dùng tự động."

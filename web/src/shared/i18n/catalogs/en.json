@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "As detected"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Found from the notes. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Adjust"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "laid out at one tempo"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Sings new lyrics to the original melody in a reference voice · Chinese and English · attribution licence plus Stability AI Community License terms"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Heard from the original song. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "For more accurate beats and bars, download Beat This! under Models in Settings. It is then used automatically."

@@ -15,11 +15,22 @@
   .score-panorama-colors { position: absolute; visibility: hidden; }
   .score-panorama-colors i { color: var(--role); transition: none; }
   /* 转出乐谱的节拍与小节：浅底面板，控件一行排开，窄时换行。 */
-  .score-timing { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
+  .score-timing { padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
+  .score-timing:has([aria-expanded="true"]) { padding-block-end: var(--spacing-4); }
   .score-timing[aria-busy="true"] { opacity: .7; transition: opacity var(--duration-fast) var(--ease-standard); }
   .score-timing small { color: var(--app-muted); }
-  /* 字段名和检查器里一样小一档。 */
-  .score-timing .astryx-field-label, .score-timing .astryx-switch { font-size: var(--app-small-font); color: var(--app-muted); }
+  .score-timing-chevron { transition: transform var(--duration-fast) var(--ease-standard); }
+  [aria-expanded="true"] .score-timing-chevron { transform: rotate(180deg); }
+  /* 展开后左右两列，窗口窄时叠成一列；每行名称在左、控件在右，控件都一样宽。 */
+  .score-timing-columns, .score-timing > small { padding-inline-end: var(--spacing-2); }
+  .score-timing-columns { gap: var(--spacing-2) var(--spacing-8); }
+  .score-timing-columns > * { flex: 1 1 calc(var(--spacing-10) * 6); min-width: 0; }
+  .score-timing-row { min-height: var(--spacing-8); }
+  .score-timing-control { flex: 0 1 calc(var(--spacing-10) * 4); min-width: 0; }
+  .score-timing-control > small { flex: 1; text-align: center; }
+  /* 速度夹在减半、加倍两个按钮中间，只占剩下的宽度。 */
+  .score-timing-control > :not(:only-child):not(button, small) { flex: 1 1 0; width: 0; min-width: 0; }
+  .score-timing-control input[inputmode], .score-timing-control input[type="number"] { min-width: 0; font-size: var(--app-small-font); text-align: center; }
   .score-arrangement[data-readonly] .score-track-head > .score-role-dot { flex: none; margin-inline: var(--spacing-1); }
   /* 编曲轨道视图：单行轨头固定宽度，轨道向右延伸贴紧检查器，右侧音块与段落标尺共用时间轴。 */
   /* 轨道区放在底部全宽面板里，与下方播放器同宽，横向贯穿检查器下方。 */

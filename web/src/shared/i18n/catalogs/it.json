@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Come rilevato"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Ricavato dalle note. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull'accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Regola"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "su un solo tempo"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Canta un nuovo testo sulla melodia originale con una voce di riferimento · cinese e inglese · licenza con attribuzione più i termini della Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Ricavato ascoltando la canzone originale. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull’accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Per battiti e battute più precisi, scarica Beat This! in Modelli, nelle Impostazioni. Verrà poi usato automaticamente."

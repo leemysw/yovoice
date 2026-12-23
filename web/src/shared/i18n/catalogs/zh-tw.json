@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "依偵測結果"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "節拍是從音符中找出來的。小節感覺不對時，先試試速度減半或加倍，再移動小節線，直到第一拍落在重拍上。調整會重新讀取原始轉寫，覆蓋對音符的修改；復原可以找回。"
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "調整"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "按單一速度排"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "依原旋律用參考音色唱新歌詞 · 中文和英文 · 署名授權，另含 Stability AI 社群授權條款"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "節拍是從原曲裡聽出來的。小節感覺不對時，先試試速度減半或加倍，再移動小節線，直到第一拍落在重拍上。調整會重新讀取原始轉寫，覆蓋對音符的修改；復原可以找回。"
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "想讓節拍和小節更準，可以在設定的模型裡下載 Beat This!，之後會自動使用。"

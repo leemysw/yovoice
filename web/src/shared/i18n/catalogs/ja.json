@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "検出どおり"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "拍は音符から推定しています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "調整"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "一定のテンポで配置"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "元のメロディーを参照音声の声で新しい歌詞で歌う · 中国語と英語 · 表示ライセンス、Stability AI コミュニティライセンス条項を含む"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "拍は元の曲から聴き取っています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "拍と小節をより正確にするには、設定のモデルから Beat This! をダウンロードしてください。以後は自動で使われます。"

@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "감지한 대로"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "박자는 음표에서 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "조정"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "한 템포로 배치"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "원곡 멜로디에 참조 음색으로 새 가사를 부름 · 중국어와 영어 · 저작자 표시 라이선스, Stability AI 커뮤니티 라이선스 조항 포함"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "박자는 원곡을 듣고 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "박자와 마디를 더 정확하게 하려면 설정의 모델에서 Beat This!를 다운로드하세요. 이후 자동으로 사용됩니다."

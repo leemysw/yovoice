@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Como detectado"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Calculado a partir das notas. Se os compassos parecerem errados, tente metade ou dobro do andamento e depois mova a barra até o tempo um cair no tempo forte. Ajustar relê a transcrição original e substitui as edições de notas; Desfazer as traz de volta."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Ajustar"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "em um só andamento"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Canta uma letra nova na melodia original com uma voz de referência · chinês e inglês · licença com atribuição mais os termos da Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Identificado ao ouvir a música original. Se os compassos parecerem errados, tente metade ou dobro do andamento e depois mova a barra até o tempo um cair no tempo forte. Ajustar relê a transcrição original e substitui as edições de notas; Desfazer as traz de volta."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Para tempos e compassos mais precisos, baixe o Beat This! em Modelos, nas Configurações. Depois ele é usado automaticamente."

@@ -2255,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Wie erkannt"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Aus den Noten ermittelt. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Anpassen"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "auf ein Tempo gesetzt"
@@ -5098,9 +5098,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Singt neuen Text zur Originalmelodie mit einer Referenzstimme · Chinesisch und Englisch · Lizenz mit Namensnennung plus Bedingungen der Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Aus dem Originalsong herausgehört. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Für genauere Schläge und Takte kannst du in den Einstellungen unter Modelle Beat This! herunterladen. Es wird danach automatisch genutzt."
