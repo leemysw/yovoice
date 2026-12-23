@@ -49,8 +49,11 @@ export function useAssistantBridge({ state, page, setPage, draft, openStored, sa
   const applyAssistantUpdate = useEffectEvent((update: NonNullable<State['assistantLive']>['update']) => {
     // 作品还没切过来时先留着，切过来再换上；已经处理过的不再重复。
     if (!update || update.id === appliedUpdate.current || update.workId !== draft.id || page !== 'create') return;
+    // 这个作品自己有没保存的修改时以用户的为准；刚切过来、上一个作品还在保存时先等它存完，不能把更新丢掉。
+    const edited = window.__workbenchDraft?.id === draft.id;
+    if (saving && !edited) return;
     appliedUpdate.current = update.id;
-    if (saving || window.__workbenchDraft !== undefined) return;
+    if (edited) return;
     const fresh = state.drafts.find(item => item.id === update.workId);
     if (fresh) openStored(fresh);
   });
@@ -62,7 +65,7 @@ export function useAssistantBridge({ state, page, setPage, draft, openStored, sa
     if (update && update.id !== consumedUpdate.current) { consumedUpdate.current = update.id; setLiveRequest(current => ({ ...current, update })); }
   }), []);
   useEffect(() => applyAssistantNav(liveRequest.nav), [liveRequest.nav]);
-  useEffect(() => applyAssistantUpdate(liveRequest.update), [liveRequest.update, draft.id, page]);
+  useEffect(() => applyAssistantUpdate(liveRequest.update), [liveRequest.update, draft.id, page, saving]);
   useEffect(() => { if (isDesktop) void call('assistant.entry', { visible: launcherHidden && !assistantOpen && !assistantHidden }).catch(() => undefined); }, [launcherHidden, assistantOpen, assistantHidden]);
   const assistantContext: AssistantContext = { page: assistantPage, workId: page === 'create' ? draft.id : '', workTitle: page === 'create' ? draft.title : '', workKind: page === 'create' ? projectKind(draft) : '', locale: state.preferences.uiLocale, cue };
   useEffect(() => trackAssistantFocus(), []);
