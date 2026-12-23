@@ -7,13 +7,15 @@
   .settings-scene[data-scene="painted"] { opacity: 1; }
   .settings-page { container: settings / inline-size; max-width: calc(var(--spacing-10) * 29); padding-top: calc(var(--spacing-10) + var(--spacing-2)); padding-bottom: 0; }
   .settings-page > .settings-layout { flex: 1; min-height: 0; align-items: stretch; }
-  .settings-side { flex: none; width: calc(var(--spacing-10) * 4.5); min-height: 0; }
-  /* 返回放在标题上方的留白里，不把标题往下推。 */
-  .settings-back.astryx-button { align-self: start; margin-block: calc(-1 * var(--spacing-10)) calc(-1 * var(--spacing-2)); margin-inline-start: calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-3); min-height: var(--spacing-8); color: var(--app-muted); }
+  .settings-side { position: relative; flex: none; width: calc(var(--spacing-10) * 4.5); min-height: 0; }
+  /* 返回放在标题上方的留白里，不占位置，否则会把“设置”推得比右边的页标题低。 */
+  .settings-back.astryx-button { position: absolute; inset: calc(-1 * var(--spacing-10)) auto auto calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-3); min-height: var(--spacing-8); color: var(--app-muted); }
   .settings-back.astryx-button:hover { color: var(--app-ink); }
   .settings-content { min-width: 0; min-height: 0; }
   /* 大标题是当前这一页；“设置”退到导航上方，德语等较长的写法也放得下。 */
-  .settings-side > h1, .settings-content > h2 { display: flex; align-items: end; height: var(--spacing-10); font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); line-height: 1.2; white-space: nowrap; }
+  .settings-side > h1, .settings-content > h2 { display: flex; align-items: baseline; height: var(--spacing-10); font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); line-height: 1.2; white-space: nowrap; }
+  /* 两个标题字号不同，各放一个同样大小的零宽字撑出同一条基线。 */
+  .settings-side > h1::before, .settings-content > h2::before { content: '\200b'; content: '\200b' / ''; font-size: var(--font-size-3xl); line-height: var(--spacing-10); }
   .settings-side > h1 { font-size: var(--font-size-xl); }
   .settings-content > h2 { font-size: var(--font-size-3xl); }
   .settings-nav { flex: 1; min-height: 0; overflow-y: auto; margin-inline: calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-1); padding-bottom: var(--spacing-5); }
