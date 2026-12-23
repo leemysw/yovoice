@@ -10,7 +10,7 @@
   .inspector-collapsed-action { flex-shrink: 0; }
   .document-heading > .inspector-collapsed-action { display: none; }
   .writing { flex: 1; min-height: 0; overflow: hidden; padding: var(--spacing-5) 0 0 var(--spacing-4); }
-  .document-title { width: 100%; padding: 0; border: 0; outline: 0; border-radius: var(--radius-inner); background: transparent; font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); line-height: 1.25; letter-spacing: -.025em; }
+  .document-title { width: 100%; padding: 0; border: 0; outline: 0; border-radius: var(--radius-inner); background: transparent; font-family: var(--app-title-family); font-size: var(--font-size-3xl); font-weight: var(--font-weight-semibold); line-height: 1.25; letter-spacing: 0; }
   .document-title:focus-visible { outline: var(--border-width) solid var(--app-wave); outline-offset: 0; }
   .script-editor {
     flex: 1;
@@ -52,7 +52,7 @@
   .editor-status { padding-block: var(--spacing-2); padding-inline-end: var(--spacing-4); flex-shrink: 0; }
   .inspector { display: grid; grid-template-rows: auto minmax(0, 1fr); width: var(--app-inspector); flex-shrink: 0; border-left: var(--border-width) solid var(--app-line); background: var(--app-white); height: 100%; }
   .inspector-scroll > * { flex-shrink: 0; }
-  .inspector-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--spacing-6) var(--spacing-6); }
+  .inspector-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--spacing-6) calc(var(--spacing-12) + var(--spacing-3)); } /* 底部多留一段，滚到底时不被停在播放条上方的 Ocho 入口盖住。 */
   .voice-selected { padding: 0; border: var(--border-width) solid var(--app-line); border-radius: var(--radius-element); background: var(--app-white); min-height: var(--spacing-10); }
   .voice-mark { color: var(--app-wave); flex-shrink: 0; stroke-width: 1.5; }
   .voice-title { justify-content: start; padding: var(--spacing-2) var(--spacing-3); min-height: var(--spacing-9); font-weight: var(--font-weight-normal); min-width: 0; gap: var(--spacing-2); }
@@ -70,6 +70,9 @@
     font-size: inherit;
   }
   .generation-action { padding: var(--spacing-5) var(--spacing-6); flex-shrink: 0; }
+  /* 生成进度的日出（shared/ui/dawn.tsx）。画不出来时留一条夜空色，读屏仍能读到进度。 */
+  .dawn { height: calc(var(--spacing-9) * 2); border-radius: var(--radius-element); overflow: hidden; background: var(--app-surface); }
+  .dawn-scene { display: block; width: 100%; height: 100%; }
   .generation-status { color: var(--app-muted); }
   .generation-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .generation-spinner { flex-shrink: 0; animation: generation-spin 1s linear infinite; }

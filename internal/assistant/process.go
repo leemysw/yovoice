@@ -68,14 +68,15 @@ func ReapOrphan(root string) {
 	diag.Log(root, "assistant.orphan_killed", "pid", pid)
 }
 
-// baseEnvNames 是子进程环境保留的最小集合：PATH、主目录与系统必需项，不继承宿主的其余环境。
+// baseEnvNames 是子进程环境保留的最小集合（PATH 另行组装）：主目录与系统必需项，不继承宿主的其余环境。
 var baseEnvNames = []string{
-	"PATH", "HOME", "USERPROFILE", "USERNAME", "USERDOMAIN", "TMPDIR", "TMP", "TEMP",
+	"HOME", "USERPROFILE", "USERNAME", "USERDOMAIN", "TMPDIR", "TMP", "TEMP",
 	"LANG", "LC_ALL", "SYSTEMROOT", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "NUMBER_OF_PROCESSORS",
 	"APPDATA", "LOCALAPPDATA", "PROGRAMDATA", "PROGRAMFILES", "PROGRAMW6432",
 }
 
-func childEnv(root string, options Options, extra []string) []string {
+// childEnv 组装子进程环境；toolDir 是 ocho 所在目录，接在 PATH 末尾，命令行里能用随包的 rg，用户自己装的优先。
+func childEnv(toolDir string, options Options, extra []string) []string {
 	have := map[string]bool{}
 	for _, entry := range os.Environ() {
 		have[entry[:strings.IndexByte(entry, '=')]] = true
@@ -86,6 +87,7 @@ func childEnv(root string, options Options, extra []string) []string {
 			env = append(env, name+"="+os.Getenv(name))
 		}
 	}
+	env = append(env, "PATH="+strings.TrimPrefix(os.Getenv("PATH")+string(os.PathListSeparator)+toolDir, string(os.PathListSeparator)))
 	env = append(env, options.ExtraEnv...)
 	env = append(env, slimEnv...)
 	return append(env, extra...)
@@ -100,8 +102,8 @@ var slimEnv = []string{
 
 func systemPromptPath(root string) string { return filepath.Join(root, "assistant", "system.md") }
 
-// baseTools 是助手可用的 ocho 内置工具。
-var baseTools = []string{"Skill", "Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebFetch", "WebSearch"}
+// baseTools 是助手可用的 ocho 内置工具；文件与内容搜索在命令行里用随包的 rg。
+var baseTools = []string{"Skill", "Read", "Write", "Edit", "Bash", "WebFetch", "WebSearch"}
 
 func startProcess(ctx context.Context, root string, options Options, cfg Config) (*process, error) {
 	if info, err := os.Stat(cfg.Executable); err != nil || !info.Mode().IsRegular() {
@@ -129,7 +131,7 @@ func startProcess(ctx context.Context, root string, options Options, cfg Config)
 	cmd := exec.Command(cfg.Executable, "--print", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
 		"--include-partial-messages", "--tools", list, "--allowedTools", list, "--model", cfg.Model, "--append-system-prompt-file", systemPromptPath(root))
 	cmd.Dir = workspace
-	cmd.Env = childEnv(root, options, cfg.Env)
+	cmd.Env = childEnv(filepath.Dir(cfg.Executable), options, cfg.Env)
 	platform.ConfigureProcess(cmd)
 	stdin, err := cmd.StdinPipe()
 	if err != nil {

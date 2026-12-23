@@ -49,14 +49,15 @@ def download(url, target):
             time.sleep(2 ** attempt)
 
 
-def extract(archive, binary, destination):
-    """只解压压缩包根目录的 ocho 可执行文件与 LICENSE.txt，其他内容不进入安装包。"""
+def extract(archive, binaries, destination):
+    """只解压压缩包根目录的 ocho、rg 可执行文件与许可，其他内容不进入安装包。"""
+    wanted = {*binaries, 'LICENSE.txt', 'THIRD_PARTY_LICENSES.txt'}
     found = set()
     if archive.suffix == '.zip':
         with zipfile.ZipFile(archive) as bundle:
             for entry in bundle.infolist():
                 name = entry.filename.removeprefix('./')
-                if entry.is_dir() or name not in (binary, 'LICENSE.txt'):
+                if entry.is_dir() or name not in wanted:
                     continue
                 with bundle.open(entry) as source, (destination / name).open('wb') as output:
                     shutil.copyfileobj(source, output)
@@ -65,15 +66,15 @@ def extract(archive, binary, destination):
         with tarfile.open(archive) as bundle:
             for member in bundle.getmembers():
                 name = member.name.removeprefix('./')
-                if not member.isfile() or name not in (binary, 'LICENSE.txt'):
+                if not member.isfile() or name not in wanted:
                     continue
                 with bundle.extractfile(member) as source, (destination / name).open('wb') as output:
                     shutil.copyfileobj(source, output)
                 found.add(name)
-    missing = {binary, 'LICENSE.txt'} - found
+    missing = wanted - found
     if missing:
         raise SystemExit(f'ocho 压缩包缺少文件：{", ".join(sorted(missing))}')
-    if binary != 'ocho.exe':
+    for binary in binaries:
         (destination / binary).chmod(0o755)
 
 
@@ -100,7 +101,7 @@ def package(destination):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
         raise SystemExit(f'ocho 压缩包校验失败：{archive}；请删除后重试或更新 internal/catalog/ocho.json')
     destination.mkdir(parents=True, exist_ok=True)
-    extract(archive, 'ocho.exe' if goos == 'windows' else 'ocho', destination)
+    extract(archive, ('ocho.exe', 'rg.exe') if goos == 'windows' else ('ocho', 'rg'), destination)
 
 
 if __name__ == '__main__':

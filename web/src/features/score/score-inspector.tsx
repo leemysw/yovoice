@@ -3,13 +3,12 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { LoaderCircle } from 'lucide-react';
 import { Selector } from '../../shared/selector';
 import { formatActivity } from '../../shared/i18n/format';
 import { formatBytes, formatTime, isSoundFont, type Draft, type ModelPackage, type Score, type State } from '../../shared/workbench';
 import { ModelSelector } from '../create/model-selector';
 import { emptyScore, noteCount, scoreDuration } from './score-draft';
-import { useElapsed } from '../../shared/lib/use-elapsed';
+import { GenerationStatus } from '../../shared/ui/generation-status';
 import { MorphFrame } from '../../shared/ui/morph-frame';
 
 const meters = [[4, 4], [3, 4], [2, 4], [6, 8], [12, 8]];
@@ -23,7 +22,6 @@ export function ScoreInspector({ draft, state, catalog, change, generate, cancel
   const score = draft.score ?? emptyScore();
   const busy = state.activity?.status === 'running';
   const generating = busy && state.activity?.kind === 'generate' && state.activity.projectId === draft.id;
-  const elapsed = useElapsed(generating, state.activity?.startedAt);
   const fonts = catalog.filter(model => isSoundFont(model.id));
   const font = fonts.find(model => model.id === draft.modelId);
   const installed = state.models.some(model => model.id === draft.modelId);
@@ -34,11 +32,8 @@ export function ScoreInspector({ draft, state, catalog, change, generate, cancel
       {/* 生成与取消是两个不同的按钮（key 不同）：鼠标点了“生成”后焦点不会留在原地变成“取消生成”，再按空格不会误取消。 */}
       {generating ? <Button key="cancel" label={t('@yovoice.create.cancelGenerate')} onClick={cancel} width="100%" />
         : <Button key="generate" label={t('@yovoice.score.render')} variant="primary" width="100%" aria-keyshortcuts="Control+Enter" isDisabled={busy || empty} onClick={generate} />}
-      {generating ? <HStack className="generation-status" gap={2} vAlign="center">
-        <LoaderCircle size={14} className="generation-spinner" aria-hidden="true" />
-        <small className="grow" role="status">{state.activity ? formatActivity(t, state.activity) : ''}</small>
-        <small className="generation-elapsed" aria-label={t('@yovoice.create.elapsed')}>{formatTime(elapsed)}</small>
-      </HStack> : !installed && font ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.score.soundFontRequired', { size: formatBytes(font.size) })}</small><Button size="sm" label={t('@yovoice.score.downloadSoundFont')} onClick={settings} /></HStack>
+      {generating && state.activity ? <GenerationStatus activity={state.activity} label={formatActivity(t, state.activity)} />
+        : !installed && font ? <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap"><small className="grow">{t('@yovoice.score.soundFontRequired', { size: formatBytes(font.size) })}</small><Button size="sm" label={t('@yovoice.score.downloadSoundFont')} onClick={settings} /></HStack>
         : null}
     </VStack></MorphFrame>
     <VStack className="inspector-scroll" gap={5}>

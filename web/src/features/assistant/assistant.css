@@ -124,7 +124,9 @@
 .assistant-nudge-text { color: var(--app-ink); line-height: 1.6; }
 /* 收起时的入口：工作区卡片内边右下角的小按钮（Ocho + 名称），右、下边距与播放条一致、圆角与播放条同角；
 空闲时边框有一圈缓慢的光，运行中显示此刻在做什么；悬停时右上角出现 × 可移走。 */
-:root { --assistant-edge-right: calc(var(--spacing-2) + var(--spacing-3)); --assistant-edge-bottom: var(--spacing-3); }
+:root { --assistant-edge-right: calc(var(--spacing-2) + var(--spacing-3)); --assistant-edge-bottom: var(--spacing-3); --app-dock-height: 0px; }
+/* 有播放条或时间轴时，入口停在它们上方，不盖住波形（--app-dock-height 见 shared/lib/dock-clearance.ts）。 */
+.assistant-launcher-wrap, .assistant-nudge { --assistant-edge-bottom: calc(var(--spacing-3) + var(--app-dock-height) + min(var(--app-dock-height), var(--spacing-2))); }
 .assistant-launcher-wrap {
   position: fixed;
   right: var(--assistant-edge-right);

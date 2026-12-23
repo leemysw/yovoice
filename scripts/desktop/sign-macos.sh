@@ -15,13 +15,15 @@ fi
 sign_args=(--force --sign "$identity")
 if [[ -n "${MACOS_CODESIGN_KEYCHAIN_PATH:-}" ]]; then sign_args+=(--keychain "$MACOS_CODESIGN_KEYCHAIN_PATH"); fi
 if [[ "$identity" != - ]]; then sign_args+=(--timestamp); fi
-# ocho 允许通过 YOVOICE_OCHO_SKIP 跳过打包，存在时必须带加固运行时签名才能通过公证。
+# ocho 允许通过 YOVOICE_OCHO_SKIP 跳过打包，存在时它和随包的 rg 必须带加固运行时签名才能通过公证。
 sign_ocho() {
-  local executable="$1"
-  if [[ ! -f "$executable" ]]; then return; fi
-  if [[ "$(lipo -archs "$executable")" != arm64 ]]; then echo "仅支持 Apple Silicon：$executable" >&2; exit 1; fi
-  codesign "${sign_args[@]}" --options runtime "$executable"
-  codesign --verify --strict "$executable"
+  local directory="$1" executable
+  if [[ ! -f "$directory/ocho" ]]; then return; fi
+  for executable in "$directory/rg" "$directory/ocho"; do
+    if [[ "$(lipo -archs "$executable")" != arm64 ]]; then echo "仅支持 Apple Silicon：$executable" >&2; exit 1; fi
+    codesign "${sign_args[@]}" --options runtime "$executable"
+    codesign --verify --strict "$executable"
+  done
 }
 case "$target" in
   *.app)
@@ -39,7 +41,7 @@ case "$target" in
     fi
     codesign "${sign_args[@]}" --options runtime "$target/Contents/Resources/tools/ffmpeg"
     codesign "${sign_args[@]}" --options runtime "$target/Contents/Resources/tools/ffprobe"
-    sign_ocho "$target/Contents/Resources/tools/ocho/ocho"
+    sign_ocho "$target/Contents/Resources/tools/ocho"
     codesign "${sign_args[@]}" --options runtime --entitlements desktop/macos/entitlements.plist "$target"
     codesign --verify --deep --strict "$target"
     ;;
@@ -52,7 +54,7 @@ case "$target" in
       codesign "${sign_args[@]}" --options runtime "$executable"
       codesign --verify --strict "$executable"
     done
-    sign_ocho "$(dirname "$target")/tools/ocho/ocho"
+    sign_ocho "$(dirname "$target")/tools/ocho"
     codesign "${sign_args[@]}" --options runtime "$target"
     codesign --verify --strict "$target"
     ;;

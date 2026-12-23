@@ -77,29 +77,33 @@ if name == 'xcrun' and args[:2] == ['notarytool', 'submit']:
     assert not any(call[:2] == ['xcrun', 'stapler'] for call in calls)
     result, calls = run(cli, YOVOICE_CODESIGN_IDENTITY=identity, YOVOICE_NOTARIZE='1', CHECK_STATUS='Invalid')
     assert result.returncode != 0, 'CLI 公证失败必须阻止打包'
-    # CLI 包内的 ocho 同样要求加固运行时签名，并先于 CLI 主程序。
+    # CLI 包内的 ocho 与 rg 同样要求加固运行时签名，并先于 CLI 主程序。
     cli_ocho = root / 'tools/ocho/ocho'
     cli_ocho.parent.mkdir(parents=True)
     cli_ocho.touch()
+    (cli_ocho.parent / 'rg').touch()
     result, calls = run(cli, YOVOICE_CODESIGN_IDENTITY=identity)
     assert result.returncode == 0, result.stderr
     signed = [call for call in calls if call[0] == 'codesign' and '--sign' in call]
     cli_index = next(i for i, call in enumerate(signed) if call[-1] == str(cli))
-    assert signed[cli_index - 1][-1] == str(cli_ocho) and 'runtime' in signed[cli_index - 1]
+    for call, name in zip(signed[cli_index - 2:cli_index], ('rg', 'ocho')):
+        assert call[-1] == str(cli_ocho.parent / name) and 'runtime' in call
     # 正式签名的引擎保留加固运行时，并允许加载下载的 Kokoro 发音库。
     result, calls = run(YOVOICE_CODESIGN_IDENTITY=identity)
     assert result.returncode == 0, result.stderr
     engine = next(call for call in calls if call[0] == 'codesign' and '--sign' in call and call[-1].endswith('/engine/audiocpp_server'))
     assert 'runtime' in engine and 'desktop/macos/engine-entitlements.plist' in engine
-    # ocho 存在时必须带加固运行时签名，并先于主应用（公证要求包内可执行文件全部签名）。
+    # ocho 与随包的 rg 存在时必须带加固运行时签名，并先于主应用（公证要求包内可执行文件全部签名）。
     ocho = app / 'Contents/Resources/tools/ocho/ocho'
     ocho.parent.mkdir(parents=True)
     ocho.touch()
+    (ocho.parent / 'rg').touch()
     result, calls = run(YOVOICE_CODESIGN_IDENTITY=identity)
     assert result.returncode == 0, result.stderr
     signed = [call for call in calls if call[0] == 'codesign' and '--sign' in call]
     ocho_index = next(i for i, call in enumerate(signed) if call[-1] == str(ocho))
     assert 'runtime' in signed[ocho_index] and signed[ocho_index + 1][-1] == str(app)
+    assert 'runtime' in signed[ocho_index - 1] and signed[ocho_index - 1][-1] == str(ocho.parent / 'rg')
     result, calls = run()
     assert result.returncode == 0, result.stderr
     engine = next(call for call in calls if call[0] == 'codesign' and '--sign' in call and call[-1].endswith('/engine/audiocpp_server'))

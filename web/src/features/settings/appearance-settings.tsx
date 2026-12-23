@@ -6,29 +6,23 @@ import { Text } from '@astryxdesign/core/Text';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { call } from '../../shared/lib/client';
 import { withViewTransition } from '../../shared/lib/view-transition';
-import { appThemes, type AppTheme, type State } from '../../shared/workbench';
+import { appThemes, type State } from '../../shared/workbench';
 import { setThemeChoice, themeEntries, type ThemeChoice } from '../../shared/theme/themes';
+import { SceneCanvas } from '../../shared/ui/scene-canvas';
 import { SettingsGroup } from '../../shared/ui/settings-group';
+import { themeScene, themeSceneIndex } from './theme-scenes';
 
-// 卡片里的缩略界面：套上对应主题，用它自己的令牌画侧栏、内容卡片、主按钮和点缀色，所见即切换后的样子。
-function ThemePreview({ theme }: { theme: AppTheme }) {
-  const entry = themeEntries[theme];
+// 主题的小景，角上留着这套主题的主按钮色和点缀色，选之前就能看到换过去的颜色。跟随系统用浅色一套的颜色。
+function ThemePreview({ option }: { option: ThemeChoice }) {
+  const entry = themeEntries[option === 'system' ? 'paper' : option];
   return <Theme theme={entry.theme} mode={entry.dark ? 'dark' : 'light'}>
-    <HStack className="settings-theme-preview" gap={1} aria-hidden>
-      <VStack className="settings-theme-preview-nav" gap={1}>
-        <StackItem as="span" className="settings-theme-preview-action" />
-        <StackItem as="span" className="settings-theme-preview-line" />
-        <StackItem as="span" className="settings-theme-preview-line" />
-      </VStack>
-      <VStack className="settings-theme-preview-sheet" gap={1}>
-        <StackItem as="span" className="settings-theme-preview-title" />
-        <StackItem as="span" className="settings-theme-preview-line" />
-        <HStack className="settings-theme-preview-footer" gap={1} vAlign="center">
-          <StackItem as="span" className="settings-theme-preview-action" />
-          <StackItem as="span" className="settings-theme-preview-dot" />
-        </HStack>
-      </VStack>
-    </HStack>
+    <VStack className="settings-theme-preview" gap={0} aria-hidden>
+      <SceneCanvas className="settings-theme-scene" shader={themeScene} count={themeSceneIndex[option]} />
+      <HStack className="settings-theme-colors" gap={1} vAlign="center">
+        <StackItem as="span" className="settings-theme-action" />
+        <StackItem as="span" className="settings-theme-dot" />
+      </HStack>
+    </VStack>
   </Theme>;
 }
 
@@ -59,9 +53,7 @@ export function AppearanceSettings({ state, run }: { state: State; run: (task: (
           const hint = option === 'system' ? t('@yovoice.settings.themeSystemHint') : t(themeEntries[option].dark ? '@yovoice.settings.themeDark' : '@yovoice.settings.themeLight');
           return <SelectableCard key={option} label={name} isSelected={option === current} onChange={() => choose(option)} padding={2}>
             <VStack gap={2}>
-              {option === 'system'
-                ? <HStack className="settings-theme-split" gap={0}><ThemePreview theme="paper" /><ThemePreview theme="ink" /></HStack>
-                : <ThemePreview theme={option} />}
+              <ThemePreview option={option} />
               <VStack gap={0}>
                 <Text weight="semibold">{name}</Text>
                 <Text type="supporting">{hint}</Text>

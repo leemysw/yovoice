@@ -46,3 +46,12 @@ export const useThemeChoice = () => useSyncExternalStore(subscribe, () => choice
 const darkQuery = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-color-scheme: dark)') : undefined;
 const subscribeSystem = (listener: () => void) => { darkQuery?.addEventListener('change', listener); return () => darkQuery?.removeEventListener('change', listener); };
 export const useSystemDark = () => useSyncExternalStore(subscribeSystem, () => !!darkQuery?.matches);
+
+/** 此刻生效的主题与深浅。 */
+export const useThemeEntry = () => themeEntries[resolveTheme(useThemeChoice(), useSystemDark())];
+
+/** 画布取色：画布读不了 CSS 变量，从主题令牌里直接拿此刻的底色、文字色和点缀色。 */
+export function useThemeColors() {
+  const { theme, dark } = useThemeEntry();
+  return { dark, paper: theme.tokens['--color-background-surface'] as string, ink: theme.tokens['--color-text-primary'] as string, highlight: theme.localTokens?.['--theme-highlight'] as string };
+}

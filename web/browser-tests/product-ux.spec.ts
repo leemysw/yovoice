@@ -177,7 +177,7 @@ test('启动动画在脚本加载前显示，界面就绪后移除，不挡住�
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/src/main.tsx', async route => { await gate; await route.continue(); });
   await page.goto('/', { waitUntil: 'commit' });
-  await expect(page.locator('#splash .tile')).toBeVisible();
+  await expect(page.locator('#splash .mark')).toBeVisible();
   release();
   await expect(page.locator('#splash')).toHaveCount(0);
   await page.getByTestId('nav-new').click();

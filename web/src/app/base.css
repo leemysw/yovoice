@@ -27,8 +27,14 @@
     --app-mono: var(--font-family-code);
     --app-white: var(--color-background-surface);
     --app-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    /* 标题字体随应用打包（main.tsx 引入）：西文 Newsreader，中文 Noto Serif SC。 */
+    --app-title-family: "Newsreader Variable", "Noto Serif SC", var(--app-serif);
     --app-font: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
   }
+  /* 日文、韩文和繁体的字形与简体不同，先用系统衬线。 */
+  :root:lang(ja) { --app-title-family: "Newsreader Variable", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", var(--app-serif); }
+  :root:lang(ko) { --app-title-family: "Newsreader Variable", "AppleMyungjo", "Batang", "Noto Serif KR", var(--app-serif); }
+  :root:lang(zh-TW) { --app-title-family: "Newsreader Variable", "Songti TC", "Noto Serif TC", "Noto Serif SC", var(--app-serif); }
   html, body, #root { height: 100%; margin: 0; overflow: hidden; }
   /* 隐藏滚动条外观，保留滚轮、触控板和键盘滚动。 */
   * { scrollbar-width: none; }

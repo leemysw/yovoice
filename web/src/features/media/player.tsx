@@ -1,6 +1,6 @@
 import { liveAudioPlayer } from './live-audio-player';
 import { PlaybackToolbar } from './playback-toolbar';
-import { lazy, Suspense, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
@@ -9,6 +9,8 @@ import { call, mediaUrl, releaseMediaUrl } from '../../shared/lib/client';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { formatTime } from '../../shared/workbench';
 import { waveform as readWaveform } from './waveform';
+import { WaveformArt } from './waveform-art';
+import { useDockClearance } from '../../shared/lib/dock-clearance';
 import type { Track } from '../../shared/workbench';
 import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 
@@ -19,10 +21,13 @@ const SeededAvatar = lazy(() => import('../../shared/ui/seeded-avatar').then(mod
 export type VersionSwitch = { previous: ((play: boolean) => void) | null; next: ((play: boolean) => void) | null };
 
 // reveal=false 时由调用方在自己的工具栏或菜单里提供“打开位置”，工具栏不再单独放文件夹按钮。
+// tint 是波形播过部分的两种颜色，歌曲传封面的主色和对比色，不传时用主题的点缀色。
 // versions 只在有多个版本的作品里传入，播放键两侧放上一版、下一版；其余页面只有播放键（回到开头、结尾仍可用快捷键）。
-export function Player({ track, onError, suspended, compact = false, actions, avatar, inline, onProgress, seekRequest, reveal = true, versions }: { versions?: VersionSwitch; reveal?: boolean; onProgress?: (time: number, playing: boolean) => void; seekRequest?: { time: number; nonce: number }; inline?: { label: string; select: () => void }; avatar?: { seed: string; label: string; disabled?: boolean; select: () => void }; actions?: ReactNode; compact?: boolean; suspended: boolean; track: Track | null; onError: (message: string) => void }) {
+export function Player({ tint, track, onError, suspended, compact = false, actions, avatar, inline, onProgress, seekRequest, reveal = true, versions }: { tint?: readonly [string, string]; versions?: VersionSwitch; reveal?: boolean; onProgress?: (time: number, playing: boolean) => void; seekRequest?: { time: number; nonce: number }; inline?: { label: string; select: () => void }; avatar?: { seed: string; label: string; disabled?: boolean; select: () => void }; actions?: ReactNode; compact?: boolean; suspended: boolean; track: Track | null; onError: (message: string) => void }) {
   const t = useTranslator();
   const audio = useRef<HTMLAudioElement>(null);
+  const dock = useRef<HTMLElement>(null);
+  useDockClearance(dock);
   const [volume, setVolume] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0); const [duration, setDuration] = useState(0); const [peaks, setPeaks] = useState<number[]>([]);
@@ -86,8 +91,6 @@ export function Player({ track, onError, suspended, compact = false, actions, av
   useEffect(() => { pending.current = !!playRequest; }, [playRequest, key]);
   useEffect(() => startPending(), [playRequest, key, url, failure]);
   useEffect(() => { if (suspended) { pending.current = false; audio.current?.pause(); } }, [suspended]);
-  // 单轨波形铺满一屏，不缩放：每 8 个峰值取最大值，保留短促声音的轮廓。
-  const visiblePeaks = useMemo(() => Array.from({ length: Math.ceil(peaks.length / 8) }, (_, i) => Math.max(...peaks.slice(i * 8, (i + 1) * 8))), [peaks]);
   // 编曲视图跟随播放位置显示指针，也可以点标尺跳转。
   const reportProgress = useEffectEvent(() => onProgress?.(time, playing));
   useEffect(() => reportProgress(), [time, playing]);
@@ -153,7 +156,7 @@ export function Player({ track, onError, suspended, compact = false, actions, av
     <small className="preview-time">{formatTime(duration)}</small>
     <Button label={volume === 0 ? t('@yovoice.player.unmute') : t('@yovoice.player.mute')} isIconOnly icon={volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />} size="sm" variant="ghost" onClick={() => setLevel(volume === 0 ? 1 : 0)} />
   </HStack>;
-  return <VStack as="footer" className="player audio-panel player-single" gap={0}>
+  return <VStack as="footer" ref={dock} className="player audio-panel player-single" gap={0}>
     {media}
     <PlaybackToolbar time={time} duration={duration} playing={playing} disabled={!url || !!failure || suspended} toggle={toggle} keys={keys.play} aria={playAria}
       beforePlay={versions ? <Button label={t('@yovoice.player.previousVersion')} tooltip={t('@yovoice.player.previousVersion')} isIconOnly icon={<SkipBack size={16} />} size="sm" variant="ghost" isDisabled={!versions.previous || suspended} onClick={() => versions.previous?.(playing)} /> : undefined}
@@ -171,7 +174,7 @@ export function Player({ track, onError, suspended, compact = false, actions, av
         <VStack className="timeline-content" gap={0}>
         <HStack className="time-ruler" aria-hidden="true">{ticks.map(tick => <small key={tick} style={{ left: `${tick / scale * 100}%` }}>{Number(tick.toFixed(2))}s</small>)}</HStack>
         {failure ? <p className="waveform waveform-unavailable" role="status">{t('@yovoice.player.unavailable')}</p> : peaks.length ? <VStack className="waveform" gap={0}>
-          <svg viewBox={`0 0 ${visiblePeaks.length * 2.5} 40`} preserveAspectRatio="none" aria-hidden="true">{visiblePeaks.map((p, i) => <line key={i} x1={i * 2.5 + 1.25} x2={i * 2.5 + 1.25} y1={20 - Math.max(1, p * 19)} y2={20 + Math.max(1, p * 19)} className={i / visiblePeaks.length < time / duration ? 'played' : ''} />)}</svg>
+          <WaveformArt peaks={peaks} progress={duration ? time / duration : 0} tint={tint} />
           <i className="playhead" style={{ left: `${duration ? time / duration * 100 : 0}%` }} aria-hidden="true" />
           <input aria-label={t('@yovoice.player.progress')} aria-valuetext={t('@yovoice.player.progressValue', { current: formatTime(time), total: formatTime(duration) })} type="range" min={0} max={duration || 1} step={0.01} value={time} onChange={e => seek(Number(e.target.value))} />
         </VStack> : null}

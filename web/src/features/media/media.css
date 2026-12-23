@@ -88,21 +88,17 @@
   .waveform {
     width: 100%;
     position: relative;
-    height: var(--spacing-10);
+    height: calc(var(--spacing-12) + var(--spacing-1-5));
     margin-block: var(--spacing-1);
     flex-shrink: 0;
-    background: color-mix(in srgb, var(--app-wave) 12%, var(--app-white));
-    border: var(--border-width) solid color-mix(in srgb, var(--app-wave) 25%, var(--app-white));
     border-radius: var(--radius-element);
   }
-  .waveform svg { width: 100%; height: 100%; padding-block: var(--spacing-2); }
-  .waveform-unavailable { display: flex; align-items: center; justify-content: center; color: var(--app-muted); font-size: var(--font-size-xs); background: var(--color-background-surface); border-color: var(--app-line); }
-  .waveform line { stroke: color-mix(in srgb, var(--app-wave) 45%, var(--app-white)); stroke-width: 1; stroke-linecap: round; }
-  .waveform line.played { stroke: var(--app-wave); }
+  .waveform-art { display: block; width: 100%; height: 100%; }
+  .waveform-unavailable { display: flex; align-items: center; justify-content: center; color: var(--app-muted); font-size: var(--font-size-xs); }
   .playhead { position: absolute; top: calc(-1 * (var(--audio-ruler-height) + var(--spacing-1))); bottom: 0; width: var(--border-width); background: var(--app-ink); pointer-events: none; }
   .playhead::before, .multitrack-ruler > .multitrack-playhead::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--spacing-1)); width: var(--spacing-2); height: var(--spacing-2); background: var(--app-ink); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
   .waveform input { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .waveform:focus-within { outline: var(--border-width) solid var(--app-wave); outline-offset: var(--border-width); }
+  .waveform:has(input:focus-visible) { outline: var(--border-width) solid var(--app-wave); outline-offset: var(--border-width); }
   .avatar-player { flex-shrink: 0; }
   .avatar-toggle.astryx-button { position: static; transform: none; padding: 0; width: var(--spacing-12); height: var(--spacing-12); border-radius: var(--radius-full); }
   .avatar-art { width: var(--spacing-12); min-width: var(--spacing-12); height: var(--spacing-12); flex-shrink: 0; position: relative; border-radius: var(--radius-full); overflow: hidden; }

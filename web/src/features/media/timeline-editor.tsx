@@ -6,6 +6,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { ResizeHandle } from '@astryxdesign/core/Resizable';
 import { useAudioPanel } from './use-audio-panel';
+import { useDockClearance } from '../../shared/lib/dock-clearance';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { Upload, History, FileAudio, Plus, Scissors, Trash2, RefreshCw, Undo2, Redo2, Magnet, MoreHorizontal, AudioLines } from 'lucide-react';
 import { isDesktop, importTimelineFile, importTimelineGeneration } from '../../shared/lib/client';
@@ -166,6 +167,7 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
   // 可修改的快捷键：播放、试听选区、缩放与导出在整页响应（与原来的空格一致）；其余编辑、定位、轨道与吸附只在焦点位于时间线里时响应，
   // 不和同页面上同样按键的命令（如故事台词的重新生成）抢。对话框打开时由分发器挡下。
   const root = useRef<HTMLElement>(null);
+  useDockClearance(root);
   const playable = !suspended && !exporting && duration > 0;
   const hasRange = !!range || selectedIds.length > 0;
   const canRegenerate = !historyBlocked && editable && !!cue?.text.trim() && !exporting;

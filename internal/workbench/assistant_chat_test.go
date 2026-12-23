@@ -242,7 +242,7 @@ func TestAssistantSessionRestartsChild(t *testing.T) {
 	if strings.Contains(text, "OCHO_MEMORY_DIR=") || !strings.Contains(text, "OCHO_DISABLE_AUTO_MEMORY=1") {
 		t.Fatal("子进程应关闭 ocho 自动记忆")
 	}
-	if !strings.Contains(text, "mcp__yovoice__get_work") || !strings.Contains(text, ",Skill,Read,Write,Edit,Glob,Grep,Bash,") {
+	if !strings.Contains(text, "mcp__yovoice__get_work") || !strings.Contains(text, ",Skill,Read,Write,Edit,Bash,") {
 		t.Fatal("工具列表应包含 yovoice 工具与常规 agent 工具")
 	}
 }

@@ -7,7 +7,7 @@
 
 - FFmpeg 8.1.2：https://ffmpeg.org/ ，LGPL-2.1-or-later。构建时从校验摘要的官方源码裁剪，保留音轨探测、音频解码、WAV 输出与 FLAC / AAC（M4A）导出编码，ffmpeg 与 ffprobe 作为独立可执行程序随 App/CLI 分发。许可证与构建参数位于安装包 `tools/FFmpeg-LICENSE.txt`、`tools/build.json`（macOS App 为 `Contents/Resources/tools/`）；对应源码与构建脚本随 Release 的 `yovoice-<版本>-ffmpeg-source.tar.gz` 提供。
 
-- ocho（https://github.com/leemysw/ocho-release ）：Apache-2.0，源码不公开，以二进制形式的独立可执行程序随 yovoice 分发、作为子进程运行；许可随包位于 `tools/ocho/LICENSE.txt`（macOS App 为 `Contents/Resources/tools/ocho/`）。
+- ocho（https://github.com/leemysw/ocho-release ）：Apache-2.0，源码不公开，以二进制形式的独立可执行程序随 yovoice 分发、作为子进程运行；许可随包位于 `tools/ocho/LICENSE.txt`（macOS App 为 `Contents/Resources/tools/ocho/`）。同目录附带 ripgrep 15.1.0（https://github.com/BurntSushi/ripgrep ，MIT 或 Unlicense），供助手在命令行里搜索文件；它和 ocho 所用 Go 组件的许可见 `THIRD_PARTY_LICENSES.txt`。
 
 - VoxCPM2：https://github.com/OpenBMB/VoxCPM ，模型不随应用分发，使用 Apache-2.0 许可：https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE 。
 - [Confucius4-R2T2](https://github.com/netease-youdao/Confucius4-R2T2)：网易有道，[网易有道模型使用协议](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)：使用者或其关联方的产品上一个自然月月活超过 1 亿，或上一年营收超过 10 亿元人民币时，须另向网易有道申请许可。GGUF 转换版来自 [davidxifeng/Confucius4-R2T2-gguf](https://huggingface.co/davidxifeng/Confucius4-R2T2-gguf)，下载时随模型保存协议原文 LICENSE / LICENSE_zh 与 NOTICE，不随应用安装包分发。本衍生品中对原始模型所做的任何修改，均未获得原始模型权利人的认可、保证或担保，原始模型权利人对与本衍生品相关的所有责任予以免责。
@@ -52,6 +52,12 @@
 - [MeCab](https://taku910.github.io/mecab/)：BSD / LGPL / GPL 多许可；原生库来自 fugashi 1.5.2 的 PyPI wheel，与 eSpeak-ng 一样在下载 Kokoro 模型时获取，不随应用安装包分发。
 - [Misaki](https://github.com/hexgrad/misaki)：Apache-2.0；[jieba](https://github.com/fxsjy/jieba) 和 [pypinyin](https://github.com/mozillazg/python-pinyin)：MIT。模型中的字词发音映射由这些组件生成，对应许可内嵌在模型资源中。
 - [go-pinyin v0.21.0](https://github.com/mozillazg/go-pinyin/tree/v0.21.0)：MIT，Copyright (c) 2016 mozillazg，纯 Go 汉字转拼音，编译进 yovoice 服务与 CLI，XTTS v2 念中文前用它把正文转成拼音，见[原始许可](https://github.com/mozillazg/go-pinyin/blob/v0.21.0/LICENSE)。
+
+## 标题字体
+
+- [Noto Serif SC](https://github.com/notofonts/noto-cjk)：SIL Open Font License 1.1，Copyright (c) Google Inc. / Adobe，标题用的中文衬线字体，经 `@fontsource/noto-serif-sc` 随应用打包。
+- [Newsreader](https://github.com/productiontype/Newsreader)：SIL Open Font License 1.1，Copyright 2020 The Newsreader Project Authors，标题用的西文衬线字体，经 `@fontsource-variable/newsreader` 随应用打包。
+- 许可原文在 `web/public/licenses/noto-serif-sc.txt` 与 `web/public/licenses/newsreader.txt`，随应用分发。
 
 ## MCP
 

@@ -3954,7 +3954,7 @@
     "defaultMessage": "Denkprozess"
   },
   "@yovoice.assistant.steps": {
-    "defaultMessage": "{count} Schritte"
+    "defaultMessage": "Schritte: {count}"
   },
   "@yovoice.assistant.toolDone": {
     "defaultMessage": "Erledigt"

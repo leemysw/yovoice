@@ -1,0 +1,15 @@
+import type { AppTheme } from '../../shared/workbench';
+
+// 主题缩略图的小景：纸白是红日远山，夜墨是月夜，青岸是海浪，宣纸是水墨和印章，苔绿是山雾，深海是水母；跟随系统是纸白与夜墨各一半。
+export const themeSceneIndex: Record<AppTheme | 'system', number> = { system: 0, paper: 1, ink: 2, lagoon: 3, sand: 4, sage: 5, abyss: 6 };
+
+export const themeScene = `
+float hill(float x,float s,float f){return ns(vec2(x*f+s,s))*.7+ns(vec2(x*f*2.7+s,s+4.))*.3;}
+vec4 paper(vec2 u){vec3 c=mix(H(0xffffff),H(0xe9e9ea),ss(.2,1.,u.y));float d=length((u-vec2(.70,.40))*vec2(R.x/R.y,1.))-.17;c=mix(c,H(0xe0651c),ss(.012,-.012,d));for(int i=0;i<3;i++){float f=float(i),y=.60+.12*f-.16*hill(u.x,f*5.+2.,2.2+f);c=mix(c,mix(H(0xd6d6d8),H(0x3a3a3e),f*.42),ss(-.006,.006,u.y-y)*(1.-.75*ss(0.,.42,u.y-y)));}return vec4(c,1);}
+vec4 inkk(vec2 u){vec3 c=mix(H(0x050506),H(0x26262b),ss(0.,1.,u.y));c+=step(.9965,h1(floor(u*R/1.4)))*.5*(1.-u.y);vec2 e=(u-vec2(.70,.36))*vec2(R.x/R.y,1.);float d=length(e)-.17,d2=length(e-vec2(-.075,-.03))-.155;c+=H(0xf2efe8)*exp(-max(d,0.)*7.)*.10;c=mix(c,H(0xf4f1ea),ss(.012,-.012,max(d,-d2)));for(int i=0;i<2;i++){float f=float(i),y=.72+.14*f-.15*hill(u.x,f*3.+11.,2.4);c=mix(c,mix(H(0x3b3b42),H(0x141416),f),ss(-.006,.006,u.y-y));}return vec4(c,1);}
+vec4 coast(vec2 u){vec3 c=mix(H(0xf4fbfa),H(0xcfeeed),ss(0.,.6,u.y));float d=length((u-vec2(.30,.36))*vec2(R.x/R.y,1.))-.13;c=mix(c,H(0xffffff),ss(.012,-.012,d));for(int i=0;i<4;i++){float f=float(i),y=.50+.13*f+.035*sin(u.x*(7.+f*2.)+f*1.9);float w=ss(-.006,.006,u.y-y);c=mix(c,mix(H(0x8ed6d4),H(0x08676e),f/3.),w);c=mix(c,H(0xf6ffff),ss(.016,.0,abs(u.y-y-.012))*.85*w);}return vec4(c,1);}
+vec4 rice(vec2 u){vec3 c=H(0xf6eedd)*(.93+.10*fb(u*vec2(40.,14.)));float d=max(abs((u.x-.84)*R.x/R.y),abs(u.y-.28))-.085;for(int i=0;i<3;i++){float f=float(i),y=.52+.15*f-.30*hill(u.x,f*4.+21.,2.6-f*.5)*(1.-f*.2);float w=ss(-.012,.012,u.y-y+.02*(fb(u*30.)-.5));float k=mix(.30,.85,f/2.)*(1.-.92*ss(0.,.36,u.y-y));c=mix(c,H(0x3b2a20),w*k);}c=mix(c,H(0xa8401c),ss(.012,-.012,d));return vec4(c,1);}
+vec4 moss(vec2 u){vec3 c=mix(H(0xf6f8ee),H(0xdbe8d2),ss(0.,.7,u.y));for(int i=0;i<4;i++){float f=float(i),y=.44+.15*f-.20*hill(u.x,f*6.+31.,1.7+f*.3);float w=ss(-.006,.006,u.y-y);c=mix(c,mix(mix(H(0xb2cda5),H(0x2c5f3a),f/3.),H(0xe8f0de),.65*ss(0.,.34,u.y-y)),w);}return vec4(c,1);}
+vec4 deep(vec2 u){vec3 c=mix(H(0x0e5f66),H(0x010d10),ss(0.,.95,u.y));vec2 q=u-vec2(.62,-.35);float a=atan(q.x*R.x/R.y,q.y);c+=H(0x3fe0e6)*pow(ns(vec2(a*11.,2.)),2.2)*.55*(1.-ss(0.,.85,u.y));vec2 j=(u-vec2(.40,.52))*vec2(R.x/R.y,1.);float bell=max(length(j*vec2(1.,1.25))-.15,j.y-.03);c+=H(0x4fe3ea)*exp(-max(bell,0.)*16.)*.35;c=mix(c,H(0x9ff4f4),ss(.012,-.012,bell)*.75);for(int i=0;i<5;i++){float x=-.10+.05*float(i);float td=abs(j.x-x-.018*sin(j.y*26.+float(i)));c+=H(0x7fecee)*ss(.011,.0,td)*ss(.02,.05,j.y)*(1.-ss(.1,.34,j.y))*.6;}return vec4(c,1);}
+vec4 art(vec2 p){vec2 u=p/R;int k=int(C);if(k==0){float s=(p.x-R.x*.5)+(p.y-R.y*.5)*.35;return mix(paper(u),inkk(u),ss(-.6,.6,s));}
+ return k==1?paper(u):k==2?inkk(u):k==3?coast(u):k==4?rice(u):k==5?moss(u):deep(u);}`;
