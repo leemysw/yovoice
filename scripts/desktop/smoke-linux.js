@@ -35,7 +35,8 @@ await wait(() => model.getAttribute('aria-expanded') === 'false' && !visible(mod
 const settings = () => visible(document.querySelector('.settings-page'));
 document.querySelector('[data-testid="nav-settings"]').click();
 await wait(settings, '设置');
-document.querySelector('[data-testid="nav-text"]').click();
+// 设置页不显示侧栏，用左上角的“返回”回到工作台。
+document.querySelector('[data-testid="settings-back"]').click();
 await wait(() => workbenchReady() && !settings(), '从设置返回语音工作台');
 
 const bytes = new Uint8Array(44 + 64000);
