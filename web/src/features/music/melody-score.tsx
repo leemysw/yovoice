@@ -26,11 +26,11 @@ const maxLength = 64 << 10;
 // 手写旋律谱时的提示：ABC 谱头（标题、拍号、单位时值、速度、调号）加一小节示例。
 const sourcePlaceholder = 'X:1\nT:Melody\nM:4/4\nL:1/8\nQ:1/4=96\nK:C\nC2 E2 G2 E2 | F2 A2 G4 |';
 
-// 试听旋律可选的音色，program 是 General MIDI 编号。
+// 试听旋律可选的音色，第一项是默认；program 是 General MIDI 编号。
 const timbres = [
+  { id: 'guitar', program: 24, name: '@yovoice.midi.group.guitar' },
   { id: 'voice', program: 53, name: '@yovoice.midi.group.voice' },
   { id: 'piano', program: 0, name: '@yovoice.score.role.piano' },
-  { id: 'guitar', program: 24, name: '@yovoice.midi.group.guitar' },
   { id: 'strings', program: 40, name: '@yovoice.midi.group.strings' },
   { id: 'winds', program: 73, name: '@yovoice.midi.group.winds' },
 ];
@@ -148,7 +148,7 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   const humKeys = useHotkeyText('music.hum'), humAria = useHotkeyAria('music.hum');
   const humBinding = humKeys ? activeBinding('music.hum') : '';
   // 试听：用已装的音色库把谱渲染成音频，在谱面里播放并显示进度，底部播放器留给歌曲。
-  // 旋律的试听音色记在本机，所有作品共用；第一项是默认：人声哼唱、器乐用钢琴。
+  // 旋律的试听音色记在本机，所有作品共用。选人声时不指定编号：人声旋律用哼唱，器乐旋律用钢琴。
   const [timbre, setTimbre] = useState(() => timbres.find(item => item.id === readLocal('yovoice.melody.timbre')) ?? timbres[0]);
   const preview = useMelodyPreview(abc, timbre.id === 'voice' ? undefined : timbre.program, fail);
   const playing = preview.status === 'playing';
