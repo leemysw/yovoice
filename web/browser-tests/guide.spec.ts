@@ -44,10 +44,10 @@ test('功能引导可用 Esc 跳过；侧栏收起时先展开；设置里可重
   await page.keyboard.press('Escape');
   await expect(page.locator('.guide-tour')).toHaveCount(0);
   await expect.poll(() => saved(page)).toMatchObject({ tourSeen: true });
-  await page.getByTestId('nav-settings').click();
-  await page.getByRole('tab', { name: '关于', exact: true }).click();
   await page.getByRole('button', { name: '收起侧栏' }).click();
   await expect(page.getByTestId('nav-settings')).toHaveCount(0);
+  await page.keyboard.press('ControlOrMeta+,');
+  await page.getByRole('tab', { name: '关于', exact: true }).click();
   await page.getByRole('button', { name: '重新查看' }).click();
   await expect(page.getByRole('dialog', { name: '新建作品' })).toBeVisible();
   await expect(page.getByTestId('nav-new')).toBeVisible();

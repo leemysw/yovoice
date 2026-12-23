@@ -13,6 +13,7 @@ async function configureAI(page: Page) {
   await page.getByRole('textbox', { name: '当前模型' }).fill('qwen3');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();
   await expect(page.locator('.ai-nav').getByLabel('使用中')).toHaveCount(1);
+  await page.getByTestId('settings-back').click();
 }
 
 test('助手面板：右下角入口与 ⌘J 开关、空状态建议，状态跨刷新记住', async ({ page }) => {

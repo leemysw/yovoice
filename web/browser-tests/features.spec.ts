@@ -22,6 +22,7 @@ test('设置里隐藏故事配音、音乐生成、语音转写和 Ocho 后入�
   // Ocho 与音乐生成都关闭时，AI 服务一并隐藏。
   await expect(page.getByRole('tab', { name: 'AI 服务' })).toHaveCount(0);
   // 新建菜单只保留语音生成与导入。
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-new').click();
   await expect(page.getByRole('menuitem', { name: '语音生成' })).toBeVisible();
   for (const name of ['故事配音', '音乐生成', '编曲生成']) await expect(page.getByRole('menuitem', { name })).toHaveCount(0);
@@ -33,8 +34,9 @@ test('设置里隐藏故事配音、音乐生成、语音转写和 Ocho 后入�
   await expect(page.getByTestId('nav-story')).toHaveCount(0);
   await page.getByTestId('nav-settings').click();
   await page.getByRole('switch', { name: '音乐生成' }).click();
-  await expect(page.getByTestId('nav-music')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'AI 服务' })).toBeVisible();
+  await page.getByTestId('settings-back').click();
+  await expect(page.getByTestId('nav-music')).toBeVisible();
   await expect.poll(() => saved(page)).toEqual(['story', 'transcribe', 'assistant']);
 });
 
@@ -55,14 +57,17 @@ test('社区音乐可以单独关闭，音乐生成关闭时它的开关也一�
   await page.getByTestId('nav-settings').click();
   await page.getByRole('switch', { name: '社区音乐' }).click();
   await expect.poll(() => saved(page)).toEqual(['community']);
+  await page.getByTestId('settings-back').click();
   await expect(page.getByTestId('nav-community-music')).toHaveCount(0);
   await expect(page.getByTestId('nav-music')).toBeVisible();
+  await page.getByTestId('nav-settings').click();
   // 音乐生成关闭时社区音乐不再单独列出；重新打开后恢复为之前的状态。
   await page.getByRole('switch', { name: '音乐生成' }).click();
   await expect(page.getByRole('switch', { name: '社区音乐' })).toHaveCount(0);
   await page.getByRole('switch', { name: '音乐生成' }).click();
   await expect(page.getByRole('switch', { name: '社区音乐' })).not.toBeChecked();
   await page.getByRole('switch', { name: '社区音乐' }).click();
-  await expect(page.getByTestId('nav-community-music')).toBeVisible();
   await expect.poll(() => saved(page)).toEqual([]);
+  await page.getByTestId('settings-back').click();
+  await expect(page.getByTestId('nav-community-music')).toBeVisible();
 });

@@ -4,8 +4,8 @@ import { featureHidden, type Preferences } from '../shared/workbench';
 
 // 全局快捷键：切换页面、打开设置、开关侧栏与检查器、取消正在进行的任务。
 // 随页面变化的命令（新建、返回、取消录音等）由各页面再注册一次，后挂载或限定区域的注册优先。
-export function useGlobalHotkeys({ page, setPage, openSettings, toggleSidebar, toggleInspector, inspectorAvailable, toggleAssistant, assistantHidden, busy, preferences }: {
-  page: string; setPage: (page: string) => void; openSettings: (modelId?: string, tab?: string) => void;
+export function useGlobalHotkeys({ page, setPage, leaveSettings, openSettings, toggleSidebar, toggleInspector, inspectorAvailable, toggleAssistant, assistantHidden, busy, preferences }: {
+  page: string; setPage: (page: string) => void; leaveSettings: () => void; openSettings: (modelId?: string, tab?: string) => void;
   toggleSidebar: () => void; toggleInspector: () => void; inspectorAvailable: boolean;
   toggleAssistant: () => void; assistantHidden: boolean; busy: boolean; preferences: Preferences;
 }) {
@@ -16,7 +16,7 @@ export function useGlobalHotkeys({ page, setPage, openSettings, toggleSidebar, t
   useHotkey('global.page.voices', () => setPage('characters'));
   useHotkey('global.settings', () => openSettings(undefined, 'general'));
   // 版本记录回到作品；转写编辑页回到列表由转写页自己注册。
-  useHotkey('global.back', () => setPage('create'), { enabled: page === 'history' });
+  useHotkey('global.back', () => { if (page === 'settings') leaveSettings(); else setPage('create'); }, { enabled: page === 'history' || page === 'settings' });
   useHotkey('global.nextTab', () => switchTab(1));
   useHotkey('global.prevTab', () => switchTab(-1));
   // 模态对话框打开时 Ocho 会落在它下面、点不到，所以和其他全局命令一样让给对话框。

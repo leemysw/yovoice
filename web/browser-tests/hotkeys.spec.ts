@@ -78,6 +78,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await page.getByRole('switch', { name: '启用快捷键' }).click();
   await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
   await expect.poll(() => saved(page)).toEqual({ off: ['global'] });
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   await page.keyboard.press('ControlOrMeta+Comma');
   await expect(settingsHeading(page)).toBeHidden();
@@ -85,6 +86,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await page.getByTestId('nav-settings').click();
   await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
   await expect.poll(() => saved(page)).toBeNull();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   await page.keyboard.press('ControlOrMeta+Comma');
   await expect(settingsHeading(page)).toBeVisible();
@@ -362,6 +364,7 @@ test('切到别的页面后，撤销快捷键不会改动隐藏在后台的转�
   await page.getByTestId('nav-settings').click();
   await page.getByRole('tab', { name: 'AI 服务' }).click();
   await page.keyboard.press('ControlOrMeta+z');
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-transcribe').click();
   await expect(first).toHaveValue('改过的第一行');
   // 回到转写页后撤销照常生效。

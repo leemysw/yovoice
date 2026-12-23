@@ -85,6 +85,7 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await page.getByRole('tab', { name: '社区' }).click();
   await page.getByRole('button', { name: '登录' }).click();
   await expect(page.getByRole('button', { name: '退出登录' })).toBeVisible({ timeout: 10_000 });
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-community-music').click();
   await mine.click();
   await expect(mine).toHaveAttribute('aria-pressed', 'true');
@@ -107,6 +108,7 @@ test('社区音乐：切回这一页时和服务端同步', async ({ page }) => 
   });
   await expect(like).toHaveText('12');
   await page.getByTestId('nav-settings').click();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-community-music').click();
   await expect(like).toHaveText('13');
   await expect(like).toHaveAttribute('aria-pressed', 'true');

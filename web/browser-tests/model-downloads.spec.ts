@@ -99,7 +99,7 @@ test('切换模型目录后能看到校验进度并取消', async ({ page }) => 
   }, { state, catalog });
   await page.goto('/');
   await page.getByTestId('nav-settings').click();
-  await page.getByRole('tab', { name: '模型', exact: true }).click(); await page.getByRole('tab', { name: '语音模型', exact: true }).click();
+  await page.getByRole('tab', { name: '模型', exact: true }).click();
   const changeDirectory = page.getByRole('button', { name: '更改位置', exact: true });
   await changeDirectory.click();
   const activity = page.getByRole('status').filter({ hasText: '正在校验模型' });

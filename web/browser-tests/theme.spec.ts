@@ -24,17 +24,20 @@ test('设置里切换主题立即生效、保存到偏好，刷新后保持；�
   await expect(root(page)).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => saved(page)).toBe('ink');
   // 主按钮跟着主题的强调色走：夜墨下是浅底深字。
+  await page.getByTestId('settings-back').click();
   const newProject = page.getByTestId('nav-new');
   await expect(newProject).toHaveCSS('background-color', 'rgb(237, 237, 239)');
+  await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '外观', exact: true }).click();
 
   await pick(page, '青岸');
   await expect(root(page)).toHaveAttribute('data-astryx-theme', 'yovoice-lagoon');
   await expect(root(page)).toHaveAttribute('data-theme', 'light');
-  await expect(newProject).toHaveCSS('background-color', 'rgb(11, 122, 128)');
   await expect.poll(() => saved(page)).toBe('lagoon');
 
   await page.reload();
   await expect(root(page)).toHaveAttribute('data-astryx-theme', 'yovoice-lagoon');
+  await expect(newProject).toHaveCSS('background-color', 'rgb(11, 122, 128)');
 
   // 回到跟随系统：偏好里不再记录主题，系统换成深色时改用夜墨。
   await page.getByTestId('nav-settings').click();

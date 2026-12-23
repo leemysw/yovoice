@@ -8,10 +8,11 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Switch } from '@astryxdesign/core/Switch';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { Bot, Box, Captions, Cpu, Disc3, FolderCog, FolderOpen, HardDrive, Info, Keyboard, Library, MessageCircle, Palette, Plug, ScrollText, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, Bot, Box, Captions, Cpu, Disc3, FolderCog, FolderOpen, HardDrive, Info, Keyboard, Library, MessageCircle, Palette, Plug, ScrollText, SlidersHorizontal } from 'lucide-react';
 import { call, isLinux, isMac } from '../../shared/lib/client';
 import { aiServiceHidden, featureHidden, runtimeStatus, type EngineInfo, type ModelPackage, type State, type Draft, type UiLocale, modelTab, modelTabs, type ModelKind } from '../../shared/workbench';
 import { CallError } from '../../shared/lib/call-error';
+import { useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 import { uiLocales } from '../../shared/i18n/locale';
 import { AISettings } from './ai-settings';
 import { LocalModelSources } from './local-model-sources';
@@ -41,10 +42,10 @@ function Panel({ id, label, className = '', children }: { id: string; label: str
   return <VStack className={`settings-panel ${className}`} gap={6} id={`${id}-panel`} role="tabpanel" aria-label={label}>{children}</VStack>;
 }
 
-// 设置页：左边是分组导航，右边是当前这一页；页头的画随所在的页变化。
-export function Settings({ state, catalog, engine, draft, run, focus, active, onError, openProject }: {
+// 设置页：打开时不显示应用侧栏，左边是分组导航和返回，右边是当前这一页；页头的画随所在的页变化。
+export function Settings({ state, catalog, engine, draft, run, focus, active, onError, openProject, back }: {
   focus?: { tab: string; modelId: string; request: number }; state: State; catalog: ModelPackage[]; engine: EngineInfo; draft: Draft; run: (task: () => Promise<unknown>) => void;
-  active: boolean; onError: (error: string) => void; openProject: (id: string) => void;
+  active: boolean; onError: (error: string) => void; openProject: (id: string) => void; back: () => void;
 }) {
   const t = useTranslator();
   const [license, setLicense] = useState<string | null>(null);
@@ -79,6 +80,7 @@ export function Settings({ state, catalog, engine, draft, run, focus, active, on
   const runtime = runtimeStatus(state, engine);
   // 显示已安装内核的版本；尚未安装时显示将要安装的推荐版本。
   const runtimeVersion = state.runtimeVersion ?? engine.version;
+  const backLabel = t('@yovoice.character.close'), backKeys = useHotkeyText('global.back'), backAria = useHotkeyAria('global.back');
   // 顺序就是页头那排推子的顺序：每一页对应一根，隐藏的页照样占位，太阳的位置不随功能开关变。
   const all: SettingsSectionGroup[] = [
     { id: 'app', title: t('@yovoice.settings.groupApp'), sections: [
@@ -112,6 +114,7 @@ export function Settings({ state, catalog, engine, draft, run, focus, active, on
     <SettingsScene page={order.indexOf(current)} />
     <HStack className="settings-layout" gap={8}>
       <VStack className="settings-side" gap={4}>
+        <Button data-testid="settings-back" className="settings-back" size="sm" variant="ghost" icon={<ArrowLeft />} label={backLabel} tooltip={withHotkey(backLabel, backKeys, undefined)} aria-keyshortcuts={backAria} onClick={back} />
         <h1>{t('@yovoice.settings.title')}</h1>
         <SettingsNav label={t('@yovoice.settings.title')} groups={groups} value={current.id} onChange={setTab} />
       </VStack>

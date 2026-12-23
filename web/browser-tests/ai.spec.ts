@@ -61,6 +61,7 @@ test('安装包缺少 AI 助手运行时：助手面板禁用并说明原因，�
   await page.getByRole('button', { name: 'Ollama', exact: true }).click();
   await page.getByRole('textbox', { name: '当前模型' }).fill('qwen3');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '编曲生成', exact: true }).click();
   // 编辑器里不再有单独的 AI 写作栏，AI 统一走助手；助手面板说明原因，输入不可用。

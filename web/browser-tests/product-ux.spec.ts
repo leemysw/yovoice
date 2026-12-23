@@ -180,6 +180,19 @@ test('设置页的分组导航：方向键切换，标签与打开的页一致�
   await expect(nav.getByRole('tab', { name: '关于', exact: true })).toBeInViewport();
 });
 
+test('打开设置时收起应用侧栏，返回和快捷键都回到原来的页面', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-story').click();
+  await page.getByTestId('nav-settings').click();
+  await expect(page.getByTestId('sidebar')).toHaveCount(0);
+  await page.getByTestId('settings-back').click();
+  await expect(page.getByTestId('nav-story')).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('ControlOrMeta+,');
+  await expect(page.getByRole('heading', { name: '设置', level: 1 })).toBeVisible();
+  await page.keyboard.press('ControlOrMeta+[');
+  await expect(page.getByTestId('nav-story')).toHaveAttribute('aria-current', 'page');
+});
+
 test('存储设置：展示数据目录与占用明细，可更改位置与清理残留', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByTestId('nav-settings').click();

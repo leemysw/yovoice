@@ -53,6 +53,7 @@ test('应用更新：发现新版本提示下载进度，就绪后查看更新�
   // 关闭提示后本次不再出现，侧栏入口保留。
   await notice.getByRole('button', { name: '关闭提示' }).click();
   await expect(notice).toHaveCount(0);
+  await page.getByTestId('settings-back').click();
   await expect(sidebar).toBeVisible();
 });
 
