@@ -153,7 +153,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
         // 歌曲和编曲是唱片封套；音效是声波环；故事是封套上站着出场角色的有声唱片；语音是一盒写着标题的磁带。
         const cover = kind === 'music' || kind === 'score' ? <RecordCover seed={draft.id} title={draft.title} cover={coverOf?.(draft)} />
           : kind === 'sfx' ? <WaveRing seed={draft.id} duration={sfxDuration(draft)}><AudioWaveform /></WaveRing>
-          : kind === 'story' ? <RecordCover seed={draft.id} title={draft.title} cast={lead.slice(0, 3).map(s => <SpeakerAvatar key={s.id} seed={avatarSeed(s.id, s.characterId)} />)} />
+          : kind === 'story' ? <RecordCover seed={draft.id} title={draft.title} cast={lead.slice(0, 3).map((s, i) => <SpeakerAvatar key={s.id} seed={avatarSeed(s.id, s.characterId)} voice={i} />)} />
           : <TapeCover seed={draft.id} title={draft.title} />;
         return <VStack key={draft.id} gap={2}>
           {newMonth ? <small className="ticket-month eyebrow">{month}</small> : null}

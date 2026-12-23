@@ -155,7 +155,8 @@
 /* 以下规则在 app 层之外，优先级高于层内规则。 */
 .subtitle-cue[data-playing="true"] { background: var(--color-overlay-hover); border-radius: var(--radius-inner); }
 /* 对齐第一行文字的中线，和左边的头像在一条线上；台词折成几行也不往下掉。 */
-.cue-audio-status { margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-2)) / 2); flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-text-secondary); }
-.cue-audio-status[data-status="failed"] { background: var(--color-text-red); }
-.cue-audio-status[data-status="stale"] { background: var(--color-text-orange); }
+.cue-audio-status { --cue-dot: var(--app-voice, var(--color-text-secondary)); margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-2)) / 2); flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); border: calc(var(--border-width) * 1.5) solid var(--cue-dot); border-radius: 50%; background: var(--cue-dot) border-box; }
+.cue-audio-status[data-status="missing"] { background: transparent; }
+.cue-audio-status[data-status="stale"] { background: linear-gradient(90deg, var(--cue-dot) 50%, transparent 50%) border-box; }
+.cue-audio-status[data-status="failed"] { --cue-dot: var(--color-text-red); }
 .cue-audio-check.astryx-button { margin-top: calc((var(--app-editor-font) * 1.9 - var(--size-element-sm)) / 2); flex-shrink: 0; }

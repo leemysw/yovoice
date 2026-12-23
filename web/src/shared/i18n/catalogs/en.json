@@ -1931,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Not generated"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Generated"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Needs update"
   },

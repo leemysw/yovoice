@@ -1931,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "생성 안 됨"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "생성됨"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "업데이트 필요"
   },

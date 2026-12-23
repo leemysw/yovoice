@@ -6,6 +6,9 @@
     --audio-label-width: calc(var(--spacing-8) * 4);
     --audio-ruler-height: var(--spacing-5);
     --audio-row-height: var(--spacing-12);
+    /* 多轨一行一条：片段只有一层，行高压到和轨头按钮一样。 */
+    --audio-lane-height: var(--spacing-8);
+    --audio-clip-height: calc(var(--audio-lane-height) - var(--spacing-1));
     max-height: 60vh;
     min-height: 0;
     flex-shrink: 0;
@@ -30,8 +33,12 @@
   .multitrack-ruler input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: crosshair; }
   .multitrack-ruler:focus-within { outline: var(--border-width) solid var(--color-text-primary); outline-offset: calc(var(--border-width) * -1); }
   .multitrack-row { flex-shrink: 0; }
-  .multitrack-lane { position: relative; flex: 1; min-width: 0; min-height: var(--audio-row-height); }
-  .multitrack-add-audio { position: absolute; top: var(--spacing-1); height: var(--spacing-10); align-items: center; }
+  .multitrack-lane { position: relative; flex: 1; min-width: 0; min-height: var(--audio-lane-height); }
+  .multitrack-add-audio { position: absolute; top: var(--spacing-0-5); height: var(--audio-clip-height); align-items: center; }
+  .multitrack-add-audio .timeline-audio-button { height: var(--audio-clip-height); min-height: 0; }
+  /* 有片段的轨只留一个淡淡的加号，指到这一行才变实。 */
+  .multitrack-add-audio[data-compact] .timeline-audio-button { width: var(--audio-clip-height); min-width: 0; padding: 0; border-color: transparent; background: transparent; color: var(--app-muted); }
+  .multitrack-row:hover .multitrack-add-audio[data-compact] .timeline-audio-button { color: var(--app-ink); }
   .timeline-audio-button { border-style: dashed; border-radius: var(--radius-inner); }
   .timeline-audio-menu { --_dropdown-menu-radius: var(--radius-element); padding: var(--spacing-1); border: var(--border-width) solid var(--app-line); box-shadow: var(--shadow-low); }
   .timeline-audio-menu .astryx-dropdown-menu-item { min-height: var(--spacing-8); padding: var(--spacing-1) var(--spacing-2); gap: var(--spacing-2); font-size: var(--app-small-font); }
@@ -41,27 +48,22 @@
   .timeline-history-empty { flex: 1; min-height: calc(var(--spacing-8) * 7); justify-content: center; align-items: center; }
   .timeline-generation-label { min-width: 0; }
   .timeline-generation-label b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .multitrack-region { position: absolute; top: var(--spacing-1); height: var(--spacing-10); min-width: 0; }
-  .multitrack-clip { width: 100%; height: 100%; min-width: 0; overflow: hidden; justify-content: start; cursor: grab; border-color: var(--color-border); border-radius: var(--radius-inner); padding-block: 0 var(--spacing-5); font-size: var(--font-size-xs); }
-  .multitrack-clip[aria-pressed="true"] { outline: var(--border-width) solid var(--app-wave); outline-offset: calc(var(--border-width) * -1); background: color-mix(in srgb, var(--app-wave) 8%, var(--color-background-surface)); }
-  .multitrack-clip .subtitle-avatar { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; }
+  .multitrack-region { position: absolute; top: var(--spacing-0-5); height: var(--audio-clip-height); min-width: 0; container-type: inline-size; }
+  /* 一条片段只有一层：底色是说话人颜色的淡色，波形占满整条；够宽时左端压一小段台词，窄了只剩波形，名称看悬停提示。 */
+  .multitrack-clip.astryx-button { --clip-voice: var(--app-voice, var(--color-icon-gray)); --clip-paper: color-mix(in srgb, var(--clip-voice) 14%, var(--color-background-surface)); position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 0; overflow: hidden; justify-content: start; cursor: grab; border-color: transparent; border-radius: var(--radius-inner); background: var(--clip-paper); background-clip: padding-box; font-size: var(--font-size-xs); }
+  .multitrack-clip[aria-pressed="true"] { outline: calc(var(--border-width) * 1.5) solid var(--clip-voice); outline-offset: calc(var(--border-width) * -1.5); }
   /* 带上 [data-size]：小号按钮统一把图标定成 14px（base.css），波形要盖过那条规则铺满整段。 */
-  .multitrack-clip[data-size] .clip-waveform { position: absolute; inset: 50% 0 0; width: 100%; height: 50%; opacity: 0.75; stroke: var(--clip-voice, var(--color-icon-gray)); pointer-events: none; }
+  .multitrack-clip[data-size] .clip-waveform { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; stroke: var(--clip-voice); pointer-events: none; }
   /* 波形横向拉伸到片段宽度，线宽不跟着变，长短片段的疏密看起来一致。 */
   .multitrack-clip .clip-waveform line { vector-effect: non-scaling-stroke; stroke-width: calc(var(--border-width) * 1.5); stroke-linecap: round; }
-  /* 不是台词的片段没有头像，图标位让给标题。 */
-  .multitrack-clip:not([data-voice]) span:has(> .clip-waveform) { width: 0; margin-inline-end: calc(var(--spacing-2) * -1); }
-  .multitrack-clip[data-voice="0"] { --clip-voice: var(--color-icon-orange); }
-  .multitrack-clip[data-voice="1"] { --clip-voice: var(--color-icon-blue); }
-  .multitrack-clip[data-voice="2"] { --clip-voice: var(--color-icon-teal); }
-  .multitrack-clip[data-voice="3"] { --clip-voice: var(--color-icon-purple); }
-  .multitrack-clip[data-voice="4"] { --clip-voice: var(--color-icon-pink); }
-  .multitrack-clip[data-voice="5"] { --clip-voice: var(--color-icon-green); }
-  .multitrack-clip[data-unavailable] { background: var(--color-error-muted); }
+  .multitrack-clip-body { position: absolute; inset: 0; }
+  .multitrack-clip-title { position: absolute; inset: 0 auto 0 0; display: none; max-width: 60%; padding-inline: var(--spacing-2) var(--spacing-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: var(--audio-clip-height); color: var(--app-ink); background: linear-gradient(90deg, var(--clip-paper) calc(100% - var(--spacing-4)), transparent); }
+  @container (min-width: 7rem) { .multitrack-clip-title { display: block; } }
+  .multitrack-clip.astryx-button[data-unavailable] { --clip-paper: var(--color-error-muted); }
   .multitrack-trim.astryx-button { position: absolute; top: 0; bottom: 0; width: min(var(--spacing-3), 30%); min-width: 0; height: 100%; padding: 0; border-radius: var(--radius-inner); color: var(--color-text-primary); cursor: ew-resize; touch-action: none; opacity: 0; }
   .multitrack-trim[data-edge="start"] { left: 0; }
   .multitrack-trim[data-edge="end"] { right: 0; }
-  .multitrack-region:hover .multitrack-trim, .multitrack-region[data-selected="true"] .multitrack-trim, .multitrack-region:focus-within .multitrack-trim { opacity: 1; }
+  .multitrack-region:hover .multitrack-trim, .multitrack-region:focus-within .multitrack-trim { opacity: 1; }
   .multitrack-playhead { position: absolute; top: 0; bottom: 0; width: var(--border-width); background: var(--app-ink); pointer-events: none; z-index: 1; }
   .player audio { display: none; }
   .player.player-single { height: auto; }
@@ -173,11 +175,10 @@
 /* 片段边界与裁剪柄必须重合，禁用普通按钮的按压缩放。 */
 .multitrack-clip.astryx-button, .multitrack-trim.astryx-button { transform: none; }
 .multitrack-trim.astryx-button { overflow: hidden; border: none; background: transparent; }
-.multitrack-trim::before { content: ''; position: absolute; inset-block: 0; width: var(--spacing-0-5); background: var(--app-wave); }
-.multitrack-trim[data-edge="start"]::before { left: 0; }
-.multitrack-trim[data-edge="end"]::before { right: 0; }
-.multitrack-clip { padding-inline: min(var(--spacing-2), 10%); }
-.timeline-gap { position: absolute; top: var(--spacing-3); width: var(--spacing-2); min-width: 0; padding: 0; height: var(--spacing-6); translate: -50% 0; opacity: 0; cursor: ew-resize; overflow: hidden; }
+.multitrack-trim::before { content: ''; position: absolute; inset-block: 25%; width: var(--spacing-0-5); border-radius: var(--radius-full); background: var(--app-ink); }
+.multitrack-trim[data-edge="start"]::before { left: var(--spacing-0-5); }
+.multitrack-trim[data-edge="end"]::before { right: var(--spacing-0-5); }
+.timeline-gap { position: absolute; top: var(--spacing-1); width: var(--spacing-2); min-width: 0; padding: 0; height: var(--spacing-6); translate: -50% 0; opacity: 0; cursor: ew-resize; overflow: hidden; }
 .multitrack-lane:hover .timeline-gap, .timeline-gap:focus-visible { opacity: .5; }
 .timeline-gap svg { pointer-events: none; }
 .multitrack { container-type: inline-size; }

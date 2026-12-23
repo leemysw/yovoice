@@ -7,13 +7,13 @@ import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { AppDialog } from '../../shared/ui/app-dialog';
 import { BookOpen, Captions, Clock3, PenLine, Plus } from 'lucide-react';
 import { Selector } from '../../shared/selector';
-import { cueAudioStatus, cueGeneration, isUntitled, type Generation, type Character, type Draft, type SubtitleDocument } from '../../shared/workbench';
+import { cueAudioStatus, cueGeneration, speakerVoice, isUntitled, type Generation, type Character, type Draft, type SubtitleDocument } from '../../shared/workbench';
 import { SubtitleParser } from './subtitle-parser';
 import { fileTitle, readTextFile, subtitleAccept } from './file-import';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { activeBinding, platform, useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 import { bindingText } from '../../shared/hotkeys/keys';
-import { AudioCheckBadge } from '../media/audio-check';
+import { AudioCheckBadge, audioIssues } from '../media/audio-check';
 import { joinText } from '../transcribe/caption-edit';
 import { pageScenes } from '../library/page-scenes';
 import { SceneCanvas } from '../../shared/ui/scene-canvas';
@@ -57,8 +57,8 @@ function deleteKey(event: KeyboardEvent<HTMLTextAreaElement>): 'Backspace' | 'De
   return key === 'h' ? 'Backspace' : key === 'd' ? 'Delete' : null;
 }
 
-export function SpeakerAvatar({ seed }: { seed: string }) {
-  return <VStack className="subtitle-avatar" gap={0} aria-hidden="true"><Suspense fallback={null}><SeededAvatar seed={seed} /></Suspense></VStack>;
+export function SpeakerAvatar({ seed, voice }: { seed: string; voice?: number }) {
+  return <VStack className="subtitle-avatar" gap={0} aria-hidden="true"><Suspense fallback={null}><SeededAvatar seed={seed} voice={voice} /></Suspense></VStack>;
 }
 
 export function SubtitleImport({ onImport, onError, icon }: { icon?: ReactNode; onImport: (name: string, document: SubtitleDocument) => Promise<void>; onError: (error: string) => void }) {
@@ -238,7 +238,7 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
       <VStack gap={0}>
 
         {document.speakers.map((speaker, index) => <HStack key={speaker.id} className="subtitle-speaker-row" gap={3} vAlign="end">
-          <SpeakerAvatar seed={speaker.characterId ?? `${draft.id}:${speaker.id}`} />
+          <SpeakerAvatar seed={speaker.characterId ?? `${draft.id}:${speaker.id}`} voice={index % 6} />
           <VStack gap={0} className="subtitle-speaker-name"><TextInput size="sm" label={label(index)} isLabelHidden placeholder={label(index)} aria-label={t('@yovoice.subtitle.roleName')} value={speaker.sourceName} onChange={sourceName => update({ ...document, speakers: document.speakers.map(s => s.id === speaker.id ? { ...s, sourceName: sourceName.slice(0, 120) } : s) })} /></VStack>
           <Selector size="sm" label={`${label(index)}${speaker.sourceName ? ` (${speaker.sourceName})` : ''}`} isLabelHidden width="100%" value={speaker.characterId ?? ''}
             options={[{ value: '', label: t(speaker.settings && !speaker.characterId ? '@yovoice.subtitle.customSettings' : '@yovoice.subtitle.currentSettings') }, ...characters.map(c => ({ value: c.id, label: c.name })), ...(speaker.characterId && !characters.some(c => c.id === speaker.characterId) ? [{ value: speaker.characterId, label: t('@yovoice.subtitle.savedCharacter') }] : [])]}
@@ -259,13 +259,15 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
         const index = page * 50 + offset;
         // 说话人被删掉或数据不一致时退回第一位说话人，头像按台词自己的说话人 id 取种子。
         const speaker = document.speakers.find(s => s.id === cue.speakerId) ?? document.speakers[0];
-        const status = statuses[index];
+        const status = statuses[index], voice = speakerVoice(document, speaker?.id);
+        const check = status === 'ready' ? cueGeneration(draft, history, cue)?.check : undefined, warned = audioIssues(check).length > 0;
         return <HStack key={cue.id ?? index} data-cue-index={index} className="subtitle-cue" data-selected={selectedCue === index} data-playing={playingCue === index} onFocusCapture={() => selectCue(index)} onClick={() => selectCue(index)} gap={3} vAlign="start">
           <DropdownMenu presentation="popover" hasChevron={false} menuWidth="max-content" isMenuOpen={speakerMenu === index} onOpenChange={open => setSpeakerMenu(open ? index : current => current === index ? -1 : current)}
-            button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'subtitle-speaker-trigger', label: t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), tooltip: withHotkey(t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), speakerMenuKeys), 'aria-keyshortcuts': selectedCue === index ? speakerMenuAria : undefined, icon: <SpeakerAvatar seed={speaker?.characterId ?? `${draft.id}:${speaker?.id ?? cue.speakerId}`} /> }}
-            items={document.speakers.map((s, i) => ({ id: s.id, label: label(i), description: s.sourceName || undefined, endContent: speakerKeys(i), icon: <SpeakerAvatar seed={s.characterId ?? `${draft.id}:${s.id}`} />, onClick: () => setSpeaker(index, s.id) }))} />
-          {cue.text.trim() && status !== 'ready' ? <i className="cue-audio-status" data-status={status} role="img" aria-label={t(`@yovoice.timeline.${status}Cue`)} title={t(`@yovoice.timeline.${status}Cue`)} /> : null}
-          {status === 'ready' ? <AudioCheckBadge className="cue-audio-check" check={cueGeneration(draft, history, cue)?.check} /> : null}
+            button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'subtitle-speaker-trigger', label: t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), tooltip: withHotkey(t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), speakerMenuKeys), 'aria-keyshortcuts': selectedCue === index ? speakerMenuAria : undefined, icon: <SpeakerAvatar seed={speaker?.characterId ?? `${draft.id}:${speaker?.id ?? cue.speakerId}`} voice={voice} /> }}
+            items={document.speakers.map((s, i) => ({ id: s.id, label: label(i), description: s.sourceName || undefined, endContent: speakerKeys(i), icon: <SpeakerAvatar seed={s.characterId ?? `${draft.id}:${s.id}`} voice={i % 6} />, onClick: () => setSpeaker(index, s.id) }))} />
+          {/* 颜色是说话人，填充是音频状态：实心已生成、半圆待更新、空心未生成、红色失败；音频有问题时换成警告图标。 */}
+          {cue.text.trim() && !warned ? <i className="cue-audio-status" data-status={status} data-voice={voice} role="img" aria-label={t(`@yovoice.timeline.${status}Cue`)} title={t(`@yovoice.timeline.${status}Cue`)} /> : null}
+          {warned ? <AudioCheckBadge className="cue-audio-check" check={check} /> : null}
           <VStack gap={0} className="grow">
             {showTimes ? <small className="subtitle-time">{timestamp(cue.start)} – {timestamp(cue.end)}</small> : null}
             <CueText onSplit={(start, end) => {

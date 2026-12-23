@@ -1931,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Chưa tạo"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Đã tạo"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Cần cập nhật"
   },

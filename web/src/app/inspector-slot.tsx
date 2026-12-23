@@ -7,7 +7,7 @@ import { SpeakerAvatar } from '../features/create/subtitles';
 import { Selector } from '../shared/selector';
 import { call } from '../shared/lib/client';
 import { useHotkeyAria } from '../shared/hotkeys/hotkeys';
-import { performanceSettings, projectKind, type Character, type ModelPackage, type State, type Track } from '../shared/workbench';
+import { performanceSettings, projectKind, speakerVoice, type Character, type ModelPackage, type State, type Track } from '../shared/workbench';
 import type { DraftSession } from './use-draft-session';
 import type { StoryCueEditing } from './use-story-cue-editing';
 // 音乐与编曲检查器按需加载，首屏主包只含语音检查器。
@@ -37,7 +37,7 @@ export function InspectorSlot({ draft, setDraft, change, state, catalog, generat
   // 选择角色快捷键只给语音生成作品，故事不提示。
   const characterAria = useHotkeyAria('create.character');
   return <Suspense fallback={null}>{scoring ? <ScoreInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} gap={gap} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} close={() => setShowInspector(false)} /> : music || soundEffects ? <MusicInspector draft={draft} state={state} catalog={catalog} change={change} generate={generate} gap={gap} cancel={() => run(() => call('operation.cancel'))} settings={() => openSettings(draft.modelId)} manageLora={() => openSettings(draft.modelId, 'lora-models')} close={() => setShowInspector(false)} advanced={advanced} setAdvanced={setAdvanced} soundEffects={soundEffects} /> : <Inspector libraryActions={<VStack gap={2}>
-    {activeSpeaker ? <HStack gap={2} vAlign="center"><SpeakerAvatar seed={activeSpeaker.characterId ?? `${draft.id}:${activeSpeaker.id}`} /><h3>{activeSpeaker.sourceName || t('@yovoice.subtitle.speaker', { n: draft.subtitles!.speakers.indexOf(activeSpeaker) + 1 })}</h3></HStack> : null}
+    {activeSpeaker ? <HStack gap={2} vAlign="center"><SpeakerAvatar seed={activeSpeaker.characterId ?? `${draft.id}:${activeSpeaker.id}`} voice={speakerVoice(draft.subtitles, activeSpeaker.id)} /><h3>{activeSpeaker.sourceName || t('@yovoice.subtitle.speaker', { n: draft.subtitles!.speakers.indexOf(activeSpeaker) + 1 })}</h3></HStack> : null}
     <Selector id={characterSelectorId} aria-keyshortcuts={draft.subtitles ? undefined : characterAria} label={t('@yovoice.character.choose')} isLabelHidden placeholder={t('@yovoice.character.choose')} value={activeSpeaker?.characterId ?? selectedCharacter ?? ''}
       options={[...state.characters.map(c => ({ value: c.id, label: c.name })), ...(state.characters.length ? [{ type: 'divider' as const }] : []), { value: 'new-voice', label: t('@yovoice.character.new'), icon: Plus }, { value: 'save-voice', label: t('@yovoice.character.saveAs'), icon: Save }]}
       onChange={id => { if (id === 'new-voice') { createVoice(); return; } if (id === 'save-voice') { openCharacter(); return; } const voice = state.characters.find(c => c.id === id); if (voice) applyCharacter(voice); }} />

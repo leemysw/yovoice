@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { useResizable } from '@astryxdesign/core/Resizable';
 
 export function useAudioPanel(hasTrack: boolean, autoSaveId?: string) {
-  const minSize = hasTrack ? 148 : 100;
+  const minSize = hasTrack ? 132 : 100;
   const panel = useResizable({ direction: 'vertical', defaultSize: minSize, minSize, maxSize: 600, autoSaveId });
   const previousMin = useRef(minSize);
   const { size, resize } = panel;

@@ -3,8 +3,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack } from '@astryxdesign/core/Layout';
 import type { TranslatorFn } from '@astryxdesign/core/i18n';
 import { GripVertical } from 'lucide-react';
-import { SpeakerAvatar } from '../create/subtitles';
-import type { AudioClip, AudioLane, AudioTimeline, Draft, Generation } from '../../shared/workbench';
+import { speakerVoice, type AudioClip, type AudioLane, type AudioTimeline, type Draft, type Generation } from '../../shared/workbench';
 import { Timeline, type AudioSource } from './timeline';
 import type { Waveform } from './waveform';
 import type { TimelineGestures } from './use-timeline-gestures';
@@ -39,10 +38,10 @@ export function ClipRegion({ t, clip: c, track, value, history, draft, audioSour
   const source = audioSources.get(key);
   const segment = history.find(g => g.id === c.generationId)?.segment;
   // 同一位说话人的波形同一种颜色，一眼看出谁在什么时候说话；六种颜色轮着用，不是台词的音频不上色。
-  const voice = segment ? (draft.subtitles?.speakers.findIndex(speaker => speaker.id === segment.speakerId) ?? -1) % 6 : -1;
+  const voice = segment ? speakerVoice(draft.subtitles, segment.speakerId) : undefined;
+  const title = source?.title ?? t('@yovoice.timeline.missing');
   return <HStack className="multitrack-region" gap={0} data-clip-id={c.id} data-selected={selectedIds.includes(c.id)} style={{ left: `${c.start / scale * 100}%`, width: `${c.duration / scale * 100}%`, opacity: track.muted ? 0.5 : 1 }}>
-    <Button size="sm" variant="secondary" className="multitrack-clip" data-voice={voice < 0 ? undefined : voice} data-unavailable={unavailable[key] || undefined} label={source?.title ?? t('@yovoice.timeline.missing')} aria-pressed={selectedIds.includes(c.id)}
-      icon={<>{segment ? <SpeakerAvatar seed={`${draft.id}:${segment.speakerId}`} /> : null}{peaks[key] ? <ClipWaveform clip={c} peaks={peaks[key]} wave={waves.current.get(key)!} /> : null}</>}
+    <Button size="sm" variant="secondary" className="multitrack-clip" data-voice={voice} data-unavailable={unavailable[key] || undefined} label={title} aria-pressed={selectedIds.includes(c.id)}
       onPointerDown={e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || track.locked) return;
         const ids = selectedIds.includes(c.id) ? selectedIds : [c.id];
@@ -67,7 +66,9 @@ export function ClipRegion({ t, clip: c, track, value, history, draft, audioSour
         const destination = value.tracks[lane + (e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0)];
         const delta = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
         if (destination) edit(Timeline.moveGroup(value, selectedIds.includes(c.id) ? selectedIds : [c.id], delta * (e.shiftKey ? 0.1 : 0.01), value.tracks.indexOf(destination) - lane, snap));
-      }} />
+      }}>
+      <span className="multitrack-clip-body" title={title}>{peaks[key] ? <ClipWaveform clip={c} peaks={peaks[key]} wave={waves.current.get(key)!} /> : null}<span className="multitrack-clip-title">{title}</span></span>
+    </Button>
     {(['start', 'end'] as const).map(edge => <Button key={edge} size="sm" variant="ghost" isIconOnly className="multitrack-trim" data-edge={edge}
       label={t(edge === 'start' ? '@yovoice.timeline.trimStart' : '@yovoice.timeline.trimEnd')} role="slider" aria-orientation="horizontal"
       aria-valuemin={edge === 'start' ? (snap ? 0 : Math.max(0, c.offset - c.start)) : c.offset + 0.01}

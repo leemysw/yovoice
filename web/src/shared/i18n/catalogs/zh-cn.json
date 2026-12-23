@@ -1931,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "未生成"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "已生成"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "待更新"
   },

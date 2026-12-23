@@ -14,7 +14,8 @@
 - The Ocho button now sits above the player and timeline instead of covering the end of the waveform.
 - When a model or the inference engine is missing, a ticket under the Generate button names it and takes you to the download. The model and engine now come before reference audio.
 - A new story opens on a moonlit lake with three ways to begin: write the first line, import a book or import subtitles. Subtitles go into the open story instead of a new one.
-- Story timeline clips show their full waveform, coloured by speaker.
+- Each speaker in a story has one colour, shared by the avatar, the dot beside each line and the timeline. The dot is filled when a line has audio, half filled when it needs updating and hollow when it has none.
+- Story timeline rows are a third slimmer: each clip is a single strip with its full waveform in the speaker's colour, and adding audio is a small plus at the end of the row.
 - The lyrics box fills the window. History rows keep only play and a menu, recent projects show what kind they are, and lyrics in Community Music are easier to read.
 
 ### 简体中文
@@ -27,7 +28,8 @@
 - Ocho 入口停在播放条和时间轴上方，不再盖住波形末尾。
 - 缺模型或推理引擎时，生成按钮下方有一张小票写明缺哪个，点一下就去下载；现在先补模型和引擎，再选参考音频。
 - 新故事打开是一片月夜湖面，可以写第一句、导入小说或导入字幕；导入的字幕直接填进当前故事，不再另建作品。
-- 故事时间线上的片段显示完整波形，并按说话人分颜色。
+- 故事里每位说话人有自己的颜色，头像、台词前的圆点和时间线用同一种；圆点实心是已生成，半圆是待更新，空心是未生成。
+- 时间线每行矮了三分之一：一个片段就是一条波形，按说话人分颜色；添加音频收成行尾的加号。
 - 歌词框随窗口撑满；历史记录每行只留试听和菜单；最近作品前面有类型图标；社区音乐的歌词更清楚。
 
 ## [1.0.0] - 2026-12-22

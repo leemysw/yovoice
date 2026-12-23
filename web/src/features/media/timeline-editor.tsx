@@ -314,9 +314,9 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
             {guide !== undefined ? <i className="timeline-snap-guide" style={{ left: `${guide / scale * 100}%` }} /> : null}
             {range ? <i className="timeline-range" style={{ left: `${range.start / scale * 100}%`, width: `${(range.end - range.start) / scale * 100}%` }} /> : null}
             <i className="multitrack-playhead" aria-hidden="true" style={{ left: `${Math.min(time, scale) / scale * 100}%` }} />
-            <HStack className="multitrack-add-audio" gap={0} style={{ left: `calc(${Math.max(0, ...track.clips.map(c => c.start + c.duration)) / scale * 100}% + var(--spacing-2))` }}>
+            <HStack className="multitrack-add-audio" gap={0} data-compact={track.clips.length > 0 || undefined} style={{ left: `calc(${Math.max(0, ...track.clips.map(c => c.start + c.duration)) / scale * 100}% + var(--spacing-2))` }}>
               <DropdownMenu className="timeline-audio-menu" presentation="popover" placement="above" alignment="start" hasChevron={false} menuWidth="max-content"
-                button={{ size: 'sm', variant: 'secondary', className: 'timeline-audio-button', icon: <FileAudio />, label: t('@yovoice.timeline.audio'), 'aria-label': t('@yovoice.timeline.importTo', { name: track.name }), isLoading: importing && uploadTrack.current === track.id, isDisabled: importing || track.locked }}
+                button={{ size: 'sm', variant: 'secondary', className: 'timeline-audio-button', isIconOnly: track.clips.length > 0, icon: track.clips.length ? <Plus /> : <FileAudio />, label: track.clips.length ? t('@yovoice.timeline.importTo', { name: track.name }) : t('@yovoice.timeline.audio'), 'aria-label': t('@yovoice.timeline.importTo', { name: track.name }), isLoading: importing && uploadTrack.current === track.id, isDisabled: importing || track.locked }}
                 items={[
                   { label: t('@yovoice.timeline.upload'), icon: Upload, onClick: () => { uploadTrack.current = track.id; input.current?.click(); } },
                   { label: t('@yovoice.timeline.fromYovoice'), icon: AudioLines, onClick: () => { stop(); setGenerationTrack(track.id); } },
