@@ -214,6 +214,13 @@ test('YuE2 旋律谱：导入 ABC，看轨道与谱面，调速度、只留旋�
   // 试听要用编曲音色库渲染；没装音色库时提示去下载。
   await page.getByRole('button', { name: '试听', exact: true }).click();
   await expect(page.getByText('试听旋律谱需要一个音色库')).toBeVisible();
+  // 试听音色默认是人声，换成吉他后记在本机。
+  const timbre = page.locator('.melody-timbre');
+  await expect(timbre).toContainText('人声');
+  await timbre.click();
+  await page.getByRole('option', { name: '吉他' }).click();
+  await expect(timbre).toContainText('吉他');
+  expect(await page.evaluate(() => localStorage.getItem('yovoice.melody.timbre'))).toBe('guitar');
   await page.getByRole('radio', { name: '轨道' }).click();
   await expect(page.getByRole('group', { name: '旋律谱轨道，共 2 小节' })).toBeVisible();
   await expect(page.getByRole('button', { name: '按旋律谱生成', exact: true })).toBeVisible();

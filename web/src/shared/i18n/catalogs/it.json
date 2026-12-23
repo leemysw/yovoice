@@ -3341,6 +3341,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "Ascolta"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Suono dell’anteprima"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "Preparazione dell’ascolto…"
   },

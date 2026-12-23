@@ -12,6 +12,8 @@ import { call, CallError, coverMelodyFile, saveText } from '../../shared/lib/cli
 import { formatActivity, formatCallError, formatMelodyIssue } from '../../shared/i18n/format';
 import { formatTime, type Draft, type MelodyInspection, type MelodyResult, type State } from '../../shared/workbench';
 import { ScoreArrangement } from '../score/score-arrangement';
+import { InstrumentIcon } from '../score/instrument-icon';
+import { readLocal, writeLocal } from '../../shared/lib/local-store';
 import { MelodyStaff } from './melody-staff';
 import { Selector } from '../../shared/selector';
 import { useMelodyPreview } from './melody-preview';
@@ -23,6 +25,15 @@ import { HotkeyKeys } from '../../shared/hotkeys/hotkey-keys';
 const maxLength = 64 << 10;
 // 手写旋律谱时的提示：ABC 谱头（标题、拍号、单位时值、速度、调号）加一小节示例。
 const sourcePlaceholder = 'X:1\nT:Melody\nM:4/4\nL:1/8\nQ:1/4=96\nK:C\nC2 E2 G2 E2 | F2 A2 G4 |';
+
+// 试听旋律可选的音色，program 是 General MIDI 编号。
+const timbres = [
+  { id: 'voice', program: 53, name: '@yovoice.midi.group.voice' },
+  { id: 'piano', program: 0, name: '@yovoice.score.role.piano' },
+  { id: 'guitar', program: 24, name: '@yovoice.midi.group.guitar' },
+  { id: 'strings', program: 40, name: '@yovoice.midi.group.strings' },
+  { id: 'winds', program: 73, name: '@yovoice.midi.group.winds' },
+];
 
 type Notice = { kind: 'truncated' | 'cover' };
 const noteNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -137,7 +148,9 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   const humKeys = useHotkeyText('music.hum'), humAria = useHotkeyAria('music.hum');
   const humBinding = humKeys ? activeBinding('music.hum') : '';
   // 试听：用已装的音色库把谱渲染成音频，在谱面里播放并显示进度，底部播放器留给歌曲。
-  const preview = useMelodyPreview(abc, fail);
+  // 旋律的试听音色记在本机，所有作品共用；第一项是默认：人声哼唱、器乐用钢琴。
+  const [timbre, setTimbre] = useState(() => timbres.find(item => item.id === readLocal('yovoice.melody.timbre')) ?? timbres[0]);
+  const preview = useMelodyPreview(abc, timbre.id === 'voice' ? undefined : timbre.program, fail);
   const playing = preview.status === 'playing';
   const canPlan = !busy && !!draft.text.trim() && (draft.instrumental || !!draft.lyrics?.trim());
   // 谱里还有人声旋律时，菜单里可以把它转给乐器。
@@ -211,6 +224,9 @@ export function MelodyScore({ draft, state, change, onError, active }: {
         label={t(preview.status === 'rendering' ? '@yovoice.melody.listening' : playing ? '@yovoice.melody.pause' : '@yovoice.melody.listen')}
         tooltip={t(preview.status === 'rendering' ? '@yovoice.melody.listening' : playing ? '@yovoice.melody.pause' : '@yovoice.melody.listen')}
         isDisabled={preview.status === 'rendering' || !!inspection?.issue} onClick={() => void preview.toggle()} />
+      <Selector size="sm" variant="ghost" className="melody-timbre" label={t('@yovoice.melody.timbre')} isLabelHidden value={timbre.id} isDisabled={!!inspection?.issue}
+        options={timbres.map(item => ({ value: item.id, label: t(item.name) }))} renderValue={option => <HStack gap={1} vAlign="center"><InstrumentIcon program={timbre.program} name={option.label ?? ''} />{option.label}</HStack>}
+        onChange={value => { writeLocal('yovoice.melody.timbre', value); setTimbre(timbres.find(item => item.id === value) ?? timbres[0]); }} />
       <small className="score-summary grow" title={summary}>{summary || ' '}</small>
       {undoButton}
       {inspection?.keys?.length && !inspection.issue ? <Selector size="sm" className="melody-key" label={t('@yovoice.melody.key')} isLabelHidden width="calc(var(--spacing-10) * 3.5)" value="0" isDisabled={busy}

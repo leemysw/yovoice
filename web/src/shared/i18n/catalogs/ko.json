@@ -3341,6 +3341,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "미리 듣기"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "미리 듣기 음색"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "미리 듣기 만드는 중…"
   },

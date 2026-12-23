@@ -399,12 +399,13 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		return true, w.DiscardTranscribeUpload(p.ID)
 	case "melody.listen":
 		var input struct {
-			Abc string `json:"abc"`
+			Abc     string `json:"abc"`
+			Program *int   `json:"program"`
 		}
 		if e := json.Unmarshal(data, &input); e != nil {
 			return nil, msg.Err(msg.ErrRequestInvalid, nil)
 		}
-		file, e := w.ListenMelody(ctx, input.Abc)
+		file, e := w.ListenMelody(ctx, input.Abc, input.Program)
 		return map[string]string{"fileName": file}, e
 	case "score.renderTracks":
 		var input struct {

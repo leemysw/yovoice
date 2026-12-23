@@ -247,9 +247,26 @@ func (w *Workbench) DismissMelody(id string) error {
 	}, false)
 }
 
+// voiced 把人声旋律和器乐旋律换成指定的 GM 音色。
+func voiced(s schema.Score, program *int) schema.Score {
+	if program == nil {
+		return s
+	}
+	for i := range s.Tracks {
+		if id := s.Tracks[i].ID; id == "vocal" || id == "ins" {
+			s.Tracks[i].Program = *program
+		}
+	}
+	return s
+}
+
 // ListenMelody 用已安装的音色库把旋律谱渲染成试听音频，不经过推理引擎：人声旋律、器乐旋律、和弦与低音各一轨。
+// program 是旋律用的 GM 音色编号，为空时人声用哼唱、器乐用钢琴；和弦与低音不变。
 // 试听文件放在 outputs 下、以 audition- 开头，不进历史，只保留最近一次，下次启动时清理。
-func (w *Workbench) ListenMelody(ctx context.Context, abc string) (string, error) {
+func (w *Workbench) ListenMelody(ctx context.Context, abc string, program *int) (string, error) {
+	if program != nil && (*program < 0 || *program > 127) {
+		return "", msg.Err(msg.ErrRequestInvalid, nil)
+	}
 	parsed, e := score.ParseABC(abc)
 	if e != nil {
 		return "", melodyIssue(e)
@@ -263,7 +280,7 @@ func (w *Workbench) ListenMelody(ctx context.Context, abc string) (string, error
 	if e != nil {
 		return "", e
 	}
-	if e = score.Render(ctx, sf, parsed.Score(), path, "", func(int, int) {}); e != nil {
+	if e = score.Render(ctx, sf, voiced(parsed.Score(), program), path, "", func(int, int) {}); e != nil {
 		_ = os.Remove(path)
 		return "", e
 	}

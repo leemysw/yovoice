@@ -3341,6 +3341,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "試聽"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "試聽音色"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "正在算繪試聽…"
   },

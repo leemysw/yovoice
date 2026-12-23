@@ -247,7 +247,7 @@ func TestAssistantMelodyTools(t *testing.T) {
 func TestListenMelody(t *testing.T) {
 	wb, _ := yueWorkbench(t)
 	var ce *msg.CallError
-	if _, err := wb.ListenMelody(context.Background(), testkit.ABC); !errors.As(err, &ce) || ce.Code != msg.ErrMelodySoundFontRequired {
+	if _, err := wb.ListenMelody(context.Background(), testkit.ABC, nil); !errors.As(err, &ce) || ce.Code != msg.ErrMelodySoundFontRequired {
 		t.Fatal(err)
 	}
 	font := filepath.Join(wb.Store.Root, "models", "test.sf2")
@@ -255,9 +255,9 @@ func TestListenMelody(t *testing.T) {
 	must(t, wb.Store.Update(func(s *schema.State) {
 		s.Models = append(s.Models, schema.InstalledModel{ID: "generaluser-gs-sf2", Path: font})
 	}, true))
-	first, err := wb.ListenMelody(context.Background(), testkit.ABC)
+	first, err := wb.ListenMelody(context.Background(), testkit.ABC, nil)
 	must(t, err)
-	second, err := wb.ListenMelody(context.Background(), testkit.ABC)
+	second, err := wb.ListenMelody(context.Background(), testkit.ABC, nil)
 	must(t, err)
 	if _, err := os.Stat(filepath.Join(wb.Store.Root, "outputs", second)); err != nil {
 		t.Fatal(err)
@@ -268,7 +268,26 @@ func TestListenMelody(t *testing.T) {
 	if len(wb.Store.Read().History) != 0 {
 		t.Fatal("试听不进历史")
 	}
-	if _, err := wb.ListenMelody(context.Background(), strings.Replace(testkit.ABC, "c16|", "c8|", 1)); !errors.As(err, &ce) || ce.Code != msg.ErrMelodyInvalid {
+	// 换音色只换旋律，和弦与低音照旧；编号超出 GM 范围时拒绝。
+	guitar, invalid := 24, 128
+	parsed, err := score.ParseABC(testkit.ABC)
+	must(t, err)
+	before := parsed.Score()
+	for i, track := range voiced(parsed.Score(), &guitar).Tracks {
+		want := before.Tracks[i].Program
+		if track.ID == "vocal" || track.ID == "ins" {
+			want = guitar
+		}
+		if track.Program != want {
+			t.Fatal("试听音色", track.ID, track.Program)
+		}
+	}
+	_, err = wb.ListenMelody(context.Background(), testkit.ABC, &guitar)
+	must(t, err)
+	if _, err := wb.ListenMelody(context.Background(), testkit.ABC, &invalid); !errors.As(err, &ce) || ce.Code != msg.ErrRequestInvalid {
+		t.Fatal(err)
+	}
+	if _, err := wb.ListenMelody(context.Background(), strings.Replace(testkit.ABC, "c16|", "c8|", 1), nil); !errors.As(err, &ce) || ce.Code != msg.ErrMelodyInvalid {
 		t.Fatal(err)
 	}
 }

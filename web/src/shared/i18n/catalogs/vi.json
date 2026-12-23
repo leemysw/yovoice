@@ -3341,6 +3341,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "Nghe thử"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Âm sắc nghe thử"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "Đang tạo bản nghe thử…"
   },

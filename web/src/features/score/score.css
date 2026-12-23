@@ -41,19 +41,17 @@
   .score-playhead::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--spacing-1)); width: var(--spacing-2); height: var(--spacing-2); background: var(--app-ink); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
   .score-ruler[data-seekable="true"] { cursor: pointer; }
   .score-track-head { position: sticky; left: 0; z-index: 3; background: var(--app-white); }
-  .score-ruler-row .score-track-head { background: var(--app-surface); z-index: 5; }
+  .score-ruler-row .score-track-head { z-index: 5; }
   .score-track[aria-current="true"] .score-track-head { background: var(--app-surface); }
-  .score-ruler-row { position: sticky; top: 0; z-index: 4; border-bottom: var(--border-width) solid var(--app-line); background: var(--app-surface); }
+  .score-ruler-row { position: sticky; top: 0; z-index: 4; border-bottom: var(--border-width) solid var(--app-line); background: var(--app-white); }
   .score-track-head { flex: none; width: var(--score-head); min-width: 0; padding: var(--spacing-1) var(--spacing-2); border-right: var(--border-width) solid var(--app-line); }
   .score-ruler-head { justify-content: space-between; color: var(--app-muted); padding-inline-end: var(--spacing-1); min-height: var(--spacing-8); font-size: var(--app-small-font); }
   .score-ruler-head .track-zoom { border-left: none; padding-left: 0; font-size: var(--app-small-font); }
   .score-ruler-head .track-zoom button:nth-child(2) { min-width: var(--spacing-8); font-size: var(--app-small-font); }
-  .score-ruler-total { font-family: var(--app-mono); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
   .score-ruler { min-width: 0; justify-content: end; }
   .score-ruler-sections { height: var(--spacing-6); }
   .score-ruler-section { flex-basis: 0; min-width: 0; padding-inline: var(--spacing-2); border-left: var(--border-width) solid var(--app-line); overflow: hidden; white-space: nowrap; }
-  .score-ruler-section:first-child { border-left: none; }
-  .score-ruler-section[data-odd="true"] { background: color-mix(in srgb, var(--app-line) 35%, transparent); }
+  .score-ruler-section:first-child { border-left: none; padding-inline-start: var(--spacing-1); }
   .score-ruler-section b { font-size: var(--app-small-font); font-weight: var(--font-weight-medium); overflow: hidden; text-overflow: ellipsis; }
   .score-ruler-section small { color: var(--app-muted); font-variant-numeric: tabular-nums; }
   /* 小节号：左边一道短线正对小节线。 */
@@ -73,16 +71,20 @@
   .score-track:hover { background: color-mix(in srgb, var(--app-surface) 60%, transparent); }
   .score-track[aria-current="true"] { background: var(--app-surface); }
   .score-track[aria-current="true"] .score-track-head { box-shadow: inset calc(var(--border-width) * 3) 0 0 var(--role); }
-  .score-track .score-track-head { color: var(--app-ink); min-height: var(--spacing-8); }
+  .score-track .score-track-head { color: var(--app-ink); min-height: var(--spacing-10); }
   /* 左侧轨头声部名称：小字号与下方音轨保持一致（12px），紧凑秀气。 */
   .score-track-name { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--app-small-font); font-weight: var(--font-weight-medium); line-height: 1.2; }
-  .score-drum-kit { flex: none; box-sizing: content-box; width: var(--spacing-4); height: var(--spacing-4); padding-inline: var(--spacing-1) var(--spacing-5); color: var(--app-muted); }
+  .score-drum-kit { flex: none; box-sizing: content-box; width: var(--spacing-4); height: var(--spacing-4); padding-inline: var(--spacing-1); color: var(--app-muted); }
   .score-track-head .score-mute.astryx-button { flex: none; width: var(--spacing-6); min-width: var(--spacing-6); height: var(--spacing-6); padding: 0; color: var(--app-muted); }
   .score-track[data-muted="true"] .score-mute.astryx-button { color: var(--color-icon-red, var(--app-muted)); }
   .score-role-button { flex: none; color: var(--role); }
   .score-track-head .score-role-button.astryx-button { width: var(--spacing-5); min-width: var(--spacing-5); height: var(--spacing-5); padding: 0; }
-  /* 单行轨头空间有限：不显示电平单位（悬停提示和读屏标签仍有），字号对齐下方音轨。 */
-  .score-track .number-field.compact small { display: none; }
+  /* 电平推子：细轨道，已到的部分用声部颜色；圆钮在指到、选中或聚焦这一行时出现。 */
+  .score-level { appearance: none; flex: none; width: calc(var(--spacing-10) + var(--spacing-1)); height: var(--spacing-4); margin: 0 var(--spacing-1) 0 var(--spacing-0-5); background: linear-gradient(to right, var(--role) var(--level), var(--app-line) var(--level)) center / 100% calc(var(--border-width) * 3) no-repeat; border-radius: var(--radius-full); cursor: pointer; }
+  .score-level::-webkit-slider-thumb { appearance: none; width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--role); opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+  .score-track:is(:hover, [aria-current="true"], :focus-within) .score-level::-webkit-slider-thumb { opacity: 1; }
+  .score-level:focus-visible { outline: calc(var(--border-width) * 2) solid var(--app-wave); outline-offset: var(--border-width); }
+  .score-track[data-muted="true"] .score-level { opacity: .4; }
   .score-role-dot { fill: var(--role); stroke: var(--role); width: var(--spacing-3); height: var(--spacing-3); }
   .score-lane { position: relative; flex: 1; min-width: 0; align-self: stretch; transition: opacity var(--duration-medium) var(--ease-standard); }
   .score-lane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-top: 0 solid var(--app-line); }
@@ -97,26 +99,12 @@
   :is(.score-arrangement, .score-panorama) [data-role="pad"] { --role: color-mix(in srgb, var(--color-icon-green) 60%, var(--color-border-green)); }
   :is(.score-arrangement, .score-panorama) [data-role="arp"] { --role: color-mix(in srgb, var(--color-icon-yellow) 60%, var(--color-border-yellow)); }
   :is(.score-arrangement, .score-panorama) [data-role="other"] { --role: color-mix(in srgb, var(--color-icon-gray) 70%, var(--color-background-surface)); }
-  .score-track .number-field.compact { gap: var(--spacing-0-5); color: var(--app-muted); flex: none; font-size: var(--app-small-font); }
-  .score-track .number-field.compact input {
-    width: calc(var(--spacing-8) - var(--spacing-1));
-    min-height: var(--spacing-6);
-    padding: 0 var(--spacing-0-5);
-    background: transparent;
-    border-color: transparent;
-    font-size: var(--app-small-font);
-    font-variant-numeric: tabular-nums;
-    appearance: textfield;
-    transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
-  }
-  .score-track .number-field.compact input::-webkit-inner-spin-button { display: none; }
-  .score-track .number-field.compact input:hover, .score-track .number-field.compact input:focus { background: var(--app-white); border-color: var(--app-line); }
-  .score-track-head > .astryx-field { flex: none; width: var(--spacing-10); min-width: 0; }
+  .score-track-head > .astryx-field { flex: none; width: var(--spacing-6); min-width: 0; }
   .score-track-head .score-instrument.astryx-selector { min-width: 0; min-height: var(--spacing-6); padding: 0 var(--spacing-1); gap: var(--spacing-0-5); color: var(--app-muted); }
   .score-instrument > button { flex: none; min-width: 0; padding: 0; }
-  /* 音色的下拉箭头只在指到或选中这一行时出现，轨头平时只有图标。 */
-  .score-track-head .score-instrument .astryx-selector-indicator-icon { opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
-  .score-track:is(:hover, [aria-current="true"], :focus-within) .score-instrument .astryx-selector-indicator-icon { opacity: 1; }
+  /* 图标本身就是音色按钮，不留下拉箭头的位置；指到这一行时图标变深。 */
+  .score-track-head .score-instrument .astryx-selector-indicator-icon { display: none; }
+  .score-track:is(:hover, :focus-within) .score-instrument { color: var(--app-ink); }
   .score-key input { width: calc(var(--spacing-10) * 3); }
   @media (prefers-reduced-motion: reduce) {
     .score-track { animation: none; }
