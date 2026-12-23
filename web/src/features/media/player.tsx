@@ -169,7 +169,8 @@ export function Player({ tint, track, onError, suspended, compact = false, actio
         {reveal && track?.kind === 'outputs' ? <Button label={t('@yovoice.player.reveal')} isIconOnly icon={<FolderOpen size={17} />} size="sm" variant="ghost" onClick={() => { void call('media.reveal', { kind: track.kind, id: track.id }).catch(e => onError(noticeMessage(e))); }} /> : null}
 
     </PlaybackToolbar>
-    <HStack className="timeline" gap={0}>
+    {/* 还没有音频时只留播放条，不画一条空的时间轴。 */}
+    {track ? <HStack className="timeline" gap={0}>
       <VStack className="timeline-lane" gap={0}>
         <VStack className="timeline-content" gap={0}>
         <HStack className="time-ruler" aria-hidden="true">{ticks.map(tick => <small key={tick} style={{ left: `${tick / scale * 100}%` }}>{Number(tick.toFixed(2))}s</small>)}</HStack>
@@ -180,7 +181,7 @@ export function Player({ tint, track, onError, suspended, compact = false, actio
         </VStack> : null}
         </VStack>
       </VStack>
-    </HStack>
+    </HStack> : null}
   </VStack>;
 }
 

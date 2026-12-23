@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { TextInput } from '@astryxdesign/core/TextInput';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { Selector } from '../../shared/selector';
 import { formatActivity } from '../../shared/i18n/format';
-import { formatTime, isSoundFont, type Draft, type ModelPackage, type Score, type State } from '../../shared/workbench';
+import { isSoundFont, type Draft, type ModelPackage, type Score, type State } from '../../shared/workbench';
 import { ModelSelector } from '../create/model-selector';
-import { emptyScore, noteCount, scoreDuration } from './score-draft';
+import { emptyScore, noteCount } from './score-draft';
 import { GenerationStatus } from '../../shared/ui/generation-status';
 import { MorphFrame } from '../../shared/ui/morph-frame';
 
@@ -40,11 +39,10 @@ export function ScoreInspector({ draft, state, catalog, change, generate, gap, c
         <ModelSelector label={t('@yovoice.score.soundFont')} models={fonts} state={state} value={draft.modelId} isDisabled={generating} manage={settings} name={model => model.name} onChange={modelId => change({ modelId })} />
       </VStack>
       <VStack gap={3}>
-        <h3>{t('@yovoice.score.rhythm')}</h3>
+        <h2 className="inspector-section-title">{t('@yovoice.score.rhythm')}</h2>
         <label className="number-field">{t('@yovoice.score.tempo')}<input type="number" min={30} max={300} step={1} value={score.tempo} onChange={event => { const tempo = Number(event.target.value); if (tempo >= 30 && tempo <= 300) update({ tempo }); }} /></label>
         <HStack className="number-field" gap={3} hAlign="between" vAlign="center"><small>{t('@yovoice.score.meter')}</small><Selector label={t('@yovoice.score.meter')} isLabelHidden size="sm" width="calc(var(--spacing-10) * 2)" value={score.timeSignature.join('/')} options={meters.map(m => ({ value: m.join('/'), label: m.join('/') }))} onChange={value => update({ timeSignature: value.split('/').map(Number) })} /></HStack>
-        <TextInput label={t('@yovoice.score.key')} value={score.key ?? ''} placeholder={t('@yovoice.score.keyPlaceholder')} onChange={key => update({ key: key.slice(0, 40) })} />
-        <small>{t('@yovoice.score.duration', { time: formatTime(scoreDuration(score)) })}</small>
+        <label className="number-field score-key">{t('@yovoice.score.key')}<input value={score.key ?? ''} placeholder={t('@yovoice.score.keyPlaceholder')} onChange={event => update({ key: event.target.value.slice(0, 40) })} /></label>
       </VStack>
     </VStack>
   </VStack>;

@@ -33,7 +33,7 @@ test('导入新作品、统一角色映射、逐句分配和重载持久化', as
   await page.reload();
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '故事配音', exact: true }).click();
-  await page.locator('.story-start').getByLabel('字幕文件').setInputFiles({ name: '对话.vtt', mimeType: 'text/vtt', buffer: Buffer.from('WEBVTT\n\n00:00.000 --> 00:01.000\n<v Alice>你好\n\n00:01.000 --> 00:02.000\n<v Bob>再见') });
+  await page.locator('.start-page').getByLabel('字幕文件').setInputFiles({ name: '对话.vtt', mimeType: 'text/vtt', buffer: Buffer.from('WEBVTT\n\n00:00.000 --> 00:01.000\n<v Alice>你好\n\n00:01.000 --> 00:02.000\n<v Bob>再见') });
   // 空故事里导入字幕：填进当前这个作品，不留下一个空的。
   await expect(page.getByLabel('作品名称')).toHaveValue('对话');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).drafts.filter((d: { kind?: string }) => d.kind === 'story').length)).toBe(1);

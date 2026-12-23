@@ -3,11 +3,14 @@ import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Selector } from '../../shared/selector';
 import { Button } from '@astryxdesign/core/Button';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
-import { Check, Circle, Drum, Piano, Volume2, VolumeX } from 'lucide-react';
+import { Check, Circle, Drum, Volume2, VolumeX } from 'lucide-react';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { formatTime, type Draft, type Score, type ScoreRole, type ScoreTrack } from '../../shared/workbench';
 import { beatsPerBar, noteCount, scoreBars, scoreDuration, scoreRoles, scoreSeconds, targetLevel } from './score-draft';
 import { gmPrograms } from './score-instruments';
+import { InstrumentIcon } from './instrument-icon';
+import { focusTrack } from './score-focus';
+import { useThemeColors } from '../../shared/theme/themes';
 import { TrackZoom } from '../media/playback-toolbar';
 import { overflowTitle } from '../../shared/ui/overflow-title';
 import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
@@ -15,6 +18,7 @@ import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../share
 // 一个声部的音块：横向是时间（按段落变速换算），纵向是该声部自己的音域，深浅对应力度。
 function ScoreLane({ score, track, zoom }: { score: Score; track: ScoreTrack; zoom: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const { dark, paper } = useThemeColors();
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
@@ -57,12 +61,12 @@ function ScoreLane({ score, track, zoom }: { score: Score; track: ScoreTrack; zo
     const observer = new ResizeObserver(draw);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [score, track, zoom]);
+  }, [score, track, zoom, dark, paper]);
   // 画布绝对定位在外框里，行高由轨头决定，避免画布自身尺寸反过来撑高这一行。
   return <HStack className="score-lane" gap={0}><canvas ref={canvas} aria-hidden="true" /></HStack>;
 }
 
-// 编曲视图：参照 GarageBand、Logic 的轨道区，上方是段落标尺，每个声部一行——左边窄轨头（色点切换角色，名称、电平、发声一行，音色在下一行），
+// 编曲视图：参照 GarageBand、Logic 的轨道区，上方是段落和小节号，每个声部一行——左边窄轨头（色点切换角色，名称、电平、发声一行，音色在下一行），
 // 右边是对齐时间的音块。轨道区可以像底部播放器一样缩放、横向滚动，播放时显示指针并跟随，点标尺跳到对应位置。
 // 只读时（如由旋律谱换算的轨道）轨头只显示名称，改动回到谱面本身。
 // active 表示轨道区此刻显示着（编辑页常驻挂载、切走只隐藏），只读时不注册快捷键。缩放在显示时就能用；
@@ -75,13 +79,16 @@ export function ScoreArrangement({ score, selected, select, label, updateTrack, 
   const total = Math.max(1, scoreDuration(score));
   const bars = scoreBars(score);
   const roleLabel = (role: ScoreRole) => t(`@yovoice.score.role.${role}`);
-  const sections = score.sections?.length ? score.sections : [{ name: '', start: 1, end: scoreBars(score) }];
+  const sections = score.sections ?? [];
   const [zoom, setZoom] = useState(1);
   const scroller = useRef<HTMLElement>(null);
   // 自然小节宽度：默认视图下保证每个小节具有舒展的横向尺度（每小节约 54px，或每秒约 20px），超出视口时自然可水平滚动浏览；曲目较短时保底填满可视区域。
   const naturalLaneWidth = Math.round(Math.max(bars * 54, total * 20));
   const laneWidth = Math.round(naturalLaneWidth * zoom);
   const laneExpr = `max(calc(100% - var(--score-head)), ${laneWidth}px)`;
+  // 小节号隔几小节标一个：1、2、4、8…，每个至少留出两位数字和空隙的宽度。
+  const barStep = [1, 2, 4, 8, 16, 32].find(value => value * laneWidth / Math.max(1, bars) >= 48) ?? 64;
+  const barMarks = Array.from({ length: Math.ceil(bars / barStep) }, (_, i) => i * barStep + 1);
   const progress = playhead ? Math.min(1, playhead.time / total) : 0;
   const [scrollLeft, setScrollLeft] = useState(0);
   const [scrollerMetrics, setScrollerMetrics] = useState({ scrollWidth: 0, clientWidth: 0, headWidth: 0 });
@@ -203,28 +210,29 @@ export function ScoreArrangement({ score, selected, select, label, updateTrack, 
       <VStack className="score-content" gap={0} style={{ '--score-lane': laneExpr, width: `calc(var(--score-head) + ${laneExpr})` } as CSSProperties}>
         <HStack className="score-ruler-row" gap={0}>
           <HStack className="score-track-head score-ruler-head" gap={2} vAlign="center"><small className="score-ruler-total" title={t('@yovoice.score.tracks')}>{formatTime(total)}</small><TrackZoom value={zoom} change={setZoom} disabled={false} /></HStack>
-          <HStack className="score-ruler grow" gap={0} role="list" aria-label={t('@yovoice.score.sections')} onPointerDown={playhead ? seekAt : undefined} data-seekable={!!playhead}>
-            {sections.map((section, i) => {
-              // 段落直接标在时间轴上：名称、起始时间与小节范围，变速段落附上速度。
+          <VStack className="score-ruler grow" gap={0} onPointerDown={playhead ? seekAt : undefined} data-seekable={!!playhead}>
+            {sections.length ? <HStack className="score-ruler-sections" gap={0} role="list" aria-label={t('@yovoice.score.sections')}>{sections.map((section, i) => {
+              // 段落直接标在时间轴上：名称，变速段落附上速度；小节号在下一行，起始时间和范围看悬停提示。
               const start = scoreSeconds(score, section.start), end = scoreSeconds(score, section.end + 1);
-              const detail = `${t('@yovoice.score.bars', { start: section.start, end: section.end })}${section.tempo ? ` · ${section.tempo} BPM` : ''}`;
-              return <VStack key={`${i}-${section.start}`} className="score-ruler-section" role="listitem" data-odd={i % 2 === 1} gap={0} style={{ flexGrow: Math.max(.01, end - start) } as CSSProperties}>
-                <b>{section.name || ' '}</b><small>{formatTime(start)} · {detail}</small>
-              </VStack>;
-            })}
-          </HStack>
+              const detail = `${formatTime(start)} · ${t('@yovoice.score.bars', { start: section.start, end: section.end })}`;
+              return <HStack key={`${i}-${section.start}`} className="score-ruler-section" role="listitem" data-odd={i % 2 === 1} gap={2} vAlign="center" style={{ flexGrow: Math.max(.01, end - start) } as CSSProperties}>
+                <b title={detail}>{section.name || detail}</b>{section.tempo ? <small>{section.tempo} BPM</small> : null}
+              </HStack>;
+            })}</HStack> : null}
+            <HStack className="score-ruler-bars" gap={0} aria-hidden="true">{barMarks.map(bar => <small key={bar} style={{ left: `${scoreSeconds(score, bar) / total * 100}%` }}>{bar}</small>)}</HStack>
+          </VStack>
         </HStack>
         {score.tracks.map((track, index) => <HStack key={track.id} className="score-track" data-role={track.role ?? 'other'} data-muted={!!track.mute} aria-current={track.id === selected ? 'true' : undefined} gap={0}
-          style={{ '--track-index': Math.min(index, 12) } as CSSProperties} onPointerDown={() => select(track.id)}>
+          style={{ '--track-index': Math.min(index, 12) } as CSSProperties} onPointerDown={() => select(track.id)} onPointerEnter={() => focusTrack(track.id)} onPointerLeave={() => focusTrack(undefined)}>
           <HStack className="score-track-head" gap={0.5} vAlign="center">
             {readOnly ? <><Circle className="score-role-dot" aria-hidden="true" /><b className="score-track-name" onPointerEnter={overflowTitle}>{track.name}</b></> : <>
             <DropdownMenu hasChevron={false} button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'score-role-button', icon: <Circle className="score-role-dot" />, label: t('@yovoice.score.roleOf', { name: track.name }) }}
               items={scoreRoles.map(role => ({ label: roleLabel(role), icon: <Circle className="score-role-dot" data-role={role} />, endContent: role === (track.role ?? 'other') ? <Check size={14} aria-hidden /> : undefined, onClick: () => updateTrack(track.id, { role, level: undefined }) }))} />
             <b className="score-track-name" onPointerEnter={overflowTitle}>{track.name}</b>
-            {/* 音色不占宽度：只显示图标，点开后可搜索选择，当前音色放在提示里。 */}
+            {/* 音色不占宽度：只显示所属乐器族的图标，点开后可搜索选择，当前音色放在提示里。 */}
             {track.drums ? <Drum className="score-drum-kit" role="img" aria-hidden={false} aria-label={t('@yovoice.score.drumKit')}><title>{t('@yovoice.score.drumKit')}</title></Drum>
               : <Selector label={t('@yovoice.score.instrumentOf', { name: track.name })} aria-keyshortcuts={track.id === selected ? instrumentAria : undefined} isLabelHidden size="sm" variant="ghost" hasSearch className="score-instrument" value={String(track.program)}
-                options={gmPrograms.map((name, program) => ({ value: String(program), label: name }))} renderValue={option => <Piano size={14} aria-label={option.label} role="img"><title>{option.label}</title></Piano>}
+                options={gmPrograms.map((name, program) => ({ value: String(program), label: name }))} renderValue={option => <InstrumentIcon program={track.program} name={option.label ?? ''} />}
                 onChange={value => updateTrack(track.id, { program: Number(value) })} />}
             {/* 电平只接受 -60 到 -1 dB：0 表示未设置，所以上限是 -1。 */}
             <label className="number-field compact" title={t('@yovoice.score.levelOf', { name: track.name })}><input type="number" aria-label={t('@yovoice.score.levelOf', { name: track.name })} min={-60} max={-1} step={1} value={targetLevel(track)} onChange={event => { const level = Number(event.target.value); if (level >= -60 && level < 0) updateTrack(track.id, { level }); }} /><small aria-hidden="true">dB</small></label>

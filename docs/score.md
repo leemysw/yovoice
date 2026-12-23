@@ -33,9 +33,9 @@ Scores do not need the inference engine or a GPU.
 ## In the desktop app
 
 1. New project › Score. Start from the example, or import MIDI or a score (`.mid`, `.midi`, `.json`).
-2. The overview shows notes over time, one row per track, with sections shaded (tempo changes are drawn at their real length). Click a row to highlight the track in the table.
-3. In the track table, change the instrument (GM program), role and target level, or turn a track off.
-4. The inspector edits tempo, meter and key, and lists when each section starts and ends so you can line them up with narration.
+2. The middle of the page draws the whole song as one picture made from the notes: height is pitch, left to right is time, and each role has its own strokes. Point at a track to pick it out. Once the score is rendered, the picture fills in as it plays; click it to jump.
+3. The tracks at the bottom show section names and bar numbers (tempo changes are drawn at their real length), one row per track. Change the instrument (GM program), role and target level there, or turn a track off. Hover over a section name for its start time and bars, so you can line it up with narration.
+4. The inspector edits the sound font, tempo, meter and key.
 5. Render music to create a mixed WAV, kept as a version of the project that you can play and export.
 6. Export saves MIDI or score JSON. In the desktop app, *Sheet music PDF (MuseScore)* also engraves the score with MuseScore 4 into a folder: full score, one PDF per part, tablature for guitar and bass, and MusicXML. Install MuseScore 4 from musescore.org first. To have an Agent write the score, give it the [format](#format) below or the tools in [CLI and Agents](#cli-and-agents).
 7. With an [AI service](ai.md) set up, ask the assistant to write a whole arrangement from a description and a length, and keep revising it in the conversation.

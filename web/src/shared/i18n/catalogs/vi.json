@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Bộ trống"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Độ dài {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Biến nốt nhạc thành bản phối"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Viết từng bè dưới dạng nốt theo ô nhịp và phách, rồi kết xuất thành bản phối kèm các rãnh riêng. Nhập MIDI hoặc bản nhạc do Agent viết, hoặc bắt đầu từ ví dụ."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Nhập tệp MIDI hoặc bản nhạc, chọn nhạc cụ cho từng bè rồi kết xuất bản phối và các track riêng. Bạn cũng có thể xem ví dụ hoặc nhờ Ocho viết."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Nhờ Ocho viết"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Dùng ví dụ"

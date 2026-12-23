@@ -34,7 +34,7 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
   change: (patch: Partial<Draft>) => void; onError: (error: string) => void;
 }) {
   const t = useTranslator();
-  const barLineId = useId();
+  const barLineId = useId(), tempoId = useId(), modeId = useId();
   const timing = transcription.timing ?? {};
   const [pending, setPending] = useState(false);
   const [previous, setPrevious] = useState<{ id: string; score: Score; transcription: ScoreTranscription } | null>(null);
@@ -76,14 +76,16 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
         {adjusted ? <Button size="sm" variant="ghost" icon={<RotateCcw />} label={t('@yovoice.score.timingReset')} isDisabled={pending} onClick={() => void apply({ scale: 0, tempo: 0, meter: 0, shift: 0, fixed: false })} /> : null}
       </HStack>
     </HStack>
-    <HStack gap={4} vAlign="end" wrap="wrap">
-      <HStack gap={1} vAlign="end">
-        <Button size="sm" variant="secondary" label="÷2" tooltip={t('@yovoice.score.timingHalf')} aria-label={t('@yovoice.score.timingHalf')} isDisabled={pending || (!timing.tempo && scale === 0.5)} onClick={half} />
-        <NumberInput size="sm" label={t('@yovoice.score.timingTempo')} min={30} max={300} step={1} value={timing.tempo ?? Math.round(score.tempo)} isDisabled={pending}
-          onChange={value => { if (value !== (timing.tempo ?? Math.round(score.tempo))) void apply({ tempo: value, scale: 0 }); }} width="calc(var(--spacing-10) * 2.5)" />
-        <Button size="sm" variant="secondary" label="×2" tooltip={t('@yovoice.score.timingDouble')} aria-label={t('@yovoice.score.timingDouble')} isDisabled={pending || (!timing.tempo && scale === 2)} onClick={double} />
-      </HStack>
-      <Selector size="sm" label={t('@yovoice.score.timingMeter')} value={String(timing.meter ?? 0)} isDisabled={pending} width="calc(var(--spacing-10) * 3.5)"
+    <HStack gap={3} vAlign="end" wrap="wrap">
+      <Field label={t('@yovoice.score.timingTempo')} inputID={tempoId} labelID={`${tempoId}-label`} isGroupLabel isDisabled={pending}>
+        <HStack id={tempoId} role="group" aria-labelledby={`${tempoId}-label`} gap={1} vAlign="center">
+          <Button size="sm" variant="secondary" label="÷2" tooltip={t('@yovoice.score.timingHalf')} aria-label={t('@yovoice.score.timingHalf')} isDisabled={pending || (!timing.tempo && scale === 0.5)} onClick={half} />
+          <NumberInput size="sm" isLabelHidden label={t('@yovoice.score.timingTempo')} min={30} max={300} step={1} value={timing.tempo ?? Math.round(score.tempo)} isDisabled={pending}
+            onChange={value => { if (value !== (timing.tempo ?? Math.round(score.tempo))) void apply({ tempo: value, scale: 0 }); }} width="calc(var(--spacing-10) * 1.5)" />
+          <Button size="sm" variant="secondary" label="×2" tooltip={t('@yovoice.score.timingDouble')} aria-label={t('@yovoice.score.timingDouble')} isDisabled={pending || (!timing.tempo && scale === 2)} onClick={double} />
+        </HStack>
+      </Field>
+      <Selector size="sm" label={t('@yovoice.score.timingMeter')} value={String(timing.meter ?? 0)} isDisabled={pending} width="calc(var(--spacing-10) * 3.2)"
         options={[{ value: '0', label: t('@yovoice.score.timingMeterAuto', { meter }) }, ...meters.map(value => ({ value: String(value), label: `${value}/4` }))]}
         onChange={value => void apply({ meter: Number(value), shift: 0 })} />
       <Field label={t('@yovoice.score.timingBarLine')} inputID={barLineId} labelID={`${barLineId}-label`} isGroupLabel isDisabled={pending}>
@@ -93,12 +95,12 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
           <Button size="sm" variant="secondary" isIconOnly icon={<ChevronRight />} label={t('@yovoice.score.timingLater')} isDisabled={pending} onClick={() => void apply({ shift: (shift + 1) % meter })} />
         </HStack>
       </Field>
-      {rubato ? <SegmentedControl size="sm" label={t('@yovoice.score.timingMode')} value={timing.fixed ? 'fixed' : 'follow'} isDisabled={pending} onChange={value => void apply({ fixed: value === 'fixed' })}>
+      {rubato ? <Field label={t('@yovoice.score.timingMode')} inputID={modeId} labelID={`${modeId}-label`} isGroupLabel isDisabled={pending}><HStack id={modeId} gap={0}><SegmentedControl size="sm" label={t('@yovoice.score.timingMode')} value={timing.fixed ? 'fixed' : 'follow'} isDisabled={pending} onChange={value => void apply({ fixed: value === 'fixed' })}>
         <SegmentedControlItem value="follow" label={t('@yovoice.score.timingFollow')} />
         <SegmentedControlItem value="fixed" label={t('@yovoice.score.timingOneTempo')} />
-      </SegmentedControl> : null}
+      </SegmentedControl></HStack></Field> : null}
     </HStack>
-    <HStack gap={4} vAlign="end" wrap="wrap" role="group" aria-label={t('@yovoice.score.cleanup')}>
+    <HStack gap={3} vAlign="end" wrap="wrap" role="group" aria-label={t('@yovoice.score.cleanup')}>
       <Selector size="sm" label={t('@yovoice.midi.quantize')} value={String(quantize)} isDisabled={pending} width="calc(var(--spacing-10) * 4.5)"
         options={quantizeOptions.map(value => ({ value: String(value), label: value === quantizeAuto && quantize === quantizeAuto && autoGrid ? t('@yovoice.midi.quantizeAutoPicked', { grid: autoGrid }) : t(quantizeKey(value)) }))}
         onChange={value => void apply({ quantize: Number(value) })} />

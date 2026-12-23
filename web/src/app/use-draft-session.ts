@@ -24,6 +24,9 @@ export function useDraftSession(ready: boolean, state: State, onError: (message:
   const pendingSave = useRef<Promise<unknown>>(Promise.resolve());
   // 只有最后一次保存完成时才清除“保存中”。
   const saveSequence = useRef(0);
+  // 刚打开、与后端一致的作品：没有改动，不用再存一遍；多存的这一次还会挡住 Ocho 恰好同时写进来的内容。
+  const stored = useRef<Draft | undefined>(undefined);
+  const openStored = (item: Draft) => { stored.current = item; setDraft(item); setDraftPersisted(true); };
   // 密集输入时，不要为同一个保存状态反复排入更新。
   const markSaving = useEffectEvent(() => {
     if (!saving) setSaving(true);
@@ -34,8 +37,11 @@ export function useDraftSession(ready: boolean, state: State, onError: (message:
   // 已保存或作品未打开时为空，避免在设置页等没有改动的场景下退出也去写作品（数据目录不可写时会挡住退出）。
   useEffect(() => {
     if (!ready || deleting || !draftPersisted || !active) return;
-    window.__workbenchDraft = draft;
     writeLocal('yovoice-active-project', draft.id);
+    if (stored.current === draft) { ++saveSequence.current; window.__workbenchDraft = undefined; setSaving(false); return; }
+    // 改过就不再算原样：撤销回最初那一份时也要照常保存。
+    stored.current = undefined;
+    window.__workbenchDraft = draft;
     markSaving(); const sequence = ++saveSequence.current;
     const timer = saveTimer.current = setTimeout(() => {
       pendingSave.current = pendingSave.current.catch(() => {}).then(() => call('draft.save', draft));
@@ -93,7 +99,7 @@ export function useDraftSession(ready: boolean, state: State, onError: (message:
   }
 
   return {
-    draft, setDraft, draftPersisted, setDraftPersisted, saving, saveFailed, change, persistDraft, setActive,
+    draft, setDraft, openStored, draftPersisted, setDraftPersisted, saving, saveFailed, change, persistDraft, setActive,
     deleteTarget, setDeleteTarget, deleting, deleteError, deleteDraft,
   };
 }

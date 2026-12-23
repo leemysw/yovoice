@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "드럼 키트"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "길이 {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "음표를 음악으로"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "각 파트를 마디와 박 단위의 음표로 작성한 다음, 스템이 포함된 믹스 트랙으로 렌더링하세요. MIDI나 에이전트가 작성한 악보를 가져오거나 예시로 시작할 수 있습니다."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "MIDI나 악보를 가져와 성부마다 악기를 고르면 믹스와 스템을 렌더링할 수 있습니다. 예제를 살펴보거나 Ocho에게 써 달라고 해도 됩니다."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho에게 맡기기"
   },
   "@yovoice.score.example": {
     "defaultMessage": "예시 사용"

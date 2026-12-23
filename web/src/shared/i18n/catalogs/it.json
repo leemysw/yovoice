@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Batteria"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Durata {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Dalle note alla musica"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Scrivi ogni parte come note in battute e movimenti, poi esegui il rendering di un mix con le tracce separate. Importa un MIDI o una partitura scritta da un agente, oppure parti dall’esempio."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importa un file MIDI o uno spartito, scegli uno strumento per ogni voce e genera il mix e le tracce separate. Puoi anche guardare l’esempio o chiedere a Ocho di scriverne uno."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Chiedi a Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Usa esempio"

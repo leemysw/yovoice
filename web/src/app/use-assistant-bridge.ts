@@ -9,7 +9,7 @@ import { assistantUsable, featureHidden, projectKind, type AssistantContext, typ
 import type { DraftSession } from './use-draft-session';
 
 // 助手（Ocho）与工作台的衔接：面板开关与入口、快捷键、助手发起的界面跳转与作品更新、发给助手的上下文与主动提示。
-export function useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue, setError, share }: Pick<DraftSession, 'draft' | 'setDraft' | 'setDraftPersisted' | 'saving'> & {
+export function useAssistantBridge({ state, page, setPage, draft, openStored, saving, openSettings, selectDraft, cue, setError, share }: Pick<DraftSession, 'draft' | 'openStored' | 'saving'> & {
   state: State; page: string; setPage: (page: string) => void; openSettings: (modelId?: string, requested?: string) => void; selectDraft: (item: Draft) => void; cue?: AssistantCue; setError: (message: string) => void;
   /** 打开某个作品最新一版的分享弹窗，供“分享到社区”的主动提示使用。 */
   share: (projectId: string) => void;
@@ -45,11 +45,14 @@ export function useAssistantBridge({ state, page, setPage, draft, setDraft, setD
   });
   // 助手保存了正打开的作品：本地没有未保存修改时，编辑器即时换上新内容。
   const consumedUpdate = useRef<string | undefined>(undefined);
+  const appliedUpdate = useRef<string | undefined>(undefined);
   const applyAssistantUpdate = useEffectEvent((update: NonNullable<State['assistantLive']>['update']) => {
-    if (!update) return;
-    if (update.workId !== draft.id || page !== 'create' || saving || window.__workbenchDraft !== undefined) return;
+    // 作品还没切过来时先留着，切过来再换上；已经处理过的不再重复。
+    if (!update || update.id === appliedUpdate.current || update.workId !== draft.id || page !== 'create') return;
+    appliedUpdate.current = update.id;
+    if (saving || window.__workbenchDraft !== undefined) return;
     const fresh = state.drafts.find(item => item.id === update.workId);
-    if (fresh) { setDraft(fresh); setDraftPersisted(true); }
+    if (fresh) openStored(fresh);
   });
   // 新请求先记入状态，与同一次推送里的作品列表一起渲染后再处理，打开刚创建的作品时才能找到它。
   const [liveRequest, setLiveRequest] = useState<Pick<NonNullable<State['assistantLive']>, 'nav' | 'update'>>({});
@@ -59,7 +62,7 @@ export function useAssistantBridge({ state, page, setPage, draft, setDraft, setD
     if (update && update.id !== consumedUpdate.current) { consumedUpdate.current = update.id; setLiveRequest(current => ({ ...current, update })); }
   }), []);
   useEffect(() => applyAssistantNav(liveRequest.nav), [liveRequest.nav]);
-  useEffect(() => applyAssistantUpdate(liveRequest.update), [liveRequest.update]);
+  useEffect(() => applyAssistantUpdate(liveRequest.update), [liveRequest.update, draft.id, page]);
   useEffect(() => { if (isDesktop) void call('assistant.entry', { visible: launcherHidden && !assistantOpen && !assistantHidden }).catch(() => undefined); }, [launcherHidden, assistantOpen, assistantHidden]);
   const assistantContext: AssistantContext = { page: assistantPage, workId: page === 'create' ? draft.id : '', workTitle: page === 'create' ? draft.title : '', workKind: page === 'create' ? projectKind(draft) : '', locale: state.preferences.uiLocale, cue };
   useEffect(() => trackAssistantFocus(), []);

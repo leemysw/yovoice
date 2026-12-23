@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Drumkit"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Länge {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Aus Noten wird Musik"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Schreiben Sie jede Stimme als Noten in Takten und Schlägen und rendern Sie dann einen Mix mit Einzelspuren. Importieren Sie MIDI oder eine von einem Agenten geschriebene Partitur oder starten Sie mit dem Beispiel."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importiere eine MIDI-Datei oder Partitur, wähle für jede Stimme ein Instrument und rendere Mix und Einzelspuren. Du kannst dir auch das Beispiel ansehen oder Ocho etwas schreiben lassen."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho schreiben lassen"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Beispiel verwenden"

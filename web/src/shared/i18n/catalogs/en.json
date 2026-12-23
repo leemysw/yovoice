@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Drum kit"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Length {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Turn notes into a score"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Write each part as notes in bars and beats, then render a mixed track with stems. Import MIDI or a score written by an Agent, or start from the example."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Import a MIDI file or score, pick an instrument for each part, and render a mix with stems. You can also look at the example or ask Ocho to write one."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ask Ocho to write"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Use example"

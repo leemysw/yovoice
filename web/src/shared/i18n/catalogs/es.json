@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Kit de batería"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Duración {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "De las notas a la música"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Escribe cada parte como notas en compases y tiempos, y renderiza una pista mezclada con sus stems. Importa un MIDI o una partitura escrita por un agente, o empieza con el ejemplo."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importa un MIDI o una partitura, elige un instrumento para cada voz y genera la mezcla y las pistas. También puedes ver el ejemplo o pedirle a Ocho que escriba una."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Pedírselo a Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Usar ejemplo"

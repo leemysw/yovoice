@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "ドラムキット"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "長さ {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "音符を音楽に"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "各パートの音符を小節と拍で書き、ステム付きのミックスをレンダリングします。MIDI やエージェントが書いた楽譜を読み込むことも、例から始めることもできます。"
+  "@yovoice.score.startHint": {
+    "defaultMessage": "MIDI や楽譜を読み込み、パートごとに楽器を選ぶと、ミックスとステムを書き出せます。サンプルを見たり、Ocho に書いてもらうこともできます。"
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho に書いてもらう"
   },
   "@yovoice.score.example": {
     "defaultMessage": "例を使う"

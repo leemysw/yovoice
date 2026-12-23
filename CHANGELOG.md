@@ -16,6 +16,9 @@
 - A new story opens on a moonlit lake with three ways to begin: write the first line, import a book or import subtitles. Subtitles go into the open story instead of a new one.
 - Each speaker in a story has one colour, shared by the avatar, the dot beside each line and the timeline. The dot is filled when a line has audio, half filled when it needs updating and hollow when it has none.
 - Story timeline rows are a third slimmer: each clip is a single strip with its full waveform in the speaker's colour, and adding audio is a small plus at the end of the row.
+- Arrangements draw the whole song as one picture made from your notes, with its own strokes for melody, pads, strings, bass and drums. Point at a track to pick it out; once rendered, the picture fills in as it plays and you can click it to jump.
+- The arrangement tracks show bar numbers, an icon for each instrument family and clearer colours, and an empty arrangement opens on an illustrated page with ways to begin. The Beats and bars panel is more compact.
+- Fixed: when Ocho finished writing while a project was still opening or saving, the editor could keep showing the old content.
 - The lyrics box fills the window. History rows keep only play and a menu, recent projects show what kind they are, and lyrics in Community Music are easier to read.
 
 ### 简体中文
@@ -30,6 +33,9 @@
 - 新故事打开是一片月夜湖面，可以写第一句、导入小说或导入字幕；导入的字幕直接填进当前故事，不再另建作品。
 - 故事里每位说话人有自己的颜色，头像、台词前的圆点和时间线用同一种；圆点实心是已生成，半圆是待更新，空心是未生成。
 - 时间线每行矮了三分之一：一个片段就是一条波形，按说话人分颜色；添加音频收成行尾的加号。
+- 编曲把整首歌画成一张画：直接由音符画出，旋律、铺底、弦乐、低音和鼓各有笔触。指着哪个声部，画里就只留它清楚；渲染后随播放点亮，点一下跳到那里。
+- 编曲轨道标出小节号，图标按乐器族区分，声部颜色更好认；空的编曲打开是一页插画，写明怎么开始；“节拍与小节”面板更紧凑。
+- 修复：作品刚打开、还在保存时 Ocho 正好写完，编辑器可能停在旧内容。
 - 歌词框随窗口撑满；历史记录每行只留试听和菜单；最近作品前面有类型图标；社区音乐的歌词更清楚。
 
 ## [1.0.0] - 2026-12-22

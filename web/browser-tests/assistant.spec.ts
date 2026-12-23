@@ -112,7 +112,7 @@ test('助手对话：发送后流式回复，工具卡片联动编辑器与页�
   await expect(panel.locator('.assistant-steps').getByText('先新建编曲作品')).toBeVisible();
   // 界面被助手接管：跳到新作品，编辑器里出现乐谱。
   await expect(page.getByLabel('作品名称')).toHaveValue('示例小步舞曲');
-  await expect(page.locator('.score-summary')).toContainText('小节');
+  await expect(page.locator('.score-summary')).toContainText('4 小节');
   // 本轮结束后回到输入态；追问一条，随即停止。
   await expect(panel.getByRole('textbox')).toBeVisible();
   await panel.getByRole('textbox').fill('再快一点');

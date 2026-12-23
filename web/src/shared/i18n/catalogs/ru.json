@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Ударная установка"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Длительность {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Из нот — в музыку"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Запишите каждую партию нотами по тактам и долям, затем отрендерьте общий микс со стемами. Импортируйте MIDI или партитуру от агента либо начните с примера."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Импортируйте MIDI или партитуру, выберите инструмент для каждой партии и получите микс и отдельные дорожки. Можно также посмотреть пример или попросить Ocho написать."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Попросить Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Использовать пример"

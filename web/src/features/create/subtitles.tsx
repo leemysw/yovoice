@@ -15,8 +15,7 @@ import { activeBinding, platform, useHotkey, useHotkeyAria, useHotkeyText, withH
 import { bindingText } from '../../shared/hotkeys/keys';
 import { AudioCheckBadge, audioIssues } from '../media/audio-check';
 import { joinText } from '../transcribe/caption-edit';
-import { pageScenes } from '../library/page-scenes';
-import { SceneCanvas } from '../../shared/ui/scene-canvas';
+import { StartPage, StartScene } from './start-page';
 
 const SeededAvatar = lazy(() => import('../../shared/ui/seeded-avatar').then(module => ({ default: module.SeededAvatar })));
 
@@ -82,17 +81,11 @@ export function SubtitleImport({ onImport, onError, icon }: { icon?: ReactNode; 
 // 还没有台词的故事：三种开头，背后是月夜湖面（画在编辑区外层，不被滚动区裁掉）。导入字幕填进当前这个故事；导入小说会按章节另建作品。
 function StoryStart({ write, importBook, onImport, onError }: { write: () => void; importBook?: () => void; onImport: (name: string, document: SubtitleDocument) => Promise<void>; onError: (error: string) => void }) {
   const t = useTranslator();
-  return <VStack className="story-start" gap={4} hAlign="start" vAlign="end">
-    <VStack gap={2}>
-      <h2>{t('@yovoice.subtitle.startTitle')}</h2>
-      <p>{t('@yovoice.subtitle.startHint')}</p>
-    </VStack>
-    <HStack gap={2} wrap="wrap">
-      <Button className="story-start-write" size="sm" variant="secondary" icon={<PenLine />} label={t('@yovoice.subtitle.firstCue')} onClick={write} />
-      {importBook ? <Button size="sm" variant="secondary" icon={<BookOpen />} label={t('@yovoice.book.import')} onClick={importBook} /> : null}
-      <SubtitleImport icon={<Captions />} onImport={onImport} onError={onError} />
-    </HStack>
-  </VStack>;
+  return <StartPage title={t('@yovoice.subtitle.startTitle')} hint={t('@yovoice.subtitle.startHint')}>
+    <Button className="start-page-write" size="sm" variant="secondary" icon={<PenLine />} label={t('@yovoice.subtitle.firstCue')} onClick={write} />
+    {importBook ? <Button size="sm" variant="secondary" icon={<BookOpen />} label={t('@yovoice.book.import')} onClick={importBook} /> : null}
+    <SubtitleImport icon={<Captions />} onImport={onImport} onError={onError} />
+  </StartPage>;
 }
 
 // active：编辑页当前可见（页面常驻挂载、切走只隐藏），为 false 时台词快捷键不响应；台词快捷键还要求焦点在台词列表里。
@@ -145,7 +138,7 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
       field.focus();
       const position = target.position ?? field.value.length;
       field.setSelectionRange(position, position);
-    } else if (!document.cues.length) editor.current?.querySelector<HTMLButtonElement>('.story-start-write')?.focus();
+    } else if (!document.cues.length) editor.current?.querySelector<HTMLButtonElement>('.start-page-write')?.focus();
     pendingFocus.current = null;
   }, [document.cues, page]);
   useEffect(() => { if (selectedCue >= 0) setPage(Math.floor(selectedCue / 50)); }, [selectedCue]);
@@ -231,7 +224,7 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
   const speakerKeys = (index: number) => speakerBinding && index < 9 ? bindingText(speakerBinding.replace('#', String(index + 1)), platform) : undefined;
   const prevPageKeys = useHotkeyText('story.prevPage'), nextPageKeys = useHotkeyText('story.nextPage');
   const prevPageAria = useHotkeyAria('story.prevPage'), nextPageAria = useHotkeyAria('story.nextPage');
-  return <>{document.cues.length ? null : <SceneCanvas className="story-start-scene" shader={pageScenes.story.shader} points={pageScenes.story.points} count={1} />}
+  return <>{document.cues.length ? null : <StartScene kind="story" />}
   <VStack ref={editor} className="subtitle-editor" gap={2}>
     {showSpeakers ? <AppDialog title={t('@yovoice.subtitle.settings')} width={520} onClose={() => setShowSpeakers(false)} closeLabel={t('@yovoice.action.cancel')} actions={<Button size="sm" variant="ghost" icon={<Plus />} label={t('@yovoice.subtitle.addSpeaker')} isDisabled={document.speakers.length >= 100} onClick={() => update({ ...document, speakers: [...document.speakers, { id: crypto.randomUUID(), sourceName: '' }] })} />}>
 

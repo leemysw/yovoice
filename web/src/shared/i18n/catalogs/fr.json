@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Kit de batterie"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Durée {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Des notes à la musique"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Écrivez chaque partie sous forme de notes en mesures et en temps, puis faites le rendu d’un mixage avec pistes séparées. Importez un MIDI ou une partition écrite par un agent, ou partez de l’exemple."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importez un fichier MIDI ou une partition, choisissez un instrument par voix, puis générez le mixage et les pistes. Vous pouvez aussi voir l’exemple ou demander à Ocho d’en écrire une."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Demander à Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Utiliser l’exemple"

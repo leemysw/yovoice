@@ -2150,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "鼓组"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "时长 {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "把音符变成配乐"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "按小节和拍写下每个声部的音符，渲染出混音和分轨。可以导入 MIDI 或 Agent 写好的乐谱，也可以从示例开始。"
+  "@yovoice.score.startHint": {
+    "defaultMessage": "导入 MIDI 或乐谱，给每个声部选好乐器，就能渲染出混音和分轨。也可以先看看示例，或让 Ocho 写一段。"
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "让 Ocho 写"
   },
   "@yovoice.score.example": {
     "defaultMessage": "填入示例"

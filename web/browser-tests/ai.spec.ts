@@ -68,8 +68,8 @@ test('安装包缺少 AI 助手运行时：助手面板禁用并说明原因，�
   await page.keyboard.press('ControlOrMeta+j');
   await expect(page.getByTestId('assistant-panel')).toContainText('当前安装包未包含 AI 助手运行时');
   await expect(page.getByTestId('assistant-panel').getByRole('textbox')).toHaveCount(0);
-  // 其他功能不受影响：乐谱导入仍可用（导出按钮本来就因空乐谱禁用）。
-  await expect(page.getByRole('button', { name: '导入', exact: true })).toBeEnabled();
+  // 其他功能不受影响：乐谱导入仍可用。
+  await expect(page.getByRole('button', { name: '导入 MIDI 或乐谱', exact: true })).toBeEnabled();
 });
 
 test('OrcaRouter 一键连接：未配置时通过设置 AI 统一配置，设置页授权后切到新服务', async ({ page }) => {
