@@ -119,6 +119,7 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   await expect(page.locator('[data-model-id$="-sf2"]')).toHaveCount(3);
   // 编曲生成并入音乐生成：侧栏只保留「音乐生成」，编曲标签页也高亮它。
   await expect(page.getByTestId('nav-score')).toHaveCount(0);
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-music').click();
   await page.getByRole('tab', { name: '编曲生成', exact: true }).click();
   await expect(page.locator('.project-library-row:visible')).toHaveCount(1);
