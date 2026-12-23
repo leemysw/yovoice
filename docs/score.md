@@ -33,7 +33,7 @@ Scores do not need the inference engine or a GPU.
 ## In the desktop app
 
 1. New project › Score. Start from the example, or import MIDI or a score (`.mid`, `.midi`, `.json`).
-2. The middle of the page draws the whole song as one picture made from the notes: height is pitch, left to right is time, and each role has its own strokes. Point at a track to pick it out. Once the score is rendered, the picture fills in as it plays; click it to jump.
+2. The picture behind the page is the whole song as a range of staff-line hills: left to right is time, the top ridge follows the melody and the ones below follow the other parts. Once the score is rendered, the sun travels with playback; click the picture to jump.
 3. The tracks at the bottom show section names and bar numbers (tempo changes are drawn at their real length), one row per track. Change the instrument (GM program), role and target level there, or turn a track off. Hover over a section name for its start time and bars, so you can line it up with narration.
 4. The inspector edits the sound font, tempo, meter and key.
 5. Render music to create a mixed WAV, kept as a version of the project that you can play and export.

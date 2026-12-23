@@ -10,7 +10,7 @@ import { formatTime, type Draft, type Score, type UiLocale } from '../../shared/
 import { emptyScore, exampleScore, noteCount, scoreBars, scoreDuration } from './score-draft';
 import { midiToScore, scoreToMidi } from './score-midi';
 import { ScoreTiming } from './score-timing';
-import { ScorePanorama } from './score-panorama';
+import { ScorePanorama, ScoreScene } from './score-panorama';
 import { StartPage, StartScene } from '../create/start-page';
 import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 
@@ -80,7 +80,8 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, ask
         {askAssistant ? <Button size="sm" variant="secondary" icon={<MessageCircle />} label={t('@yovoice.score.askAssistant')} onClick={askAssistant} /> : null}
       </StartPage>
     </VStack></>;
-  return <VStack className="score-editor" gap={4}>
+  return <><ScoreScene score={score} time={playhead?.time} />
+  <VStack className="score-editor" gap={4}>
     <HStack hAlign="between" vAlign="center" gap={2} wrap="wrap">
       <HStack gap={3} vAlign="center" wrap="wrap"><h2 className="score-editor-title">{t('@yovoice.score.arrangement')}</h2><small className="score-summary">{summary}</small></HStack>
       <HStack gap={2} vAlign="center" wrap="wrap">
@@ -97,5 +98,5 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, ask
     {fileInput}
     {draft.transcription ? <ScoreTiming draft={draft} transcription={draft.transcription} score={score} change={change} onError={onError} /> : null}
     <ScorePanorama score={score} playhead={playhead} seek={seek} />
-  </VStack>;
+  </VStack></>;
 }

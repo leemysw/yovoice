@@ -49,7 +49,7 @@ test('四种表达方式、草稿持久化与模型协议', async ({ page }) => 
   await expect(page.getByText('已保存', { exact: true })).toBeVisible();
   await page.reload(); await expect(page.getByLabel('作品名称')).toHaveValue('测试旁白');
   await page.getByRole('button', { name: '设置', exact: true }).click();
-  // 语音模型与音乐模型分页显示，各自带下载设置。
+  // 语音模型与音乐模型分页显示。
   await page.getByRole('tab', { name: '模型', exact: true }).click(); await page.getByRole('tab', { name: '音乐模型', exact: true }).click();
   // 同一模型的多种量化合并为一行，用精度切换；含可选的歌词对齐、分轨、人声分离（BS-RoFormer）和转为 MIDI 模型（MuScriptor 三种大小各一行）、节拍检测（两种大小各一行）和改词换唱。
   await expect(page.getByRole('button', { name: '下载模型', exact: true })).toHaveCount(20);
@@ -61,8 +61,10 @@ test('四种表达方式、草稿持久化与模型协议', async ({ page }) => 
   await yue.getByRole('radio', { name: 'BF16' }).click();
   await expect(yue).toHaveAttribute('data-model-id', 'yue2-3b-bf16');
   await expect(yue.locator('.model-size')).toHaveText('7.01 GB');
+  // 下载设置在“默认模型”里。
+  await page.getByRole('tab', { name: '默认模型', exact: true }).click();
   await expect(page.getByLabel('下载来源', { exact: true })).toBeVisible();
-  await page.getByRole('tab', { name: '模型', exact: true }).click(); await page.getByRole('tab', { name: '语音模型', exact: true }).click();
+  await page.getByRole('tab', { name: '语音模型', exact: true }).click();
   await expect(page.getByRole('button', { name: '下载模型', exact: true })).toHaveCount(21);
   await expect(page.locator('[data-model-id^="ace-step-"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'IndexTTS 协议' }).click();
@@ -173,6 +175,7 @@ test('真实 WAV 导入、播放、裁剪和空状态', async ({ page }) => {
   await page.getByRole('button', { name: '设置', exact: true }).click();
   await page.getByRole('tab', { name: '模型', exact: true }).click(); await page.getByRole('tab', { name: '语音模型', exact: true }).click();
   await expect.poll(() => page.locator('audio').evaluateAll(elements => elements.every(el => (el as HTMLAudioElement).paused))).toBeTruthy();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-story').click();
   await expect(page.locator('footer.player')).toBeHidden();
   await page.locator('.recent-projects .project-link').first().click();

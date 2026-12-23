@@ -1,6 +1,59 @@
-/* 设置页：外观、模型列表、AI 服务、本地接口、日志。 */
+/* 设置页：分组导航、页头的画、外观、模型列表、AI 服务、存储、关于。 */
 
 @layer app {
+  /* 左边导航、右边内容，两栏各自滚动；页头的画（settings-scene.tsx）铺在整块内容区最上面，左侧和底部化进纸面。 */
+  .page-panel:has(.settings-scene) { position: relative; isolation: isolate; }
+  .settings-scene { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: calc(var(--spacing-10) * 3); opacity: 0; pointer-events: none; transition: opacity var(--duration-medium) var(--ease-standard); }
+  .settings-scene[data-scene="painted"] { opacity: 1; }
+  .settings-page { container: settings / inline-size; max-width: calc(var(--spacing-10) * 29); padding-top: calc(var(--spacing-10) + var(--spacing-2)); padding-bottom: 0; }
+  .settings-page > .settings-layout { flex: 1; min-height: 0; align-items: stretch; }
+  .settings-side { position: relative; flex: none; width: calc(var(--spacing-10) * 4.5); min-height: 0; }
+  /* 返回放在标题上方的留白里，不占位置，否则会把“设置”推得比右边的页标题低。 */
+  .settings-back.astryx-button { position: absolute; inset: calc(-1 * var(--spacing-10)) auto auto calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-3); min-height: var(--spacing-8); color: var(--app-muted); }
+  .settings-back.astryx-button:hover { color: var(--app-ink); }
+  .settings-content { min-width: 0; min-height: 0; }
+  /* 大标题是当前这一页；“设置”退到导航上方，德语等较长的写法也放得下。 */
+  .settings-side > h1, .settings-content > h2 { display: flex; align-items: baseline; height: var(--spacing-10); font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); line-height: 1.2; white-space: nowrap; }
+  /* 两个标题字号不同，各放一个同样大小的零宽字撑出同一条基线。 */
+  .settings-side > h1::before, .settings-content > h2::before { content: '\200b'; content: '\200b' / ''; font-size: var(--font-size-3xl); line-height: var(--spacing-10); }
+  .settings-side > h1 { font-size: var(--font-size-xl); }
+  .settings-content > h2 { font-size: var(--font-size-3xl); }
+  .settings-nav { flex: 1; min-height: 0; overflow-y: auto; margin-inline: calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-1); padding-bottom: var(--spacing-5); }
+  .settings-nav > * { flex: none; }
+  .settings-nav-title { padding: var(--spacing-4) var(--spacing-2) var(--spacing-1); color: var(--app-muted); font-size: var(--font-size-xs); }
+  .settings-nav-title:first-child { padding-top: var(--spacing-1); }
+  .settings-nav-gap { height: var(--spacing-3); }
+  .settings-nav-item.astryx-button { justify-content: start; min-height: var(--spacing-8); padding-inline: var(--spacing-2); gap: var(--spacing-2); color: var(--app-muted); font-size: var(--app-ui-font); font-weight: var(--font-weight-normal); }
+  .settings-nav-item.astryx-button:hover { color: var(--app-ink); }
+  .settings-nav-item.astryx-button[aria-selected="true"] { background: var(--color-background-muted); color: var(--app-ink); font-weight: var(--font-weight-medium); }
+  .settings-nav-item svg { width: var(--spacing-4); height: var(--spacing-4); opacity: .7; }
+  .settings-nav-item[aria-selected="true"] svg { opacity: 1; color: var(--theme-highlight, var(--color-accent)); }
+  /* 窄窗口：导航改成内容上方一条横向滚动的标签，标签上已经有名字，不再单独显示页标题。 */
+  @container settings (max-width: 760px) {
+    .settings-page > .settings-layout { flex-direction: column; gap: var(--spacing-4); }
+    .settings-side { width: 100%; }
+    .settings-side > h1 { font-size: var(--font-size-3xl); }
+    .settings-nav { flex: none; flex-direction: row; overflow: auto hidden; margin-inline: 0; padding: 0 0 var(--spacing-1); scrollbar-width: none; mask-image: none; }
+    .settings-nav-title, .settings-content > h2 { display: none; }
+    .settings-nav-gap { display: none; }
+  }
+  /* 存储：总量一个大字，下面一条按类别分段的占用条和图例。颜色跟着类别走。 */
+  .storage-usage { padding: var(--spacing-4) var(--spacing-5) var(--spacing-5); border: var(--border-width) solid var(--app-line); border-radius: var(--radius-container); background: var(--app-white); color: var(--app-muted); }
+  .storage-total { color: var(--app-ink); font-family: var(--app-title-family); font-size: var(--font-size-4xl); font-weight: var(--font-weight-semibold); line-height: 1.3; }
+  .storage-usage [data-part="models"] { --part-color: var(--color-data-categorical-orange); }
+  .storage-usage [data-part="outputs"] { --part-color: var(--color-data-categorical-indigo); }
+  .storage-usage [data-part="voices"] { --part-color: var(--color-data-categorical-green); }
+  .storage-usage [data-part="cache"] { --part-color: var(--color-data-neutral); }
+  .storage-usage [data-part="other"] { --part-color: var(--color-data-categorical-cyan); }
+  .storage-bar { height: var(--spacing-3); gap: calc(var(--border-width) * 2); }
+  .storage-bar > span { flex: var(--part) 1 0; min-width: var(--spacing-1); border-radius: var(--radius-inner); background: var(--part-color); }
+  .storage-legend > div::before { content: ''; width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--part-color); }
+  .storage-size { color: var(--app-ink); font-variant-numeric: tabular-nums; }
+  /* 关于：丝带、名字和一句话。 */
+  .about-mark { padding-block: var(--spacing-4) var(--spacing-2); color: var(--app-muted); }
+  .about-ribbon { width: calc(var(--spacing-10) * 3); }
+  .ribbon-front { fill: var(--app-ink); }
+  .about-name { color: var(--app-ink); font-family: var(--app-title-family); font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); }
   .license-text { white-space: pre-wrap; overflow: auto; max-height: 60vh; font: inherit; line-height: 1.8; }
   /* 设置页的分组：纸色底卡片，规格与大小用等宽小字。 */
   .model-row .precision { padding: 0 var(--spacing-1); border: var(--border-width) solid var(--color-border-emphasized); border-radius: var(--radius-inner); font-family: var(--app-mono); font-size: var(--font-size-xs); letter-spacing: .04em; }
@@ -24,9 +77,9 @@
     .model-row .model-size { margin-left: auto; }
   }
   /* 设置页：每组一张白卡片，行高、内边距和字号统一；标题与说明左对齐，控件右对齐。 */
-  /* 常规 › 外观：主题卡片里的小景。外面套着对应主题的 Theme，所以这里只用主题令牌（--color-*、--theme-highlight），
+  /* 外观：主题卡片里的小景。外面套着对应主题的 Theme，所以这里只用主题令牌（--color-*、--theme-highlight），
      不用 --app-*：后者在根元素上算好后继承下来，仍是当前主题的颜色。 */
-  .settings-theme-preview { position: relative; height: calc(var(--spacing-11) * 2); border-radius: var(--radius-inner); overflow: hidden; background: var(--color-background-body); }
+  .settings-theme-preview { position: relative; height: calc(var(--spacing-11) * 2.5); border-radius: var(--radius-inner); overflow: hidden; background: var(--color-background-body); }
   .settings-theme-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
   .settings-theme-colors { position: absolute; inset-inline-start: var(--spacing-2); inset-block-end: var(--spacing-2); }
   .settings-theme-action, .settings-theme-dot { display: block; height: var(--spacing-2); border-radius: var(--radius-full); box-shadow: 0 0 0 var(--border-width) color-mix(in srgb, var(--color-on-dark) 35%, transparent); }
@@ -48,7 +101,7 @@
   /* AI 服务：左侧服务列表，右侧详情；两栏分别滚动。 */
   .ai-panel { flex: 1; min-height: 0; }
   .ai-split { flex: 1; min-height: calc(var(--spacing-10) * 12); border: var(--border-width) solid var(--app-line); border-radius: var(--radius-container); background: var(--app-white); overflow: hidden; align-items: stretch; }
-  .ai-nav { flex-shrink: 0; width: calc(var(--spacing-10) * 6); padding: var(--spacing-3) var(--spacing-2); border-inline-end: var(--border-width) solid var(--app-line); overflow-y: auto; }
+  .ai-nav { flex-shrink: 0; width: calc(var(--spacing-10) * 5); padding: var(--spacing-3) var(--spacing-2); border-inline-end: var(--border-width) solid var(--app-line); overflow-y: auto; }
   .ai-nav-head { padding-inline: var(--spacing-2); color: var(--app-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
   .ai-nav .astryx-list-item { border-radius: var(--radius-element); }
   .ai-nav .astryx-list-item[aria-selected="true"] { background: var(--color-background-muted); }

@@ -21,12 +21,6 @@ export function kindHidden(preferences: Preferences, kind: string): boolean {
 export function useWorkbenchNavigation({ draft, catalog, preferences, overlay, setActive, setError }: { draft: Draft; catalog: ModelPackage[]; preferences: Preferences; overlay: boolean; setActive: (active: boolean) => void; setError: (message: string) => void }) {
   const navigation = useResizable({ defaultSize: 224, minSize: 180, maxSize: 360, collapsible: true, autoSaveId: 'workbench-sidebar' });
   const { isCollapsed, expand, collapse } = navigation;
-  // 侧栏收起展开用视图过渡：侧栏滑出、右侧整张工作区随左边缘一起移动，而不是瞬间跳宽。
-  const toggleSidebar = useCallback(() => withViewTransition(() => { if (isCollapsed) expand(); else collapse(); }, 'sidebar'), [isCollapsed, expand, collapse]);
-  useEffect(() => {
-    window.addEventListener('workbench-toggle-sidebar', toggleSidebar);
-    return () => window.removeEventListener('workbench-toggle-sidebar', toggleSidebar);
-  }, [toggleSidebar]);
   const [page, setPageNow] = useState(() => {
     if (isDesktop) {
       const saved = readLocal('yovoice-active-page');
@@ -44,8 +38,21 @@ export function useWorkbenchNavigation({ draft, catalog, preferences, overlay, s
   current.current = page;
   const setPage = useCallback((next: string) => {
     if (next === current.current) { setPageNow(next); return; }
+    if (next === 'settings') beforeSettings.current = current.current;
     withViewTransition(() => setPageNow(next), hasTransitionSource() ? 'open-project' : 'page');
   }, []);
+  // 设置页有自己的导航，不显示侧栏；返回时回到打开设置之前的那一页。
+  const beforeSettings = useRef('text');
+  const leaveSettings = useCallback(() => setPage(beforeSettings.current), [setPage]);
+  // 侧栏收起展开用视图过渡：侧栏滑出、右侧整张工作区随左边缘一起移动，而不是瞬间跳宽。在设置页要侧栏就是要回到工作区。
+  const toggleSidebar = useCallback(() => {
+    if (current.current === 'settings') { expand(); leaveSettings(); }
+    else withViewTransition(() => { if (isCollapsed) expand(); else collapse(); }, 'sidebar');
+  }, [isCollapsed, expand, collapse, leaveSettings]);
+  useEffect(() => {
+    window.addEventListener('workbench-toggle-sidebar', toggleSidebar);
+    return () => window.removeEventListener('workbench-toggle-sidebar', toggleSidebar);
+  }, [toggleSidebar]);
   // 所在页面的功能在设置里被隐藏（或上次停留的页面已隐藏、助手跳转到隐藏页面）时回到语音生成。
   if (kindHidden(preferences, page)) setPageNow('text');
   // 切页后焦点若还留在被隐藏的页面里就让它离开：WebKit 不会把 display:none 元素里的焦点移走，
@@ -102,5 +109,5 @@ export function useWorkbenchNavigation({ draft, catalog, preferences, overlay, s
   }, [navigation.size, navigation.isCollapsed, setError]);
   // 窄屏浮出的面板用“关闭”收起时也走同一过渡。
   const showInspectorPanel = useCallback((show: boolean) => withViewTransition(() => setShowInspector(show), 'inspector'), []);
-  return { navigation, inspectorPanel, isCollapsed, expand, toggleSidebar, page, setPage, visited, settingsFocus, openSettings, showInspector, setShowInspector: showInspectorPanel, inspectorCollapsed, inspectorAvailable, toggleInspectorPanel };
+  return { navigation, inspectorPanel, isCollapsed, expand, toggleSidebar, page, setPage, leaveSettings, visited, settingsFocus, openSettings, showInspector, setShowInspector: showInspectorPanel, inspectorCollapsed, inspectorAvailable, toggleInspectorPanel };
 }

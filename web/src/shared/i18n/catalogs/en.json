@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "App data directory / models"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Diagnostics"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Download incomplete"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Used for model and runtime downloads and AI services."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Preferences"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Added"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Role for {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Diagnostics"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Attach these when reporting a problem."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Search name, precision or use"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "The data folder is missing or unavailable: {path}. Reconnect the external drive if it is on one; if the folder was deleted, quit and reopen yovoice to choose how to continue."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "The disk is full, so the change could not be saved. Free up disk space, or use Settings › General › Storage to clean up residual files or move the data folder to a larger drive, then try again."
+    "defaultMessage": "The disk is full, so the change could not be saved. Free up disk space, or use Settings › Storage to clean up residual files or move the data folder to a larger drive, then try again."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "The data directory has been moved. Please fully quit and reopen yovoice before continuing."
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Logs"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "View logs"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "App"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Generation"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Connections"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Data"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "About"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Space used"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Cache"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Before recognition"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "File limits"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Line breaks"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Time"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho sees what you’re editing and asks before deleting, downloading or changing settings."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Behavior"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Proactive tips"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "Transcribe"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "File limits and how subtitles are split into lines. Line settings apply to new transcripts and to ones you haven’t edited yet."
+    "defaultMessage": "Applies to new transcripts and those not edited yet."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Max file size (MB)"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "No speech was recognized. Make sure the audio has clear speech"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "Audio or video files must be under {size}. You can change the limit in Settings › General › Transcribe."
+    "defaultMessage": "Audio or video files must be under {size}. You can change the limit in Settings › Transcribe."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "Audio or video must be at most {minutes} minutes long. You can change the limit in Settings › General › Transcribe."
+    "defaultMessage": "Audio or video must be at most {minutes} minutes long. You can change the limit in Settings › Transcribe."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "This transcript was deleted or its subtitle file is missing"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Appearance"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Theme"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Changes the colors of the whole workbench right away. The intro animation keeps its brand colors."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Match system"

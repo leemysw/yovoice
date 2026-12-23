@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "Thư mục dữ liệu ứng dụng / models"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Chẩn đoán"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Tải xuống chưa hoàn tất"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Dùng khi tải mô hình, môi trường chạy và cho dịch vụ AI."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Tùy chọn"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Đã thêm"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Vai trò cho {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Chẩn đoán"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Đính kèm khi báo lỗi."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Tìm theo tên, độ chính xác hoặc mục đích"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "Thư mục dữ liệu bị thiếu hoặc không khả dụng: {path}. Nếu thư mục nằm trên ổ ngoài, hãy kết nối lại; nếu thư mục đã bị xóa, hãy thoát và mở lại yovoice để chọn cách tiếp tục."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "Ổ đĩa đã đầy nên không thể lưu thay đổi. Hãy giải phóng dung lượng, hoặc vào Cài đặt › Chung › Lưu trữ để dọn tệp thừa hay chuyển thư mục dữ liệu sang ổ lớn hơn, rồi thử lại."
+    "defaultMessage": "Ổ đĩa đã đầy nên không thể lưu thay đổi. Hãy giải phóng dung lượng, hoặc vào Cài đặt › Lưu trữ để dọn tệp thừa hay chuyển thư mục dữ liệu sang ổ lớn hơn, rồi thử lại."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "Thư mục dữ liệu đã được di chuyển. Vui lòng thoát hẳn và mở lại yovoice trước khi tiếp tục."
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Nhật ký"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "Xem nhật ký"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "Ứng dụng"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Tạo và nhận dạng"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Kết nối"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Dữ liệu"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "Giới thiệu"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Dung lượng đã dùng"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Bộ nhớ đệm"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Trước khi nhận dạng"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "Giới hạn tệp"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Ngắt dòng"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Thời gian"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho thấy nội dung bạn đang sửa và hỏi trước khi xóa, tải về hay đổi cài đặt."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Hành vi"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Gợi ý chủ động"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "Chép lời"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "Giới hạn tệp và cách chia phụ đề thành dòng. Cài đặt dòng áp dụng cho bản chép lời mới và những bản chưa chỉnh sửa."
+    "defaultMessage": "Áp dụng cho bản chép lời mới và bản chưa chỉnh sửa."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Kích thước tối đa (MB)"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "Không nhận ra lời nói nào. Hãy kiểm tra âm thanh có giọng nói rõ ràng"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "Tệp âm thanh hoặc video phải nhỏ hơn {size}. Bạn có thể đổi giới hạn trong Cài đặt › Chung › Chép lời."
+    "defaultMessage": "Tệp âm thanh hoặc video phải nhỏ hơn {size}. Bạn có thể đổi giới hạn trong Cài đặt › Chép lời."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "Âm thanh hoặc video phải dài tối đa {minutes} phút. Bạn có thể đổi giới hạn trong Cài đặt › Chung › Chép lời."
+    "defaultMessage": "Âm thanh hoặc video phải dài tối đa {minutes} phút. Bạn có thể đổi giới hạn trong Cài đặt › Chép lời."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "Bản chép lời này đã bị xóa hoặc thiếu tệp phụ đề"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Giao diện"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Chủ đề"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Đổi ngay màu sắc của toàn bộ không gian làm việc. Hoạt ảnh mở đầu vẫn giữ màu thương hiệu."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Theo hệ thống"

@@ -809,9 +809,6 @@
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "Папка данных приложения / модели"
   },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Диагностика"
-  },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Загрузка не завершена"
   },
@@ -2438,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Используется для загрузки моделей и среды выполнения, а также для ИИ-сервисов."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Параметры"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Добавлен"
   },
@@ -2512,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Роль: {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Диагностика"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Приложите их, сообщая о проблеме."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Поиск по названию, точности или назначению"
@@ -2823,7 +2811,7 @@
     "defaultMessage": "Папка данных отсутствует или недоступна: {path}. Если она на внешнем диске, подключите его снова; если папка удалена, закройте и снова откройте yovoice, чтобы выбрать, как продолжить."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "Диск заполнен, поэтому изменение не сохранено. Освободите место на диске или в разделе «Настройки › Общие › Хранилище» очистите остаточные файлы либо перенесите папку данных на более ёмкий диск, затем повторите."
+    "defaultMessage": "Диск заполнен, поэтому изменение не сохранено. Освободите место на диске или в разделе «Настройки › Хранилище» очистите остаточные файлы либо перенесите папку данных на более ёмкий диск, затем повторите."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "Папка данных перемещена. Полностью закройте и снова откройте yovoice, чтобы продолжить."
@@ -3491,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Журнал"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "Открыть журнал"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "Приложение"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Генерация"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Подключения"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Данные"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "О программе"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Занято"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Кэш"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Перед распознаванием"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "Ограничения файлов"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Разбивка на строки"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Время"
@@ -4106,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho видит, что вы редактируете, и спрашивает перед удалением, загрузкой или сменой настроек."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Поведение"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Подсказки по ходу работы"
   },
@@ -4248,7 +4260,7 @@
     "defaultMessage": "Расшифровка"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "Лимиты файлов и разбиение субтитров на строки. Настройки строк применяются к новым и ещё не отредактированным расшифровкам."
+    "defaultMessage": "Действует для новых и ещё не отредактированных расшифровок."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Макс. размер файла (МБ)"
@@ -4506,10 +4518,10 @@
     "defaultMessage": "Речь не распознана. Убедитесь, что в записи есть отчётливый голос"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "Аудио- или видеофайл должен быть меньше {size}. Лимит можно изменить в «Настройки › Общие › Расшифровка»."
+    "defaultMessage": "Аудио- или видеофайл должен быть меньше {size}. Лимит можно изменить в «Настройки › Расшифровка»."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "Аудио или видео должно быть не длиннее {minutes} мин. Лимит можно изменить в «Настройки › Общие › Расшифровка»."
+    "defaultMessage": "Аудио или видео должно быть не длиннее {minutes} мин. Лимит можно изменить в «Настройки › Расшифровка»."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "Эта расшифровка удалена или её файл субтитров отсутствует"
@@ -5599,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Оформление"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Тема"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Сразу меняет цвета всего рабочего пространства. Заставка сохраняет фирменные цвета."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Как в системе"

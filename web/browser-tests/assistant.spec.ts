@@ -13,6 +13,7 @@ async function configureAI(page: Page) {
   await page.getByRole('textbox', { name: '当前模型' }).fill('qwen3');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();
   await expect(page.locator('.ai-nav').getByLabel('使用中')).toHaveCount(1);
+  await page.getByTestId('settings-back').click();
 }
 
 test('助手面板：右下角入口与 ⌘J 开关、空状态建议，状态跨刷新记住', async ({ page }) => {
@@ -91,8 +92,10 @@ test('助手对话：发送后流式回复，工具卡片联动编辑器与页�
   await input.fill('帮我写四小节钢琴旋律');
   await input.press('Enter');
   // 运行中：发送变为停止；状态行跟随当前步骤，工具只显示友好文案。
-  await expect(panel.getByRole('button', { name: /停止|Stop/ })).toBeVisible();
-  await expect(panel.locator('.assistant-status[role="status"]')).toBeVisible();
+  await Promise.all([
+    expect(panel.getByRole('button', { name: /停止|Stop/ })).toBeVisible(),
+    expect(panel.locator('.assistant-status[role="status"]')).toBeVisible(),
+  ]);
   // 过程默认收起，运行中也只露出状态行；步骤在 DOM 里，点开才显示。
   await expect(panel.locator('.assistant-steps').getByText('新建了《示例小步舞曲》')).toHaveCount(1);
   await panel.screenshot({ path: shot('assistant-running.png') });
@@ -191,6 +194,7 @@ test('未配置 AI 服务：面板引导去设置，配置后即可用', async (
   await expect(panel).toContainText('还没有可用的 AI 服务');
   await panel.getByRole('button', { name: '设置 AI', exact: true }).click();
   await expect(page.getByRole('tab', { name: 'AI 服务', selected: true })).toBeVisible();
+  await page.getByTestId('settings-back').click();
   await configureAI(page);
   await page.keyboard.press('ControlOrMeta+j');
   await expect(page.getByTestId('assistant-panel').getByRole('textbox')).toBeVisible();
@@ -199,6 +203,7 @@ test('未配置 AI 服务：面板引导去设置，配置后即可用', async (
 test('助手：当前服务是 ChatGPT 订阅时提前说明，并可在面板里切回接口类服务', async ({ page }) => {
   await page.goto('/');
   await configureAI(page);
+  await page.getByTestId('nav-settings').click();
   await page.getByRole('button', { name: 'ChatGPT (Codex)', exact: true }).click();
   await page.getByRole('textbox', { name: '当前模型' }).fill('gpt-5.6-sol');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();

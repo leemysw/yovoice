@@ -16,7 +16,7 @@ export function AssistantSettings({ state, run }: { state: State; run: (task: ()
   const [clearing, setClearing] = useState(false);
   return <VStack className="settings-panel" gap={6} id="assistant-panel" role="tabpanel" aria-label={t('@yovoice.assistant.title')}>
     <small className="settings-intro">{t('@yovoice.settings.assistantIntro')}</small>
-    <SettingsGroup title={t('@yovoice.settings.assistantBehavior')}>
+    <SettingsGroup>
       <SettingsRow label={t('@yovoice.settings.assistantNudges')} hint={t('@yovoice.settings.assistantNudgesHint')}>
         <Switch label={t('@yovoice.settings.assistantNudges')} isLabelHidden value={!preferences.assistantQuiet}
           onChange={enabled => run(() => call('preferences.save', { ...preferences, assistantQuiet: !enabled }))} />

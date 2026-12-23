@@ -12,7 +12,7 @@ const labels: Record<Feature, [string, string]> = {
   assistant: ['@yovoice.assistant.title', '@yovoice.settings.featureAssistantHint'],
 };
 
-// 设置 › 通用 › 功能显示：只隐藏入口，已有作品与已下载的模型保持不变，随时可以重新打开。
+// 设置 › 常规 › 功能显示：只隐藏入口，已有作品与已下载的模型保持不变，随时可以重新打开。
 // 社区音乐是音乐的子入口，音乐生成隐藏时不再单独列出。
 export function FeatureSettings({ state, run }: { state: State; run: (task: () => Promise<unknown>) => void }) {
   const t = useTranslator();

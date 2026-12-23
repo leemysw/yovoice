@@ -9,7 +9,6 @@ import { formatTime, type Draft, type Score, type ScoreRole, type ScoreTrack } f
 import { beatsPerBar, noteCount, scoreBars, scoreDuration, scoreRoles, scoreSeconds, targetLevel } from './score-draft';
 import { gmPrograms } from './score-instruments';
 import { InstrumentIcon } from './instrument-icon';
-import { focusTrack } from './score-focus';
 import { useThemeColors } from '../../shared/theme/themes';
 import { TrackZoom } from '../media/playback-toolbar';
 import { overflowTitle } from '../../shared/ui/overflow-title';
@@ -230,7 +229,7 @@ export function ScoreArrangement({ score, selected, select, label, updateTrack, 
           </VStack>
         </HStack>
         {score.tracks.map((track, index) => <HStack key={track.id} className="score-track" data-role={track.role ?? 'other'} data-muted={!!track.mute} aria-current={track.id === selected ? 'true' : undefined} gap={0}
-          style={{ '--track-index': Math.min(index, 12) } as CSSProperties} onPointerDown={() => select(track.id)} onPointerEnter={() => focusTrack(track.id)} onPointerLeave={() => focusTrack(undefined)}>
+          style={{ '--track-index': Math.min(index, 12) } as CSSProperties} onPointerDown={() => select(track.id)}>
           <HStack className="score-track-head" gap={0.5} vAlign="center">
             {readOnly ? <><Circle className="score-role-dot" aria-hidden="true" /><b className="score-track-name" onPointerEnter={overflowTitle}>{track.name}</b></> : <>
             <DropdownMenu hasChevron={false} button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'score-role-button', icon: <Circle className="score-role-dot" />, label: t('@yovoice.score.roleOf', { name: track.name }) }}

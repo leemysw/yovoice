@@ -23,15 +23,14 @@
   @keyframes community-music-spin { to { transform: rotate(1turn); } }
   @media (prefers-reduced-motion: reduce) { .community-music[data-playing] .community-music-disc { animation: none; } }
 
-  /* 唱针读数：纹路是一条深色的槽（深浅主题下都像唱片），两道浅色槽壁随声波摆，两头淡出；圆点是唱针。数字用等宽字，两列。 */
+  /* 唱针读数：几道细纹，离唱针越远越淡，正放着的一道用强调色；每道用底色垫住身后的，前后有遮挡；圆点是唱针。数字用等宽字，两列。 */
   /* 和唱机本身一样宽：左边空 3%，占八成多（见 deck.ts 的 MARGIN、FILL）。 */
   .community-music-readout { width: 82%; margin-inline-start: 3%; font-family: var(--app-mono); font-size: var(--app-small-font); }
-  .community-music-scope { position: relative; height: calc(var(--spacing-12) * 1.25); mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
+  .community-music-scope { position: relative; height: calc(var(--spacing-12) * 1.5); mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent); }
   .community-music-scope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .community-music-scope-band { fill: light-dark(color-mix(in srgb, var(--app-ink) 88%, var(--app-paper)), var(--color-overlay)); }
-  .community-music-scope-wall { fill: none; stroke: color-mix(in srgb, var(--color-on-dark) 70%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .community-music-scope-line { position: absolute; inset-block: 0; inset-inline-start: 50%; width: var(--border-width); background: color-mix(in srgb, var(--app-accent) 45%, transparent); }
-  .community-music-scope-tip { position: absolute; inset-inline-start: 50%; top: 50%; width: var(--spacing-3); height: var(--spacing-3); border-radius: var(--radius-full); background: var(--app-accent); transform: translate(-50%, -50%);
+  .community-music-scope path { fill: var(--app-white); stroke: color-mix(in srgb, var(--app-ink) 70%, transparent); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .community-music-scope path[data-now] { stroke: var(--app-accent); stroke-width: 1.5; }
+  .community-music-scope-tip { position: absolute; inset-inline-start: 50%; top: 93.75%; width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--app-accent); transform: translate(-50%, -50%);
     transition: opacity var(--duration-fast) var(--ease-standard); }
   .community-music-scope[data-lifted] .community-music-scope-tip { opacity: .3; }
   .community-music-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-1) var(--spacing-6); margin: 0; }
@@ -50,7 +49,12 @@
   .community-music-stats { color: var(--app-muted); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
   .community-music-like[aria-pressed="true"] { color: var(--color-icon-pink); }
   .community-music-plays { display: inline-flex; align-items: center; gap: var(--spacing-1); }
-  .community-music-tags span { padding: var(--spacing-0-5) var(--spacing-2); border-radius: var(--radius-full); background: var(--app-surface); color: var(--app-muted); font-size: var(--font-size-xs); }
+  /* 标签排成一行小字，用间隔点分开；放不下的整个收起，全部标签看悬停提示。 */
+  .community-music-tags { display: flex; flex-wrap: wrap; height: 1.5em; margin: 0; overflow: hidden; color: var(--app-muted); font-size: var(--app-small-font); line-height: 1.5; }
+  .community-music-tags span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .community-music-tags span + span::before { content: "·"; margin-inline: var(--spacing-1-5); }
+  /* 心形和上下文字左边对齐：抵掉按钮自己的内边距。 */
+  .community-music-like.astryx-button { margin-inline-start: calc(var(--spacing-3) * -1); }
   .community-music-desc { margin: 0; color: var(--app-muted); font-size: var(--app-small-font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   /* 播放键和底部播放栏的一样：小号圆形。 */
   .community-music-play { flex: none; min-width: var(--spacing-8); min-height: var(--spacing-8); border-radius: var(--radius-full); color: var(--color-on-accent); }

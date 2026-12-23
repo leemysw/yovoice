@@ -27,9 +27,9 @@ const shareableTag = (tag: string) => [...tag].length <= 24 && !/["\\%_<>&]/.tes
 // 生成时用的风格标签里挑出能直接当社区标签的短标签，作为默认值，用户还可以改。
 export function defaultShareTags(style: string) {
   const seen = new Set<string>();
-  return splitTags(style).filter(tag => {
+  return splitTags(style).map(tag => tag.replace(/[.。]+$/, '')).filter(tag => {
     const key = tag.toLowerCase();
-    if (!shareableTag(tag) || seen.has(key)) return false;
+    if (!tag || !shareableTag(tag) || seen.has(key)) return false;
     seen.add(key);
     return true;
   }).slice(0, maxTags).join(', ');

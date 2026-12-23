@@ -6,7 +6,7 @@ export function SettingsGroup({ title, description, actions, className = '', chi
   title?: ReactNode; description?: ReactNode; actions?: ReactNode; className?: string; children: ReactNode;
 }) {
   return <VStack className={`settings-group ${className}`} gap={2}>
-    {title || actions ? <HStack className="settings-group-head" hAlign="between" vAlign="end" gap={3} wrap="wrap">
+    {title || description || actions ? <HStack className="settings-group-head" hAlign="between" vAlign="end" gap={3} wrap="wrap">
       <VStack gap={1}>{title ? <h3>{title}</h3> : null}{description ? <small>{description}</small> : null}</VStack>
       {actions}
     </HStack> : null}

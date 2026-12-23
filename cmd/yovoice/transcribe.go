@@ -12,7 +12,7 @@ import (
 )
 
 // transcribeFile 转写一个音频或视频文件：与桌面端“语音转写”相同，结果同时保存为一份转写记录（App 里可继续编辑），
-// 再按输出扩展名写出字幕。断句沿用“设置 › 常规 › 语音转写”的规则。
+// 再按输出扩展名写出字幕。断句沿用“设置 › 语音转写”的规则。
 func transcribeFile(ctx context.Context, w *workbench.Workbench, input, output string, track int, wait func(func() error) error) (any, error) {
 	before := map[string]bool{}
 	for _, t := range w.Store.Read().Transcripts {

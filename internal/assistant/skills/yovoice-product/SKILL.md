@@ -200,8 +200,8 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.transcribeTrackInvalid` 所选音轨不存在。
 - `error.transcribeTrackExpired` 上传文件已失效，请重新选择文件。
 - `error.transcribeEmpty` 没有识别出文字，请确认音频里有清晰的人声
-- `error.transcribeTooLarge` 音视频文件需小于 {size}。可以在“设置 › 常规 › 语音转写”里调整上限。
-- `error.transcribeDuration` 音视频时长需在 {minutes} 分钟以内。可以在“设置 › 常规 › 语音转写”里调整上限。
+- `error.transcribeTooLarge` 音视频文件需小于 {size}。可以在“设置 › 语音转写”里调整上限。
+- `error.transcribeDuration` 音视频时长需在 {minutes} 分钟以内。可以在“设置 › 语音转写”里调整上限。
 - `error.transcriptMissing` 这份转写已删除或字幕文件丢失
 - `error.alignText` 这个版本没有可对齐的正文
 - `error.alignTextEmpty` 没能把正文对上音频，请重试或换一个版本
@@ -261,6 +261,6 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.storageInsideData` 新目录不能位于当前数据目录内，也不能包含当前数据目录。
 - `error.storageRestartRequired` 数据目录已迁移，请完全退出 yovoice 并重新打开后再继续操作。
 - `error.dataRootMissing` 数据目录已不存在或无法访问：{path}。如果在外置磁盘上请重新连接；目录被删除时请退出后重新打开 yovoice 选择处理方式。
-- `error.diskFull` 磁盘空间不足，内容未能保存。请清理磁盘空间，或在“设置 › 常规 › 存储”中清理残留、把数据目录迁移到空间更大的磁盘后重试。
+- `error.diskFull` 磁盘空间不足，内容未能保存。请清理磁盘空间，或在“设置 › 存储”中清理残留、把数据目录迁移到空间更大的磁盘后重试。
 - `error.unknown` 出了点问题，请重试。
 <!-- errors:end -->

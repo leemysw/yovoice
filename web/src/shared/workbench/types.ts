@@ -6,7 +6,7 @@ export type Mode = 'speaker' | 'reference' | 'vector' | 'text';
 // 作品的运行方式：是否边生成边试听。
 export interface RuntimeSettings { streaming?: boolean }
 // 推理引擎的运行参数（设置 › 推理引擎），对所有模型生效；session 的键带模型族前缀。
-// 语音转写的限制与断句参数（设置 › 常规 › 语音转写），不填的项用默认值（见 transcribeDefaults）。
+// 语音转写的限制与断句参数（设置 › 语音转写），不填的项用默认值（见 transcribeDefaults）。
 export interface TranscribeSettings { maxFileMB?: number; maxMinutes?: number; lineChars?: number; lineSeconds?: number; linePause?: number; normalizeLoudness?: boolean; isolateVocals?: boolean }
 export interface EngineSettings { threads?: number; device?: number; idleUnloadSeconds?: number; session?: Record<string, string | number | boolean> }
 export interface SynthesisSettings {

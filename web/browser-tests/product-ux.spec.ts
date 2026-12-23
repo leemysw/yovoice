@@ -92,6 +92,7 @@ test('本机接口：编辑端口后单击开关即可启用', async ({ page }) 
   }, { state, catalog });
   await page.goto('/');
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '本机接口', exact: true }).click();
   const port = page.getByRole('textbox', { name: '端口', exact: true });
   await port.fill('18081');
   await page.getByRole('switch', { name: '启用本机接口' }).click();
@@ -107,9 +108,10 @@ test('本机接口：编辑端口后单击开关即可启用', async ({ page }) 
   expect(await page.evaluate(() => window.__localApiSaves)).toHaveLength(3);
 });
 
-test('本机接口：开关、端口与令牌在设置 › 通用中管理', async ({ page }, testInfo) => {
+test('本机接口：开关、端口与令牌在设置 › 本机接口中管理', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '本机接口', exact: true }).click();
   const status = page.getByTestId('local-api-status');
   await expect(status).toHaveText('未开启，不占用端口。');
   await page.getByRole('switch', { name: '启用本机接口' }).click();
@@ -157,12 +159,47 @@ test('导入文件配音：文本、Markdown 与 GBK 编码进入语音作品，
   await expect(page.getByText('文本超过 12000 字，请拆分成几个文件后分别导入。')).toBeVisible();
 });
 
+test('设置页的分组导航：方向键切换，标签与打开的页一致，换页后各页内容都在', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-settings').click();
+  const nav = page.getByRole('tablist', { name: '设置' });
+  await nav.getByRole('tab', { name: '常规', exact: true }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(nav.getByRole('tab', { name: '外观', exact: true })).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: '外观' })).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('heading', { name: '关于', level: 2 })).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(nav.getByRole('tab', { selected: true })).toHaveText('常规');
+  for (const name of await nav.getByRole('tab').allTextContents()) {
+    await nav.getByRole('tab', { name, exact: true }).click();
+    await expect(page.locator('.settings-content > [role="tabpanel"]')).toHaveAttribute('aria-label', name);
+  }
+  // 窄窗口里导航排成一行，从别处跳来时滚到当前这一页。
+  await page.setViewportSize({ width: 860, height: 700 });
+  await expect(nav.getByRole('tab', { name: '关于', exact: true })).toBeInViewport();
+});
+
+test('打开设置时收起应用侧栏，返回和快捷键都回到原来的页面', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-story').click();
+  await page.getByTestId('nav-settings').click();
+  await expect(page.getByTestId('sidebar')).toHaveCount(0);
+  await page.getByTestId('settings-back').click();
+  await expect(page.getByTestId('nav-story')).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('ControlOrMeta+,');
+  await expect(page.getByRole('heading', { name: '设置', level: 1 })).toBeVisible();
+  await page.keyboard.press('ControlOrMeta+[');
+  await expect(page.getByTestId('nav-story')).toHaveAttribute('aria-current', 'page');
+});
+
 test('存储设置：展示数据目录与占用明细，可更改位置与清理残留', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '存储', exact: true }).click();
   await expect(page.getByRole('heading', { name: '存储' })).toBeVisible();
   await expect(page.getByText('数据存储目录')).toBeVisible();
-  await expect(page.getByText(/占用：总计/)).toBeVisible();
+  await expect(page.getByRole('img', { name: /占用：总计/ })).toBeVisible();
   await expect(page.getByRole('button', { name: '更改位置' })).toBeVisible();
   await expect(page.getByRole('button', { name: '打开文件夹' })).toBeVisible();
   await page.getByRole('button', { name: '清理残留' }).click();
@@ -203,6 +240,7 @@ test('首次启动显示开场画面，点「开始探索」进入主界面并�
   await expect(page.getByRole('dialog', { name: 'yovoice' })).toHaveCount(0);
   // 设置里可以重新播放，看完不影响已记住的状态。
   await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: '关于', exact: true }).click();
   await page.getByRole('button', { name: '重新播放' }).click();
   await page.getByRole('dialog', { name: 'yovoice' }).getByRole('button', { name: '开始探索' }).click();
   await expect(page.getByRole('dialog', { name: 'yovoice' })).toHaveCount(0);

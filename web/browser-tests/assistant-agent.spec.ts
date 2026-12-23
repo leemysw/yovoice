@@ -15,6 +15,7 @@ async function configureAI(page: Page) {
   await page.getByRole('textbox', { name: '当前模型' }).fill('qwen3');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();
   await expect(page.locator('.ai-nav').getByLabel('使用中')).toHaveCount(1);
+  await page.getByTestId('settings-back').click();
 }
 
 // 新建一个语音作品并填好正文，返回正文输入框。

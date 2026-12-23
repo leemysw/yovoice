@@ -31,6 +31,11 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   const readout = view.getByRole('group', { name: '唱针读数' });
   await expect(readout).toContainText('YV-00001');
   await expect(readout).not.toContainText('00:00 /');
+  // 唱针那道纹路随声音起伏，圆点始终落在它上面；身后是放过的几圈。
+  const grooves = readout.locator('svg path');
+  await expect(grooves).toHaveCount(7);
+  await expect(grooves.last()).toHaveAttribute('data-now');
+  await expect.poll(async () => (await grooves.last().getAttribute('d'))!.split('L').length).toBeGreaterThan(100);
   await page.screenshot({ path: testInfo.outputPath('playing.png') });
 
   // 点歌词里的一句，从那句开始放。
@@ -80,6 +85,7 @@ test('社区音乐：浏览、试听、歌词、喜欢与筛选', async ({ page 
   await page.getByRole('tab', { name: '社区' }).click();
   await page.getByRole('button', { name: '登录' }).click();
   await expect(page.getByRole('button', { name: '退出登录' })).toBeVisible({ timeout: 10_000 });
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-community-music').click();
   await mine.click();
   await expect(mine).toHaveAttribute('aria-pressed', 'true');
@@ -102,6 +108,7 @@ test('社区音乐：切回这一页时和服务端同步', async ({ page }) => 
   });
   await expect(like).toHaveText('12');
   await page.getByTestId('nav-settings').click();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-community-music').click();
   await expect(like).toHaveText('13');
   await expect(like).toHaveAttribute('aria-pressed', 'true');

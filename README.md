@@ -66,7 +66,7 @@ Turn text into expressive speech, natural cloned voices, complete vocal songs, a
 - **12 interface languages** — English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano and Tiếng Việt; switch anytime in Settings, no restart needed.
 
 <p align="center"><img src="docs/images/readme/themes-en.webp" width="100%" alt="The same page in the six built-in themes" /></p>
-<p align="center"><sub>Six built-in themes, light and dark. Pick one in Settings › General, or follow the system.</sub></p>
+<p align="center"><sub>Six built-in themes, light and dark. Pick one in Settings › Appearance, or follow the system.</sub></p>
 
 ---
 

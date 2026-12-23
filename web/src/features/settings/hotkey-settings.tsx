@@ -201,7 +201,7 @@ export function HotkeySettings({ state, run, active }: { state: State; run: (tas
   };
 
   return <VStack className="settings-panel hotkey-settings" gap={6} id="hotkeys-panel" role="tabpanel" aria-label={t('@yovoice.hotkeys.title')}>
-    <SettingsGroup title={t('@yovoice.hotkeys.title')} description={activeBinding('global.cheatsheet') ? t('@yovoice.hotkeys.intro', { keys: text(activeBinding('global.cheatsheet')) }) : t('@yovoice.hotkeys.introNoKey')}
+    <SettingsGroup description={activeBinding('global.cheatsheet') ? t('@yovoice.hotkeys.intro', { keys: text(activeBinding('global.cheatsheet')) }) : t('@yovoice.hotkeys.introNoKey')}
       actions={<HStack gap={2} wrap="wrap">
         <Button size="sm" variant="ghost" label={t('@yovoice.hotkeys.cheatsheet')} icon={<Keyboard size={15} />} onClick={openCheatsheet} />
         <Button size="sm" label={t('@yovoice.hotkeys.import')} icon={<Upload size={15} />} onClick={() => fileInput.current?.click()} />

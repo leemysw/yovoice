@@ -5,7 +5,7 @@ import { dismissSplash } from '../shared/lib/splash';
 import type { State } from '../shared/workbench';
 
 // 开场与引导：首次启动的开场画面、紧接其后的功能引导，以及启动动画何时收起。
-export function useOnboarding({ state, ready, error, isCollapsed, expand, setError }: { state: State; ready: boolean; error: string; isCollapsed: boolean; expand: () => void; setError: (message: string) => void }) {
+export function useOnboarding({ state, ready, error, inSettings, leaveSettings, isCollapsed, expand, setError }: { state: State; ready: boolean; error: string; inSettings: boolean; leaveSettings: () => void; isCollapsed: boolean; expand: () => void; setError: (message: string) => void }) {
   // 界面就绪或加载出错时收起启动动画，出错时要让错误提示露出来。
   // 首次启动在界面就绪后显示开场画面；点击「开始探索」后记入偏好，以后只显示简短的加载动画。
   // 设置里的「重新播放」只当场再看一次，不改动已保存的偏好。
@@ -32,8 +32,9 @@ export function useOnboarding({ state, ready, error, isCollapsed, expand, setErr
     return () => window.removeEventListener('workbench-show-tour', replay);
   }, []);
   const showTour = ready && !error && !showIntro && ((!state.preferences.tourSeen && !tourDone) || tourReplay);
-  // 引导高亮侧栏入口，侧栏收起时先展开。
+  // 引导高亮侧栏入口：侧栏收起时先展开，在设置页（不显示侧栏）时先回到原来的页面。
   useEffect(() => { if (showTour && isCollapsed) expand(); }, [showTour, isCollapsed, expand]);
+  useEffect(() => { if (showTour && inSettings) leaveSettings(); }, [showTour, inSettings, leaveSettings]);
   const finishTour = () => {
     setTourReplay(false);
     if (state.preferences.tourSeen || tourDone) return;
