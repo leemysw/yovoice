@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Gerenciar modelos…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Baixe o modelo para gerar"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Baixe o banco de sons para renderizar"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Instale o motor de inferência para gerar"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Atualize o motor de inferência para gerar"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Precisa de {version} ou posterior"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Instalar"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Comprimento máximo de geração"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Adicionar fala"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Comece pela primeira fala"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Você também pode importar um livro e dividi-lo em capítulos e papéis, ou importar legendas e manter os tempos."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Escrever a primeira fala"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Voz personalizada"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Não gerado"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Gerado"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Precisa atualizar"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Este modelo precisa do motor de inferência {version} ou posterior. Atualize o motor em Configurações."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "A geração de música precisa do motor de inferência {version} ou posterior."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Atualizar motor"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Kit de bateria"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Duração {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Das notas à música"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Escreva cada parte como notas em compassos e tempos e depois renderize uma faixa mixada com stems. Importe um MIDI ou uma partitura escrita por um agente, ou comece pelo exemplo."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importe um MIDI ou uma partitura, escolha um instrumento para cada voz e gere a mixagem e as faixas separadas. Você também pode ver o exemplo ou pedir ao Ocho que escreva uma."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Pedir ao Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Usar exemplo"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Banco de sons"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "A renderização precisa do banco de sons ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Andamento (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Como detectado"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Calculado a partir das notas. Se os compassos parecerem errados, tente metade ou dobro do andamento e depois mova a barra até o tempo um cair no tempo forte. Ajustar relê a transcrição original e substitui as edições de notas; Desfazer as traz de volta."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Ajustar"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "em um só andamento"
@@ -2455,6 +2482,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "estilos"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "estilo"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "duração"
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Tocando agora · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Abrir {name} em Tocando agora"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Fechar Tocando agora"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Ouvir"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Som da prévia"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Preparando a prévia…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Canta uma letra nova na melodia original com uma voz de referência · chinês e inglês · licença com atribuição mais os termos da Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Identificado ao ouvir a música original. Se os compassos parecerem errados, tente metade ou dobro do andamento e depois mova a barra até o tempo um cair no tempo forte. Ajustar relê a transcrição original e substitui as edições de notas; Desfazer as traz de volta."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Para tempos e compassos mais precisos, baixe o Beat This! em Modelos, nas Configurações. Depois ele é usado automaticamente."

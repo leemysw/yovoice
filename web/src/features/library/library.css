@@ -123,12 +123,13 @@
 .ticket-stamp { pointer-events: none; }
 .ticket-inline-actions { flex-shrink: 0; margin: 0; }
 .record-cast .subtitle-avatar { width: var(--spacing-5); height: var(--spacing-5); }
-.ticket-stub { position: relative; flex-shrink: 0; width: calc(var(--spacing-10) * 2.5); padding: var(--spacing-3) var(--spacing-2); border-inline-start: calc(var(--border-width) * 2) dashed var(--color-border-emphasized); }
+.ticket-stub { position: relative; flex-shrink: 0; width: calc(var(--spacing-10) * 2.8); padding: var(--spacing-3) var(--spacing-2); border-inline-start: calc(var(--border-width) * 2) dashed var(--color-border-emphasized); }
 /* 撕口两端的半圆缺口，颜色与白纸内容区一致。 */
 .ticket-stub::before,.ticket-stub::after { content: ''; position: absolute; left: calc(var(--spacing-2) * -1 - var(--border-width)); width: var(--spacing-4); height: var(--spacing-4); border-radius: var(--radius-full); background: var(--app-white); }
 .ticket-stub::before { top: calc(var(--spacing-2) * -1); }
 .ticket-stub::after { bottom: calc(var(--spacing-2) * -1); }
 .ticket-day { font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--app-ink); }
+.ticket-day[data-long] { font-size: var(--font-size-2xl); }
 .project-created { display: flex; flex-direction: column; align-items: center; }
 /* 存根只显示日期，点击穿透到整张卡片；更多菜单单独响应。 */
 .ticket-stub { pointer-events: none; }
@@ -155,7 +156,7 @@
 .project-library-row .project-title:hover { background: transparent; box-shadow: none; text-decoration: none; }
 .project-title::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-container); }
 .project-title:focus-visible::after { outline: var(--border-width) solid currentColor; }
-.project-excerpt { color: var(--app-muted); font-family: var(--app-serif); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; overflow-wrap: anywhere; white-space: normal; }
+.project-excerpt { color: var(--app-muted); font-family: var(--app-title-family); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; overflow-wrap: anywhere; white-space: normal; }
 @media (prefers-reduced-motion: reduce) {
   .ticket.library-entry { transition: none; }
   .ticket.library-entry:hover { transform: none; }
@@ -169,7 +170,8 @@
   .tape-cover { width: calc(var(--spacing-10) * 2.1); }
   .wave-ring { width: calc(var(--spacing-10) * 1.4); }
   .ticket-stub { width: calc(var(--spacing-10) * 1.6); }
-  .ticket-day { font-size: var(--font-size-2xl); }
+  .ticket-stub { padding-inline: var(--spacing-1); }
+  .ticket-day,.ticket-day[data-long] { font-size: var(--font-size-lg); }
 }
 .project-menu-icon { width: var(--spacing-4); height: var(--spacing-4); }
 @keyframes ring-turn { to { rotate: 1turn; } }

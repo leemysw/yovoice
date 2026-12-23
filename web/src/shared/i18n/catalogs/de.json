@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Modelle verwalten…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Zum Generieren zuerst das Modell laden"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Zum Rendern zuerst den SoundFont laden"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Zum Generieren zuerst die Engine installieren"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Zum Generieren zuerst die Engine aktualisieren"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Benötigt {version} oder neuer"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Installieren"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Max. Generierungslänge"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Zeile hinzufügen"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Mit der ersten Zeile beginnen"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Oder ein Buch importieren und in Kapitel und Rollen aufteilen, oder Untertitel mit ihren Zeiten übernehmen."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Erste Zeile schreiben"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Eigene Stimme"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Nicht generiert"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Generiert"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Aktualisierung nötig"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Dieses Modell benötigt die Inferenz-Engine {version} oder neuer. Aktualisieren Sie die Engine in den Einstellungen."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Musikgenerierung benötigt die Inferenz-Engine {version} oder neuer."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Engine aktualisieren"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Drumkit"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Länge {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Aus Noten wird Musik"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Schreiben Sie jede Stimme als Noten in Takten und Schlägen und rendern Sie dann einen Mix mit Einzelspuren. Importieren Sie MIDI oder eine von einem Agenten geschriebene Partitur oder starten Sie mit dem Beispiel."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importiere eine MIDI-Datei oder Partitur, wähle für jede Stimme ein Instrument und rendere Mix und Einzelspuren. Du kannst dir auch das Beispiel ansehen oder Ocho etwas schreiben lassen."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho schreiben lassen"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Beispiel verwenden"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "SoundFont"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Zum Rendern wird der SoundFont benötigt ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Wie erkannt"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Aus den Noten ermittelt. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Anpassen"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "auf ein Tempo gesetzt"
@@ -2455,6 +2482,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "Darbietungen"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "„{text}“"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "Darbietung"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "Länge"
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Wird abgespielt · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "{name} in „Wird abgespielt“ öffnen"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "„Wird abgespielt“ schließen"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Anhören"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Klang der Vorschau"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Vorschau wird erstellt…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Singt neuen Text zur Originalmelodie mit einer Referenzstimme · Chinesisch und Englisch · Lizenz mit Namensnennung plus Bedingungen der Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Aus dem Originalsong herausgehört. Wirken die Takte falsch, probiere halbes oder doppeltes Tempo und verschiebe dann den Taktstrich, bis Zählzeit eins auf dem betonten Schlag liegt. Anpassen liest die ursprüngliche Transkription neu und ersetzt Notenänderungen; Rückgängig holt sie zurück."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Für genauere Schläge und Takte kannst du in den Einstellungen unter Modelle Beat This! herunterladen. Es wird danach automatisch genutzt."

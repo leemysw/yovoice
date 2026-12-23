@@ -3,10 +3,11 @@ import { Button } from '@astryxdesign/core/Button';
 import { HStack, StackItem, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { ArrowRight, AudioWaveform, FileMusic, Mic, Music, Pencil } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { projectIcons } from '../shared/ui/project-icons';
 import { playParticles } from './intro-particles';
 
-const kinds = [['text', Mic], ['story', Pencil], ['music', Music], ['score', FileMusic], ['sfx', AudioWaveform]] as const;
+const kinds = Object.entries(projectIcons) as [keyof typeof projectIcons, (typeof projectIcons)[keyof typeof projectIcons]][];
 // 按钮在约 7.3 秒时出现，与 styles.css 中 .intro-cta 的动画延迟一致。
 const buttonDelayMs = 7300;
 const leaveMs = 800;

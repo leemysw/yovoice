@@ -34,9 +34,16 @@
   .subtitle-speaker-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .subtitle-avatar { width: var(--spacing-8); height: var(--spacing-8); flex-shrink: 0; }
   .subtitle-avatar .library-avatar { width: 100%; height: 100%; }
-  .subtitle-add-cue { flex: 0 0 auto; align-self: flex-start; min-height: var(--spacing-12); justify-content: start; align-items: start; padding: var(--spacing-2) 0; color: var(--color-text-secondary); }
-  .subtitle-add-cue, .subtitle-add-cue:hover { background: transparent; }
-  .subtitle-add-cue:focus-visible { outline: none; text-decoration: underline; text-underline-offset: var(--spacing-1); }
+  /* 和头像左对齐，虚线框与时间线上“添加音频”是同一种“往这里加”的样子。 */
+  .subtitle-add-cue.astryx-button { flex: 0 0 auto; align-self: flex-start; margin-block: var(--spacing-2); border-style: dashed; color: var(--app-muted); }
+  .subtitle-add-cue.astryx-button:hover { color: var(--app-ink); }
+  /* 空作品的开头页：整页一幅画（故事是月夜的湖面，编曲是五线谱叠成的山），向左、向下化进纸里；文字和三个入口落在左下。画以整个编辑区定位，标题也压在它上面。 */
+  .writing:has(.start-page) { position: relative; isolation: isolate; }
+  .start-page { flex: 1 0 auto; min-height: calc(var(--spacing-10) * 5); padding-block-end: var(--spacing-8); }
+  .start-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity var(--duration-medium) var(--ease-standard); }
+  .start-scene[data-scene="painted"] { opacity: 1; }
+  .start-page h2 { font-family: var(--app-title-family); font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); line-height: 1.3; }
+  .start-page p { max-width: calc(var(--spacing-10) * 9); color: color-mix(in srgb, var(--app-ink) 78%, transparent); }
   .subtitle-cue { padding-block: 0; }
   .subtitle-speaker-trigger { padding: 0; flex-shrink: 0; margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-8)) / 2); }
   .subtitle-speaker-trigger .subtitle-avatar { width: var(--spacing-6); height: var(--spacing-6); }
@@ -69,6 +76,19 @@
     padding: var(--spacing-2);
     font-size: inherit;
   }
+  /* 生成前还缺什么：一张小票，撕口右边是去补齐的按钮；缺口用面板底色补出来。 */
+  .generation-gap { position: relative; min-width: 0; border-radius: var(--radius-element); background: var(--app-surface); overflow: hidden; }
+  .generation-gap-body { min-width: 0; padding: var(--spacing-2) var(--spacing-3); }
+  .generation-gap-body small { color: var(--app-muted); }
+  .generation-gap-body b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--app-small-font); font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+  .generation-gap-stub { position: relative; flex-shrink: 0; padding-inline: var(--spacing-1); border-inline-start: var(--border-width) dashed var(--color-border-emphasized); }
+  .generation-gap-stub::before, .generation-gap-stub::after { content: ''; position: absolute; inset-inline-start: calc(var(--spacing-1) * -1 - var(--border-width) / 2); width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--app-white); }
+  .generation-gap-stub::before { top: calc(var(--spacing-1) * -1); }
+  .generation-gap-stub::after { bottom: calc(var(--spacing-1) * -1); }
+  .generation-gap-progress { position: absolute; inset: auto 0 0; width: 100%; height: calc(var(--border-width) * 2); appearance: none; border: 0; background: transparent; }
+  .generation-gap-progress::-webkit-progress-bar { background: transparent; }
+  .generation-gap-progress::-webkit-progress-value { background: var(--app-accent); }
+  .generation-gap-progress::-moz-progress-bar { background: var(--app-accent); }
   .generation-action { padding: var(--spacing-5) var(--spacing-6); flex-shrink: 0; }
   /* 生成进度的日出（shared/ui/dawn.tsx）。画不出来时留一条夜空色，读屏仍能读到进度。 */
   .dawn { height: calc(var(--spacing-9) * 2); border-radius: var(--radius-element); overflow: hidden; background: var(--app-surface); }
@@ -134,7 +154,9 @@
 
 /* 以下规则在 app 层之外，优先级高于层内规则。 */
 .subtitle-cue[data-playing="true"] { background: var(--color-overlay-hover); border-radius: var(--radius-inner); }
-.cue-audio-status { align-self: center; flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-text-secondary); }
-.cue-audio-status[data-status="failed"] { background: var(--color-text-red); }
-.cue-audio-status[data-status="stale"] { background: var(--color-text-orange); }
-.cue-audio-check.astryx-button { align-self: center; flex-shrink: 0; }
+/* 对齐第一行文字的中线，和左边的头像在一条线上；台词折成几行也不往下掉。 */
+.cue-audio-status { --cue-dot: var(--app-voice, var(--color-text-secondary)); margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-2)) / 2); flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); border: calc(var(--border-width) * 1.5) solid var(--cue-dot); border-radius: 50%; background: var(--cue-dot) border-box; }
+.cue-audio-status[data-status="missing"] { background: transparent; }
+.cue-audio-status[data-status="stale"] { background: linear-gradient(90deg, var(--cue-dot) 50%, transparent 50%) border-box; }
+.cue-audio-status[data-status="failed"] { --cue-dot: var(--color-text-red); }
+.cue-audio-check.astryx-button { margin-top: calc((var(--app-editor-font) * 1.9 - var(--size-element-sm)) / 2); flex-shrink: 0; }

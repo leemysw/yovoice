@@ -3,10 +3,9 @@ import { Token } from '@astryxdesign/core/Token';
 import { GenerationDetails, generationModelLabel } from '../media/generation-details';
 import { Button } from '@astryxdesign/core/Button';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
-import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { HStack } from '@astryxdesign/core/Layout';
 import { useLocale, useTranslator } from '@astryxdesign/core/i18n';
-import { Clock3, Disc3, ListChecks, Mic, Plus, Trash2, MoreHorizontal, Info } from 'lucide-react';
+import { Clock3, ListChecks, Mic, Plus, Trash2 } from 'lucide-react';
 import { formatTime, generationVoiceName, projectKind, type Draft, type Generation, type State, type Track, type Voice } from '../../shared/workbench';
 import { MediaActions } from '../media/media-actions';
 import { call, CallError } from '../../shared/lib/client';
@@ -133,14 +132,14 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
           cover={quick ? <TapeCover seed={item.id} title={name} />
             : kind === 'sfx' ? <WaveRing seed={item.id} duration={item.duration}><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></WaveRing>
             : <RecordCover seed={item.id} interactive><Player compact avatar={{ seed: item.id, label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} /></RecordCover>}
-          eyebrow={<HStack className="history-meta" gap={2} wrap="wrap">{!quick ? <b>{version}</b> : item.adapted ? <b>{t(`@yovoice.adapt.label.${item.adapted}`)}</b> : null}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
+          eyebrow={<HStack className="history-meta" gap={2} vAlign="center" wrap="wrap">{!quick ? <b>{version}</b> : item.adapted ? <b>{t(`@yovoice.adapt.label.${item.adapted}`)}</b> : null}<time dateTime={item.createdAt}>{date}</time><Token size="sm" label={generationModelLabel(item)} />{voiceName ? <Token size="sm" icon={<Mic />} label={voiceName} description={t('@yovoice.history.voice', { name: voiceName })} /> : null}</HStack>}
           title={<h3 onPointerEnter={overflowTitle} data-full-text={item.settings.text}>{name}</h3>} excerpt={excerpt}
           stub={<TicketStamp value={formatTime(item.duration)} unit={t('@yovoice.library.duration')} />}
           actions={<>
             {quick ? <Player inline={{ label: t('@yovoice.app.audition', { name }), select: listen }} suspended={suspended} track={selected ? track : null} onError={onError} onProgress={(_, playing) => setPlayingId(current => playing ? item.id : current === item.id ? null : current)} /> : null}
-            {kind === 'music' ? <Button label={t('@yovoice.music.openNowPlaying', { name })} tooltip={t('@yovoice.music.nowPlaying')} size="sm" variant="ghost" isIconOnly icon={<Disc3 />} onClick={() => { stop(); play(item); }} /> : null}
-            <Button label={t('@yovoice.history.configuration')} size="sm" variant="ghost" isIconOnly icon={<Info />} onClick={() => setDetails(item)} />
-            <DropdownMenu className="audio-actions-menu" presentation="popover" alignment="end" hasChevron={false} button={{ label: t('@yovoice.history.audioActions'), size: 'sm', variant: 'ghost', isIconOnly: true, icon: <MoreHorizontal /> }} items={[
+            {/* 一行只留试听和“更多”：播放页、配置、改名、打开位置和删除都在菜单里。 */}
+            <MediaActions item={{ id: item.id, kind: 'outputs', name: item.title }} beforeDelete={stop} onError={onError} menu={[
+              ...(kind === 'music' ? [{ label: t('@yovoice.music.nowPlaying'), onClick: () => { stop(); play(item); } }] : []),
               { label: t('@yovoice.app.exportVersion'), onClick: () => exportItem(item) },
               ...(kind === 'music' && !item.stemOf && !item.adapted ? [{ label: t('@yovoice.community.share'), onClick: () => share(item) }] : []),
               ...(quick ? [{ label: t('@yovoice.caption.menu'), onClick: () => exportCaptions(item) }, { label: t('@yovoice.voice.save'), onClick: () => editVoice(item) }, { label: t('@yovoice.character.saveAs'), onClick: () => saveCharacter(item) }] : []),
@@ -152,8 +151,8 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
               ...(kind === 'music' ? [{ label: t('@yovoice.stems.toMidi'), onClick: () => transcribe(item) }] : []),
               ...adapt(item),
               { label: t(kind === 'music' ? '@yovoice.music.reuseTake' : '@yovoice.app.reuseSettings'), onClick: () => reuse(item) },
+              { label: t('@yovoice.history.configuration'), onClick: () => setDetails(item) },
             ]} />
-            <MediaActions item={{ id: item.id, kind: 'outputs', name: item.title }} beforeDelete={stop} onError={onError} />
           </>} />;
       })}
     {!voices && filteredHistory.length > shownCount ? <Button className="history-more" label={t('@yovoice.library.showEarlier', { n: Math.min(historyBatch, filteredHistory.length - shownCount) })} variant="secondary" size="sm"

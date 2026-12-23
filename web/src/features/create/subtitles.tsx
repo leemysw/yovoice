@@ -5,16 +5,17 @@ import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { AppDialog } from '../../shared/ui/app-dialog';
-import { Plus, Clock3 } from 'lucide-react';
+import { BookOpen, Captions, Clock3, PenLine, Plus } from 'lucide-react';
 import { Selector } from '../../shared/selector';
-import { cueAudioStatus, cueGeneration, type Generation, type Character, type Draft, type SubtitleDocument } from '../../shared/workbench';
+import { cueAudioStatus, cueGeneration, speakerVoice, isUntitled, type Generation, type Character, type Draft, type SubtitleDocument } from '../../shared/workbench';
 import { SubtitleParser } from './subtitle-parser';
 import { fileTitle, readTextFile, subtitleAccept } from './file-import';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { activeBinding, platform, useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 import { bindingText } from '../../shared/hotkeys/keys';
-import { AudioCheckBadge } from '../media/audio-check';
+import { AudioCheckBadge, audioIssues } from '../media/audio-check';
 import { joinText } from '../transcribe/caption-edit';
+import { StartPage, StartScene } from './start-page';
 
 const SeededAvatar = lazy(() => import('../../shared/ui/seeded-avatar').then(module => ({ default: module.SeededAvatar })));
 
@@ -55,16 +56,16 @@ function deleteKey(event: KeyboardEvent<HTMLTextAreaElement>): 'Backspace' | 'De
   return key === 'h' ? 'Backspace' : key === 'd' ? 'Delete' : null;
 }
 
-export function SpeakerAvatar({ seed }: { seed: string }) {
-  return <VStack className="subtitle-avatar" gap={0} aria-hidden="true"><Suspense fallback={null}><SeededAvatar seed={seed} /></Suspense></VStack>;
+export function SpeakerAvatar({ seed, voice }: { seed: string; voice?: number }) {
+  return <VStack className="subtitle-avatar" gap={0} aria-hidden="true"><Suspense fallback={null}><SeededAvatar seed={seed} voice={voice} /></Suspense></VStack>;
 }
 
-export function SubtitleImport({ onImport, onError }: { onImport: (name: string, document: SubtitleDocument) => Promise<void>; onError: (error: string) => void }) {
+export function SubtitleImport({ onImport, onError, icon }: { icon?: ReactNode; onImport: (name: string, document: SubtitleDocument) => Promise<void>; onError: (error: string) => void }) {
   const t = useTranslator();
   const input = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(false);
   return <>
-    <Button size="sm" variant="secondary" label={t('@yovoice.subtitle.import')} isLoading={loading} onClick={() => input.current?.click()} />
+    <Button size="sm" variant="secondary" icon={icon} label={t('@yovoice.subtitle.import')} isLoading={loading} onClick={() => input.current?.click()} />
     <input ref={input} hidden type="file" accept={subtitleAccept} aria-label={t('@yovoice.subtitle.file')} onChange={async event => {
       const file = event.target.files?.[0]; event.target.value = '';
       if (!file) return;
@@ -77,11 +78,19 @@ export function SubtitleImport({ onImport, onError }: { onImport: (name: string,
   </>;
 }
 
-// 按钮提示里带上快捷键：没有生效的按键时只写名称。
+// 还没有台词的故事：三种开头，背后是月夜湖面（画在编辑区外层，不被滚动区裁掉）。导入字幕填进当前这个故事；导入小说会按章节另建作品。
+function StoryStart({ write, importBook, onImport, onError }: { write: () => void; importBook?: () => void; onImport: (name: string, document: SubtitleDocument) => Promise<void>; onError: (error: string) => void }) {
+  const t = useTranslator();
+  return <StartPage title={t('@yovoice.subtitle.startTitle')} hint={t('@yovoice.subtitle.startHint')}>
+    <Button className="start-page-write" size="sm" variant="secondary" icon={<PenLine />} label={t('@yovoice.subtitle.firstCue')} onClick={write} />
+    {importBook ? <Button size="sm" variant="secondary" icon={<BookOpen />} label={t('@yovoice.book.import')} onClick={importBook} /> : null}
+    <SubtitleImport icon={<Captions />} onImport={onImport} onError={onError} />
+  </StartPage>;
+}
 
 // active：编辑页当前可见（页面常驻挂载、切走只隐藏），为 false 时台词快捷键不响应；台词快捷键还要求焦点在台词列表里。
 // regenerate 与时间线的“重新生成”是同一个接口：传入时 story.regenerate 重新生成当前台词在时间线上对应的片段。
-export function SubtitleEditor({ draft, characters, change, renderFooter, selectedCue, selectCue, history = [], playingCue = -1, failedCue, active = true, busy = false, regenerate, onError }: { history?: Generation[]; playingCue?: number; failedCue?: string; selectedCue: number; selectCue: (index: number) => void; renderFooter: (controls: ReactNode) => ReactNode; draft: Draft; characters: Character[]; change: (patch: Partial<Draft>) => void; active?: boolean; busy?: boolean; regenerate?: (cueId: string, clipId: string) => Promise<void>; onError?: (message: string) => void }) {
+export function SubtitleEditor({ draft, characters, change, renderFooter, selectedCue, selectCue, history = [], playingCue = -1, failedCue, active = true, busy = false, regenerate, importBook, onError }: { importBook?: () => void; history?: Generation[]; playingCue?: number; failedCue?: string; selectedCue: number; selectCue: (index: number) => void; renderFooter: (controls: ReactNode) => ReactNode; draft: Draft; characters: Character[]; change: (patch: Partial<Draft>) => void; active?: boolean; busy?: boolean; regenerate?: (cueId: string, clipId: string) => Promise<void>; onError?: (message: string) => void }) {
   const t = useTranslator();
   const [page, setPage] = useState(0);
   const editor = useRef<HTMLElement>(null);
@@ -129,7 +138,7 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
       field.focus();
       const position = target.position ?? field.value.length;
       field.setSelectionRange(position, position);
-    } else if (!document.cues.length) editor.current?.querySelector<HTMLButtonElement>('.subtitle-add-cue')?.focus();
+    } else if (!document.cues.length) editor.current?.querySelector<HTMLButtonElement>('.start-page-write')?.focus();
     pendingFocus.current = null;
   }, [document.cues, page]);
   useEffect(() => { if (selectedCue >= 0) setPage(Math.floor(selectedCue / 50)); }, [selectedCue]);
@@ -160,6 +169,14 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
     pendingFocus.current = { index: index + 1, position: 0 };
     update({ ...document, cues: [...document.cues.slice(0, index + 1), { id: crypto.randomUUID(), start, end: Math.min(start + 2000, 86400000), text: '', speakerId: cue.speakerId }, ...document.cues.slice(index + 1)] });
     setPage(Math.floor((index + 1) / 50)); selectCue(index + 1);
+  };
+  // 在末尾添一句空台词并聚焦，说话人沿用上一句；一句都没有时用刚删掉的那句或第一位说话人。
+  const addCue = () => {
+    const previous = document.cues.at(-1), index = document.cues.length;
+    const start = Math.min(previous?.end ?? 0, 86399999);
+    pendingFocus.current = { index, position: 0 };
+    update({ ...document, cues: [...document.cues, { id: crypto.randomUUID(), start, end: Math.min(start + 2000, 86400000), text: '', speakerId: previous?.speakerId ?? lastSpeaker.current }] });
+    setPage(Math.floor(index / 50)); selectCue(index);
   };
   // 换说话人时清掉这句的演绎快照：快照是按原说话人的参数做的。
   const setSpeaker = (index: number, speakerId: string) => update({ ...document, cues: document.cues.map((c, j) => j === index ? { ...c, speakerId, performance: speakerId === c.speakerId ? c.performance : undefined } : c) });
@@ -207,13 +224,14 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
   const speakerKeys = (index: number) => speakerBinding && index < 9 ? bindingText(speakerBinding.replace('#', String(index + 1)), platform) : undefined;
   const prevPageKeys = useHotkeyText('story.prevPage'), nextPageKeys = useHotkeyText('story.nextPage');
   const prevPageAria = useHotkeyAria('story.prevPage'), nextPageAria = useHotkeyAria('story.nextPage');
-  return <><VStack ref={editor} className="subtitle-editor" gap={2}>
+  return <>{document.cues.length ? null : <StartScene kind="story" />}
+  <VStack ref={editor} className="subtitle-editor" gap={2}>
     {showSpeakers ? <AppDialog title={t('@yovoice.subtitle.settings')} width={520} onClose={() => setShowSpeakers(false)} closeLabel={t('@yovoice.action.cancel')} actions={<Button size="sm" variant="ghost" icon={<Plus />} label={t('@yovoice.subtitle.addSpeaker')} isDisabled={document.speakers.length >= 100} onClick={() => update({ ...document, speakers: [...document.speakers, { id: crypto.randomUUID(), sourceName: '' }] })} />}>
 
       <VStack gap={0}>
 
         {document.speakers.map((speaker, index) => <HStack key={speaker.id} className="subtitle-speaker-row" gap={3} vAlign="end">
-          <SpeakerAvatar seed={speaker.characterId ?? `${draft.id}:${speaker.id}`} />
+          <SpeakerAvatar seed={speaker.characterId ?? `${draft.id}:${speaker.id}`} voice={index % 6} />
           <VStack gap={0} className="subtitle-speaker-name"><TextInput size="sm" label={label(index)} isLabelHidden placeholder={label(index)} aria-label={t('@yovoice.subtitle.roleName')} value={speaker.sourceName} onChange={sourceName => update({ ...document, speakers: document.speakers.map(s => s.id === speaker.id ? { ...s, sourceName: sourceName.slice(0, 120) } : s) })} /></VStack>
           <Selector size="sm" label={`${label(index)}${speaker.sourceName ? ` (${speaker.sourceName})` : ''}`} isLabelHidden width="100%" value={speaker.characterId ?? ''}
             options={[{ value: '', label: t(speaker.settings && !speaker.characterId ? '@yovoice.subtitle.customSettings' : '@yovoice.subtitle.currentSettings') }, ...characters.map(c => ({ value: c.id, label: c.name })), ...(speaker.characterId && !characters.some(c => c.id === speaker.characterId) ? [{ value: speaker.characterId, label: t('@yovoice.subtitle.savedCharacter') }] : [])]}
@@ -225,18 +243,24 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
         </HStack>)}
       </VStack>
     </AppDialog> : null}
+    {document.cues.length ? null : <StoryStart write={addCue} importBook={importBook} onError={message => onError?.(message)} onImport={async (title, subtitles) => {
+      change({ subtitles, text: subtitles.cues.map(cue => cue.text).join('\n'), ...(isUntitled(draft.title) ? { title } : {}) });
+      selectCue(0);
+    }} />}
     <VStack gap={1}>
       {document.cues.slice(page * 50, (page + 1) * 50).map((cue, offset) => {
         const index = page * 50 + offset;
         // 说话人被删掉或数据不一致时退回第一位说话人，头像按台词自己的说话人 id 取种子。
         const speaker = document.speakers.find(s => s.id === cue.speakerId) ?? document.speakers[0];
-        const status = statuses[index];
+        const status = statuses[index], voice = speakerVoice(document, speaker?.id);
+        const check = status === 'ready' ? cueGeneration(draft, history, cue)?.check : undefined, warned = audioIssues(check).length > 0;
         return <HStack key={cue.id ?? index} data-cue-index={index} className="subtitle-cue" data-selected={selectedCue === index} data-playing={playingCue === index} onFocusCapture={() => selectCue(index)} onClick={() => selectCue(index)} gap={3} vAlign="start">
           <DropdownMenu presentation="popover" hasChevron={false} menuWidth="max-content" isMenuOpen={speakerMenu === index} onOpenChange={open => setSpeakerMenu(open ? index : current => current === index ? -1 : current)}
-            button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'subtitle-speaker-trigger', label: t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), tooltip: withHotkey(t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), speakerMenuKeys), 'aria-keyshortcuts': selectedCue === index ? speakerMenuAria : undefined, icon: <SpeakerAvatar seed={speaker?.characterId ?? `${draft.id}:${speaker?.id ?? cue.speakerId}`} /> }}
-            items={document.speakers.map((s, i) => ({ id: s.id, label: label(i), description: s.sourceName || undefined, endContent: speakerKeys(i), icon: <SpeakerAvatar seed={s.characterId ?? `${draft.id}:${s.id}`} />, onClick: () => setSpeaker(index, s.id) }))} />
-          {cue.text.trim() && status !== 'ready' ? <i className="cue-audio-status" data-status={status} role="img" aria-label={t(`@yovoice.timeline.${status}Cue`)} title={t(`@yovoice.timeline.${status}Cue`)} /> : null}
-          {status === 'ready' ? <AudioCheckBadge className="cue-audio-check" check={cueGeneration(draft, history, cue)?.check} /> : null}
+            button={{ size: 'sm', variant: 'ghost', isIconOnly: true, className: 'subtitle-speaker-trigger', label: t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), tooltip: withHotkey(t('@yovoice.subtitle.lineSpeaker', { n: index + 1 }), speakerMenuKeys), 'aria-keyshortcuts': selectedCue === index ? speakerMenuAria : undefined, icon: <SpeakerAvatar seed={speaker?.characterId ?? `${draft.id}:${speaker?.id ?? cue.speakerId}`} voice={voice} /> }}
+            items={document.speakers.map((s, i) => ({ id: s.id, label: label(i), description: s.sourceName || undefined, endContent: speakerKeys(i), icon: <SpeakerAvatar seed={s.characterId ?? `${draft.id}:${s.id}`} voice={i % 6} />, onClick: () => setSpeaker(index, s.id) }))} />
+          {/* 颜色是说话人，填充是音频状态：实心已生成、半圆待更新、空心未生成、红色失败；音频有问题时换成警告图标。 */}
+          {cue.text.trim() && !warned ? <i className="cue-audio-status" data-status={status} data-voice={voice} role="img" aria-label={t(`@yovoice.timeline.${status}Cue`)} title={t(`@yovoice.timeline.${status}Cue`)} /> : null}
+          {warned ? <AudioCheckBadge className="cue-audio-check" check={check} /> : null}
           <VStack gap={0} className="grow">
             {showTimes ? <small className="subtitle-time">{timestamp(cue.start)} – {timestamp(cue.end)}</small> : null}
             <CueText onSplit={(start, end) => {
@@ -250,14 +274,7 @@ export function SubtitleEditor({ draft, characters, change, renderFooter, select
         </HStack>;
       })}
     </VStack>
-    {page === pages - 1 ? <Button className="subtitle-add-cue" variant="ghost" label={t('@yovoice.subtitle.addCue')} isDisabled={full} onClick={() => {
-      const previous = document.cues.at(-1);
-      const index = document.cues.length;
-      const start = Math.min(previous?.end ?? 0, 86399999);
-      pendingFocus.current = { index, position: 0 };
-      update({ ...document, cues: [...document.cues, { id: crypto.randomUUID(), start, end: Math.min(start + 2000, 86400000), text: '', speakerId: previous?.speakerId ?? lastSpeaker.current }] });
-      setPage(Math.floor(index / 50)); selectCue(index);
-    }} /> : null}
+    {page === pages - 1 && document.cues.length ? <Button className="subtitle-add-cue" size="sm" variant="secondary" icon={<Plus />} label={t('@yovoice.subtitle.addCue')} isDisabled={full} onClick={addCue} /> : null}
     {pages > 1 ? <HStack gap={3} vAlign="center" hAlign="end"><Button size="sm" variant="ghost" label={t('@yovoice.subtitle.previous')} tooltip={prevPageKeys ? withHotkey(t('@yovoice.subtitle.previous'), prevPageKeys) : undefined} aria-keyshortcuts={prevPageAria} isDisabled={page === 0} onClick={() => turnPage(page - 1)} /><small>{page + 1} / {pages}</small><Button size="sm" variant="ghost" label={t('@yovoice.subtitle.next')} tooltip={nextPageKeys ? withHotkey(t('@yovoice.subtitle.next'), nextPageKeys) : undefined} aria-keyshortcuts={nextPageAria} isDisabled={page + 1 >= pages} onClick={() => turnPage(page + 1)} /></HStack> : null}
   </VStack>
   {renderFooter(<HStack gap={2} vAlign="center">

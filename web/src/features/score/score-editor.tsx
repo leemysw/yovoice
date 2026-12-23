@@ -3,13 +3,15 @@ import { Button } from '@astryxdesign/core/Button';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { Download, FileMusic, Headphones, Lightbulb, Upload } from 'lucide-react';
+import { Download, FileMusic, Headphones, Lightbulb, MessageCircle, Upload } from 'lucide-react';
 import { call, download, exportName, isDesktop } from '../../shared/lib/client';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { formatTime, type Draft, type Score, type UiLocale } from '../../shared/workbench';
 import { emptyScore, exampleScore, noteCount, scoreBars, scoreDuration } from './score-draft';
 import { midiToScore, scoreToMidi } from './score-midi';
 import { ScoreTiming } from './score-timing';
+import { ScorePanorama } from './score-panorama';
+import { StartPage, StartScene } from '../create/start-page';
 import { useHotkey, useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 
 
@@ -20,9 +22,10 @@ function parseScore(text: string): Score {
   return value;
 }
 
-// 编曲区：曲子概要与导入导出、一句话交给 AI 写谱，以及 DAW 式的轨道视图（轨头调音色与电平，右侧音块对齐段落）。
+// 编曲区：曲子概要与导入导出、转出乐谱的节拍面板，剩下的地方画全曲图景；声部的音色与电平在底部轨道区调。
+// 还没有音符时是开头页：看示例、导入，或打开助手让它写。
 // 编辑页常驻挂载、切走只隐藏，active 表示它此刻显示着，导入、导出、分轨试听的快捷键只在这时生效。
-export function ScoreEditor({ draft, change, locale, onError, previewTracks, active }: { draft: Draft; change: (patch: Partial<Draft>) => void; locale: UiLocale; onError: (error: string) => void; previewTracks?: () => void; active: boolean }) {
+export function ScoreEditor({ draft, change, locale, onError, previewTracks, askAssistant, playhead, seek, active }: { askAssistant?: () => void; playhead?: { time: number; playing: boolean }; seek?: (time: number) => void; draft: Draft; change: (patch: Partial<Draft>) => void; locale: UiLocale; onError: (error: string) => void; previewTracks?: () => void; active: boolean }) {
   const t = useTranslator();
   const score = draft.score ?? emptyScore();
   const input = useRef<HTMLInputElement>(null);
@@ -59,37 +62,40 @@ export function ScoreEditor({ draft, change, locale, onError, previewTracks, act
   const importKeys = useHotkeyText('score.import'), exportKeys = useHotkeyText('score.export'), stemsKeys = useHotkeyText('score.stems');
   const importAria = useHotkeyAria('score.import'), exportAria = useHotkeyAria('score.export'), stemsAria = useHotkeyAria('score.stems');
   const summary = [score.key, `${score.tempo} BPM`, score.timeSignature.join('/'), t('@yovoice.score.barCount', { count: scoreBars(score) }), formatTime(scoreDuration(score))].filter(Boolean).join(' · ');
-  return <VStack className="score-editor" gap={5}>
+  const fileInput = <input ref={input} hidden type="file" accept=".mid,.midi,.json" aria-label={t('@yovoice.score.file')} onChange={async event => {
+    const file = event.target.files?.[0]; event.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 4 * 1024 * 1024) throw new Error('@yovoice.error.scoreInvalid');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      replace(/\.json$/i.test(file.name) ? parseScore(new TextDecoder().decode(bytes)) : midiToScore(bytes, n => t('@yovoice.score.trackName', { n })));
+    } catch (error) { onError(error instanceof SyntaxError ? '@yovoice.error.scoreInvalid' : noticeMessage(error)); }
+  }} />;
+  if (!notes) return <><StartScene kind="music" count={7} />
+    <VStack className="score-editor" gap={5}>
+      {fileInput}
+      <StartPage title={t('@yovoice.score.startTitle')} hint={t('@yovoice.score.startHint')}>
+        <Button size="sm" variant="secondary" icon={<Lightbulb />} label={t('@yovoice.score.example')} onClick={() => replace(exampleScore(locale))} />
+        <Button size="sm" variant="secondary" icon={<FileMusic />} label={t('@yovoice.score.import')} aria-keyshortcuts={importAria} onClick={() => void importScore()} />
+        {askAssistant ? <Button size="sm" variant="secondary" icon={<MessageCircle />} label={t('@yovoice.score.askAssistant')} onClick={askAssistant} /> : null}
+      </StartPage>
+    </VStack></>;
+  return <VStack className="score-editor" gap={4}>
     <HStack hAlign="between" vAlign="center" gap={2} wrap="wrap">
-      <VStack gap={0}><h2>{t('@yovoice.score.arrangement')}</h2><small className="score-summary">{summary}</small></VStack>
+      <HStack gap={3} vAlign="center" wrap="wrap"><h2 className="score-editor-title">{t('@yovoice.score.arrangement')}</h2><small className="score-summary">{summary}</small></HStack>
       <HStack gap={2} vAlign="center" wrap="wrap">
-        <DropdownMenu hasChevron alignment="end" isMenuOpen={exportOpen} onOpenChange={setExportOpen} button={{ size: 'sm', variant: 'secondary', icon: <Download />, label: t('@yovoice.score.export'), tooltip: exportKeys ? withHotkey(t('@yovoice.score.export'), exportKeys) : undefined, 'aria-keyshortcuts': exportAria, isDisabled: !notes || engraving }} items={[
+        {preview ? <Button size="sm" variant="secondary" icon={<Headphones />} label={t('@yovoice.score.previewTracks')} tooltip={stemsKeys ? withHotkey(t('@yovoice.score.previewTracks'), stemsKeys) : undefined} aria-keyshortcuts={stemsAria} onClick={preview} /> : null}
+        <Button size="sm" variant="secondary" icon={<Upload />} label={t('@yovoice.score.importShort')} tooltip={withHotkey(t('@yovoice.score.import'), importKeys)} aria-keyshortcuts={importAria} onClick={() => void importScore()} />
+        <DropdownMenu hasChevron alignment="end" isMenuOpen={exportOpen} onOpenChange={setExportOpen} button={{ size: 'sm', variant: 'secondary', icon: <Download />, label: t('@yovoice.score.export'), tooltip: exportKeys ? withHotkey(t('@yovoice.score.export'), exportKeys) : undefined, 'aria-keyshortcuts': exportAria, isDisabled: engraving }} items={[
           { id: 'mid', label: t('@yovoice.score.exportMidi'), onClick: () => void exportScore('mid') },
           { id: 'json', label: t('@yovoice.score.exportJson'), onClick: () => void exportScore('json') },
           ...(isDesktop ? [{ id: 'sheets', label: t('@yovoice.score.exportSheets'), onClick: () => void exportSheets() }] : []),
         ]} />
         {engraving ? <small className="score-summary" role="status">{t('@yovoice.score.engraving')}</small> : null}
-        {preview ? <Button size="sm" variant="secondary" icon={<Headphones />} label={t('@yovoice.score.previewTracks')} tooltip={stemsKeys ? withHotkey(t('@yovoice.score.previewTracks'), stemsKeys) : undefined} aria-keyshortcuts={stemsAria} onClick={preview} /> : null}
-        <Button size="sm" variant="secondary" icon={<Upload />} label={t('@yovoice.score.importShort')} tooltip={withHotkey(t('@yovoice.score.import'), importKeys)} aria-keyshortcuts={importAria} onClick={() => void importScore()} />
       </HStack>
-      <input ref={input} hidden type="file" accept=".mid,.midi,.json" aria-label={t('@yovoice.score.file')} onChange={async event => {
-        const file = event.target.files?.[0]; event.target.value = '';
-        if (!file) return;
-        try {
-          if (file.size > 4 * 1024 * 1024) throw new Error('@yovoice.error.scoreInvalid');
-          const bytes = new Uint8Array(await file.arrayBuffer());
-          replace(/\.json$/i.test(file.name) ? parseScore(new TextDecoder().decode(bytes)) : midiToScore(bytes, n => t('@yovoice.score.trackName', { n })));
-        } catch (error) { onError(error instanceof SyntaxError ? '@yovoice.error.scoreInvalid' : noticeMessage(error)); }
-      }} />
     </HStack>
-    {notes && draft.transcription ? <ScoreTiming draft={draft} transcription={draft.transcription} score={score} change={change} onError={onError} /> : null}
-    {notes ? null
-      : <VStack className="score-empty" gap={3} hAlign="center">
-        <p>{t('@yovoice.score.empty')}</p>
-        <HStack gap={2} wrap="wrap" hAlign="center">
-          <Button variant="secondary" icon={<Lightbulb />} label={t('@yovoice.score.example')} onClick={() => replace(exampleScore(locale))} />
-          <Button variant="secondary" icon={<FileMusic />} label={t('@yovoice.score.import')} aria-keyshortcuts={importAria} onClick={() => void importScore()} />
-        </HStack>
-      </VStack>}
+    {fileInput}
+    {draft.transcription ? <ScoreTiming draft={draft} transcription={draft.transcription} score={score} change={change} onError={onError} /> : null}
+    <ScorePanorama score={score} playhead={playhead} seek={seek} />
   </VStack>;
 }

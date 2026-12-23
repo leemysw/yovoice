@@ -11,6 +11,7 @@ import { MediaLibrary } from '../features/library/media-library';
 import { CharacterEditor, CharacterLibrary } from '../features/library/characters';
 import { Studio } from '../features/create/studio';
 import { SubtitleImport, SubtitleEditor } from '../features/create/subtitles';
+import { GenerationGapHint, gapTitle } from '../features/create/generation-gap';
 import { musicModelId } from '../features/music/music-draft';
 import { soundFontId } from '../features/score/score-draft';
 import { SfxEditor } from '../features/sfx/sfx-editor';
@@ -67,7 +68,7 @@ const BookImport = lazy(() => import('../features/library/book-import').then(mod
 // 导航与面板、助手衔接、开场引导、生成校验、台词编辑与角色流程各在自己的 hook 里，这里只做拼装；hook 的调用顺序即 effect 的执行顺序。
 export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready, session, error, setError }: { state: State; catalog: ModelPackage[]; catalogRevision: string; engine: EngineInfo; ready: boolean; session: DraftSession; error: string; setError: (message: string) => void }) {
   const t = useTranslator();
-  const { draft, setDraft, draftPersisted, setDraftPersisted, saving, saveFailed, change, persistDraft, setActive, setDeleteTarget } = session;
+  const { draft, setDraft, openStored, draftPersisted, setDraftPersisted, saving, saveFailed, change, persistDraft, setActive, setDeleteTarget } = session;
   // 分轨工作台：分离完成或转 MIDI 完成后自动打开，版本菜单的“打开分轨”与编曲页的“分轨试听”也进入这里。
   const [studio, setStudio] = useState<StudioTarget | null>(null);
   const { navigation, inspectorPanel, isCollapsed, expand, toggleSidebar, page, setPage, visited, settingsFocus, openSettings, showInspector, setShowInspector, inspectorCollapsed, inspectorAvailable, toggleInspectorPanel } = useWorkbenchNavigation({ draft, catalog, preferences: state.preferences, overlay: !!studio, setActive, setError });
@@ -97,12 +98,12 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     }
     await newDraft(drafts[0]);
   }
-  function selectDraft(item: Draft) { run(async () => { if (draftPersisted) await persistDraft(draft); setDraft(item.id === draft.id ? draft : item); setDraftPersisted(true); setPage('create'); }); }
+  function selectDraft(item: Draft) { run(async () => { if (draftPersisted) await persistDraft(draft); if (item.id === draft.id) setDraftPersisted(true); else openStored(item); setPage('create'); }); }
   const cues = useStoryCueEditing({ draft, setDraft, setDraftPersisted, page });
   const { playingCue, setPlayingCue, cueSelection, selectedCue, selectCue } = cues;
   // 正在分享到社区的版本；播放栏按钮和 Ocho 的分享提示都会打开它。
   const [shareTarget, setShareTarget] = useState<Generation | null>(null);
-  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, setDraft, setDraftPersisted, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf && !item.adapted) ?? null) });
+  const { assistantOpen, setAssistantOpen, assistantExpanded, setAssistantExpanded, launcherHidden, showLauncher, assistantHidden, assistantPage, askAssistantPanel, assistantContext, nudge, dismissNudge, actOnNudge } = useAssistantBridge({ state, page, setPage, draft, openStored, saving, openSettings, selectDraft, cue: cues.focusCue, setError, share: projectId => setShareTarget(state.history.find(item => item.settings.id === projectId && !item.stemOf && !item.adapted) ?? null) });
   useEffect(() => {
     if (!ready) return;
     const removed = previousVoices.current.filter(v => !state.voices.some(next => next.id === v.id));
@@ -122,7 +123,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   useEffect(() => { setPreviewTrack(null); setTrack(current => current ? { ...current, playRequest: undefined } : null); }, [page]);
   const { showIntro, finishIntro, showTour, finishTour } = useOnboarding({ state, ready, error, isCollapsed, expand, setError });
   useEffect(() => { if (ready) setDraft(current => Timeline.accept(current, state.history)); }, [state.history, draft.id, ready, setDraft]);
-  const generate = useGenerate({ state, engine, catalog, draft, page, openSettings, run, persistDraft, setVoicePicker });
+  const { generate, gap, resolveGap } = useGenerate({ state, engine, catalog, draft, page, openSettings, run, persistDraft, setVoicePicker });
   const generations = state.history.filter(item => item.settings.id === draft.id);
   const activity = state.activity; const busy = activity?.status === 'running';
   useHotkeyDispatcher(state.preferences.hotkeys);
@@ -259,7 +260,8 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
     if (page === 'create') setTrack({ ...value, playRequest: performance.now() });
     else setPreviewTrack(current => current?.id === value.id ? null : { ...value, playRequest: performance.now() });
   };
-  const editorFooter = (controls?: ReactNode) => <HStack className="editor-status" hAlign="between" vAlign="center" gap={2} wrap="wrap"><HStack gap={1} vAlign="center">{projectKind(draft) === 'story' ? <SubtitleImport onError={onError} onImport={async (title, subtitles) => { await newDraft({ ...createDraft(false, state.preferences.uiLocale), ...synthesisSettings(draft), kind: 'story', title, text: subtitles.cues.map(c => c.text).join('\n'), subtitles }); }} /> : null}{controls}</HStack><HStack vAlign="center" gap={4}><small className="saved"><Check size={14} />{saveFailed ? <Button size="sm" label={t('@yovoice.app.saveFailed')} onClick={() => run(() => persistDraft(draft))} /> : saving ? t('@yovoice.app.saving') : t('@yovoice.app.saved')}</small>{projectKind(draft) === 'score' ? null : <small>{t('@yovoice.app.charCount', { count: Array.from(draft.text).length })}</small>}</HStack></HStack>;
+  // 字数只在语音和故事里数正文；歌词框、音效描述框自己带字数，这里不再数一遍。没有台词的故事由开头那一页给出导入。
+  const editorFooter = (controls?: ReactNode) => <HStack className="editor-status" hAlign="between" vAlign="center" gap={2} wrap="wrap"><HStack gap={1} vAlign="center">{draft.subtitles?.cues.length ? <SubtitleImport onError={onError} onImport={async (title, subtitles) => { await newDraft({ ...createDraft(false, state.preferences.uiLocale), ...synthesisSettings(draft), kind: 'story', title, text: subtitles.cues.map(c => c.text).join('\n'), subtitles }); }} /> : null}{controls}</HStack><HStack vAlign="center" gap={4}><small className="saved"><Check size={14} />{saveFailed ? <Button size="sm" label={t('@yovoice.app.saveFailed')} onClick={() => run(() => persistDraft(draft))} /> : saving ? t('@yovoice.app.saving') : t('@yovoice.app.saved')}</small>{instrumental ? null : <small>{t('@yovoice.app.charCount', { count: Array.from(draft.text).length })}</small>}</HStack></HStack>;
   const defaultModelId = preferredModel(state, 'text', 'index-2.5-q8');
   // 新建作品默认用已下载的模型，并沿用上一次同类作品的选择。
   const modelFor = (kind: 'text' | 'story' | 'music' | 'score' | 'sfx') => preferredModel(state, kind, kind === 'music' ? musicModelId : kind === 'score' ? soundFontId : kind === 'sfx' ? sfxModelId : defaultModelId);
@@ -306,7 +308,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const backKeys = useHotkeyText('global.back'), backAria = useHotkeyAria('global.back');
   // 侧栏与下方各个浮层各自包一层边界：任一处渲染出错只影响它自己，工作区照常可用。
   const sidebar = <PageBoundary name="sidebar" resetKey={draft.id}><SidebarNav page={page} setPage={setPage} catalog={catalog} catalogRevision={catalogRevision} openSettings={openSettings} newDraft={<NewProject creator={creator} hotkey={!!newKind} hidden={state.preferences.hiddenFeatures} locale={state.preferences.uiLocale} modelId={defaultModelId} modelFor={modelFor} create={newDraft} onError={onError} button={{ 'data-testid': 'nav-new', className: 'new-project', width: '100%', size: 'md' }} />} state={state} draft={draft} selectDraft={selectDraft} removeDraft={setDeleteTarget} resizable={navigation.props} /></PageBoundary>;
-  const inspector = <InspectorSlot draft={draft} setDraft={setDraft} change={change} state={state} catalog={catalog} generate={generate} run={run} openSettings={openSettings} setShowInspector={setShowInspector} advanced={advanced} setAdvanced={setAdvanced} cues={cues} selectedCharacter={selectedCharacter} setVoicePicker={setVoicePicker} audition={audition} createVoice={createVoice} openCharacter={openCharacter} applyCharacter={applyCharacter} characterSelectorId={characterSelectorId} />;
+  const inspector = <InspectorSlot draft={draft} setDraft={setDraft} change={change} state={state} catalog={catalog} generate={generate} gap={gap ? <GenerationGapHint gap={gap} state={state} resolve={resolveGap} /> : null} run={run} openSettings={openSettings} setShowInspector={setShowInspector} advanced={advanced} setAdvanced={setAdvanced} cues={cues} selectedCharacter={selectedCharacter} setVoicePicker={setVoicePicker} audition={audition} createVoice={createVoice} openCharacter={openCharacter} applyCharacter={applyCharacter} characterSelectorId={characterSelectorId} />;
   // 播放器工具栏右侧：打开当前音频所在位置（导出在“更多”菜单里），查看历史（语音生成是“历史生成”，音乐与编曲是本作品的“版本记录”），删除在历史里处理；音乐另有播放页。
   const historyLabel = t(projectKind(draft) === 'text' ? '@yovoice.history.generations' : '@yovoice.history.versions');
   // 歌词对齐原本只在播放页的“歌词工具”菜单里，很多人找不到：有歌词、还没对齐或校准过的歌曲版本在播放栏直接给出入口。
@@ -321,8 +323,8 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   };
   const playerActions = projectKind(draft) === 'story' ? undefined : <HStack gap={2} vAlign="center">
     {currentVersion ? <AudioCheckBadge check={currentVersion.check} /> : null}
-    {/* 歌曲版本的主操作：分享到社区放在播放栏最前面，用主色按钮。 */}
-    {currentVersion && music && !currentVersion.stemOf && !currentVersion.adapted ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="primary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
+    {/* 分享到社区放在播放栏最前面，和旁边的工具一样是普通按钮：编辑页只有“生成”用主色。 */}
+    {currentVersion && music && !currentVersion.stemOf && !currentVersion.adapted ? <Button className="player-share" label={t('@yovoice.community.share')} size="sm" variant="secondary" icon={<Share2 />} onClick={() => setShareTarget(currentVersion)} /> : null}
     {aligningSong ? <Button className="player-tool" label={t('@yovoice.music.stopAlign')} tooltip={`${formatActivity(t, activity)} · ${t('@yovoice.music.stopAlign')}`} size="sm" icon={<LoaderCircle className="generation-spinner" />} onClick={() => { void call('operation.cancel').catch(() => undefined); }} />
       : alignable && currentVersion ? <Button className="player-tool" label={t('@yovoice.music.alignAction')} tooltip={t(hasAligner ? '@yovoice.music.alignHint' : '@yovoice.music.alignGetModel')} size="sm" icon={<AudioLines />} isDisabled={hasAligner && busy} onClick={() => alignSong(currentVersion)} /> : null}
     {currentVersion ? <Button className="player-tool" label={t('@yovoice.player.reveal')} tooltip={t('@yovoice.player.reveal')} size="sm" icon={<FolderOpen />} onClick={() => { void call('media.reveal', { kind: 'outputs', id: currentVersion.id }).catch(e => onError(noticeMessage(e))); }} /> : null}
@@ -357,7 +359,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
   const generateReady = scoring ? !!draft.score?.tracks.some(item => item.notes.length) : draft.subtitles ? draft.subtitles.cues.some(cue => cue.text.trim()) : !!draft.text.trim();
   // 生成与取消是两个不同的按钮（key 不同）：鼠标点了“生成”后焦点不会留在原地变成“取消生成”，再按空格不会误取消。
   const collapsedAction = busy ? <Button key="cancel" size="sm" icon={<LoaderCircle className="generation-spinner" />} label={t('@yovoice.create.cancelGenerate')} tooltip={withHotkey(t('@yovoice.create.cancelGenerate'), cancelKeys, undefined)} aria-keyshortcuts={cancelAria} onClick={() => run(() => call('operation.cancel'))} />
-    : <Button key="generate" size="sm" variant="primary" label={generateLabel} tooltip={withHotkey(generateLabel, generateHint, undefined)} aria-keyshortcuts={draftHidden ? undefined : generateAria} isDisabled={!generateReady} onClick={generate} />;
+    : <Button key="generate" size="sm" variant="primary" label={generateLabel} tooltip={gap ? gapTitle(t, gap) : withHotkey(generateLabel, generateHint, undefined)} aria-keyshortcuts={draftHidden ? undefined : generateAria} isDisabled={!generateReady} onClick={generate} />;
   return <VStack className={`workbench ${isDesktop ? 'desktop' : 'preview'}`} style={{ '--app-nav': `${navigation.size}px`, '--app-inspector': `${inspectorPanel.size}px` } as CSSProperties} gap={0}>
     {!isDesktop ? <HStack as="header" className="browser-titlebar" gap={2} vAlign="center"><Button label={navigation.isCollapsed ? t('@yovoice.app.expandSidebar') : t('@yovoice.app.collapseSidebar')} isIconOnly variant="ghost" size="sm" icon={<PanelLeft size={17} />} aria-expanded={!navigation.isCollapsed} onClick={toggleSidebar} /><b>yovoice</b><small>{t('@yovoice.app.browserPreview')}</small>
       {ready && !assistantHidden && launcherHidden && !assistantOpen ? <PageBoundary name="assistant-title"><Suspense fallback={null}><AssistantTitleButton open={assistantOpen} toggle={() => setAssistantOpen(open => !open)} /></Suspense></PageBoundary> : null}
@@ -371,7 +373,7 @@ export function WorkbenchChrome({ state, catalog, catalogRevision, engine, ready
             <Studio showInspector={showInspector} inspector={inspector} inspectorCollapsed={inspectorCollapsed} resizeInspector={inspectorPanel.props} collapsedAction={collapsedAction}
           title={<input className="document-title" aria-label={t('@yovoice.app.titleLabel')} maxLength={120} value={draft.title} onChange={e => change({ title: e.target.value })} />}
           writingClassName={`${draft.subtitles ? 'writing-subtitles' : ''} ${draft.timeline ? 'writing-timeline' : ''} ${scoring ? 'writing-score' : ''}`.trim()}>
-          <Suspense fallback={<p role="status">{t('@yovoice.app.loading')}</p>}>{scoring ? <><ScoreEditor key={draft.id} active={createVisible} draft={draft} change={change} previewTracks={() => setStudio({ kind: 'midi', projectId: draft.id, sourceId: draft.transcription?.sourceId })} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : soundEffects ? <><SfxEditor key={draft.id} draft={draft} change={change} />{editorFooter()}</> : music ? <><MusicEditor key={draft.id} active={createVisible} draft={draft} state={state} change={change} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : draft.subtitles ? <SubtitleEditor key={draft.id} active={createVisible} busy={busy} onError={onError} regenerate={async (cueId, clipId) => { await persistDraft(draft); await call('generation.cue', { draft, cueId, clipId }); }} history={state.history} playingCue={playingCue} failedCue={activity?.projectId === draft.id && activity.status === 'failed' ? activity.cueId : undefined} draft={draft} characters={state.characters ?? []} change={change} selectedCue={selectedCue} selectCue={selectCue} renderFooter={editorFooter} /> : <><textarea ref={editor} className="script-editor" aria-label={t('@yovoice.app.scriptLabel')} placeholder={t('@yovoice.app.scriptPlaceholder')} maxLength={12000} value={draft.text} spellCheck={false} dir={draft.language === 'ar' ? 'rtl' : 'auto'} onChange={e => change({ text: e.target.value })} />{editorFooter()}</>}</Suspense>
+          <Suspense fallback={<p role="status">{t('@yovoice.app.loading')}</p>}>{scoring ? <><ScoreEditor key={draft.id} active={createVisible} draft={draft} change={change} askAssistant={assistantHidden ? undefined : () => setAssistantOpen(true)} playhead={track ? playback : undefined} seek={time => setSeekRequest({ time, nonce: performance.now() })} previewTracks={() => setStudio({ kind: 'midi', projectId: draft.id, sourceId: draft.transcription?.sourceId })} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : soundEffects ? <><SfxEditor key={draft.id} draft={draft} change={change} />{editorFooter()}</> : music ? <><MusicEditor key={draft.id} active={createVisible} draft={draft} state={state} change={change} locale={state.preferences.uiLocale} onError={onError} />{editorFooter()}</> : draft.subtitles ? <SubtitleEditor key={draft.id} active={createVisible} busy={busy} onError={onError} regenerate={async (cueId, clipId) => { await persistDraft(draft); await call('generation.cue', { draft, cueId, clipId }); }} history={state.history} playingCue={playingCue} failedCue={activity?.projectId === draft.id && activity.status === 'failed' ? activity.cueId : undefined} draft={draft} characters={state.characters ?? []} change={change} selectedCue={selectedCue} selectCue={selectCue} renderFooter={editorFooter} importBook={creator.chooseBook} /> : <><textarea ref={editor} className="script-editor" aria-label={t('@yovoice.app.scriptLabel')} placeholder={t('@yovoice.app.scriptPlaceholder')} maxLength={12000} value={draft.text} spellCheck={false} dir={draft.language === 'ar' ? 'rtl' : 'auto'} onChange={e => change({ text: e.target.value })} />{editorFooter()}</>}</Suspense>
         </Studio>
           </PageBoundary></VStack> : null}
           {(['story', 'music', 'score', 'sfx'] as const).filter(kind => visited.has(kind)).map(kind => <VStack key={kind} id={`projects-${kind}-panel`} className="page-panel" gap={0} style={{ display: page === kind ? 'flex' : 'none' }}><PageBoundary name={`projects-${kind}`}>

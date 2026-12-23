@@ -1,12 +1,10 @@
-import { useId, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button } from '@astryxdesign/core/Button';
-import { Field } from '@astryxdesign/core/Field';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Switch } from '@astryxdesign/core/Switch';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { ChevronLeft, ChevronRight, RotateCcw, Undo2 } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw, Undo2 } from 'lucide-react';
 import { call } from '../../shared/lib/client';
 import { noticeMessage } from '../../shared/lib/call-error';
 import { Selector } from '../../shared/selector';
@@ -24,8 +22,8 @@ function clean(timing: Timing): Timing {
 }
 
 /**
- * 转出乐谱的节拍与小节：显示检测到的速度、拍号和是否匀速，可以把速度加倍或减半、指定速度、改每小节拍数、
- * 把小节线前后挪一拍；演奏有快慢时可选跟着演奏走还是整首一个速度。下面一行整理音符：对齐网格（自动时显示挑中的网格）
+ * 转出乐谱的节拍与小节：平时只有一行，写明检测到的速度、拍号和是否匀速；点“调整”展开两列设置。左列是节拍：可以把速度加倍或减半、指定速度、改每小节拍数、
+ * 把小节线前后挪一拍；演奏有快慢时可选跟着演奏走还是整首一个速度。右列整理音符：对齐网格（自动时显示挑中的网格）
  * 及力度、把短休止并进前一个音、去掉开头的空小节。每次调整都从转出时的原样音符重新排小节，替换之后对音符的修改；
  * 上一次调整可以撤销。
  */
@@ -34,8 +32,8 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
   change: (patch: Partial<Draft>) => void; onError: (error: string) => void;
 }) {
   const t = useTranslator();
-  const barLineId = useId();
   const timing = transcription.timing ?? {};
+  const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [previous, setPrevious] = useState<{ id: string; score: Score; transcription: ScoreTranscription } | null>(null);
   async function apply(patch: Timing) {
@@ -65,50 +63,71 @@ export function ScoreTiming({ draft, transcription, score, change, onError }: {
   const quantize = timing.quantize ?? 0;
   const autoGrid = transcription.grid ? t(quantizeKey(transcription.grid)) : '';
   const offset = transcription.offset ?? 0;
-  return <VStack className="score-timing" gap={3} role="group" aria-label={t('@yovoice.score.timing')} aria-busy={pending}>
+  const shared = { size: 'sm', isLabelHidden: true, isDisabled: pending, width: '100%' } as const;
+  return <VStack className="score-timing" gap={4} role="group" aria-label={t('@yovoice.score.timing')} aria-busy={pending}>
     <HStack hAlign="between" vAlign="center" gap={2} wrap="wrap">
-      <VStack gap={0}>
+      <HStack gap={3} vAlign="center" wrap="wrap">
         <b>{t('@yovoice.score.timing')}</b>
         <small className="score-summary">{[`♩=${score.tempo}`, `${meter}/4`, status].join(' · ')}</small>
-      </VStack>
-      <HStack gap={1} wrap="wrap">
+      </HStack>
+      <HStack gap={1} vAlign="center">
         {undoable ? <Button size="sm" variant="ghost" icon={<Undo2 />} label={t('@yovoice.score.timingUndo')} isDisabled={pending} onClick={undo} /> : null}
-        {adjusted ? <Button size="sm" variant="ghost" icon={<RotateCcw />} label={t('@yovoice.score.timingReset')} isDisabled={pending} onClick={() => void apply({ scale: 0, tempo: 0, meter: 0, shift: 0, fixed: false })} /> : null}
+        {open && adjusted ? <Button size="sm" variant="ghost" icon={<RotateCcw />} label={t('@yovoice.score.timingReset')} isDisabled={pending} onClick={() => void apply({ scale: 0, tempo: 0, meter: 0, shift: 0, fixed: false })} /> : null}
+        <Button size="sm" variant="ghost" icon={<ChevronDown className="score-timing-chevron" />} label={t('@yovoice.score.timingAdjust')} aria-expanded={open} onClick={() => setOpen(value => !value)} />
       </HStack>
     </HStack>
-    <HStack gap={4} vAlign="end" wrap="wrap">
-      <HStack gap={1} vAlign="end">
-        <Button size="sm" variant="secondary" label="÷2" tooltip={t('@yovoice.score.timingHalf')} aria-label={t('@yovoice.score.timingHalf')} isDisabled={pending || (!timing.tempo && scale === 0.5)} onClick={half} />
-        <NumberInput size="sm" label={t('@yovoice.score.timingTempo')} min={30} max={300} step={1} value={timing.tempo ?? Math.round(score.tempo)} isDisabled={pending}
-          onChange={value => { if (value !== (timing.tempo ?? Math.round(score.tempo))) void apply({ tempo: value, scale: 0 }); }} width="calc(var(--spacing-10) * 2.5)" />
-        <Button size="sm" variant="secondary" label="×2" tooltip={t('@yovoice.score.timingDouble')} aria-label={t('@yovoice.score.timingDouble')} isDisabled={pending || (!timing.tempo && scale === 2)} onClick={double} />
+    {open ? <>
+      <HStack className="score-timing-columns" gap={0} wrap="wrap" vAlign="start">
+        <VStack gap={2}>
+          <TimingRow label={t('@yovoice.score.timingTempo')}>
+            <Button size="sm" variant="secondary" label="÷2" tooltip={t('@yovoice.score.timingHalf')} aria-label={t('@yovoice.score.timingHalf')} isDisabled={pending || (!timing.tempo && scale === 0.5)} onClick={half} />
+            <NumberInput {...shared} label={t('@yovoice.score.timingTempo')} min={30} max={300} step={1} value={timing.tempo ?? Math.round(score.tempo)}
+              onChange={value => { if (value !== (timing.tempo ?? Math.round(score.tempo))) void apply({ tempo: value, scale: 0 }); }} />
+            <Button size="sm" variant="secondary" label="×2" tooltip={t('@yovoice.score.timingDouble')} aria-label={t('@yovoice.score.timingDouble')} isDisabled={pending || (!timing.tempo && scale === 2)} onClick={double} />
+          </TimingRow>
+          <TimingRow label={t('@yovoice.score.timingMeter')}>
+            <Selector {...shared} label={t('@yovoice.score.timingMeter')} value={String(timing.meter ?? 0)}
+              options={[{ value: '0', label: t('@yovoice.score.timingMeterAuto', { meter }) }, ...meters.map(value => ({ value: String(value), label: `${value}/4` }))]}
+              onChange={value => void apply({ meter: Number(value), shift: 0 })} />
+          </TimingRow>
+          <TimingRow label={t('@yovoice.score.timingBarLine')}>
+            <Button size="sm" variant="secondary" isIconOnly icon={<ChevronLeft />} label={t('@yovoice.score.timingEarlier')} isDisabled={pending} onClick={() => void apply({ shift: (shift - 1) % meter })} />
+            <small aria-live="polite">{shift ? t('@yovoice.score.timingShift', { beats: shift > 0 ? `+${shift}` : String(shift) }) : t('@yovoice.score.timingShiftNone')}</small>
+            <Button size="sm" variant="secondary" isIconOnly icon={<ChevronRight />} label={t('@yovoice.score.timingLater')} isDisabled={pending} onClick={() => void apply({ shift: (shift + 1) % meter })} />
+          </TimingRow>
+          {rubato ? <TimingRow label={t('@yovoice.score.timingMode')}>
+            <Selector {...shared} label={t('@yovoice.score.timingMode')} value={timing.fixed ? 'fixed' : 'follow'} onChange={value => void apply({ fixed: value === 'fixed' })}
+              options={[{ value: 'follow', label: t('@yovoice.score.timingFollow') }, { value: 'fixed', label: t('@yovoice.score.timingOneTempo') }]} />
+          </TimingRow> : null}
+        </VStack>
+        <VStack gap={2} role="group" aria-label={t('@yovoice.score.cleanup')}>
+          <TimingRow label={t('@yovoice.midi.quantize')}>
+            <Selector {...shared} label={t('@yovoice.midi.quantize')} value={String(quantize)}
+              options={quantizeOptions.map(value => ({ value: String(value), label: value === quantizeAuto && quantize === quantizeAuto && autoGrid ? t('@yovoice.midi.quantizeAutoPicked', { grid: autoGrid }) : t(quantizeKey(value)) }))}
+              onChange={value => void apply({ quantize: Number(value) })} />
+          </TimingRow>
+          {quantize ? <TimingRow label={t('@yovoice.score.quantizeStrength')}>
+            <Selector {...shared} label={t('@yovoice.score.quantizeStrength')} value={String(timing.strength || 1)}
+              options={strengths.map(value => ({ value: String(value), label: `${value * 100}%` }))} onChange={value => void apply({ strength: Number(value) === 1 ? 0 : Number(value) })} />
+          </TimingRow> : null}
+          <TimingRow label={t('@yovoice.score.fillGaps')}>
+            <Selector {...shared} label={t('@yovoice.score.fillGaps')} value={String(timing.fillGaps ?? 0)}
+              options={gaps.map(value => ({ value: String(value), label: t(`@yovoice.score.fillGaps${value * 100}`) }))} onChange={value => void apply({ fillGaps: Number(value) })} />
+          </TimingRow>
+          <TimingRow label={t('@yovoice.score.trimLeading')}>
+            <Switch label={t('@yovoice.score.trimLeading')} isLabelHidden value={!!timing.trimLeading} isDisabled={pending} onChange={trimLeading => void apply({ trimLeading })} />
+          </TimingRow>
+        </VStack>
       </HStack>
-      <Selector size="sm" label={t('@yovoice.score.timingMeter')} value={String(timing.meter ?? 0)} isDisabled={pending} width="calc(var(--spacing-10) * 3.5)"
-        options={[{ value: '0', label: t('@yovoice.score.timingMeterAuto', { meter }) }, ...meters.map(value => ({ value: String(value), label: `${value}/4` }))]}
-        onChange={value => void apply({ meter: Number(value), shift: 0 })} />
-      <Field label={t('@yovoice.score.timingBarLine')} inputID={barLineId} labelID={`${barLineId}-label`} isGroupLabel isDisabled={pending}>
-        <HStack id={barLineId} role="group" aria-labelledby={`${barLineId}-label`} gap={1} vAlign="center">
-          <Button size="sm" variant="secondary" isIconOnly icon={<ChevronLeft />} label={t('@yovoice.score.timingEarlier')} isDisabled={pending} onClick={() => void apply({ shift: (shift - 1) % meter })} />
-          <small className="score-summary" aria-live="polite">{shift ? t('@yovoice.score.timingShift', { beats: shift > 0 ? `+${shift}` : String(shift) }) : t('@yovoice.score.timingShiftNone')}</small>
-          <Button size="sm" variant="secondary" isIconOnly icon={<ChevronRight />} label={t('@yovoice.score.timingLater')} isDisabled={pending} onClick={() => void apply({ shift: (shift + 1) % meter })} />
-        </HStack>
-      </Field>
-      {rubato ? <SegmentedControl size="sm" label={t('@yovoice.score.timingMode')} value={timing.fixed ? 'fixed' : 'follow'} isDisabled={pending} onChange={value => void apply({ fixed: value === 'fixed' })}>
-        <SegmentedControlItem value="follow" label={t('@yovoice.score.timingFollow')} />
-        <SegmentedControlItem value="fixed" label={t('@yovoice.score.timingOneTempo')} />
-      </SegmentedControl> : null}
-    </HStack>
-    <HStack gap={4} vAlign="end" wrap="wrap" role="group" aria-label={t('@yovoice.score.cleanup')}>
-      <Selector size="sm" label={t('@yovoice.midi.quantize')} value={String(quantize)} isDisabled={pending} width="calc(var(--spacing-10) * 4.5)"
-        options={quantizeOptions.map(value => ({ value: String(value), label: value === quantizeAuto && quantize === quantizeAuto && autoGrid ? t('@yovoice.midi.quantizeAutoPicked', { grid: autoGrid }) : t(quantizeKey(value)) }))}
-        onChange={value => void apply({ quantize: Number(value) })} />
-      {quantize ? <Selector size="sm" label={t('@yovoice.score.quantizeStrength')} value={String(timing.strength || 1)} isDisabled={pending} width="calc(var(--spacing-10) * 2.5)"
-        options={strengths.map(value => ({ value: String(value), label: `${value * 100}%` }))} onChange={value => void apply({ strength: Number(value) === 1 ? 0 : Number(value) })} /> : null}
-      <Selector size="sm" label={t('@yovoice.score.fillGaps')} value={String(timing.fillGaps ?? 0)} isDisabled={pending} width="calc(var(--spacing-10) * 3.5)"
-        options={gaps.map(value => ({ value: String(value), label: t(`@yovoice.score.fillGaps${value * 100}`) }))} onChange={value => void apply({ fillGaps: Number(value) })} />
-      <Switch label={t('@yovoice.score.trimLeading')} value={!!timing.trimLeading} isDisabled={pending} onChange={trimLeading => void apply({ trimLeading })} />
-    </HStack>
-    {offset > 0 ? <small className="helper" role="note">{t('@yovoice.score.trimmedNote', { seconds: offset.toFixed(1) })}</small> : null}
-    <small className="helper">{t(transcription.heard ? '@yovoice.score.timingHeardHint' : '@yovoice.score.timingHint')}</small>
+      {offset > 0 ? <small role="note">{t('@yovoice.score.trimmedNote', { seconds: offset.toFixed(1) })}</small> : null}
+    </> : null}
   </VStack>;
+}
+
+// 一行设置：名称在左，控件在右，所有控件一样宽。控件自己带着同名标签，这里的名称只给眼睛看。
+function TimingRow({ label, children }: { label: string; children: ReactNode }) {
+  return <HStack className="score-timing-row" gap={3} hAlign="between" vAlign="center">
+    <small aria-hidden="true">{label}</small>
+    <HStack className="score-timing-control" gap={1} hAlign="end" vAlign="center">{children}</HStack>
+  </HStack>;
 }

@@ -215,6 +215,8 @@ test('macOS 上 ⌥ 加字母在输入框里是打字符，不触发快捷键；
 // 快捷键之间、快捷键与弹窗 / 菜单 / 输入法之间不互相抢键：同一次按键只做一件事，按键归焦点所在的地方。
 
 const pickerTitle = '选择参考音频';
+// 模型和推理引擎都已就绪：按生成时只差参考音频，直接打开声音选择。
+const ready = { models: [{ id: 'index-2.5-q8', path: 'index-2.5-q8', managed: true }], runtimePath: 'runtime', runtimeBackend: 'cpu', runtimeVersion: 'v9.0.0' };
 
 async function configureAI(page: Page) {
   await page.getByTestId('nav-settings').click();
@@ -226,6 +228,7 @@ async function configureAI(page: Page) {
 }
 
 test('Ocho 输入框里按 ⌘↩ / Ctrl+Enter 只发送消息，不会同时开始生成；正文里按照常生成', async ({ page }) => {
+  await seedState(page, Object.assign(emptyState(), ready));
   await page.goto('/');
   await configureAI(page);
   await page.getByTestId('nav-new').click();
@@ -247,7 +250,7 @@ test('Ocho 输入框里按 ⌘↩ / Ctrl+Enter 只发送消息，不会同时开
 });
 
 test('时间线作品：弹窗里的空格与 ⌘↩ / Ctrl+Enter 不穿透到时间线和生成，空格按下的是聚焦的按钮', async ({ page }) => {
-  const state = emptyState();
+  const state = Object.assign(emptyState(), ready);
   const draft = state.drafts[0];
   draft.text = '银行需要核对资料。';
   state.history = [{ id: '1'.repeat(32), title: '片段 A', fileName: 'timeline.wav', createdAt: '2026-09-27T10:00:00Z', duration: 2, settings: draft }];

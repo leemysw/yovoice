@@ -2,12 +2,33 @@ import { test, expect } from '@playwright/test';
 import { seedState } from './seed';
 import { emptyState } from '../src/shared/workbench';
 
-async function openModel(page: Parameters<typeof seedState>[0], modelId: string, patch: Partial<ReturnType<typeof emptyState>['drafts'][number]> = {}) {
-  const state = emptyState();
+async function openModel(page: Parameters<typeof seedState>[0], modelId: string, patch: Partial<ReturnType<typeof emptyState>['drafts'][number]> = {}, install: Partial<ReturnType<typeof emptyState>> = {}) {
+  const state = Object.assign(emptyState(), install);
   Object.assign(state.drafts[0], { modelId, text: '测试正文。' }, patch);
   await seedState(page, state);
   await page.goto('/');
 }
+
+// 模型和推理引擎都已就绪。
+const engineReady = { runtimePath: 'runtime', runtimeBackend: 'cpu', runtimeVersion: 'v9.0.0' };
+const ready = (modelId: string) => ({ ...engineReady, models: [{ id: modelId, path: modelId, managed: true }] });
+
+test('生成前先补模型、再装引擎，最后才要参考音频，按钮下方写明缺什么', async ({ page }) => {
+  const gap = page.locator('.generation-gap'), generate = page.getByRole('button', { name: '生成语音', exact: true });
+  await openModel(page, 'xtts-v2-q8');
+  await expect(gap).toContainText('先下载模型，才能生成');
+  await expect(gap).toContainText('XTTS');
+  await generate.click();
+  await expect(page.getByRole('tab', { name: '语音模型', exact: true, selected: true })).toBeVisible();
+  await openModel(page, 'xtts-v2-q8', {}, { models: ready('xtts-v2-q8').models });
+  await expect(gap).toContainText('先安装推理引擎，才能生成');
+  await gap.getByRole('button', { name: '安装', exact: true }).click();
+  await expect(page.getByRole('tab', { name: '推理引擎', exact: true, selected: true })).toBeVisible();
+  await openModel(page, 'xtts-v2-q8', {}, ready('xtts-v2-q8'));
+  await expect(gap).toHaveCount(0);
+  await generate.click();
+  await expect(page.getByRole('dialog').getByRole('heading', { name: '选择参考音频', exact: true })).toBeVisible();
+});
 
 test('Voxtral 按语言分组选择内置音色', async ({ page }) => {
   await openModel(page, 'voxtral-tts-4b-q8');
@@ -38,7 +59,7 @@ test('Plapre 在内置音色和克隆之间切换', async ({ page }) => {
 
 test('XTTS 提供 15 种语言（不含日语、韩语）且缺少参考音频时先打开选择器', async ({ page }) => {
   // 从其他模型切换过来时语言为 auto，XTTS 按简体中文显示。
-  await openModel(page, 'xtts-v2-q8', { synthesisLanguage: 'auto' });
+  await openModel(page, 'xtts-v2-q8', { synthesisLanguage: 'auto' }, ready('xtts-v2-q8'));
   const language = page.getByRole('combobox', { name: '语言', exact: true });
   await expect(language).toContainText('简体中文');
   await language.click();

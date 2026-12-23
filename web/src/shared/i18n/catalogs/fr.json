@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Gérer les modèles…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Téléchargez le modèle pour générer"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Téléchargez la banque de sons pour le rendu"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Installez le moteur d’inférence pour générer"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Mettez à jour le moteur d’inférence pour générer"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Nécessite {version} ou ultérieur"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Installer"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Longueur maximale de génération"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Ajouter une réplique"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Commencez par la première réplique"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Vous pouvez aussi importer un livre et le découper en chapitres et en rôles, ou importer des sous-titres en gardant leurs temps."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Écrire la première réplique"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Voix personnalisée"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Non généré"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Généré"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "À mettre à jour"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Ce modèle nécessite le moteur d’inférence {version} ou ultérieur. Mettez à jour le moteur dans les Paramètres."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "La génération musicale nécessite le moteur d’inférence {version} ou ultérieur."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Mettre à jour le moteur"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Kit de batterie"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Durée {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Des notes à la musique"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Écrivez chaque partie sous forme de notes en mesures et en temps, puis faites le rendu d’un mixage avec pistes séparées. Importez un MIDI ou une partition écrite par un agent, ou partez de l’exemple."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importez un fichier MIDI ou une partition, choisissez un instrument par voix, puis générez le mixage et les pistes. Vous pouvez aussi voir l’exemple ou demander à Ocho d’en écrire une."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Demander à Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Utiliser l’exemple"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Banque de sons"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Le rendu nécessite la banque de sons ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Comme détecté"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Déduit des notes. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu'à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d'origine et remplace les modifications de notes ; Annuler les rétablit."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Ajuster"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "posé sur un seul tempo"
@@ -2455,6 +2482,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "interprétations"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "« {text} »"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "interprétation"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "durée"
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Lecture en cours · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Ouvrir {name} dans Lecture en cours"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Fermer Lecture en cours"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Écouter"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Son de l’écoute"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Préparation de l’écoute…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Chante de nouvelles paroles sur la mélodie d’origine avec une voix de référence · chinois et anglais · licence avec attribution, plus les conditions de la Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Repéré à l’écoute de la chanson d’origine. Si les mesures sonnent faux, essayez le tempo divisé ou doublé, puis déplacez la barre jusqu’à ce que le premier temps tombe sur le temps fort. Ajuster relit la transcription d’origine et remplace les modifications de notes ; Annuler les rétablit."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Pour des temps et des mesures plus précis, téléchargez Beat This! dans Modèles, dans les Réglages. Il sera ensuite utilisé automatiquement."

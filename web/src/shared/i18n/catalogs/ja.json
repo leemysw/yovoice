@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "モデルを管理…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "モデルをダウンロードすると生成できます"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "サウンドフォントをダウンロードするとレンダリングできます"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "推論エンジンをインストールすると生成できます"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "推論エンジンを更新すると生成できます"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "{version} 以降が必要です"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "インストール"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "最大生成長"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "行を追加"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "最初のセリフから始めましょう"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "小説を取り込んで章と役に分けたり、字幕を取り込んで元の時間のまま吹き替えたりもできます。"
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "最初のセリフを書く"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "カスタムボイス"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "未生成"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "生成済み"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "要更新"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "このモデルには推論エンジン {version} 以降が必要です。設定でエンジンを更新してください。"
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "音楽生成には推論エンジン {version} 以降が必要です。"
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "エンジンを更新"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "ドラムキット"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "長さ {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "音符を音楽に"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "各パートの音符を小節と拍で書き、ステム付きのミックスをレンダリングします。MIDI やエージェントが書いた楽譜を読み込むことも、例から始めることもできます。"
+  "@yovoice.score.startHint": {
+    "defaultMessage": "MIDI や楽譜を読み込み、パートごとに楽器を選ぶと、ミックスとステムを書き出せます。サンプルを見たり、Ocho に書いてもらうこともできます。"
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho に書いてもらう"
   },
   "@yovoice.score.example": {
     "defaultMessage": "例を使う"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "サウンドフォント"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "レンダリングにはサウンドフォント（{size}）が必要です。"
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "テンポ（BPM）"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "検出どおり"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "拍は音符から推定しています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "調整"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "一定のテンポで配置"
@@ -2454,6 +2481,12 @@
     "defaultMessage": "未保存の変更"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "スタイル"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "「{text}」"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "スタイル"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "再生中 · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "{name} を再生画面で開く"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "再生画面を閉じる"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "試聴"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "試聴の音色"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "試聴を作成中…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "元のメロディーを参照音声の声で新しい歌詞で歌う · 中国語と英語 · 表示ライセンス、Stability AI コミュニティライセンス条項を含む"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "拍は元の曲から聴き取っています。小節がずれて感じるときは、テンポを半分か倍にしてから、1 拍目が強拍に来るまで小節線を動かしてください。調整すると元の採譜を読み直し、音符の編集は置き換わります（元に戻すで復元できます）。"
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "拍と小節をより正確にするには、設定のモデルから Beat This! をダウンロードしてください。以後は自動で使われます。"

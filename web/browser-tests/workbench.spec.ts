@@ -1,4 +1,4 @@
-import { openProjectHistory } from './project-actions';
+import { deleteFromHistory, openProjectHistory } from './project-actions';
 import { seedState } from './seed';
 import { emptyState, type ModelPackage } from '../src/shared/workbench';
 import catalogFile from '../../internal/catalog/catalog.json' with { type: 'json' };
@@ -267,7 +267,7 @@ test('语音生成只有历史生成：工具栏进入历史页，试听不改�
   await rows.nth(1).getByRole('button', { name: '试听旧版正文', exact: true }).click();
   await expect(rows.locator('audio[src]')).toHaveCount(1);
   await expect(rows.nth(1).locator('audio[src]')).toHaveCount(1);
-  await rows.first().getByRole('button', { name: `删除音频${draft.title}`, exact: true }).click();
+  await deleteFromHistory(page, rows.first());
   await page.getByRole('button', { name: '取消', exact: true }).click();
   await expect(rows).toHaveCount(3);
   // 生成结果连同当时的参数一起存为角色：角色编辑器带着名称、模型和语速打开，保存后进入我的声音。
@@ -279,7 +279,7 @@ test('语音生成只有历史生成：工具栏进入历史页，试听不改�
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1') ?? '{}').characters?.map((c: { name: string; settings: { speed: number } }) => `${c.name}:${c.settings.speed}`))).toEqual([`${draft.title}:0.8`]);
   await page.getByTestId('nav-text').click();
   await openProjectHistory(page);
-  await rows.first().getByRole('button', { name: `删除音频${draft.title}`, exact: true }).click();
+  await deleteFromHistory(page, rows.first());
   await page.getByRole('button', { name: '删除音频', exact: true }).click();
   await expect(rows).toHaveCount(2);
   await expect(page.locator('.history-item audio[src]')).toHaveCount(0);

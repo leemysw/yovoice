@@ -1,4 +1,4 @@
-import { openProjectHistory, saveAsCharacter } from './project-actions';
+import { deleteFromHistory, openProjectHistory, saveAsCharacter } from './project-actions';
 import { seedState } from './seed';
 import { test, expect, type Page } from '@playwright/test';
 import { emptyState, synthesisSettings } from '../src/shared/workbench';
@@ -131,7 +131,7 @@ test('从生成记录保存参考音频，删除生成记录后仍保留素材�
   await expect(dialog).toHaveCount(0);
   await page.locator('.recent-projects .project-link').first().click();
   await openProjectHistory(page);
-  await page.getByRole('button', { name: /删除.*历史旁白/ }).click();
+  await deleteFromHistory(page, page.locator('.history-item').first());
   await dialog.getByRole('button', { name: /删除/ }).click();
   await page.getByTestId('nav-characters').click();
   await page.getByRole('tab', { name: '参考音频', exact: true }).click();

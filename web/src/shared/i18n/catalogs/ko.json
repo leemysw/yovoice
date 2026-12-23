@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "모델 관리…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "모델을 다운로드해야 생성할 수 있습니다"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "사운드 폰트를 다운로드해야 렌더링할 수 있습니다"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "추론 엔진을 설치해야 생성할 수 있습니다"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "추론 엔진을 업데이트해야 생성할 수 있습니다"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "{version} 이상 필요"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "설치"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "최대 생성 길이"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "줄 추가"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "첫 대사부터 시작하세요"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "소설을 가져와 장과 역할로 나누거나, 자막을 가져와 원래 시간에 맞춰 더빙할 수도 있습니다."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "첫 대사 쓰기"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "사용자 지정 음성"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "생성 안 됨"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "생성됨"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "업데이트 필요"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "이 모델에는 추론 엔진 {version} 이상이 필요합니다. 설정에서 엔진을 업데이트하세요."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "음악 생성에는 추론 엔진 {version} 이상이 필요합니다."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "엔진 업데이트"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "드럼 키트"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "길이 {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "음표를 음악으로"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "각 파트를 마디와 박 단위의 음표로 작성한 다음, 스템이 포함된 믹스 트랙으로 렌더링하세요. MIDI나 에이전트가 작성한 악보를 가져오거나 예시로 시작할 수 있습니다."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "MIDI나 악보를 가져와 성부마다 악기를 고르면 믹스와 스템을 렌더링할 수 있습니다. 예제를 살펴보거나 Ocho에게 써 달라고 해도 됩니다."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ocho에게 맡기기"
   },
   "@yovoice.score.example": {
     "defaultMessage": "예시 사용"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "사운드 폰트"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "렌더링하려면 사운드 폰트({size})가 필요합니다."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "템포 (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "감지한 대로"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "박자는 음표에서 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "조정"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "한 템포로 배치"
@@ -2454,6 +2481,12 @@
     "defaultMessage": "저장하지 않은 변경 사항"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "연기"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "연기"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "지금 재생 중 · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "지금 재생 중에서 {name} 열기"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "지금 재생 중 닫기"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "미리 듣기"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "미리 듣기 음색"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "미리 듣기 만드는 중…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "원곡 멜로디에 참조 음색으로 새 가사를 부름 · 중국어와 영어 · 저작자 표시 라이선스, Stability AI 커뮤니티 라이선스 조항 포함"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "박자는 원곡을 듣고 찾았습니다. 마디가 어색하면 템포를 절반이나 두 배로 바꿔 본 뒤, 첫 박이 강박에 오도록 마디선을 옮기세요. 조정하면 원본 채보를 다시 읽어 음표 편집이 바뀌며, 실행 취소로 되돌릴 수 있습니다."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "박자와 마디를 더 정확하게 하려면 설정의 모델에서 Beat This!를 다운로드하세요. 이후 자동으로 사용됩니다."

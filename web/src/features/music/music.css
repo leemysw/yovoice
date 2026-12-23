@@ -35,6 +35,10 @@
   /* 风格包一行一个：名称链到模型页，说明与许可在下面，下载时显示进度。 */
   /* 音乐作品：创作区可滚动；版本在“版本记录”里，播放页使用版本封面。 */
   .music-editor { flex: 1; min-height: 0; overflow-y: auto; padding-block: var(--spacing-4) var(--spacing-6); padding-inline-end: var(--spacing-4); }
+  /* 歌词是这一页的主角：窗口有多高就占多高，放不下时整页滚动。 */
+  .music-editor > .music-block:has(.music-lyrics) { flex: 1 0 auto; }
+  .music-block .astryx-field:has(.music-lyrics), .music-block .astryx-field:has(.music-lyrics) > *, .music-block .music-lyrics > textarea { flex: 1 0 auto; }
+  .music-block .music-lyrics { display: flex; flex-direction: column; flex: 1 0 auto; align-self: stretch; }
   .music-editor h2 { font-size: var(--app-ui-font); }
   .music-tag.astryx-button { border-radius: var(--radius-full); }
   /* 长标签（如“展开”里的整句描述）不撑出检查器：最宽到面板宽度，文字换行，药丸随之变高。 */

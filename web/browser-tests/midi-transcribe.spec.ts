@@ -50,13 +50,18 @@ test('转为 MIDI 先选选项并记住；编曲页的节拍面板可改速度�
   await studio.getByRole('button', { name: '关闭', exact: true }).click();
   const panel = page.getByRole('group', { name: '节拍与小节' });
   await expect(panel).toContainText('♩=100 · 4/4 · 速度跟随录音');
+  // 平时只有一行检测结果，点“调整”才展开设置。
+  await expect(panel.getByRole('combobox')).toHaveCount(0);
+  await panel.getByRole('button', { name: '调整', exact: true }).click();
   await expect(panel.getByRole('combobox', { name: '对齐节拍' })).toContainText('十六分音符');
   await expect(panel.getByRole('combobox', { name: '对齐力度' })).toContainText('100%');
 
   // 演奏忽快忽慢时可以改成整首一个速度，再切回来。
-  await panel.getByRole('radio', { name: '一个速度', exact: true }).click();
+  await panel.getByRole('combobox', { name: '速度变化' }).click();
+  await page.getByRole('option', { name: '一个速度' }).click();
   await expect(panel).toContainText('♩=100 · 4/4 · 按一个速度排');
-  await panel.getByRole('radio', { name: '跟着演奏', exact: true }).click();
+  await panel.getByRole('combobox', { name: '速度变化' }).click();
+  await page.getByRole('option', { name: '跟着演奏' }).click();
   await expect(panel).toContainText('♩=100 · 4/4 · 速度跟随录音');
 
   await page.screenshot({ path: testInfo.outputPath('score-timing.png') });

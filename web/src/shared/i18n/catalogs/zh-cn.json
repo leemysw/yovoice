@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "管理模型…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "先下载模型，才能生成"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "先下载音色库，才能渲染"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "先安装推理引擎，才能生成"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "先更新推理引擎，才能生成"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "需要 {version} 或更高版本"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "安装"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "最大生成长度"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "新增台词"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "从第一句台词开始"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "也可以导入小说，分好章节和角色；或者导入字幕，按原来的时间配音。"
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "写第一句"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "自定义声音"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "未生成"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "已生成"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "待更新"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "该模型需要 {version} 及以上的推理内核，请在设置中更新内核。"
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "音乐生成需要 {version} 及以上的推理内核。"
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "更新内核"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "鼓组"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "时长 {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "把音符变成配乐"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "按小节和拍写下每个声部的音符，渲染出混音和分轨。可以导入 MIDI 或 Agent 写好的乐谱，也可以从示例开始。"
+  "@yovoice.score.startHint": {
+    "defaultMessage": "导入 MIDI 或乐谱，给每个声部选好乐器，就能渲染出混音和分轨。也可以先看看示例，或让 Ocho 写一段。"
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "让 Ocho 写"
   },
   "@yovoice.score.example": {
     "defaultMessage": "填入示例"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "音色库"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "渲染需要先下载音色库（{size}）。"
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "速度（BPM）"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "按检测结果"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "节拍是从音符里找出来的。小节感觉不对时，先试试速度减半或加倍，再移动小节线，直到第一拍落在重拍上。调整会重新读取原始转写，覆盖对音符的修改；撤销可以找回。"
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "调整"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "按一个速度排"
@@ -2454,6 +2481,12 @@
     "defaultMessage": "有未保存的更改"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "种演绎"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "「{text}」"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "种演绎"
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "{title} · 播放页"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "在播放页打开 {name}"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "关闭播放页"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "试听"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "试听音色"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "正在渲染试听…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "按原旋律用参考音色唱新歌词 · 中文和英文 · 署名许可，另含 Stability AI 社区许可条款"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "节拍是从原曲里听出来的。小节感觉不对时，先试试速度减半或加倍，再移动小节线，直到第一拍落在重拍上。调整会重新读取原始转写，覆盖对音符的修改；撤销可以找回。"
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "想让节拍和小节更准，可以在设置的模型里下载 Beat This!，之后会自动使用。"

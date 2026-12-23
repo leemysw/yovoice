@@ -3,13 +3,34 @@
 @layer app {
   /* 编曲作品：音块总览用深底发光块呈现每个声部，声部表按角色色点区分。 */
   .score-editor { flex: 1; min-height: 0; overflow-y: auto; padding-block: var(--spacing-4) var(--spacing-6); padding-inline-end: var(--spacing-4); }
-  .score-editor h2 { font-size: var(--app-ui-font); }
-  .score-summary { color: var(--app-muted); font-family: var(--font-family-code); font-variant-numeric: tabular-nums; }
+  .score-editor > :not(.score-panorama) { flex-shrink: 0; }
+  .score-editor-title { font-size: var(--app-ui-font); }
+  .score-summary { color: var(--app-muted); font-variant-numeric: tabular-nums; }
+  /* 全曲图景：占满编辑区剩下的高度，高度不够时自动留白。两层同样的画，上层按播放进度裁开，播放时下层变淡。 */
+  .score-panorama { position: relative; flex: 1 1 0; min-height: 0; }
+  .score-panorama canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .score-panorama canvas:first-child { opacity: 0; transition: opacity var(--duration-medium) var(--ease-standard); }
+  .score-panorama[data-started="true"] canvas:first-child { opacity: .32; }
+  .score-panorama[data-seekable="true"] { cursor: pointer; }
+  .score-panorama-colors { position: absolute; visibility: hidden; }
+  .score-panorama-colors i { color: var(--role); transition: none; }
   /* 转出乐谱的节拍与小节：浅底面板，控件一行排开，窄时换行。 */
-  .score-timing { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
+  .score-timing { padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); }
+  .score-timing:has([aria-expanded="true"]) { padding-block-end: var(--spacing-4); }
   .score-timing[aria-busy="true"] { opacity: .7; transition: opacity var(--duration-fast) var(--ease-standard); }
   .score-timing small { color: var(--app-muted); }
-  .score-empty { padding: var(--spacing-8) var(--spacing-4); border-radius: var(--radius-container); background: var(--app-surface); color: var(--app-muted); text-align: center; line-height: 1.8; }
+  .score-timing-chevron { transition: transform var(--duration-fast) var(--ease-standard); }
+  [aria-expanded="true"] .score-timing-chevron { transform: rotate(180deg); }
+  /* 展开后左右两列，窗口窄时叠成一列；每行名称在左、控件在右，控件都一样宽。 */
+  .score-timing-columns, .score-timing > small { padding-inline-end: var(--spacing-2); }
+  .score-timing-columns { gap: var(--spacing-2) var(--spacing-8); }
+  .score-timing-columns > * { flex: 1 1 calc(var(--spacing-10) * 6); min-width: 0; }
+  .score-timing-row { min-height: var(--spacing-8); }
+  .score-timing-control { flex: 0 1 calc(var(--spacing-10) * 4); min-width: 0; }
+  .score-timing-control > small { flex: 1; text-align: center; }
+  /* 速度夹在减半、加倍两个按钮中间，只占剩下的宽度。 */
+  .score-timing-control > :not(:only-child):not(button, small) { flex: 1 1 0; width: 0; min-width: 0; }
+  .score-timing-control input[inputmode], .score-timing-control input[type="number"] { min-width: 0; font-size: var(--app-small-font); text-align: center; }
   .score-arrangement[data-readonly] .score-track-head > .score-role-dot { flex: none; margin-inline: var(--spacing-1); }
   /* 编曲轨道视图：单行轨头固定宽度，轨道向右延伸贴紧检查器，右侧音块与段落标尺共用时间轴。 */
   /* 轨道区放在底部全宽面板里，与下方播放器同宽，横向贯穿检查器下方。 */
@@ -20,20 +41,22 @@
   .score-playhead::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--spacing-1)); width: var(--spacing-2); height: var(--spacing-2); background: var(--app-ink); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
   .score-ruler[data-seekable="true"] { cursor: pointer; }
   .score-track-head { position: sticky; left: 0; z-index: 3; background: var(--app-white); }
-  .score-ruler-row .score-track-head { background: var(--app-surface); z-index: 5; }
+  .score-ruler-row .score-track-head { z-index: 5; }
   .score-track[aria-current="true"] .score-track-head { background: var(--app-surface); }
-  .score-ruler-row { position: sticky; top: 0; z-index: 4; border-bottom: var(--border-width) solid var(--app-line); background: var(--app-surface); }
+  .score-ruler-row { position: sticky; top: 0; z-index: 4; border-bottom: var(--border-width) solid var(--app-line); background: var(--app-white); }
   .score-track-head { flex: none; width: var(--score-head); min-width: 0; padding: var(--spacing-1) var(--spacing-2); border-right: var(--border-width) solid var(--app-line); }
   .score-ruler-head { justify-content: space-between; color: var(--app-muted); padding-inline-end: var(--spacing-1); min-height: var(--spacing-8); font-size: var(--app-small-font); }
   .score-ruler-head .track-zoom { border-left: none; padding-left: 0; font-size: var(--app-small-font); }
   .score-ruler-head .track-zoom button:nth-child(2) { min-width: var(--spacing-8); font-size: var(--app-small-font); }
-  .score-ruler-total { font-family: var(--app-mono); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
-  .score-ruler { min-width: 0; }
-  .score-ruler-section { flex-basis: 0; min-width: 0; padding: var(--spacing-1) var(--spacing-2); border-left: var(--border-width) solid var(--app-line); overflow: hidden; white-space: nowrap; }
-  .score-ruler-section:first-child { border-left: none; }
-  .score-ruler-section[data-odd="true"] { background: color-mix(in srgb, var(--app-line) 35%, transparent); }
-  .score-ruler-section b { font-size: var(--app-small-font); overflow: hidden; text-overflow: ellipsis; }
-  .score-ruler-section small { overflow: hidden; text-overflow: ellipsis; color: var(--app-muted); font-family: var(--app-mono); font-variant-numeric: tabular-nums; }
+  .score-ruler { min-width: 0; justify-content: end; }
+  .score-ruler-sections { height: var(--spacing-6); }
+  .score-ruler-section { flex-basis: 0; min-width: 0; padding-inline: var(--spacing-2); border-left: var(--border-width) solid var(--app-line); overflow: hidden; white-space: nowrap; }
+  .score-ruler-section:first-child { border-left: none; padding-inline-start: var(--spacing-1); }
+  .score-ruler-section b { font-size: var(--app-small-font); font-weight: var(--font-weight-medium); overflow: hidden; text-overflow: ellipsis; }
+  .score-ruler-section small { color: var(--app-muted); font-variant-numeric: tabular-nums; }
+  /* 小节号：左边一道短线正对小节线。 */
+  .score-ruler-bars { position: relative; height: var(--spacing-5); overflow: hidden; }
+  .score-ruler-bars small { position: absolute; bottom: 0; padding-inline-start: var(--spacing-1); border-inline-start: var(--border-width) solid var(--color-border-emphasized); color: var(--app-muted); font-size: var(--font-size-xs); line-height: var(--spacing-4); font-variant-numeric: tabular-nums; }
   .score-track {
     --role: var(--color-icon-gray);
     color: var(--role);
@@ -48,46 +71,41 @@
   .score-track:hover { background: color-mix(in srgb, var(--app-surface) 60%, transparent); }
   .score-track[aria-current="true"] { background: var(--app-surface); }
   .score-track[aria-current="true"] .score-track-head { box-shadow: inset calc(var(--border-width) * 3) 0 0 var(--role); }
-  .score-track .score-track-head { color: var(--app-ink); min-height: var(--spacing-8); }
+  .score-track .score-track-head { color: var(--app-ink); min-height: var(--spacing-10); }
   /* 左侧轨头声部名称：小字号与下方音轨保持一致（12px），紧凑秀气。 */
   .score-track-name { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--app-small-font); font-weight: var(--font-weight-medium); line-height: 1.2; }
-  .score-drum-kit { flex: none; box-sizing: content-box; width: var(--spacing-4); height: var(--spacing-4); padding-inline: var(--spacing-1) var(--spacing-5); color: var(--app-muted); }
+  .score-drum-kit { flex: none; box-sizing: content-box; width: var(--spacing-4); height: var(--spacing-4); padding-inline: var(--spacing-1); color: var(--app-muted); }
   .score-track-head .score-mute.astryx-button { flex: none; width: var(--spacing-6); min-width: var(--spacing-6); height: var(--spacing-6); padding: 0; color: var(--app-muted); }
   .score-track[data-muted="true"] .score-mute.astryx-button { color: var(--color-icon-red, var(--app-muted)); }
   .score-role-button { flex: none; color: var(--role); }
   .score-track-head .score-role-button.astryx-button { width: var(--spacing-5); min-width: var(--spacing-5); height: var(--spacing-5); padding: 0; }
-  /* 单行轨头空间有限：不显示电平单位（悬停提示和读屏标签仍有），字号对齐下方音轨。 */
-  .score-track .number-field.compact small { display: none; }
+  /* 电平推子：细轨道，已到的部分用声部颜色；圆钮在指到、选中或聚焦这一行时出现。 */
+  .score-level { appearance: none; flex: none; width: calc(var(--spacing-10) + var(--spacing-1)); height: var(--spacing-4); margin: 0 var(--spacing-1) 0 var(--spacing-0-5); background: linear-gradient(to right, var(--role) var(--level), var(--app-line) var(--level)) center / 100% calc(var(--border-width) * 3) no-repeat; border-radius: var(--radius-full); cursor: pointer; }
+  .score-level::-webkit-slider-thumb { appearance: none; width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--role); opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+  .score-track:is(:hover, [aria-current="true"], :focus-within) .score-level::-webkit-slider-thumb { opacity: 1; }
+  .score-level:focus-visible { outline: calc(var(--border-width) * 2) solid var(--app-wave); outline-offset: var(--border-width); }
+  .score-track[data-muted="true"] .score-level { opacity: .4; }
   .score-role-dot { fill: var(--role); stroke: var(--role); width: var(--spacing-3); height: var(--spacing-3); }
   .score-lane { position: relative; flex: 1; min-width: 0; align-self: stretch; transition: opacity var(--duration-medium) var(--ease-standard); }
   .score-lane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-top: 0 solid var(--app-line); }
   .score-track[data-muted="true"] .score-lane { opacity: .25; }
   .score-track[data-muted="true"] .score-role-button .score-role-dot { fill: transparent; }
-  .score-arrangement [data-role="melody"] { --role: var(--color-icon-orange); }
-  .score-arrangement [data-role="piano"] { --role: var(--color-icon-blue); }
-  .score-arrangement [data-role="strings"] { --role: var(--color-icon-purple); }
-  .score-arrangement [data-role="bass"] { --role: var(--color-icon-teal); }
-  .score-arrangement [data-role="drums"] { --role: var(--color-icon-pink); }
-  .score-arrangement [data-role="pad"] { --role: var(--color-icon-green); }
-  .score-arrangement [data-role="arp"] { --role: var(--color-icon-yellow); }
-  .score-arrangement [data-role="other"] { --role: var(--color-icon-gray); }
-  .score-track .number-field.compact { gap: var(--spacing-0-5); color: var(--app-muted); flex: none; font-size: var(--app-small-font); }
-  .score-track .number-field.compact input {
-    width: calc(var(--spacing-8) - var(--spacing-1));
-    min-height: var(--spacing-6);
-    padding: 0 var(--spacing-0-5);
-    background: transparent;
-    border-color: transparent;
-    font-size: var(--app-small-font);
-    font-variant-numeric: tabular-nums;
-    appearance: textfield;
-    transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
-  }
-  .score-track .number-field.compact input::-webkit-inner-spin-button { display: none; }
-  .score-track .number-field.compact input:hover, .score-track .number-field.compact input:focus { background: var(--app-white); border-color: var(--app-line); }
-  .score-track-head > .astryx-field { flex: none; width: var(--spacing-10); min-width: 0; }
+  /* 声部颜色：浅色主题的图标色很深，彼此分不清，和边框色调匀（与故事的说话人颜色同一做法）。 */
+  :is(.score-arrangement, .score-panorama) [data-role="melody"] { --role: var(--color-icon-orange); }
+  :is(.score-arrangement, .score-panorama) [data-role="piano"] { --role: color-mix(in srgb, var(--color-icon-blue) 60%, var(--color-border-blue)); }
+  :is(.score-arrangement, .score-panorama) [data-role="strings"] { --role: color-mix(in srgb, var(--color-icon-purple) 60%, var(--color-border-purple)); }
+  :is(.score-arrangement, .score-panorama) [data-role="bass"] { --role: color-mix(in srgb, var(--color-icon-teal) 60%, var(--color-border-teal)); }
+  :is(.score-arrangement, .score-panorama) [data-role="drums"] { --role: color-mix(in srgb, var(--color-icon-pink) 60%, var(--color-border-pink)); }
+  :is(.score-arrangement, .score-panorama) [data-role="pad"] { --role: color-mix(in srgb, var(--color-icon-green) 60%, var(--color-border-green)); }
+  :is(.score-arrangement, .score-panorama) [data-role="arp"] { --role: color-mix(in srgb, var(--color-icon-yellow) 60%, var(--color-border-yellow)); }
+  :is(.score-arrangement, .score-panorama) [data-role="other"] { --role: color-mix(in srgb, var(--color-icon-gray) 70%, var(--color-background-surface)); }
+  .score-track-head > .astryx-field { flex: none; width: var(--spacing-6); min-width: 0; }
   .score-track-head .score-instrument.astryx-selector { min-width: 0; min-height: var(--spacing-6); padding: 0 var(--spacing-1); gap: var(--spacing-0-5); color: var(--app-muted); }
   .score-instrument > button { flex: none; min-width: 0; padding: 0; }
+  /* 图标本身就是音色按钮，不留下拉箭头的位置；指到这一行时图标变深。 */
+  .score-track-head .score-instrument .astryx-selector-indicator-icon { display: none; }
+  .score-track:is(:hover, :focus-within) .score-instrument { color: var(--app-ink); }
+  .score-key input { width: calc(var(--spacing-10) * 3); }
   @media (prefers-reduced-motion: reduce) {
     .score-track { animation: none; }
   }

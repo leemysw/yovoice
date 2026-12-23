@@ -2,7 +2,7 @@
 import { draftCopy } from '../i18n/draft-copy';
 import { seedLocale, type UiLocale } from '../i18n/locale';
 import { stableJSON } from './format';
-import type { Character, CharacterPerformance, Draft, Generation, ProjectPage, Score, State, SubtitleCue, SynthesisSettings } from './types';
+import type { Character, CharacterPerformance, Draft, Generation, ProjectPage, Score, State, SubtitleCue, SubtitleDocument, SynthesisSettings } from './types';
 
 // 旧字幕作品沿用原始数据，统一归入故事。
 export const projectKind = (draft: Draft): ProjectPage => draft.kind === 'music' || draft.kind === 'score' || draft.kind === 'sfx' ? draft.kind : draft.subtitles || draft.kind === 'story' || draft.kind === 'subtitle' ? 'story' : 'text';
@@ -27,6 +27,12 @@ export function cueAudioStatus(draft: Draft, history: Generation[], cue: Subtitl
   if (!generation) return 'missing';
   return generation.settings.text === cue.text && generation.segment?.speakerId === cue.speakerId && stableJSON(comparableSettings(synthesisSettings(generation.settings))) === stableJSON(comparableSettings(cueSettings(draft, cue))) ? 'ready' : 'stale';
 }
+
+/** 说话人在故事里的颜色（0–5，按出场顺序轮用），台词的圆点、头像底色和时间线波形都用它；找不到说话人时为 undefined。 */
+export const speakerVoice = (document: SubtitleDocument | undefined, speakerId: string | undefined): number | undefined => {
+  const index = document?.speakers.findIndex(speaker => speaker.id === speakerId) ?? -1;
+  return index < 0 ? undefined : index % 6;
+};
 
 /** 标题为空或仍是任一界面语言的“未命名作品”时视为尚未命名，AI 写作可以顺带起名。 */
 export const isUntitled = (title: string) => !title.trim() || Object.values(draftCopy).some(copy => copy.untitled === title.trim());

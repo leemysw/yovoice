@@ -81,6 +81,15 @@
   .astryx-button[data-size="sm"] svg { width: calc(var(--spacing-3) + var(--spacing-0-5)); height: calc(var(--spacing-3) + var(--spacing-0-5)); flex-shrink: 0; }
   .astryx-button[data-size="md"] svg, .astryx-button:not([data-size]) svg { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; }
   .astryx-dropdown-menu-item svg, [role="menuitem"] svg, [role="menu"] svg { width: var(--spacing-4); height: var(--spacing-4); flex-shrink: 0; stroke-width: 1.5; }
+  /* 说话人的颜色：台词圆点和时间线波形共用，头像底色是同色系的浅色（seeded-avatar）。浅色主题的图标色很深，小圆点上分不清，和边框色调匀。 */
+  [data-voice="0"] { --app-voice: var(--color-icon-orange); }
+  [data-voice="1"] { --app-voice: color-mix(in srgb, var(--color-icon-blue) 60%, var(--color-border-blue)); }
+  [data-voice="2"] { --app-voice: color-mix(in srgb, var(--color-icon-teal) 60%, var(--color-border-teal)); }
+  [data-voice="3"] { --app-voice: color-mix(in srgb, var(--color-icon-purple) 60%, var(--color-border-purple)); }
+  [data-voice="4"] { --app-voice: color-mix(in srgb, var(--color-icon-pink) 60%, var(--color-border-pink)); }
+  [data-voice="5"] { --app-voice: color-mix(in srgb, var(--color-icon-green) 60%, var(--color-border-green)); }
+  /* 搜索框的放大镜和按钮图标一样大，颜色退到辅助文字一档。 */
+  .astryx-text-input > .lucide { flex-shrink: 0; width: var(--spacing-4); height: var(--spacing-4); color: var(--app-muted); }
   .astryx-text-area-control { border: 0; background: var(--app-surface); border-radius: var(--radius-container); padding: var(--spacing-3); resize: none; box-shadow: none; }
   .astryx-text-area textarea { line-height: 1.8; font-family: var(--app-font); font-size: var(--app-ui-font); }
   .astryx-segmented-control { width: 100%; padding: calc(var(--spacing-1) / 2); border-radius: var(--radius-element); background: var(--app-surface); border: var(--border-width) solid var(--app-line); }

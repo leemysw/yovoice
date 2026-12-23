@@ -5,7 +5,8 @@ import { VStack } from '@astryxdesign/core/Layout';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { AudioWaveform, BookOpen, Copy, FileMusic, FileText, FolderInput, History, Mic, MoreHorizontal, Music, Pencil, Plus, Trash2 } from 'lucide-react';
+import { AudioWaveform, BookOpen, Copy, FileText, FolderInput, History, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
+import { projectIcons } from '../../shared/ui/project-icons';
 import { AppDialog } from '../../shared/ui/app-dialog';
 import { createDraft, formatTime, projectKind, type Draft, type Feature, type UiLocale } from '../../shared/workbench';
 import { call, isDesktop } from '../../shared/lib/client';
@@ -24,6 +25,7 @@ import { markTransitionSource } from '../../shared/lib/view-transition';
 import { useHotkeyAria, useHotkeyText, withHotkey } from '../../shared/hotkeys/hotkeys';
 
 type ProjectKind = 'text' | 'story' | 'music' | 'score' | 'sfx';
+const kindIcon = (kind: ProjectKind) => { const Icon = projectIcons[kind]; return <Icon className="project-menu-icon" strokeWidth={1.5} />; };
 interface NewProjectOptions {
   locale: UiLocale; modelId?: string;
   // 按作品类型给出默认模型（优先已下载的），不给时用各类型的内置默认。
@@ -94,12 +96,12 @@ export function NewProject({ locale, modelId, modelFor, create, onError, button,
     button={{ label, icon: <Plus />, size: 'sm', tooltip: hint.tooltip, ...button, isLoading: busy }}
     items={[
       // 图标与侧栏导航一致。
-      { id: 'text', label: t('@yovoice.project.text'), icon: <Mic className="project-menu-icon" strokeWidth={1.5} />, onClick: () => void start('text') },
-      ...(hidden.includes('story') ? [] : [{ id: 'story', label: t('@yovoice.project.story'), icon: <Pencil className="project-menu-icon" strokeWidth={1.5} />, onClick: () => void start('story') }]),
+      { id: 'text', label: t('@yovoice.project.text'), icon: kindIcon('text'), onClick: () => void start('text') },
+      ...(hidden.includes('story') ? [] : [{ id: 'story', label: t('@yovoice.project.story'), icon: kindIcon('story'), onClick: () => void start('story') }]),
       ...(hidden.includes('music') ? [] : [
-        { id: 'music', label: t('@yovoice.project.music'), icon: <Music className="project-menu-icon" strokeWidth={1.5} />, onClick: () => void start('music') },
-        { id: 'score', label: t('@yovoice.project.score'), icon: <FileMusic className="project-menu-icon" strokeWidth={1.5} />, onClick: () => void start('score') },
-        { id: 'sfx', label: t('@yovoice.project.sfx'), icon: <AudioWaveform className="project-menu-icon" strokeWidth={1.5} />, onClick: () => void start('sfx') },
+        { id: 'music', label: t('@yovoice.project.music'), icon: kindIcon('music'), onClick: () => void start('music') },
+        { id: 'score', label: t('@yovoice.project.score'), icon: kindIcon('score'), onClick: () => void start('score') },
+        { id: 'sfx', label: t('@yovoice.project.sfx'), icon: kindIcon('sfx'), onClick: () => void start('sfx') },
       ]),
       ...(chooseBook && !hidden.includes('story') ? [{ id: 'book', label: t('@yovoice.book.import'), icon: <BookOpen className="project-menu-icon" strokeWidth={1.5} />, onClick: chooseBook }] : []),
       { id: 'file', label: t('@yovoice.import.file'), icon: <FileText className="project-menu-icon" strokeWidth={1.5} />, onClick: chooseFile },
@@ -139,7 +141,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
     finally { setBusy(false); }
   }
   return <>
-    <LibraryPage title={title ?? t(`@yovoice.project.${kind}`)} controls={controls} layout="tickets" actions={create} scene={kind === 'story' ? 'story' : 'music'} count={drafts.filter(d => projectKind(d) === kind).length}
+    <LibraryPage title={title ?? t(`@yovoice.project.${kind}`)} controls={controls} layout="tickets" actions={drafts.some(d => projectKind(d) === kind) ? create : undefined} scene={kind === 'story' ? 'story' : 'music'} count={drafts.filter(d => projectKind(d) === kind).length}
       query={query} onQueryChange={setQuery} searchLabel={t('@yovoice.project.search')} hasItems={drafts.some(d => projectKind(d) === kind)} hasResults={filtered.length > 0}
       noResults={t('@yovoice.library.noSearchResults')}
       empty={<LibraryEmpty art={kind === 'text' ? <TapeCover seed={`empty-${kind}`} title={t(`@yovoice.project.${kind}`)} /> : kind === 'sfx' ? <WaveRing seed={`empty-${kind}`} duration={5}><AudioWaveform /></WaveRing> : <RecordCover seed={`empty-${kind}`} title={t(`@yovoice.project.${kind}`)} />} title={t('@yovoice.project.empty')} action={create} />}>
@@ -151,7 +153,7 @@ export function Projects({ drafts, kind, title, controls, open, create, copy, sa
         // 歌曲和编曲是唱片封套；音效是声波环；故事是封套上站着出场角色的有声唱片；语音是一盒写着标题的磁带。
         const cover = kind === 'music' || kind === 'score' ? <RecordCover seed={draft.id} title={draft.title} cover={coverOf?.(draft)} />
           : kind === 'sfx' ? <WaveRing seed={draft.id} duration={sfxDuration(draft)}><AudioWaveform /></WaveRing>
-          : kind === 'story' ? <RecordCover seed={draft.id} title={draft.title} cast={lead.slice(0, 3).map(s => <SpeakerAvatar key={s.id} seed={avatarSeed(s.id, s.characterId)} />)} />
+          : kind === 'story' ? <RecordCover seed={draft.id} title={draft.title} cast={lead.slice(0, 3).map((s, i) => <SpeakerAvatar key={s.id} seed={avatarSeed(s.id, s.characterId)} voice={i} />)} />
           : <TapeCover seed={draft.id} title={draft.title} />;
         return <VStack key={draft.id} gap={2}>
           {newMonth ? <small className="ticket-month eyebrow">{month}</small> : null}

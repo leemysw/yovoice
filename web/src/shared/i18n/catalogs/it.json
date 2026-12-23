@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Gestisci modelli…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Scarica il modello per generare"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Scarica il sound font per il rendering"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Installa il motore di inferenza per generare"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Aggiorna il motore di inferenza per generare"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Richiede {version} o successivo"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Installa"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Lunghezza massima di generazione"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Aggiungi battuta"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Inizia dalla prima battuta"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Oppure importa un libro e dividilo in capitoli e ruoli, o importa i sottotitoli mantenendo i loro tempi."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Scrivi la prima battuta"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Voce personalizzata"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Non generato"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Generato"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Da aggiornare"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Questo modello richiede il motore di inferenza {version} o successivo. Aggiorna il motore nelle Impostazioni."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "La generazione musicale richiede il motore di inferenza {version} o successivo."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Aggiorna motore"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Batteria"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Durata {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Dalle note alla musica"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Scrivi ogni parte come note in battute e movimenti, poi esegui il rendering di un mix con le tracce separate. Importa un MIDI o una partitura scritta da un agente, oppure parti dall’esempio."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Importa un file MIDI o uno spartito, scegli uno strumento per ogni voce e genera il mix e le tracce separate. Puoi anche guardare l’esempio o chiedere a Ocho di scriverne uno."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Chiedi a Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Usa esempio"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Sound font"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Il rendering richiede il sound font ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Come rilevato"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Ricavato dalle note. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull'accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Regola"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "su un solo tempo"
@@ -2455,6 +2482,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "stili"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "«{text}»"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "stile"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "durata"
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "In riproduzione · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Apri {name} nella schermata di riproduzione"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Chiudi In riproduzione"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Ascolta"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Suono dell’anteprima"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Preparazione dell’ascolto…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Canta un nuovo testo sulla melodia originale con una voce di riferimento · cinese e inglese · licenza con attribuzione più i termini della Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Ricavato ascoltando la canzone originale. Se le battute non tornano, prova il tempo dimezzato o raddoppiato, poi sposta la stanghetta finché il primo battito cade sull’accento. Regolare rilegge la trascrizione originale e sostituisce le modifiche alle note; Annulla le recupera."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Per battiti e battute più precisi, scarica Beat This! in Modelli, nelle Impostazioni. Verrà poi usato automaticamente."

@@ -116,6 +116,7 @@ test('历史配置读取生成快照而非当前草稿，并可导出原参数',
   await expect(picker).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: '历史生成', exact: true }).click();
-  await page.getByRole('button', { name: '生成配置', exact: true }).click();
+  await page.locator('.history-item').first().getByRole('button', { name: '音频操作', exact: true }).click();
+  await page.getByRole('menuitem', { name: '生成配置', exact: true }).click();
   await expect(details.getByRole('textbox', { name: '生成文字', exact: true })).toHaveValue('历史音频的完整原文。');
 });

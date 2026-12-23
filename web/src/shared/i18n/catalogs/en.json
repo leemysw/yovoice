@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Manage models…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Download the model to generate"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Download the sound font to render"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Install the inference engine to generate"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Update the inference engine to generate"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Needs {version} or later"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Install"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Max generation length"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Add line"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Start with the first line"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Or import a book and split it into chapters and roles, or import subtitles and keep their timing."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Write the first line"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Custom voice"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Not generated"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Generated"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Needs update"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "This model needs inference engine {version} or later. Update the engine in Settings."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Music generation needs inference engine {version} or later."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Update engine"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Drum kit"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Length {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Turn notes into a score"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Write each part as notes in bars and beats, then render a mixed track with stems. Import MIDI or a score written by an Agent, or start from the example."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Import a MIDI file or score, pick an instrument for each part, and render a mix with stems. You can also look at the example or ask Ocho to write one."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Ask Ocho to write"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Use example"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Sound font"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Rendering needs the sound font ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Tempo (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "As detected"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Found from the notes. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Adjust"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "laid out at one tempo"
@@ -2455,6 +2482,12 @@
   },
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "styles"
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "style"
   },
   "@yovoice.library.duration": {
     "defaultMessage": "length"
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Now playing · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Open {name} in Now playing"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Close Now playing"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Listen"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Preview sound"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Rendering preview…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Sings new lyrics to the original melody in a reference voice · Chinese and English · attribution licence plus Stability AI Community License terms"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Heard from the original song. If the bars feel off, try half or double tempo, then move the bar line until beat one falls on the strong beat. Adjusting re-reads the original transcription and replaces note edits; Undo brings them back."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "For more accurate beats and bars, download Beat This! under Models in Settings. It is then used automatically."

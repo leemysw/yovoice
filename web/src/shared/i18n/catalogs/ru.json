@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Управление моделями…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Для генерации скачайте модель"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Для рендеринга скачайте звуковой банк"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Для генерации установите движок инференса"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Для генерации обновите движок инференса"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Нужна версия {version} или новее"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Установить"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Макс. длина генерации"
   },
@@ -1553,6 +1571,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Добавить реплику"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Начните с первой реплики"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Можно также импортировать книгу и разбить её на главы и роли или импортировать субтитры с их временем."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Написать первую реплику"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Свой голос"
   },
@@ -1904,6 +1931,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Не сгенерировано"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Сгенерировано"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Требует обновления"
   },
@@ -2084,9 +2114,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Этой модели нужен движок инференса {version} или новее. Обновите движок в настройках."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Для генерации музыки нужен движок инференса {version} или новее."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Обновить движок"
   },
@@ -2123,11 +2150,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Ударная установка"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Длительность {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Из нот — в музыку"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Запишите каждую партию нотами по тактам и долям, затем отрендерьте общий микс со стемами. Импортируйте MIDI или партитуру от агента либо начните с примера."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Импортируйте MIDI или партитуру, выберите инструмент для каждой партии и получите микс и отдельные дорожки. Можно также посмотреть пример или попросить Ocho написать."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Попросить Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Использовать пример"
@@ -2177,9 +2207,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Звуковой банк"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Для рендеринга нужен звуковой банк ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Темп (BPM)"
   },
@@ -2228,8 +2255,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Как найдено"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Найдено по нотам. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Настроить"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "в одном темпе"
@@ -2454,6 +2481,12 @@
     "defaultMessage": "Несохранённые изменения"
   },
   "@yovoice.library.performanceUnit": {
+    "defaultMessage": "исполн."
+  },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "«{text}»"
+  },
+  "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "исполн."
   },
   "@yovoice.library.duration": {
@@ -2848,9 +2881,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Сейчас играет · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Открыть {name} в «Сейчас играет»"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Закрыть «Сейчас играет»"
@@ -3310,6 +3340,9 @@
   },
   "@yovoice.melody.listen": {
     "defaultMessage": "Прослушать"
+  },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Звук прослушивания"
   },
   "@yovoice.melody.listening": {
     "defaultMessage": "Готовим прослушивание…"
@@ -5068,9 +5101,6 @@
   },
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Поёт новый текст на исходную мелодию голосом из образца · китайский и английский · лицензия с указанием авторства и условия Stability AI Community License"
-  },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Определено на слух по исходной песне. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
   },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Чтобы доли и такты определялись точнее, скачайте Beat This! в разделе «Модели» в настройках. Дальше она используется автоматически."
