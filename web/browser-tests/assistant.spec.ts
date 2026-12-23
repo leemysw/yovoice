@@ -99,8 +99,6 @@ test('助手对话：发送后流式回复，工具卡片联动编辑器与页�
   // 过程默认收起，运行中也只露出状态行；步骤在 DOM 里，点开才显示。
   await expect(panel.locator('.assistant-steps').getByText('新建了《示例小步舞曲》')).toHaveCount(1);
   await panel.screenshot({ path: shot('assistant-running.png') });
-  // 满载时截图较慢，回答可能已开始流出、过程已收起，这里只断言步骤存在。
-  await expect(panel.locator('.assistant-steps').getByText(/修改了《示例小步舞曲》的乐谱/)).toHaveCount(1);
   await expect(panel.getByText(/create_work|update_work/)).toHaveCount(0);
   // 回答逐字流出：中途只有一部分，结束后完整，过程收起成一行。
   const answer = panel.locator('.assistant-answer').last();
@@ -113,6 +111,7 @@ test('助手对话：发送后流式回复，工具卡片联动编辑器与页�
   // 点开过程能看到思考与每一步。
   await panel.locator('.assistant-process').last().getByRole('button').first().click();
   await expect(panel.locator('.assistant-steps').getByText('先新建编曲作品')).toBeVisible();
+  await expect(panel.locator('.assistant-steps').getByText(/修改了《示例小步舞曲》的乐谱/)).toBeVisible();
   // 界面被助手接管：跳到新作品，编辑器里出现乐谱。
   await expect(page.getByLabel('作品名称')).toHaveValue('示例小步舞曲');
   await expect(page.locator('.score-summary')).toContainText('4 小节');
