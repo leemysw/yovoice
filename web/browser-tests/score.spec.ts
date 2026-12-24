@@ -132,13 +132,16 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
 });
 
 test('全曲图景：渲染后点画面跳到对应时间，还没渲染时不能跳', async ({ page }) => {
+  // 测试机没有显卡，这幅画靠 CPU 画，慢的机器上编辑器要好几秒才出来。
+  test.setTimeout(60_000);
+  const opened = { timeout: 20_000 };
   const draft = { ...createScoreDraft('zh-CN', false), id: 'b'.repeat(32), score: exampleScore('zh-CN') };
   const state = emptyState();
   state.drafts = [draft];
   await seedState(page, state);
   await page.goto('/');
   const panorama = page.locator('.score-panorama');
-  await expect(panorama).toHaveAttribute('data-seekable', 'false');
+  await expect(panorama).toHaveAttribute('data-seekable', 'false', opened);
   await expect(page.locator('.player .timeline')).toHaveCount(0);
 
   // 换成渲染好的作品：预览里的音频存在 IndexedDB，放一段 8 秒的静音。
@@ -153,12 +156,12 @@ test('全曲图景：渲染后点画面跳到对应时间，还没渲染时不�
   }, Buffer.from(wavBytes(new Float32Array(64000), new Float32Array(64000), 8000)).toString('base64'));
   await seedState(page, state);
   await page.reload();
-  await expect(panorama).toHaveAttribute('data-seekable', 'true');
+  await expect(panorama).toHaveAttribute('data-seekable', 'true', opened);
   await expect(panorama).toHaveAttribute('data-started', 'false');
   await expect(page.locator('.player .playhead')).toBeVisible();
   // 画铺满编辑区，两头各留 4%；整首 54 秒，点在十分之一处约 5 秒。
   const scene = page.locator('.writing > .start-scene');
-  await expect(scene).toHaveAttribute('data-scene', 'painted');
+  await expect(scene).toHaveAttribute('data-scene', 'painted', opened);
   const picture = (await scene.boundingBox())!, box = (await panorama.boundingBox())!;
   await page.mouse.click(picture.x + picture.width * (.04 + .92 * .1), box.y + box.height / 2);
   await expect(panorama).toHaveAttribute('data-started', 'true');
