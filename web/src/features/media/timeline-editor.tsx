@@ -4,9 +4,7 @@ import { ContextMenu } from '@astryxdesign/core/ContextMenu';
 import { DropdownMenu } from '@astryxdesign/core/DropdownMenu';
 import { Button } from '@astryxdesign/core/Button';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { ResizeHandle } from '@astryxdesign/core/Resizable';
-import { useAudioPanel } from './use-audio-panel';
-import { useDockClearance } from '../../shared/lib/dock-clearance';
+import { AudioPanel } from './audio-panel';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import { Upload, History, FileAudio, Plus, Scissors, Trash2, RefreshCw, Undo2, Redo2, Magnet, MoreHorizontal, AudioLines } from 'lucide-react';
 import { isDesktop, importTimelineFile, importTimelineGeneration } from '../../shared/lib/client';
@@ -40,7 +38,6 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
   value: AudioTimeline; history: Generation[]; change: (value: AudioTimeline) => void; suspended: boolean; onError: (message: string) => void;
 }) {
   const t = useTranslator();
-  const panel = useAudioPanel(value.tracks.length > 0, 'audio-multitrack-height');
   const input = useRef<HTMLInputElement>(null);
   const uploadTrack = useRef('');
   const latest = useRef(value);
@@ -167,7 +164,6 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
   // 可修改的快捷键：播放、试听选区、缩放与导出在整页响应（与原来的空格一致）；其余编辑、定位、轨道与吸附只在焦点位于时间线里时响应，
   // 不和同页面上同样按键的命令（如故事台词的重新生成）抢。对话框打开时由分发器挡下。
   const root = useRef<HTMLElement>(null);
-  useDockClearance(root);
   const playable = !suspended && !exporting && duration > 0;
   const hasRange = !!range || selectedIds.length > 0;
   const canRegenerate = !historyBlocked && editable && !!cue?.text.trim() && !exporting;
@@ -239,8 +235,7 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
   // 片段与空隙手柄共用的时间线上下文。
   const clipShared: ClipSharedProps = { t, value, history, draft, audioSources, scale, time, snap, selectedIds, blocked: historyBlocked, peaks, waves, unavailable, selectClip, gestures, seek, setRange, edit };
   // 菜单打开时 Esc 交给菜单关闭：macOS 上右键菜单打开后焦点可能仍在剪辑上，不能在这里拦下。
-  // tabIndex=-1：点时间线空白处时焦点落到时间线上，只在时间线里响应的快捷键随即可用。
-  return <VStack as="footer" ref={root} tabIndex={-1} className="multitrack audio-panel" gap={0} style={{ height: panel.size }} onKeyDown={e => {
+  return <AudioPanel ref={root} hasTrack={value.tracks.length > 0} resizeLabel={t('@yovoice.timeline.resize')} onKeyDown={e => {
     if (e.key === 'Escape' && !e.defaultPrevented && !(e.target as Element).closest('[role=menu], [role=dialog], dialog, [aria-modal="true"]') && !document.querySelector('[role=menu]') && !exportOpen && !historyTrack && !generationTrack) { clearSelection(); e.stopPropagation(); }
   }}>
     <input ref={input} type="file" hidden accept="audio/*,.aac,.m4a,.mp3,.wav,.flac,.ogg,.opus,.aiff,.aif,.wma,.webm" onChange={async e => {
@@ -256,7 +251,6 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
     }} />
     {historyTrack ? <HistoryImportDialog key={historyTrack} trackId={historyTrack} draft={draft} history={history} append={append} onClose={() => setHistoryTrack('')} /> : null}
     {generationTrack ? <GenerationImportDialog key={generationTrack} trackId={generationTrack} draft={draft} drafts={drafts} history={history} importing={importing} importGeneration={importGeneration} onClose={() => setGenerationTrack('')} /> : null}
-    <ResizeHandle label={t('@yovoice.timeline.resize')} direction="vertical" pillPlacement="center" isReversed resizable={panel.props} />
     <PlaybackToolbar time={time} duration={duration} playing={playing} disabled={!duration || suspended || exporting} loading={loading} toggle={() => void play()} keys={keys.play} aria={playAria}>
       <Button size="sm" variant="ghost" isIconOnly icon={<Undo2 />} label={t('@yovoice.timeline.undo')} tooltip={`${t('@yovoice.timeline.undo')} (${fixedKeys.undo})`} aria-keyshortcuts={fixedKeys.undoAria} isDisabled={historyBlocked || !!trimPreview || !edits.canUndo} onClick={() => restoreEdit('undo')} />
       <Button size="sm" variant="ghost" isIconOnly icon={<Redo2 />} label={t('@yovoice.timeline.redo')} tooltip={`${t('@yovoice.timeline.redo')} (${fixedKeys.redo})`} aria-keyshortcuts={fixedKeys.redoAria} isDisabled={historyBlocked || !!trimPreview || !edits.canRedo} onClick={() => restoreEdit('redo')} />
@@ -333,5 +327,5 @@ export function TimelineEditor({ draft, drafts, busy, regenerate, exportProject,
       </VStack>
     </VStack>
     </ContextMenu>
-  </VStack>;
+  </AudioPanel>;
 }

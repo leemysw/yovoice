@@ -55,7 +55,7 @@
   /* 带上 [data-size]：小号按钮统一把图标定成 14px（base.css），波形要盖过那条规则铺满整段。 */
   .multitrack-clip[data-size] .clip-waveform { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; stroke: var(--clip-voice); pointer-events: none; }
   /* 波形横向拉伸到片段宽度，线宽不跟着变，长短片段的疏密看起来一致。 */
-  .multitrack-clip .clip-waveform line { vector-effect: non-scaling-stroke; stroke-width: calc(var(--border-width) * 1.5); stroke-linecap: round; }
+  .multitrack-clip .clip-waveform path { vector-effect: non-scaling-stroke; stroke-width: calc(var(--border-width) * 1.5); stroke-linecap: round; }
   .multitrack-clip-body { position: absolute; inset: 0; }
   .multitrack-clip-title { position: absolute; inset: 0 auto 0 0; display: none; max-width: 60%; padding-inline: var(--spacing-2) var(--spacing-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: var(--audio-clip-height); color: var(--app-ink); background: linear-gradient(90deg, var(--clip-paper) calc(100% - var(--spacing-4)), transparent); }
   @container (min-width: 7rem) { .multitrack-clip-title { display: block; } }

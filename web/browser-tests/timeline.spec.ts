@@ -289,7 +289,23 @@ test('音轨末尾上传独立素材，裁剪后保存重载与导出', async ({
   expect(bytes.readUInt32LE(40) / 2 / 24000).toBe(1.5);
 });
 
-
-
-
-
+test('矮窗口里把时间线拖到上限后往回拖立即跟手，Ocho 入口始终停在时间线上方', async ({ page }) => {
+  const state = emptyState();
+  state.drafts[0].timeline = { tracks: [{ id: 'track-1', name: '音轨 1', muted: false, clips: [] }] };
+  await seedState(page, state);
+  await page.setViewportSize({ width: 1000, height: 680 });
+  await page.goto('/');
+  const panel = page.locator('.multitrack'), launcher = page.getByTestId('assistant-toggle');
+  const height = async () => (await panel.boundingBox())!.height;
+  const drag = async (dy: number) => {
+    const grip = (await page.getByRole('separator', { name: '调整音轨区高度', exact: true }).boundingBox())!;
+    const x = grip.x + grip.width / 2, y = grip.y + grip.height / 2;
+    await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x, y + dy, { steps: 5 }); await page.mouse.up();
+  };
+  await drag(-500);
+  // 上限是窗口高度的六成。
+  await expect.poll(height).toBeCloseTo(408, 0);
+  await expect.poll(async () => { const entry = (await launcher.boundingBox())!; return entry.y + entry.height <= (await panel.boundingBox())!.y; }).toBe(true);
+  await drag(60);
+  await expect.poll(height).toBeCloseTo(348, 0);
+});

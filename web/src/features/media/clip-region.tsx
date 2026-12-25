@@ -19,9 +19,10 @@ export type ClipSharedProps = {
   gestures: TimelineGestures; seek: (time: number) => void; setRange: (range: { start: number; end: number } | undefined) => void; edit: (next: AudioTimeline) => void;
 };
 
-// 片段波形：按片段在源音频里的偏移与时长截取峰值，拉伸到片段宽度。
+// 片段波形：按片段在源音频里的偏移与时长截取峰值，拉伸到片段宽度。整段画成一条路径：每个峰值一个元素时，几十个片段就有上万个节点。
 function ClipWaveform({ clip: c, peaks, wave }: { clip: AudioClip; peaks: number[]; wave: Waveform }) {
-  return <svg className="clip-waveform" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">{peaks.slice(Math.floor(c.offset / wave.duration * peaks.length), Math.ceil((c.offset + c.duration) / wave.duration * peaks.length)).map((peak, i, values) => <line key={i} x1={i / values.length * 400} x2={i / values.length * 400} y1={20 - peak * 18} y2={20 + peak * 18} />)}</svg>;
+  const values = peaks.slice(Math.floor(c.offset / wave.duration * peaks.length), Math.ceil((c.offset + c.duration) / wave.duration * peaks.length));
+  return <svg className="clip-waveform" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d={values.map((peak, i) => `M${i / values.length * 400} ${20 - peak * 18}V${20 + peak * 18}`).join('')} /></svg>;
 }
 
 // 片段、裁剪手柄与空隙手柄的方向键：只认不带修饰键或只带 ⇧ 的按键（⇧ 步长更大）。
