@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### English
+
+- Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
+
+### 简体中文
+
+- 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
+
 ## [1.1.0] - 2026-12-24
 
 ### English

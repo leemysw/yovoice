@@ -12,6 +12,7 @@ import type { AssistantPanelActions, QuickAction } from './assistant-panel';
 import { AssistantNudge } from './assistant-nudge';
 import type { Nudge } from './use-assistant-nudge';
 import { call } from '../../shared/lib/client';
+import { followDock } from '../../shared/lib/dock-clearance';
 import { activeBinding, useHotkey, useHotkeyAria, useHotkeyText } from '../../shared/hotkeys/hotkeys';
 import { HotkeyKeys } from '../../shared/hotkeys/hotkey-keys';
 
@@ -60,7 +61,7 @@ export function AssistantDock({ state, open, setOpen, context, expanded, quickAc
   const bubble = nudge ? <AssistantNudge nudge={nudge} launcher={!launcherHidden} onAct={onNudge} onClose={dismissNudge} /> : null;
   if (launcherHidden) return bubble;
   // 入口悬停时右上角出现 ×，可以移走；之后从标题栏右上角或开关 Ocho 的快捷键打开，在浮窗里点收起时入口重新出现。
-  return <>{bubble}<HStack className="assistant-launcher-wrap" gap={0} data-running={turn ? 'true' : undefined}
+  return <>{bubble}<HStack ref={followDock} className="assistant-launcher-wrap" gap={0} data-running={turn ? 'true' : undefined}
     onPointerEnter={() => { setHovered(true); preloadPanel(); }} onPointerLeave={() => setHovered(false)} onFocus={preloadPanel}>
     <Button data-testid="assistant-toggle" className="assistant-launcher"
       label={label} variant="secondary" aria-expanded={false} aria-keyshortcuts={toggleAria}
