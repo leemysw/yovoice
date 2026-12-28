@@ -172,6 +172,7 @@ Bug reports, feature suggestions, and pull requests are welcome. Include your pl
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) — voice cloning, built-in voices, and text-guided voice design.
 - [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) — music generation from style prompts and lyrics.
 - [YuE](https://github.com/multimodal-art-projection/YuE) — full vocal song generation from lyrics.
+- [YuE2 RS-FTW 4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2) by Ruach Studio — a larger song model adapted from YuE2-3B, weights licensed under CC BY-NC-SA 4.0 (non-commercial).
 - [Stable Audio 3](https://huggingface.co/stabilityai/stable-audio-3-medium) by Stability AI — instrumental music and sound effects from text. Powered by Stability AI.
 - [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3) by MiniMax — sung songs from style prompts and lyrics.
 - [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) by OpenMOSS — sound effects from Chinese or English descriptions, licensed under Apache-2.0.

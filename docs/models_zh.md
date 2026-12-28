@@ -337,7 +337,7 @@ YuE2 生成带人声的歌曲时必须填写歌词，歌曲长度由歌词决定
 
 ## 使用协议
 
-OmniVoice 权重使用 CC-BY-NC 协议，YuE2 权重使用 CC BY-NC 4.0 协议，均仅限非商业用途。MuScriptor 权重同样是 CC BY-NC；HTDemucs 和 Beat This! 是 MIT。YingMusic-Singer-Plus 是 CC BY 4.0（需署名），其中的 Stable Audio 部分遵循 Stability AI 社区许可，年收入超过 100 万美元需另外取得许可。Breeze TTS 2 权重使用 [BreezeBlue 研究与非商业许可](https://huggingface.co/BreezeBlue/Breeze-TTS-2)，生成结果同样不可商用。Fish Audio S2 Pro 权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途，商用需另向 Fish Audio 取得许可；Built with Fish Audio。IndexTTS 有独立的[模型协议](../web/public/model-license.txt)。商业使用前请确认所选模型发布方的使用条款。
+OmniVoice 权重使用 CC-BY-NC 协议，YuE2 权重使用 CC BY-NC 4.0 协议，均仅限非商业用途。[YuE2 RS-FTW 4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2) 由 Ruach Studio 在 YuE2-3B 基础上制作，权重使用 CC BY-NC-SA 4.0 协议，同样仅限非商业用途。MuScriptor 权重同样是 CC BY-NC；HTDemucs 和 Beat This! 是 MIT。YingMusic-Singer-Plus 是 CC BY 4.0（需署名），其中的 Stable Audio 部分遵循 Stability AI 社区许可，年收入超过 100 万美元需另外取得许可。Breeze TTS 2 权重使用 [BreezeBlue 研究与非商业许可](https://huggingface.co/BreezeBlue/Breeze-TTS-2)，生成结果同样不可商用。Fish Audio S2 Pro 权重采用[Fish Audio 研究许可](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md)，仅限研究与非商业用途，商用需另向 Fish Audio 取得许可；Built with Fish Audio。IndexTTS 有独立的[模型协议](../web/public/model-license.txt)。商业使用前请确认所选模型发布方的使用条款。
 
 ## 运行参数与流式试听
 

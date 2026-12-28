@@ -172,6 +172,7 @@ make app-run
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) — 支持音色克隆、内置音色与文字设计声音。
 - [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) — 根据风格描述与歌词生成音乐。
 - [YuE](https://github.com/multimodal-art-projection/YuE) — 根据歌词生成整首带人声歌曲。
+- [YuE2 RS-FTW 4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2)（Ruach Studio）— 在 YuE2-3B 基础上扩展的歌曲模型，权重采用 CC BY-NC-SA 4.0 许可，仅限非商业用途。
 - [Stable Audio 3](https://huggingface.co/stabilityai/stable-audio-3-medium)（Stability AI）— 根据文字生成纯音乐与音效。Powered by Stability AI。
 - [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3)（MiniMax）— 根据风格描述与歌词生成演唱的歌曲。
 - [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0)（OpenMOSS）— 根据中文或英文描述生成音效，Apache-2.0 协议。
