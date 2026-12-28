@@ -2178,7 +2178,7 @@
     "defaultMessage": "Tonalidad"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "p. ej., re menor"
+    "defaultMessage": "p. ej., D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Nivel objetivo de {name}"

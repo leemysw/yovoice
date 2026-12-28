@@ -19,7 +19,7 @@ import (
 type scoreInput struct {
 	Tempo         float64               `json:"tempo" jsonschema:"速度 30-300（BPM）"`
 	TimeSignature []int                 `json:"timeSignature" jsonschema:"拍号 [分子,分母]，如 [4,4]"`
-	Key           string                `json:"key,omitempty" jsonschema:"调性，如 D minor"`
+	Key           string                `json:"key,omitempty" jsonschema:"调性，如 D minor、Eb major；导出 MIDI 和乐谱时写成调号"`
 	Sections      []schema.ScoreSection `json:"sections,omitempty" jsonschema:"段落，可带自己的 tempo 做渐慢"`
 	Tracks        []scoreTrack          `json:"tracks"`
 }

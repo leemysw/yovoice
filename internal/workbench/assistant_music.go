@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 	"yovoice/internal/catalog"
 	"yovoice/internal/schema"
@@ -124,17 +123,12 @@ func melodySummary(in MelodyInspection) map[string]any {
 		}
 	}
 	out := map[string]any{"key": in.Key, "tempo": in.Tempo, "meter": in.Meter, "bars": in.Bars, "seconds": in.Seconds, "chords": in.Chords, "vocalMelody": vocal, "keys": in.Keys, "repeatedSections": in.Repeats}
-	if in.VocalMiddle > 0 {
+	if in.VocalMiddle != "" {
 		// 谱面写法的音名；YuE2 实际唱低一个八度。
-		out["vocalMiddle"] = noteName(in.VocalMiddle)
+		out["vocalMiddle"] = in.VocalMiddle
 	}
 	if in.Register != "" {
 		out["register"] = map[string]string{"low": "人声中位音低于 C4，超出 YuE2 自己写谱的音区，考虑 octave +1", "high": "人声中位音高于 A#5，超出 YuE2 自己写谱的音区，考虑 octave -1"}[in.Register]
 	}
 	return out
-}
-
-// noteName 把 MIDI 音高写成音名，如 69 → A4。
-func noteName(pitch int) string {
-	return [12]string{"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}[pitch%12] + strconv.Itoa(pitch/12-1)
 }

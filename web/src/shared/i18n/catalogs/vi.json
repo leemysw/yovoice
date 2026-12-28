@@ -2178,7 +2178,7 @@
     "defaultMessage": "Giọng (âm giai)"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "VD: Rê thứ"
+    "defaultMessage": "VD: D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Mức âm lượng mục tiêu của {name}"

@@ -9,7 +9,7 @@ const varint = (value: number) => {
   return bytes;
 };
 
-// 写出类型 1 的标准 MIDI：首轨记录速度与拍号，每个声部一轨，鼓组走第 10 通道。与 Go 的 score.MIDI 一致。
+// 只供浏览器预览用，桌面版由 Go 的 score.MIDI 写出：类型 1 的标准 MIDI，首轨记录速度与拍号，每个声部一轨，鼓组走第 10 通道，不写调号。
 export function scoreToMidi(score: Score): Uint8Array {
   const per = beatsPerBar(score);
   const tick = (bar: number, beat: number) => Math.round(((bar - 1) * per + beat - 1) * ppq);

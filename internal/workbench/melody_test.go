@@ -152,19 +152,19 @@ func TestInspectAndTransformMelody(t *testing.T) {
 		t.Fatal("未知操作应失败")
 	}
 	// 人声降一个八度后中位音低于 C4，提示音区偏低；整首移调改调号。
-	if in.Register != "" || in.VocalMiddle == 0 {
+	if in.Register != "" || in.VocalMiddle != "G4" {
 		t.Fatalf("原谱音区应正常：%+v", in)
 	}
 	out, err = TransformMelody(testkit.ABC, "octave", -1)
 	must(t, err)
-	if low := InspectMelody(out); low.Register != "low" || low.VocalMiddle != in.VocalMiddle-12 {
+	if low := InspectMelody(out); low.Register != "low" || low.VocalMiddle != "G3" {
 		t.Fatalf("%+v", low)
 	}
 	// 换调选项给出到 D 大调该移的半音数，照着移就到 D 大调。
 	shift := in.Keys[slices.IndexFunc(in.Keys, func(k score.KeyOption) bool { return k.Name == "D major" })].Shift
 	out, err = TransformMelody(testkit.ABC, "transpose", shift)
 	must(t, err)
-	if moved := InspectMelody(out); len(in.Keys) != 11 || moved.Key != "D major" || moved.VocalMiddle != in.VocalMiddle+shift {
+	if moved := InspectMelody(out); len(in.Keys) != 11 || moved.Key != "D major" || moved.VocalMiddle != "A4" {
 		t.Fatalf("%+v", moved)
 	}
 	if _, err = TransformMelody(testkit.ABC, "transpose", 0); err == nil {

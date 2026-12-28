@@ -72,7 +72,7 @@ Scores do not need the inference engine or a GPU.
 | --- | --- |
 | `tempo` | Tempo in BPM, 30–300. |
 | `timeSignature` | Meter such as `[4, 4]`, `[3, 4]` or `[6, 8]`. Beats are quarter notes, so 6/8 has 3 beats per bar. |
-| `key` | Key, descriptive only, up to 40 characters. |
+| `key` | Key, up to 40 characters; it does not change the rendering. Written as `D minor`, `Eb major` or `F#m`, it becomes the key signature of exported MIDI and sheet music; anything else is only a note. |
 | `sections` | Optional sections: name, first and last bar (inclusive) and an optional tempo, for tempo changes and lining up with picture. |
 | `tracks[].program` | General MIDI program 0–127, e.g. 0 piano, 40 violin, 42 cello, 48 string ensemble, 89 warm pad. |
 | `tracks[].drums` | Drum kit on MIDI channel 10; pitch selects the drum: 36 kick, 38 snare, 37 side stick, 42 closed hat, 46 open hat, 49 crash. |
@@ -111,12 +111,12 @@ yovoice score sheets score.json --output-dir sheets/
 
 - `render` reads score JSON or MIDI and writes a mixed WAV; `--stems DIR` also writes each levelled track (`01-Piano.wav`, …). `--soundfont ID` picks another installed sound font.
 - `midi` / `from-midi` convert between score JSON and standard MIDI without a sound font.
-- `sheets` engraves with MuseScore 4 (installed separately; set `YOVOICE_MUSESCORE` if it isn't found) and writes the MIDI, MusicXML, a full-score PDF, a PDF per part and a tablature PDF for guitar and bass. The directory must be empty or new; `--triplets` suits music in triplets. stdout has `{"folder": "...", "files": [...]}`.
+- `sheets` engraves with MuseScore 4 (installed separately; set `YOVOICE_MUSESCORE` if it isn't found) and writes the MIDI, MusicXML, a full-score PDF, a PDF per part and a tablature PDF for guitar and bass. Scores whose notes are aligned to a grid keep the score's key signature; for an unaligned transcription MuseScore works the key out itself and can be wrong, so turn on *Snap to grid* under *Beats and bars* before exporting. The directory must be empty or new; `--triplets` suits transcriptions that are mostly in triplets. stdout has `{"folder": "...", "files": [...]}`.
 - Existing files are never overwritten. On success stdout has JSON: `{"path": "...", "duration": 54.9, "bars": 22, "tracks": 7, "stems": "..."}`.
 
 The remote service's MCP exposes `render_score` with `title`, `score` and an optional `soundFont` (an installed sound font ID), returning `id`, `duration` and `downloadPath`; see the [API guide](api.md).
 
-When importing MIDI, each track × channel becomes a track; tempo comes from the first tempo event, meter from the opening time signature, and channel 10 becomes a drum kit. Imported tracks get the `other` role, which you can change.
+When importing MIDI, each track × channel becomes a track; tempo comes from the first tempo event, meter and key from the opening signatures (the key stays empty when the file has the default C major but the notes do not sound like it), and channel 10 becomes a drum kit. Imported tracks get the `other` role, which you can change.
 
 ## Limitations
 

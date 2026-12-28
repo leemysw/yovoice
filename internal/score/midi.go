@@ -7,13 +7,14 @@ import (
 	"math"
 	"slices"
 	"sort"
+	"strings"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 )
 
 const ppq = 480
 
-// MIDI 写出类型 1 文件：首轨记录速度与拍号，每个声部一轨；鼓组使用第 10 通道。
+// MIDI 写出类型 1 文件：首轨记录速度、拍号与调号（认得出乐谱的调性时），每个声部一轨；鼓组使用第 10 通道。
 func MIDI(s schema.Score) ([]byte, error) {
 	if e := schema.ValidateScore(&s); e != nil {
 		return nil, e
@@ -21,6 +22,16 @@ func MIDI(s schema.Score) ([]byte, error) {
 	per := s.BeatsPerBar()
 	tick := func(bar int, beat float64) int { return int(math.Round((float64(bar-1)*per + beat - 1) * ppq)) }
 	conductor := []midiEvent{{data: []byte{0xFF, 0x58, 4, byte(s.TimeSignature[0]), byte(bits(s.TimeSignature[1])), 24, 8}}}
+	// 调号首轨和每个旋律声部各写一份：DAW 从首轨读，MuseScore 只认有音符的轨道里的。
+	var signature []midiEvent
+	if key, ok := parseKey(s.Key); ok {
+		minor := byte(0)
+		if strings.HasSuffix(key, "m") {
+			minor = 1
+		}
+		signature = []midiEvent{{data: []byte{0xFF, 0x59, 2, byte(int8(abcKeys[key])), minor}}}
+	}
+	conductor = append(conductor, signature...)
 	tempo := 0.0
 	for bar, bars := 1, s.Bars(); bar <= bars; bar++ {
 		if t := s.BarTempo(bar); t != tempo {
@@ -44,6 +55,9 @@ func MIDI(s schema.Score) ([]byte, error) {
 			{data: []byte{0xC0 | channel, byte(t.Program)}},
 			{data: []byte{0xB0 | channel, 10, byte(math.Round(64 + t.Pan*63))}},
 			{data: []byte{0xB0 | channel, 91, byte(math.Round(t.Reverb * 127))}},
+		}
+		if !t.Drums {
+			events = append(events, signature...)
 		}
 		for _, n := range t.Notes {
 			start := tick(n.Bar, n.Beat)
@@ -128,7 +142,7 @@ func midiRole(program int, drums bool) string {
 }
 
 // FromMIDI 读取类型 0/1 的标准 MIDI 文件：按“轨道 × 通道”拆分声部，速度取第一个速度事件，
-// 后续速度变化忽略；拍号取第一个拍号事件。
+// 后续速度变化忽略；拍号与调号取开头的事件。
 func FromMIDI(data []byte) (schema.Score, error) {
 	s, err := parseMIDI(data)
 	if err != nil {
@@ -158,6 +172,12 @@ func validated(s schema.Score) (schema.Score, error) {
 		}
 		return schema.Score{}, msg.Err(msg.ErrMidiInvalid, nil)
 	}
+	// 不少软件不管曲子什么调，都写默认的 C 大调：音符听着不是没有升降号的调时不采信，当作没写。
+	if s.Key == "C major" {
+		if heard, ok := parseKey(DetectKey(s)); ok && abcKeys[heard] != 0 {
+			s.Key = ""
+		}
+	}
 	return s, nil
 }
 
@@ -177,7 +197,7 @@ func parseMIDI(data []byte) (schema.Score, error) {
 		return schema.Score{}, bad
 	}
 	division := int(header.PPQ)
-	tempo, meter := 0.0, []int{4, 4}
+	tempo, meter, key := 0.0, []int{4, 4}, ""
 	names, programs := map[int]string{}, map[[2]int]int{}
 	notes := []midiNote{}
 	for track := 0; track < int(header.Count); track++ {
@@ -238,6 +258,10 @@ func parseMIDI(data []byte) (schema.Score, error) {
 					tempo = 60_000_000 / float64(int(payload[0])<<16|int(payload[1])<<8|int(payload[2]))
 				case kind == 0x58 && size >= 2 && tick == 0:
 					meter = []int{int(payload[0]), 1 << payload[1]}
+				case kind == 0x59 && size == 2 && tick == 0 && key == "":
+					if name, ok := keyBySignature(int(int8(payload[0])), payload[1] == 1); ok {
+						key = abcKeyName(name)
+					}
 				case kind == 0x03 && names[track] == "":
 					names[track] = string(payload)
 				}
@@ -284,7 +308,7 @@ func parseMIDI(data []byte) (schema.Score, error) {
 	if tempo == 0 {
 		tempo = 120
 	}
-	s := schema.Score{Tempo: math.Round(min(300, max(30, tempo))*100) / 100, TimeSignature: meter}
+	s := schema.Score{Tempo: math.Round(min(300, max(30, tempo))*100) / 100, TimeSignature: meter, Key: key}
 	if s.TimeSignature[0] < 1 || s.TimeSignature[0] > 16 || !slices.Contains([]int{2, 4, 8, 16}, s.TimeSignature[1]) {
 		s.TimeSignature = []int{4, 4}
 	}

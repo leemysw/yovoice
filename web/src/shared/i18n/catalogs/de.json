@@ -2178,7 +2178,7 @@
     "defaultMessage": "Tonart"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "z. B. d-Moll"
+    "defaultMessage": "z. B. D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Zielpegel von {name}"
