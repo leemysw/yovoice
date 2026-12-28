@@ -72,7 +72,7 @@ yovoice models download musescore-general-sf2
 | --- | --- |
 | `tempo` | 全曲速度，30–300 BPM。 |
 | `timeSignature` | 拍号，如 `[4, 4]`、`[3, 4]`、`[6, 8]`。拍以四分音符计，6/8 每小节 3 拍。 |
-| `key` | 调性，仅作说明，最多 40 字。 |
+| `key` | 调性，最多 40 字，不影响渲染。写成 `D 小调`、`D minor`、`Eb major` 或 `F#m` 这样时，导出的 MIDI 和乐谱会带上调号；其他写法只作说明。 |
 | `sections` | 可选段落：名称、起止小节（含）和可选的段落速度，用于变速和对齐画面。 |
 | `tracks[].program` | General MIDI 音色号 0–127，如 0 钢琴、40 小提琴、42 大提琴、48 弦乐合奏、89 暖音铺底。 |
 | `tracks[].drums` | 鼓组声部，走第 10 通道，音高对应鼓件：36 底鼓、38 军鼓、37 边击、42 闭镲、46 开镲、49 吊镲。 |
@@ -111,12 +111,12 @@ yovoice score sheets score.json --output-dir sheets/
 
 - `render` 读取乐谱 JSON 或 MIDI，输出混音 WAV；`--stems DIR` 同时写出每个声部对齐电平后的分轨（`01-钢琴.wav` 等）。`--soundfont ID` 可指定其他已安装的音色库。
 - `midi` / `from-midi` 在乐谱 JSON 与标准 MIDI 之间转换，不需要音色库。
-- `sheets` 用 MuseScore 4 排版（需另行安装，找不到时用环境变量 `YOVOICE_MUSESCORE` 指定），写出 MIDI、MusicXML、总谱 PDF、各声部 PDF，吉他和贝斯另有六线谱 PDF。目录必须是空的或不存在；三连音为主时加 `--triplets`。stdout 输出 `{"folder": "...", "files": [...]}`。
+- `sheets` 用 MuseScore 4 排版（需另行安装，找不到时用环境变量 `YOVOICE_MUSESCORE` 指定），写出 MIDI、MusicXML、总谱 PDF、各声部 PDF，吉他和贝斯另有六线谱 PDF。音符对齐过网格的谱用乐谱里的调号；没对齐的转录由 MuseScore 自己判断调号，可能不准，先在“节拍与小节”里选“对齐节拍”再导出。目录必须是空的或不存在；转录的谱以三连音为主时加 `--triplets`。stdout 输出 `{"folder": "...", "files": [...]}`。
 - 输出文件不覆盖已有文件。成功时 stdout 输出 JSON：`{"path": "...", "duration": 54.9, "bars": 22, "tracks": 7, "stems": "..."}`。
 
 远程服务的 MCP 提供 `render_score` 工具，参数为 `title`、`score` 和可选的 `soundFont`（已安装的音色库 ID），返回 `id`、`duration` 和 `downloadPath`，见 [API 文档](api_zh.md)。
 
-从 MIDI 导入时，每个“轨道 × 通道”成为一个声部；速度取第一个速度事件，拍号取开头的拍号，第 10 通道识别为鼓组。导入后的声部角色为 `other`，可按需修改。
+从 MIDI 导入时，每个“轨道 × 通道”成为一个声部；速度取第一个速度事件，拍号和调性取开头的事件（文件写的是默认的 C 大调、但音符听着不像时，调性留空），第 10 通道识别为鼓组。导入后的声部角色为 `other`，可按需修改。
 
 ## 限制
 

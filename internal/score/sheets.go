@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -131,11 +132,13 @@ func runMuseScore(ctx context.Context, binary string, args ...string) (string, s
 	return stdout.String(), tail
 }
 
-// museScoreImport 是 MIDI 导入设置（-M）：按十六分音符取整、当作真人演奏，只在网格是三连音时找三连音。
+// museScoreImport 是 MIDI 导入设置（-M）：按十六分音符取整，只在谱里有三连音时找三连音。
+// 当作真人演奏（HumanPerformance）时，MuseScore 会把松散的音整理得好读，但不看文件里的调号、自己猜一个，
+// 五声音阶和音符稀疏的曲子常猜错；所以对齐过的谱不当作真人演奏，没对齐的才当。
 const museScoreImport = `<?xml version="1.0" encoding="UTF-8"?>
 <MidiOptions>
   <QuantValue>2</QuantValue>
-  <HumanPerformance>true</HumanPerformance>
+  <HumanPerformance>%t</HumanPerformance>
   <Duplets>false</Duplets>
   <Triplets>%t</Triplets>
   <Quadruplets>false</Quadruplets>
@@ -147,6 +150,26 @@ const museScoreImport = `<?xml version="1.0" encoding="UTF-8"?>
 </MidiOptions>
 `
 
+// noteGrid 看音符从拍的哪里开始。aligned 表示乐谱对齐过：八成以上的音落在拍的八等分或六等分上，容许 1.33、1.67
+// 这样的约数；不要求全部，因为扒出来的谱对齐之后，开头第一小节仍可能差一点，没对齐的谱大多不到一半。
+// triplets 表示对齐过的谱里有只落在六等分上的音（三连音、摇摆的后半拍）。
+func noteGrid(s schema.Score) (aligned, triplets bool) {
+	near := func(beat, parts float64) bool { return math.Abs(beat-math.Round(beat*parts)/parts) <= 0.01 }
+	straight, thirds, total := 0, 0, 0
+	for _, t := range s.Tracks {
+		for _, n := range t.Notes {
+			total++
+			if near(n.Beat, 8) {
+				straight++
+			} else if near(n.Beat, 6) {
+				thirds++
+			}
+		}
+	}
+	aligned = (straight+thirds)*5 >= total*4
+	return aligned, aligned && thirds > 0
+}
+
 // Sheets 是写出的文件，路径都在目标文件夹里。
 type Sheets struct {
 	Files []string `json:"files"`
@@ -154,7 +177,7 @@ type Sheets struct {
 
 // WriteSheets 用 binary（MuseScore 4）把乐谱排成乐谱文件写进 dir：“<title>.mid”“<title>.musicxml”
 // “<title> - Full Score.pdf”，每个声部一份“<title> - 01 <声部>.pdf”，吉他、贝斯再加“… Tab.pdf”。
-// triplets 表示音已对齐到三连音网格，MuseScore 这时才去找三连音。
+// triplets 表示转录时对齐到了三连音网格，MuseScore 去找三连音；对齐过的谱里有三连音时也会找。
 func WriteSheets(ctx context.Context, binary string, s schema.Score, dir, title string, triplets bool) (Sheets, error) {
 	midi, e := MIDI(s)
 	if e != nil {
@@ -177,8 +200,9 @@ func WriteSheets(ctx context.Context, binary string, s schema.Score, dir, title 
 	if e = write(title+".mid", midi); e != nil {
 		return out, e
 	}
+	aligned, found := noteGrid(s)
 	options := filepath.Join(work, "import.xml")
-	if e = os.WriteFile(options, []byte(fmt.Sprintf(museScoreImport, triplets)), 0600); e != nil {
+	if e = os.WriteFile(options, []byte(fmt.Sprintf(museScoreImport, !aligned, triplets || found)), 0600); e != nil {
 		return out, e
 	}
 	// 先导入成 MuseScore 工程，六线谱要在工程上改谱表类型。

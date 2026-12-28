@@ -78,13 +78,13 @@ Turn text into expressive speech, natural cloned voices, complete vocal songs, a
 | Voice design and cloning | VoxCPM2, OmniVoice, Qwen3-TTS VoiceDesign, Breeze TTS 2, Ming 3.0 TTS |
 | More voice cloning | XTTS v2 (17 languages), Plapre 3 (Danish), Fish Audio Drama 3 (speaker and event tags), Audio8 TTS Realistic (11 languages), Fish Audio S2 Pro (directions in square brackets), CosyVoice 3 (delivery instructions and Chinese dialects) |
 | Built-in voices | Kokoro-82M, Qwen3-TTS CustomVoice, Voxtral 4B TTS, Gradium Phonon |
-| Songs and instrumentals | ACE-Step 1.5 Turbo / XL Turbo, YuE2 3B, MiniMax-Music3 (sung songs) |
+| Songs and instrumentals | ACE-Step 1.5 Turbo / XL Turbo, [ACE Music](https://acemusic.ai) V1 Flash, YuE2 3B, MiniMax-Music3 (sung songs) |
 | Instrumentals and sound effects | Stable Audio 3 Small Music / Small SFX / Medium, MOSS-SoundEffect v2 |
 | Speech recognition and subtitles | Qwen3 ASR 0.6B / 1.7B, Confucius4-R2T2, Parakeet TDT 0.6B v3, MOSS-Transcribe-Diarize (with speaker labels) |
 | Stems, MIDI and lyric alignment | HTDemucs 6-stem, BS-RoFormer, MuScriptor, Beat This!, Lyric Aligner, SheetSage2 |
 | Changing a recording's voice, new lyrics for a song | CosyVoice 3, YingMusic-Singer-Plus |
 
-All models are downloaded inside the App or with the CLI. See [model selection](docs/models.md) for file sizes, hardware requirements, inputs and examples. OmniVoice, YuE2, Breeze TTS 2, Voxtral 4B TTS, Fish Audio S2 Pro and MuScriptor weights are restricted to non-commercial use; XTTS v2 and Drama 3 use their own Coqui and Fish Audio licenses; Stable Audio 3 is free below USD 1M annual revenue under the Stability AI Community License; MiniMax-Music3 uses its own community license, which asks that published music be labelled as AI-generated.
+All models are downloaded inside the App or with the CLI. See [model selection](docs/models.md) for file sizes, hardware requirements, inputs and examples. OmniVoice, YuE2, Breeze TTS 2, Voxtral 4B TTS, Fish Audio S2 Pro and MuScriptor weights are restricted to non-commercial use; XTTS v2 and Drama 3 use their own Coqui and Fish Audio licenses; Stable Audio 3 is free below USD 1M annual revenue under the Stability AI Community License; MiniMax-Music3 uses its own community license, which asks that published music be labelled as AI-generated; ACE Music also uses its own community license, which requires visible attribution.
 
 ---
 
@@ -171,6 +171,7 @@ Bug reports, feature suggestions, and pull requests are welcome. Include your pl
 - [OmniVoice](https://github.com/k2-fsa/OmniVoice) — voice design and cloning models.
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) — voice cloning, built-in voices, and text-guided voice design.
 - [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) — music generation from style prompts and lyrics.
+- [ACE Music](https://acemusic.ai) V1 Flash by TimeDomain — songs and instrumentals from style prompts and lyrics, under the [ACE Music v1 Flash Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE).
 - [YuE](https://github.com/multimodal-art-projection/YuE) — full vocal song generation from lyrics.
 - [YuE2 RS-FTW 4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2) by Ruach Studio — a larger song model adapted from YuE2-3B, weights licensed under CC BY-NC-SA 4.0 (non-commercial).
 - [Stable Audio 3](https://huggingface.co/stabilityai/stable-audio-3-medium) by Stability AI — instrumental music and sound effects from text. Powered by Stability AI.

@@ -72,7 +72,7 @@ yovoice voices list --json
 
 ## 生成音乐
 
-音乐与音效模型（ACE-Step、YuE2、MiniMax-Music3、Stable Audio 3、MOSS-SoundEffect v2）同样使用 `generate`：`--text` 为风格描述，歌词单独传入：
+音乐与音效模型（ACE-Step、[ACE Music](https://acemusic.ai)、YuE2、MiniMax-Music3、Stable Audio 3、MOSS-SoundEffect v2）同样使用 `generate`：`--text` 为风格描述，歌词单独传入：
 
 ```sh
 yovoice generate --model yue2-3b-q8 --text "Mandarin, acoustic pop, warm female vocals, piano, 96 BPM" --lyrics-file song.txt --output song.wav

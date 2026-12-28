@@ -2178,7 +2178,7 @@
     "defaultMessage": "Тональность"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "например, ре минор"
+    "defaultMessage": "например, D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Целевой уровень: {name}"
@@ -3862,6 +3862,9 @@
   },
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Показать снова"
+  },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Авторы моделей"
   },
   "@yovoice.nav.assets": {
     "defaultMessage": "Ресурсы"

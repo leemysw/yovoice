@@ -23,6 +23,11 @@
 
 - [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5)：MIT，音乐生成模型。权重从 audio.cpp GGUF 仓库单独下载，不随应用安装包分发。
 
+## ACE Music
+
+- [ACE Music](https://acemusic.ai) V1 Flash：TimeDomain，[ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)，音乐生成模型，使用处须显示链接到 https://acemusic.ai 的“ACE Music”。GGUF 转换版来自 [audio-cpp/ACE-Music-V1-Flash-GGUF](https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF)，权重单独下载，不随应用安装包分发。
+- ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.
+
 ## YuE2
 
 - [YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B)：M-A-P，[CC BY-NC 4.0](https://huggingface.co/m-a-p/YuE2-3B/blob/main/LICENSE)，歌曲生成模型，仅限非商业用途。

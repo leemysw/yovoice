@@ -72,7 +72,7 @@ Failures return an error on stderr and exit code 1; Ctrl-C returns 130.
 
 ## Generate music
 
-Music and sound effect models (ACE-Step, YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2) use the same `generate` command. `--text` is the style description; lyrics are passed separately:
+Music and sound effect models (ACE-Step, [ACE Music](https://acemusic.ai), YuE2, MiniMax-Music3, Stable Audio 3, MOSS-SoundEffect v2) use the same `generate` command. `--text` is the style description; lyrics are passed separately:
 
 ```sh
 yovoice generate --model yue2-3b-q8 --text "Mandarin, acoustic pop, warm female vocals, piano, 96 BPM" --lyrics-file song.txt --output song.wav

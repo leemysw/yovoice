@@ -7,10 +7,18 @@
 ### English
 
 - Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
+- Added the attribution the ACE Music license asks for: with ACE Music selected, a link to its site shows at the bottom of the Music page, and the About page lists it too.
+- Arrangements: exported MIDI now carries the key signature, and importing MIDI reads it. Sheet music PDFs of scores aligned to a grid use the score's own key instead of MuseScore's guess, so pentatonic and sparse pieces no longer fill up with accidentals; triplets and swing keep their rhythm too.
+- Melody scores: note names follow the key, so a flat key shows Bb4 instead of A#4.
+- Ocho follows more arranging rules: real instrument ranges, single-note bass, room for the melody, clash checks at chord changes, swing timing and proper endings.
 
 ### 简体中文
 
 - 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
+- 按 ACE Music 的许可补上署名：音乐页选中 ACE Music 时，底部有它的官网链接；关于页也列出。
+- 编曲：导出的 MIDI 带上调号，导入 MIDI 时也会读取。对齐过节拍的谱导出乐谱 PDF 时用谱上写的调，不再由 MuseScore 猜，五声音阶和音符稀疏的曲子不会再满是临时升降号；三连音和摇摆节奏也照原样排出来。
+- 旋律谱：音名跟着调写，降号调里显示 Bb4，不再写成 A#4。
+- Ocho 写编曲多了几条规则：乐器真实的音域、贝斯一次一个音、给旋律留空间、换和弦时检查撞音、摇摆节奏的落点，以及完整的收尾。
 
 ## [1.1.0] - 2026-12-24
 

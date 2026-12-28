@@ -117,6 +117,29 @@ func TestWriteSheetsFailures(t *testing.T) {
 	}
 }
 
+// 对齐过的谱才让 MuseScore 用文件里的调号，其中有三连音时让它去找；没对齐的仍按真人演奏整理。
+func TestNoteGrid(t *testing.T) {
+	for _, c := range []struct {
+		beats             []float64
+		aligned, triplets bool
+	}{
+		{[]float64{1, 1.5, 2.25, 3.125}, true, false},
+		{[]float64{1, 1.333, 1.67, 2.167}, true, true},
+		{[]float64{1.44, 2, 2.5, 3, 3.5, 4}, true, false},
+		{[]float64{1, 1.67, 2.04, 2.46}, false, false},
+	} {
+		s := sheetScore()
+		s.Tracks = s.Tracks[:1]
+		s.Tracks[0].Notes = nil
+		for _, beat := range c.beats {
+			s.Tracks[0].Notes = append(s.Tracks[0].Notes, schema.ScoreNote{Bar: 1, Beat: beat, Pitch: 60, Length: .5, Velocity: 90})
+		}
+		if aligned, triplets := noteGrid(s); aligned != c.aligned || triplets != c.triplets {
+			t.Errorf("%v：%v %v，应为 %v %v", c.beats, aligned, triplets, c.aligned, c.triplets)
+		}
+	}
+}
+
 func hasCode(e error, code msg.Code) bool {
 	var ce *msg.CallError
 	return errors.As(e, &ce) && ce.Code == code

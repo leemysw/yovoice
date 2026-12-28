@@ -36,9 +36,6 @@ const timbres = [
 ];
 
 type Notice = { kind: 'truncated' | 'cover' };
-const noteNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-// MIDI 音高写成音名，如 69 → A4。
-const noteName = (pitch: number) => `${noteNames[pitch % 12]}${Math.floor(pitch / 12) - 1}`;
 type View = 'staff' | 'tracks' | 'source';
 
 // 谱面校验与换算只在 Go 里做一份：编辑稍停后请后端检查，返回概要、问题位置和换算出的轨道。
@@ -267,7 +264,7 @@ export function MelodyScore({ draft, state, change, onError, active }: {
       </HStack> : register ? <HStack className="melody-notice" data-tone="warning" gap={2} vAlign="center" role="status">
         {/* 人声中位音超出 YuE2 自己写谱的音区（C4–A#5）时提示，并给出移回去的一步。 */}
         <CircleAlert size={16} aria-hidden="true" />
-        <small className="grow">{t(`@yovoice.melody.register.${register}`, { note: noteName(inspection?.vocalMiddle ?? 0) })}</small>
+        <small className="grow">{t(`@yovoice.melody.register.${register}`, { note: inspection?.vocalMiddle ?? '' })}</small>
         <Button size="sm" variant="secondary" label={t(register === 'low' ? '@yovoice.melody.octaveUp' : '@yovoice.melody.octaveDown')} isDisabled={busy} onClick={() => void octave(register === 'low' ? 1 : -1)} />
       </HStack> : null}
       {view === 'staff' && !inspection?.issue ? <MelodyStaff abc={abc} label={t('@yovoice.melody.viewStaff')} time={preview.time} active={preview.status !== 'idle'} seek={preview.seek} />

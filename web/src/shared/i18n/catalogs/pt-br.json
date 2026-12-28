@@ -2178,7 +2178,7 @@
     "defaultMessage": "Tonalidade"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "ex.: Ré menor"
+    "defaultMessage": "ex.: D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Nível alvo de {name}"
@@ -3862,6 +3862,9 @@
   },
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Ver novamente"
+  },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Créditos dos modelos"
   },
   "@yovoice.nav.assets": {
     "defaultMessage": "Recursos"

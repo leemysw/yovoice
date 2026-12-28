@@ -804,9 +804,8 @@ var keyProfiles = [2][12]float64{
 	{6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17},
 }
 
-var keyNames = [12]string{"C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"}
-
-// DetectKey 按音高（鼓除外）的时长分布和大小调模板求相关，返回如“A minor”的调名；音太少时返回空串。
+// DetectKey 按音高（鼓除外）的时长分布和大小调模板求相关，返回如“A minor”的调名，同音的调取升降号少的写法；
+// 音太少时返回空串。
 func DetectKey(s schema.Score) string {
 	var histogram [12]float64
 	total := 0.0
@@ -838,11 +837,15 @@ func DetectKey(s schema.Score) string {
 	for mode, profile := range keyProfiles {
 		for root := range 12 {
 			if r := correlate(profile, root); r > best {
-				best, name = r, keyNames[root]+[]string{" major", " minor"}[mode]
+				best, name = r, plainNames[root]+[]string{"", "m"}[mode]
 			}
 		}
 	}
-	return name
+	if name == "" {
+		// 十二个音一样多，听不出调。
+		return ""
+	}
+	return abcKeyName(transposeKey(name, 0))
 }
 
 // Rebar 是转为 MIDI 之后的整套整理：检测节拍（按 timing 修正）、重排小节、整理音符，再标上调性。

@@ -78,6 +78,7 @@ Kokoro：--speaker zf_xiaobei（v1.0）或 zf_001（v1.1-zh），语言随音色
   按旋律谱生成，结果 JSON 带所用的 abc 与 seed；ACE-Step 可用 --language zh 指定演唱语言；
   时长等用 --option，如 --option 'duration_seconds=60'。
   Stable Audio 音效款与 MOSS-SoundEffect 生成音效：--text 描述声音，--option 'duration_seconds=5'。
+  ACE Music：https://acemusic.ai
 serve 同时提供 HTTP API 与 /mcp，启动前设置至少 32 字符的 YOVOICE_API_TOKEN。
 mcp 独占数据目录，无需令牌；结果返回本机 WAV 路径，upload_voice 可传本机音频路径。
 所有命令支持 --data-dir DIR、--json。stdout 输出 JSON，进度写 stderr。

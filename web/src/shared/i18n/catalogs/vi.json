@@ -2178,7 +2178,7 @@
     "defaultMessage": "Giọng (âm giai)"
   },
   "@yovoice.score.keyPlaceholder": {
-    "defaultMessage": "VD: Rê thứ"
+    "defaultMessage": "VD: D minor"
   },
   "@yovoice.score.levelOf": {
     "defaultMessage": "Mức âm lượng mục tiêu của {name}"
@@ -3862,6 +3862,9 @@
   },
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Xem lại"
+  },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Ghi công mô hình"
   },
   "@yovoice.nav.assets": {
     "defaultMessage": "Tài nguyên"

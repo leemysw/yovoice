@@ -176,8 +176,8 @@ export interface TranscriptTurn { speaker: string; start: number; end: number }
 export interface TranscriptContent { text: string; words: AlignedWord[]; captions: TranscriptCaption[] | null; speakers?: TranscriptTurn[] }
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
-// vocalMiddle 是人声线的中位音高（MIDI，谱面写法）；register 表示它低于 C4 或高于 A#5。
-export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: number; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score; vocalNotes?: [number, number][] }
+// vocalMiddle 是人声线中位音的音名（谱面写法，升降号跟着调号）；register 表示它低于 C4 或高于 A#5。
+export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: string; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score; vocalNotes?: [number, number][] }
 
 // 社区状态，与 Go 的 schema.Community* 一致。登录在浏览器里确认：code 是要核对的确认码，url 是确认页。
 export interface CommunityAccount { nickname: string; email: string }

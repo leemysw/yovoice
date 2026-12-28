@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Show again"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Model credits"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "Assets"
   },

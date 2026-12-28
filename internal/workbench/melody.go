@@ -32,8 +32,8 @@ type MelodyInspection struct {
 	Bars    int             `json:"bars,omitempty"`
 	Seconds float64         `json:"seconds,omitempty"`
 	Chords  bool            `json:"chords,omitempty"`
-	// VocalMiddle 是人声线按时长取的中位音高（MIDI，谱面写法）；Register 在它低于 C4 时为 low、高于 A#5 时为 high。
-	VocalMiddle int    `json:"vocalMiddle,omitempty"`
+	// VocalMiddle 是人声线按时长取的中位音，写成音名（谱面写法，升降号跟着调号，如 Bb4）；Register 在它低于 C4 时为 low、高于 A#5 时为 high。
+	VocalMiddle string `json:"vocalMiddle,omitempty"`
 	Register    string `json:"register,omitempty"`
 	// Keys 是整首可以移到的同调式的其他调，各带要移的半音数（方向按人声音区选好）。
 	Keys []score.KeyOption `json:"keys,omitempty"`
@@ -57,7 +57,7 @@ func InspectMelody(text string) MelodyInspection {
 	converted := s.Score()
 	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Score: &converted, VocalNotes: s.VocalSeconds()}
 	if middle, ok := s.VocalMiddle(); ok {
-		out.VocalMiddle = middle
+		out.VocalMiddle = s.PitchName(middle)
 		if middle < score.VocalLow {
 			out.Register = "low"
 		} else if middle > score.VocalHigh {

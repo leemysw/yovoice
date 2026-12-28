@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "다시 보기"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "모델 크레딧"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "자산"
   },

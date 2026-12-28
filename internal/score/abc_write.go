@@ -295,9 +295,28 @@ func unitText(units int) string {
 	return strconv.Itoa(units)
 }
 
-// spell 按调号拼写音高：调内音不写记号，调外音按调号方向用升或降；小节内已改过的字母需要时写还原号。
-// 返回书写形式（字母与八度）和需要写在前面的临时记号。
+// spell 把音高写成谱面上的字母与八度，并给出需要写在前面的临时记号：调内音不写记号，
+// 小节内已改过的字母需要时写还原号。
 func spell(pitch int, signature map[byte]int, local map[byte]int) (string, string) {
+	letter, alt := spellPitch(pitch, signature)
+	effective, ok := local[letter]
+	if !ok {
+		effective = signature[letter]
+	}
+	accidental := ""
+	if effective != alt {
+		accidental = map[int]string{-1: "_", 0: "=", 1: "^"}[alt]
+		local[letter] = alt
+	}
+	octave := (pitch - alt - 60 - abcNatural[letter]) / 12
+	if octave >= 1 {
+		return string(letter+'a'-'A') + strings.Repeat("'", octave-1), accidental
+	}
+	return string(letter) + strings.Repeat(",", -octave), accidental
+}
+
+// spellPitch 按调号决定音高用哪个字母、升还是降：调内音照调号写，调外音按调号方向用升或降。
+func spellPitch(pitch int, signature map[byte]int) (letter byte, alt int) {
 	pc := pitch % 12
 	sharps := true
 	for _, v := range signature {
@@ -305,7 +324,6 @@ func spell(pitch int, signature map[byte]int, local map[byte]int) (string, strin
 			sharps = false
 		}
 	}
-	letter, alt := byte(0), 0
 	for _, l := range []byte("CDEFGAB") {
 		if (abcNatural[l]+signature[l]+12)%12 == pc {
 			letter, alt = l, signature[l]
@@ -329,20 +347,7 @@ func spell(pitch int, signature map[byte]int, local map[byte]int) (string, strin
 			}
 		}
 	}
-	effective, ok := local[letter]
-	if !ok {
-		effective = signature[letter]
-	}
-	accidental := ""
-	if effective != alt {
-		accidental = map[int]string{-1: "_", 0: "=", 1: "^"}[alt]
-		local[letter] = alt
-	}
-	octave := (pitch - alt - 60 - abcNatural[letter]) / 12
-	if octave >= 1 {
-		return string(letter+'a'-'A') + strings.Repeat("'", octave-1), accidental
-	}
-	return string(letter) + strings.Repeat(",", -octave), accidental
+	return letter, alt
 }
 
 // StripABCChords 去掉全部和弦记号，旋律、休止和小节保持不变；按谱生成时随之改用 melody 模式。
