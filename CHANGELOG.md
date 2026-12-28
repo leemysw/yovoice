@@ -7,10 +7,12 @@
 ### English
 
 - Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
+- Added the attribution the ACE Music license asks for: with ACE Music selected, a link to its site shows at the bottom of the Music page, and the About page lists it too.
 
 ### 简体中文
 
 - 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
+- 按 ACE Music 的许可补上署名：音乐页选中 ACE Music 时，底部有它的官网链接；关于页也列出。
 
 ## [1.1.0] - 2026-12-24
 

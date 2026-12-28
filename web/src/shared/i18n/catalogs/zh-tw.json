@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "重新查看"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "模型署名"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "資源"
   },

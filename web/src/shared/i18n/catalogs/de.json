@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Erneut ansehen"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Modellnachweis"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "Ressourcen"
   },

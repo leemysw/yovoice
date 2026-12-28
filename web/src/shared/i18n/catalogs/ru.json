@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Показать снова"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Авторы моделей"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "Ресурсы"
   },

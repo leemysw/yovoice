@@ -3863,6 +3863,9 @@
   "@yovoice.settings.guideReplay": {
     "defaultMessage": "Xem lại"
   },
+  "@yovoice.settings.modelCredits": {
+    "defaultMessage": "Ghi công mô hình"
+  },
   "@yovoice.nav.assets": {
     "defaultMessage": "Tài nguyên"
   },
