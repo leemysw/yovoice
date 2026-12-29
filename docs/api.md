@@ -55,6 +55,8 @@ Change the address and token, and use `https://` when TLS is enabled. Authentica
 | `list_models` | List installed models and available parameters |
 | `list_voices` | List saved reference voices |
 | `upload_voice` | Upload raw Base64 in `audio`, with an optional `name` |
+| `list_characters` | List the characters in the voice library with their full voice settings |
+| `save_character` | Create or edit a character; see [Save a character](#save-a-character) |
 | `submit_generation` | Submit `requestId`, `text`, and optional `settings` |
 | `get_generation` | Query a task by `requestId` |
 | `cancel_generation` | Request cancellation by `requestId` |
@@ -72,6 +74,22 @@ Prefer `submit_generation` for long-running tasks. Generate a random ID with `op
 ```
 
 Call `get_generation` every 2–5 seconds. When `status` is `completed`, use the returned `downloadPath` to download the WAV from the server with the same Bearer token. Audio is not included in the tool response. For large reference files, use HTTP upload instead of Base64.
+
+### Save a character
+
+A character is a saved voice configuration: model, voice design description, reference voice and all parameters. `upload_voice` only uploads reference audio and does not create a character, and models that design a voice from a description need no upload at all. Create one with `save_character`:
+
+```json
+{
+  "name": "Night narrator",
+  "demoText": "Good evening, and welcome.",
+  "settings": {"modelId": "qwen3-tts-voicedesign-q8", "voiceDescription": "A deep, gentle middle-aged male voice"}
+}
+```
+
+- A new character needs a `name` and an installed speech model in `settings.modelId`. Alternatively, pass the `id` returned by a speech generation as `fromGeneration` to reuse its voice settings.
+- To edit a character, pass its `id`; only the fields you give are changed.
+- To generate with a character, pass the `settings` from `list_characters` unchanged as the `settings` of `generate` or `submit_generation`.
 
 ## HTTP upload and generation
 

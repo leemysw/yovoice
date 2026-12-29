@@ -55,6 +55,8 @@ yovoice serve --listen 0.0.0.0:8443 --data-dir ./server-data --tls-cert server.c
 | `list_models` | 查询已安装模型和可用参数 |
 | `list_voices` | 查询已保存的参考音色 |
 | `upload_voice` | 通过 `audio` 上传纯 Base64，可选 `name` |
+| `list_characters` | 列出声音库里的角色及其完整声音设置 |
+| `save_character` | 新建或修改角色，见[保存角色](#保存角色) |
 | `submit_generation` | 提交 `requestId`、`text` 和可选 `settings` |
 | `get_generation` | 按 `requestId` 查询任务 |
 | `cancel_generation` | 按 `requestId` 请求取消 |
@@ -72,6 +74,22 @@ yovoice serve --listen 0.0.0.0:8443 --data-dir ./server-data --tls-cert server.c
 ```
 
 每 2–5 秒调用 `get_generation`。当 `status` 为 `completed` 时，将返回的 `downloadPath` 拼接到服务地址，携带相同 Token 下载 WAV。工具结果不包含音频本体；较大的参考文件建议通过 HTTP 上传。
+
+### 保存角色
+
+角色保存的是一套声音配置：模型、声音设计描述、参考音色和全部参数。`upload_voice` 只上传参考音频，不会新建角色；靠描述设计声音的模型也不需要先上传音频。用 `save_character` 新建：
+
+```json
+{
+  "name": "夜间旁白",
+  "demoText": "晚上好，欢迎收听。",
+  "settings": {"modelId": "qwen3-tts-voicedesign-q8", "voiceDescription": "低沉温和的中年男声"}
+}
+```
+
+- 新建必须给 `name`，并用 `settings.modelId` 指定已安装的语音模型；或者用 `fromGeneration` 传一次语音生成返回的 `id`，沿用那次的声音设置。
+- 修改已有角色时传 `id`，只改给出的项。
+- 用角色生成时，把 `list_characters` 返回的 `settings` 原样作为 `generate` 或 `submit_generation` 的 `settings`。
 
 ## HTTP 上传与生成
 
