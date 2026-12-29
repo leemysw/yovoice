@@ -45,7 +45,7 @@ func TestMCPRemoteWorkflow(t *testing.T) {
 	defer session.Close()
 	tools, err := session.ListTools(ctx, nil)
 	must(t, err)
-	if len(tools.Tools) != 9 {
+	if len(tools.Tools) != 11 {
 		t.Fatal(len(tools.Tools))
 	}
 	call := func(name string, args any) *mcp.CallToolResult {
@@ -188,6 +188,110 @@ func TestMCPRemoteWorkflow(t *testing.T) {
 	must(t, err)
 	if !result.IsError {
 		t.Fatal("非音色库模型未拒绝")
+	}
+}
+
+// 外部 Agent 新建的角色保存模型与声音描述，不需要上传音频；列出的 settings 可以直接拿去生成。
+func TestMCPCharacters(t *testing.T) {
+	wb, err := workbench.New(t.TempDir())
+	must(t, err)
+	defer wb.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	serverSide, clientSide := mcp.NewInMemoryTransports()
+	go func() { _ = (&API{Workbench: wb}).RunMCP(ctx, serverSide) }()
+	session, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, clientSide, nil)
+	must(t, err)
+	defer session.Close()
+	call := func(name string, args, out any) string {
+		t.Helper()
+		result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: args})
+		must(t, err)
+		if result.IsError {
+			text, _ := json.Marshal(result.Content)
+			return string(text)
+		}
+		b, err := json.Marshal(result.StructuredContent)
+		must(t, err)
+		must(t, json.Unmarshal(b, out))
+		return ""
+	}
+	executable, err := os.Executable()
+	must(t, err)
+	model := filepath.Join(wb.Store.Root, "models", "fake.gguf")
+	must(t, os.WriteFile(model, []byte("test"), 0600))
+	const design = "qwen3-tts-voicedesign-q8"
+	must(t, wb.Store.Update(func(s *schema.State) {
+		s.Models = []schema.InstalledModel{{ID: "index-2.5-q8", Path: model}, {ID: design, Path: model}}
+		s.RuntimePath = &executable
+		s.RuntimeBackend = ptr("cpu")
+		s.RuntimeVersion = ptr(catalog.EngineVersion)
+		s.Preferences.Backend = "cpu"
+	}, true))
+
+	var saved schema.Character
+	if e := call("save_character", map[string]any{"name": "夜间旁白", "settings": map[string]any{"modelId": design, "voiceDescription": "低沉温和的中年男声"}}, &saved); e != "" {
+		t.Fatal(e)
+	}
+	state := wb.Store.Read()
+	if len(state.Characters) != 1 || len(state.Voices) != 0 {
+		t.Fatalf("应只新建一个角色：%+v", state.Characters)
+	}
+	if c := state.Characters[0]; c.ID != saved.ID || c.Name != "夜间旁白" || c.Settings.ModelID != design || c.Settings.VoiceDescription != "低沉温和的中年男声" {
+		t.Fatalf("角色没有保存模型与声音描述：%+v", c)
+	}
+
+	// 修改只动给出的项。
+	if e := call("save_character", map[string]any{"id": saved.ID, "settings": map[string]any{"seed": 7}}, &saved); e != "" {
+		t.Fatal(e)
+	}
+	var listed struct {
+		Characters []struct {
+			ID       string         `json:"id"`
+			Settings map[string]any `json:"settings"`
+		} `json:"characters"`
+	}
+	if e := call("list_characters", map[string]any{}, &listed); e != "" {
+		t.Fatal(e)
+	}
+	if len(listed.Characters) != 1 || listed.Characters[0].Settings["voiceDescription"] != "低沉温和的中年男声" || listed.Characters[0].Settings["seed"] != 7.0 {
+		t.Fatalf("修改后的角色不正确：%+v", listed)
+	}
+
+	// 用角色的 settings 生成，再把这次生成存成另一个角色。
+	var generated struct {
+		ID string `json:"id"`
+	}
+	if e := call("generate", map[string]any{"text": "晚上好。", "settings": listed.Characters[0].Settings}, &generated); e != "" {
+		t.Fatal(e)
+	}
+	var copied schema.Character
+	if e := call("save_character", map[string]any{"name": "来自生成", "fromGeneration": generated.ID}, &copied); e != "" {
+		t.Fatal(e)
+	}
+	if copied.ID == saved.ID || copied.DemoText != "晚上好。" || copied.Settings.ModelID != design || copied.Settings.VoiceDescription != "低沉温和的中年男声" {
+		t.Fatalf("角色应沿用生成时的声音设置：%+v", copied)
+	}
+
+	for name, args := range map[string]map[string]any{
+		"缺少名称":  {"settings": map[string]any{"modelId": design, "voiceDescription": "女声"}},
+		"缺少模型":  {"name": "甲", "settings": map[string]any{"voiceDescription": "女声"}},
+		"模型未安装": {"name": "甲", "settings": map[string]any{"modelId": "omnivoice-q8"}},
+		"生成不存在": {"name": "甲", "fromGeneration": schema.NewID()},
+		"角色不存在": {"id": schema.NewID(), "name": "甲"},
+		"未知参数":  {"name": "甲", "settings": map[string]any{"modelId": design, "path": "/etc/passwd"}},
+	} {
+		e := call("save_character", args, &struct{}{})
+		if e == "" {
+			t.Errorf("%s 应被拒绝", name)
+		}
+		// propose_action 只有内置助手有，不能出现在给外部客户端的提示里。
+		if strings.Contains(e, "propose_action") {
+			t.Errorf("%s 的提示提到了外部没有的工具：%s", name, e)
+		}
+	}
+	if n := len(wb.Store.Read().Characters); n != 2 {
+		t.Fatalf("被拒绝的请求不应留下角色：%d", n)
 	}
 }
 

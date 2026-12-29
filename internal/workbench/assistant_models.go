@@ -91,5 +91,12 @@ func (w *Workbench) assistantModelCheck(model, kind string) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("模型 %s 尚未安装：用 propose_action（install_model）提议下载，用户确认后才会开始", model)
+	return modelNotInstalledError(model)
+}
+
+// modelNotInstalledError 的值是模型 ID；文案面向内置助手，对外 MCP 没有 propose_action，由调用方另写提示。
+type modelNotInstalledError string
+
+func (e modelNotInstalledError) Error() string {
+	return fmt.Sprintf("模型 %s 尚未安装：用 propose_action（install_model）提议下载，用户确认后才会开始", string(e))
 }

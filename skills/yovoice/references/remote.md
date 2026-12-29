@@ -8,7 +8,8 @@
 
 1. `status` 检查服务，`list_models` 选择 `installed` 中的模型，`list_voices` 查询参考音色。`catalog` 中存在不代表已安装。
 2. 新参考音频可通过 `upload_voice` 上传，参数为纯 Base64 的 `audio` 与可选 `name`，返回音色 `id`。大文件优先使用下方 HTTP 二进制上传，不把 Base64 展示给用户。
-3. 优先使用 `submit_generation`，先生成并保存 32 位十六进制随机 `requestId`（例如 `openssl rand -hex 16`）。接收 `text` 和可选 `settings`，例如：
+3. 用户要“新建角色”“保存这个声音”时用 `save_character`，不要只调用 `upload_voice`：角色保存模型、声音设计描述、参考音色和参数，参考音频只是其中一项。新建传 `name` 加 `settings.modelId`（及 `voiceDescription`、`voiceId` 等），或传 `fromGeneration`（一次语音生成返回的 `id`）沿用那次的声音设置；修改传 `id`。用已有角色生成时，把 `list_characters` 返回的 `settings` 原样传给生成工具。旧版服务没有这两个工具时说明需要升级，不把上传音频说成已建角色。
+4. 优先使用 `submit_generation`，先生成并保存 32 位十六进制随机 `requestId`（例如 `openssl rand -hex 16`）。接收 `text` 和可选 `settings`，例如：
 
 ```json
 {

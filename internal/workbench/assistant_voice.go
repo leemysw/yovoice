@@ -44,7 +44,7 @@ type voiceSettingsInput struct {
 	LengthPenalty     *float64                  `json:"lengthPenalty,omitempty" jsonschema:"长度惩罚 -2 到 2"`
 	GuidanceScale     *float64                  `json:"guidanceScale,omitempty" jsonschema:"VoxCPM2 的引导强度 0.5-5"`
 	InferenceSteps    *int                      `json:"inferenceSteps,omitempty" jsonschema:"VoxCPM2 的推理步数 0-50"`
-	ModelOptions      map[string]map[string]any `json:"modelOptions,omitempty" jsonschema:"各模型家族的高级参数，形如 {\"omnivoice\":{\"num_inference_steps\":32}}；每个模型能用哪些字段、键与取值范围见 yovoice-voice skill 里该模型的参考文档，只改给出的键"`
+	ModelOptions      map[string]map[string]any `json:"modelOptions,omitempty" jsonschema:"各模型家族的高级参数，形如 {\"omnivoice\":{\"num_inference_steps\":32}}；键与取值范围见 list_models 返回的 generationOptions，内置助手另见 yovoice-voice skill 里该模型的参考文档；只改给出的键"`
 }
 
 // applyVoiceSettings 把补丁写进合成设置，返回改动了哪些项；校验交给保存时的统一规则。
@@ -204,43 +204,72 @@ type saveCharacterInput struct {
 
 // saveCharacterTool 新建或修改声音库里的角色，保存规则与界面一致；不会改动任何作品。
 func (w *Workbench) saveCharacterTool(ctx context.Context, req *mcp.CallToolRequest, in saveCharacterInput) (*mcp.CallToolResult, any, error) {
-	state := w.Store.Read()
-	var c schema.Character
-	created := in.ID == ""
-	if created {
-		if in.Name == nil || strings.TrimSpace(*in.Name) == "" {
-			return nil, nil, fmt.Errorf("新建角色需要 name")
-		}
-		c = schema.Character{ID: schema.NewID(), DemoText: "你好，这是我的声音。"}
+	if in.ID != "" && in.FromWork != "" {
+		return nil, nil, fmt.Errorf("fromWork 只用于新建角色；要改已有角色请直接给 settings")
+	}
+	saved, changed, err := w.patchCharacter(characterPatch{ID: in.ID, Name: in.Name, DemoText: in.DemoText, Settings: in.Settings}, func() (schema.SynthesisSettings, string, error) {
 		base := schema.DefaultDraft()
 		if in.FromWork != "" {
 			d, err := w.assistantWork(in.FromWork)
-			if err != nil {
-				return nil, nil, err
-			}
-			base = d
-		} else {
-			// 没有起点时用已安装的语音模型，避免角色指向没装的模型。
-			for _, m := range state.Models {
-				if modelKind(m.ID) == "text" {
-					base.ModelID = m.ID
-					break
-				}
+			return d.SynthesisSettings, "", err
+		}
+		// 没有起点时用已安装的语音模型，避免角色指向没装的模型。
+		for _, m := range w.Store.Read().Models {
+			if modelKind(m.ID) == "text" {
+				base.ModelID = m.ID
+				break
 			}
 		}
-		c.Settings = base.SynthesisSettings
+		return base.SynthesisSettings, "", nil
+	})
+	if err != nil {
+		return nil, nil, err
+	}
+	verb, verbEN := "修改了", "Updated"
+	out := characterSummary(saved)
+	if in.ID == "" {
+		verb, verbEN = "新建了", "Created"
+	} else {
+		out["changed"] = changed
+	}
+	w.chatCard("save_character", fmt.Sprintf("%s角色《%s》", verb, saved.Name), fmt.Sprintf("%s character %q", verbEN, saved.Name), "done")
+	return nil, out, nil
+}
+
+// characterPatch 是对一个角色的改动，ID 为空表示新建。
+type characterPatch struct {
+	ID       string
+	Name     *string
+	DemoText *string
+	Settings *voiceSettingsInput
+}
+
+// patchCharacter 新建或修改角色并返回改动了哪些项，内置助手与对外 MCP 共用。
+// base 只在新建时调用，给出起始的声音设置与试听台词；台词为空时用默认的一句。
+func (w *Workbench) patchCharacter(in characterPatch, base func() (schema.SynthesisSettings, string, error)) (schema.Character, []string, error) {
+	var c schema.Character
+	if in.ID == "" {
+		if in.Name == nil || strings.TrimSpace(*in.Name) == "" {
+			return c, nil, fmt.Errorf("新建角色需要 name")
+		}
+		settings, demo, err := base()
+		if err != nil {
+			return c, nil, err
+		}
+		if demo == "" {
+			demo = "你好，这是我的声音。"
+		}
+		c = schema.Character{ID: schema.NewID(), DemoText: demo, Settings: deepCopySettings(settings)}
 		// 角色是声音的配置，不带作品里的歌词、旋律谱这类内容。
 		c.Settings.Lyrics, c.Settings.Abc, c.Settings.Instrumental, c.Settings.SourceGenerationID = "", "", false, ""
 	} else {
-		index := slices.IndexFunc(state.Characters, func(v schema.Character) bool { return v.ID == in.ID })
+		characters := w.Store.Read().Characters
+		index := slices.IndexFunc(characters, func(v schema.Character) bool { return v.ID == in.ID })
 		if index < 0 {
-			return nil, nil, fmt.Errorf("没有找到角色 %s，请先用 list_characters 查看", in.ID)
+			return c, nil, fmt.Errorf("没有找到角色 %s，请先用 list_characters 查看", in.ID)
 		}
-		c = state.Characters[index]
+		c = characters[index]
 		c.Settings = deepCopySettings(c.Settings)
-		if in.FromWork != "" {
-			return nil, nil, fmt.Errorf("fromWork 只用于新建角色；要改已有角色请直接给 settings")
-		}
 	}
 	var changed []string
 	if in.Name != nil {
@@ -254,28 +283,15 @@ func (w *Workbench) saveCharacterTool(ctx context.Context, req *mcp.CallToolRequ
 	if in.Settings != nil {
 		patched, err := w.applyVoiceSettings(&c.Settings, *in.Settings, "text")
 		if err != nil {
-			return nil, nil, err
+			return c, nil, err
 		}
 		changed = append(changed, patched...)
 	}
-	if !created && len(changed) == 0 {
-		return nil, nil, fmt.Errorf("没有要修改的字段")
+	if len(changed) == 0 {
+		return c, nil, fmt.Errorf("没有要修改的字段")
 	}
 	saved, err := w.SaveCharacter(c)
-	if err != nil {
-		return nil, nil, err
-	}
-	verb := "修改了"
-	verbEN := "Updated"
-	if created {
-		verb, verbEN = "新建了", "Created"
-	}
-	w.chatCard("save_character", fmt.Sprintf("%s角色《%s》", verb, saved.Name), fmt.Sprintf("%s character %q", verbEN, saved.Name), "done")
-	out := characterSummary(saved)
-	if !created {
-		out["changed"] = changed
-	}
-	return nil, out, nil
+	return saved, changed, err
 }
 
 // deepCopySettings 复制合成设置里的引用字段，避免补丁改到状态里的同一份数据。

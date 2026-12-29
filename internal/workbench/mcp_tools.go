@@ -5,8 +5,10 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"yovoice/internal/catalog"
 	"yovoice/internal/schema"
@@ -70,6 +72,8 @@ func (w *Workbench) RegisterRemoteTools(server *mcp.Server, t RemoteTools) {
 		voice, err := w.ImportVoiceFrom(ctx, bytes.NewReader(data), in.Name)
 		return nil, voice, err
 	})
+	mcp.AddTool(server, &mcp.Tool{Name: "list_characters", Description: "列出声音库里的角色。角色是保存好的声音配置：名称、模型、参考音色、声音设计描述与全部参数。用某个角色生成时，把它的 settings 原样作为 generate / submit_generation 的 settings"}, w.remoteListCharactersTool)
+	mcp.AddTool(server, &mcp.Tool{Name: "save_character", Description: "在声音库里新建或修改角色，返回保存后的角色。角色保存的是声音配置（模型、声音设计描述、参考音色、全部参数），不等同于 upload_voice 上传的参考音频，也不需要先上传音频。新建传 name，并用 settings.modelId 指定模型，或用 fromGeneration 沿用一次语音生成的声音设置；修改传 id，只改给出的项"}, w.remoteSaveCharacterTool)
 	mcp.AddTool(server, &mcp.Tool{Name: "generate", Description: "同步生成，长耗时优先使用 submit_generation。完整生成语音、音乐或音效，返回 id、duration 和音频位置。" + download}, func(ctx context.Context, req *mcp.CallToolRequest, in struct {
 		Text     string         `json:"text" jsonschema:"需要朗读的正文，或音乐、音效的描述"`
 		Settings map[string]any `json:"settings,omitempty" jsonschema:"生成参数，与 HTTP API 同名，例如 kind、modelId、voiceId、voxMode、voiceDescription、speaker、referenceText、seed、modelOptions"`
@@ -139,6 +143,60 @@ func (w *Workbench) RegisterRemoteTools(server *mcp.Server, t RemoteTools) {
 	}
 }
 
+// remoteCharacter 是角色在对外工具结果里的形态；settings 与生成参数同名，可以直接拿去生成。
+func remoteCharacter(c schema.Character) map[string]any {
+	return map[string]any{"id": c.ID, "name": c.Name, "demoText": c.DemoText, "settings": c.Settings}
+}
+
+func (w *Workbench) remoteListCharactersTool(ctx context.Context, req *mcp.CallToolRequest, in struct{}) (*mcp.CallToolResult, any, error) {
+	list := []map[string]any{}
+	for _, c := range w.Store.Read().Characters {
+		list = append(list, remoteCharacter(c))
+	}
+	return nil, map[string]any{"characters": list}, nil
+}
+
+type remoteSaveCharacterInput struct {
+	ID             string              `json:"id,omitempty" jsonschema:"要修改的角色 ID；留空表示新建"`
+	Name           *string             `json:"name,omitempty" jsonschema:"角色名；新建时必填"`
+	DemoText       *string             `json:"demoText,omitempty" jsonschema:"试听台词"`
+	FromGeneration string              `json:"fromGeneration,omitempty" jsonschema:"新建时：以这次语音生成（generate 或 get_generation 返回的 id，不是 requestId）的声音设置为起点"`
+	Settings       *voiceSettingsInput `json:"settings,omitempty" jsonschema:"声音设置，在起点上只改给出的项"`
+}
+
+// remoteSaveCharacterTool 供对外 MCP 新建或修改角色。外部客户端看不到作品，起点是一次生成，或与 generate 相同的默认参数。
+func (w *Workbench) remoteSaveCharacterTool(ctx context.Context, req *mcp.CallToolRequest, in remoteSaveCharacterInput) (*mcp.CallToolResult, any, error) {
+	if in.ID != "" && in.FromGeneration != "" {
+		return nil, nil, fmt.Errorf("fromGeneration 只用于新建角色；要改已有角色请直接给 settings")
+	}
+	saved, _, err := w.patchCharacter(characterPatch{ID: in.ID, Name: in.Name, DemoText: in.DemoText, Settings: in.Settings}, func() (schema.SynthesisSettings, string, error) {
+		if in.FromGeneration == "" {
+			if in.Settings == nil || in.Settings.ModelID == nil || strings.TrimSpace(*in.Settings.ModelID) == "" {
+				return schema.SynthesisSettings{}, "", fmt.Errorf("新建角色需要 settings.modelId 或 fromGeneration")
+			}
+			return remoteDraft().SynthesisSettings, "", nil
+		}
+		history := w.Store.Read().History
+		index := slices.IndexFunc(history, func(g schema.Generation) bool { return g.ID == in.FromGeneration })
+		if index < 0 {
+			return schema.SynthesisSettings{}, "", fmt.Errorf("没有找到生成记录 %s", in.FromGeneration)
+		}
+		d := history[index].Settings
+		if projectKind(d) != "text" || modelKind(d.ModelID) != "text" {
+			return schema.SynthesisSettings{}, "", fmt.Errorf("只有语音生成可以存成角色")
+		}
+		return d.SynthesisSettings, schema.TruncateRunes(d.Text, 120), nil
+	})
+	var missing modelNotInstalledError
+	if errors.As(err, &missing) {
+		return nil, nil, fmt.Errorf("模型 %s 尚未安装：请从 list_models 的 installed 中选择，或先在 yovoice 里下载", string(missing))
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	return nil, remoteCharacter(saved), nil
+}
+
 // decodeToolGeneration 组装 MCP 工具的生成参数并按对外接口规则解析。
 func decodeToolGeneration(text string, settings map[string]any) (schema.Draft, error) {
 	if settings == nil {
@@ -155,10 +213,16 @@ func decodeToolGeneration(text string, settings map[string]any) (schema.Draft, e
 	return DecodeRemoteGeneration(bytes.NewReader(data))
 }
 
-// DecodeRemoteGeneration 解析对外接口（HTTP 与 MCP 共用）的生成参数：仅接受一个 JSON 对象，正文必填。
-func DecodeRemoteGeneration(body io.Reader) (schema.Draft, error) {
+// remoteDraft 是对外接口的起始参数：没有正文，也不带界面新作品自带的情绪描述。
+func remoteDraft() schema.Draft {
 	d := schema.DefaultDraft()
 	d.Title, d.Text, d.Mode, d.EmotionText = "API 语音", "", "speaker", ""
+	return d
+}
+
+// DecodeRemoteGeneration 解析对外接口（HTTP 与 MCP 共用）的生成参数：仅接受一个 JSON 对象，正文必填。
+func DecodeRemoteGeneration(body io.Reader) (schema.Draft, error) {
+	d := remoteDraft()
 	input := struct {
 		Text string `json:"text"`
 		Kind string `json:"kind"`
