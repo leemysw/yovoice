@@ -178,7 +178,7 @@ export function Settings({ state, catalog, engine, draft, run, focus, active, on
           </SettingsGroup>
           {runtime !== 'missing' ? <EngineRuntimeSettings state={state} catalog={catalog} run={run} /> : null}
         </Panel> : current.id === 'transcribe' ? <Panel id="transcribe" label={current.label}><TranscribeSettings state={state} run={run} /></Panel>
-          : current.id === 'ai' ? <AISettings state={state} run={run} focus={focus} />
+          : current.id === 'ai' ? <AISettings state={state} run={run} focus={focus} active={active} />
           : current.id === 'assistant' ? <AssistantSettings state={state} run={run} />
           : current.id === 'community' ? <CommunitySettings state={state} run={run} />
           : current.id === 'local-api' ? <Panel id="local-api" label={current.label}><LocalAPISettings run={run} /></Panel>

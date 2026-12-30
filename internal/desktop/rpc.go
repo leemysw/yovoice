@@ -6,6 +6,7 @@ import (
 	_ "embed"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"io"
 	"time"
 	"yovoice/internal/catalog"
@@ -305,6 +306,19 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 	case "ai.connect":
 		authURL, e := w.ConnectOrcaRouter()
 		return map[string]string{"url": authURL}, e
+	case "ai.trace.connect":
+		code, e := w.ConnectTraceEngine(ctx, p.ID)
+		return map[string]string{"code": code}, e
+	case "ai.trace.poll":
+		provider, e := w.PollTraceEngine(ctx, p.ID)
+		// 窗口关闭等原因取消不是错误，界面回到初始状态。
+		if errors.Is(e, context.Canceled) {
+			return map[string]any{"provider": nil, "cancelled": true}, nil
+		}
+		return map[string]any{"provider": provider}, e
+	case "ai.trace.cancel":
+		w.CancelTraceEngine(p.ID)
+		return true, nil
 	case "assistant.send":
 		var input struct {
 			Text    string                     `json:"text"`

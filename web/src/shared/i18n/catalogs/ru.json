@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "Копировать ключ не нужно: войдите в OrcaRouter в браузере и подтвердите доступ — сервис будет добавлен с бесплатной моделью."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Подключить Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "Ключ копировать не нужно: подтвердите yovoice в Trace Engine, и сервис добавится с выбранной там моделью."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Поиск Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Убедитесь, что Trace Engine показывает этот код, и подтвердите yovoice там."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Скачать Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine не запущен. Установите или откройте его и повторите попытку."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "Запрос отклонён в Trace Engine."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "Запрос не был подтверждён вовремя. Повторите попытку."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine не принял запрос. Повторите попытку."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "Лимит бесплатной модели пока исчерпан. Он восстановится примерно через {seconds} с — повторите тогда."
   },

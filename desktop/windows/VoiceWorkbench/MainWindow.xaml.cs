@@ -72,7 +72,14 @@ public partial class MainWindow : Window
             e.Cancel = true;
             WindowPlacement.Capture(new WindowInteropHelper(this).Handle).Save(WindowPlacementPath);
             // 普通关闭只隐藏窗口；显式退出和更新安装才进入保存、停止服务流程。
-            if (!exitRequested && !updater.InstallRequested) { Hide(); return; }
+            if (!exitRequested && !updater.InstallRequested)
+            {
+                Hide();
+                // 隐藏后页面仍在运行：结束等待批准的 Trace Engine 连接，避免之后批准时悄悄改动设置。
+                try { await service.CallAsync("ai.trace.cancel", new { }); }
+                catch (Exception error) { HostLog.Write(service.Root, "trace.cancel_failed", error); }
+                return;
+            }
             exitRequested = false;
             if (shuttingDown) return;
             shuttingDown = true;

@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "No key to copy: sign in to OrcaRouter in your browser and approve, and it is added with a free model."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Connect Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "No key to copy: approve yovoice in Trace Engine, and it is added with the model chosen there."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Looking for Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Check that Trace Engine shows this code, then approve yovoice there."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Get Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine isn't running. Install or open it, then try again."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "The request was denied in Trace Engine."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "The request wasn't approved in time. Try again."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine didn't accept the request. Try again."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "The free model's allowance is used up for now. It resets in about {seconds} seconds; try again then."
   },

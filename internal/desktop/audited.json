@@ -53,6 +53,7 @@
   "ai.provider.use",
   "ai.test",
   "ai.connect",
+  "ai.trace.connect",
   "ai.codex.login",
   "melody.plan",
   "melody.cover",

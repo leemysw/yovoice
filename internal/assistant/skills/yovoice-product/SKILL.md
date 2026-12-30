@@ -253,6 +253,10 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.aiFreeBusy` 免费模型现在用的人太多，请稍等片刻再试，或在写作栏换一个模型。
 - `error.aiFreePromptCap` 这次内容超过了免费模型单次请求的长度上限，重试也不会成功。可以缩短描述，或在 OrcaRouter 领取额度（orcarouter.ai/offers）或充值后换用付费模型。
 - `error.aiFreeAccess` OrcaRouter 需要账号绑定一个注册较久的 GitHub 账号才能使用免费模型。请在 OrcaRouter 个人设置中绑定 GitHub，或充值后再用。
+- `error.traceNotRunning` Trace Engine 没有运行。请安装或打开它，然后重试。
+- `error.traceDenied` 请求在 Trace Engine 中被拒绝。
+- `error.traceExpired` 请求没有及时获得批准，请重试。
+- `error.traceFailed` Trace Engine 没有接受请求，请重试。
 - `error.localApiPort` 端口需在 1024–65535 之间。
 - `error.localApiPortInUse` 端口 {port} 已被其他程序占用，请换一个端口。
 - `error.storageInsideApp` 数据目录不能放在应用安装目录内，避免更新时丢失。

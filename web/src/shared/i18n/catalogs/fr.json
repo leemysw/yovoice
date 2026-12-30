@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "Aucune clé à copier : connectez-vous à OrcaRouter dans votre navigateur et approuvez, le service sera ajouté avec un modèle gratuit."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Connecter Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "Aucune clé à copier : approuvez yovoice dans Trace Engine, et le service est ajouté avec le modèle choisi là-bas."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Recherche de Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Vérifiez que Trace Engine affiche ce code, puis approuvez-y yovoice."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Obtenir Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine n'est pas lancé. Installez-le ou ouvrez-le, puis réessayez."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "La demande a été refusée dans Trace Engine."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "La demande n'a pas été approuvée à temps. Réessayez."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine n'a pas accepté la demande. Réessayez."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "Le quota du modèle gratuit est épuisé pour le moment. Il se réinitialise dans environ {seconds} secondes ; réessayez ensuite."
   },

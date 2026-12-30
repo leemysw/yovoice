@@ -262,6 +262,11 @@ const (
 	ErrAIFreeBusy      Code = "@yovoice.error.aiFreeBusy"
 	ErrAIFreePromptCap Code = "@yovoice.error.aiFreePromptCap"
 	ErrAIFreeAccess    Code = "@yovoice.error.aiFreeAccess"
+	// Trace Engine 一键连接：没有运行、在 Trace Engine 中被拒绝、超时未批准、回复异常。
+	ErrTraceNotRunning Code = "@yovoice.error.traceNotRunning"
+	ErrTraceDenied     Code = "@yovoice.error.traceDenied"
+	ErrTraceExpired    Code = "@yovoice.error.traceExpired"
+	ErrTraceFailed     Code = "@yovoice.error.traceFailed"
 	// 本机接口：端口超出范围、端口已被占用。
 	ErrLocalAPIPort      Code = "@yovoice.error.localApiPort"
 	ErrLocalAPIPortInUse Code = "@yovoice.error.localApiPortInUse"
@@ -340,7 +345,7 @@ func All() []Code {
 		ErrVoxModeInvalid, ErrVoxTextLimits, ErrVoxReferenceRequired, ErrVoxParams,
 		ErrMusicStyle, ErrMusicLyrics, ErrMusicParams, ErrMusicLyricsRequired, ErrMusicSourceRequired, ErrEngineUpgradeRequired, ErrScoreInvalid, ErrScoreTooLong, ErrMidiInvalid, ErrMelodyInvalid, ErrMelodyEmpty, ErrMelodyGarbled, ErrCoverModelRequired, ErrMelodySoundFontRequired, ErrAlignModelRequired, ErrAlignLyrics, ErrAlignEmpty, ErrRecognizeModelRequired, ErrRecognizeEmpty, ErrTranscribeVocalModel, ErrTranscribeNoTrack, ErrTranscribeTrackInvalid, ErrTranscribeTrackExpired, ErrTranscribeEmpty, ErrTranscribeTooLarge, ErrTranscribeDuration, ErrTranscriptMissing, ErrAlignText, ErrAlignTextEmpty, ErrStemModelRequired, ErrStemSource, ErrStemsMissing, ErrMidiModelRequired, ErrMidiEmpty, ErrMidiSourceMissing, ErrMuseScoreMissing, ErrSheetExport, ErrAdapterMissing, ErrAdapterInvalid, ErrAdapterUnsupported, ErrAdapterMixed, ErrAdapterWrongPart, ErrResingSource, ErrResingWhole, ErrResingNoChange, ErrResingAlign, ErrReplaySource, ErrImageInvalid,
 		ErrAIProviderInvalid, ErrAINotConfigured, ErrAIAuth, ErrAIRateLimit, ErrAINetwork, ErrAIResponse, ErrAIModelsPath, ErrAIResultInvalid, ErrAITimeout, ErrAssistantMissing, ErrAssistantProvider,
-		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
+		ErrAIFreeRate, ErrAIFreeBusy, ErrAIFreePromptCap, ErrAIFreeAccess, ErrTraceNotRunning, ErrTraceDenied, ErrTraceExpired, ErrTraceFailed, ErrCodexMissing, ErrCodexLoggedOut, ErrCodexFailed, ErrCodexLimit, ErrCodexNoImage,
 		ErrLocalAPIPort, ErrLocalAPIPortInUse,
 		ErrStorageInsideApp, ErrStorageTargetNotEmpty, ErrStorageSame, ErrStorageInsideData, ErrStorageRestart, ErrDataRootMissing, ErrDiskFull,
 		ErrCommunityLogin, ErrCommunityNetwork, ErrCommunityRejected, ErrCommunityTooLarge, ErrCommunitySource, ErrCommunityAdapted, ErrCommunityLyrics,
