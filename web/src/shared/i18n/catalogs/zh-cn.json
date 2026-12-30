@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "不用复制密钥：在浏览器登录 OrcaRouter 并同意授权后自动添加，默认使用免费模型。"
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "连接 Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "无需复制密钥：在 Trace Engine 中批准 yovoice 后自动添加，使用在那里选择的模型。"
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "正在查找 Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "请确认 Trace Engine 显示相同的代码，然后在其中批准 yovoice。"
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "获取 Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine 没有运行。请安装或打开它，然后重试。"
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "请求在 Trace Engine 中被拒绝。"
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "请求没有及时获得批准，请重试。"
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine 没有接受请求，请重试。"
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "免费模型的使用次数暂时用完了，约 {seconds} 秒后会恢复，到时再试一次即可。"
   },

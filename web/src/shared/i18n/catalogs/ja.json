@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "キーのコピーは不要です。ブラウザで OrcaRouter にサインインして承認すると、無料モデル付きで追加されます。"
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Trace に接続"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "キーのコピーは不要です。Trace Engine で yovoice を承認すると、そこで選んだモデルで追加されます。"
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Trace Engine を探しています…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Trace Engine に同じコードが表示されていることを確認し、yovoice を承認してください。"
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Trace Engine を入手"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine が起動していません。インストールするか開いてから、もう一度お試しください。"
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "Trace Engine でリクエストが拒否されました。"
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "時間内に承認されませんでした。もう一度お試しください。"
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine がリクエストを受け付けませんでした。もう一度お試しください。"
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "無料モデルの利用枠を一時的に使い切りました。約 {seconds} 秒後にリセットされるので、その後もう一度お試しください。"
   },

@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "No hay que copiar ninguna clave: inicia sesión en OrcaRouter en tu navegador y autoriza; se añadirá con un modelo gratuito."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Conectar Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "No hay que copiar ninguna clave: aprueba yovoice en Trace Engine y se añade con el modelo elegido allí."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Buscando Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Comprueba que Trace Engine muestra este código y aprueba yovoice allí."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Obtener Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine no está en ejecución. Instálalo o ábrelo y vuelve a intentarlo."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "La solicitud se rechazó en Trace Engine."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "La solicitud no se aprobó a tiempo. Vuelve a intentarlo."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine no aceptó la solicitud. Vuelve a intentarlo."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "Se ha agotado por ahora la cuota del modelo gratuito. Se restablece en unos {seconds} segundos; vuelve a intentarlo entonces."
   },

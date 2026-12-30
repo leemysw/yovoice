@@ -908,6 +908,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
             alert.runModal()
         }
     }
+    // 窗口关闭后页面仍在运行：结束等待批准的 Trace Engine 连接，避免之后批准时悄悄改动设置。
+    func windowWillClose(_ notification: Notification) {
+        Task { _ = try? await request("api/call", body: ["id": "window-closed", "method": "ai.trace.cancel", "data": [:]]) }
+    }
     // 关闭窗口后保留应用和后台任务，退出仍由菜单或 Command-Q 触发。
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool { window.makeKeyAndOrderFront(nil); return true }

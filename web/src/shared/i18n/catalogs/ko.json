@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "키를 복사할 필요가 없습니다. 브라우저에서 OrcaRouter에 로그인하고 승인하면 무료 모델과 함께 추가됩니다."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Trace 연결"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "키를 복사할 필요가 없습니다. Trace Engine에서 yovoice를 승인하면 그곳에서 선택한 모델로 추가됩니다."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Trace Engine을 찾는 중…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Trace Engine에 같은 코드가 표시되는지 확인한 다음 yovoice를 승인하세요."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Trace Engine 받기"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine이 실행 중이 아닙니다. 설치하거나 연 다음 다시 시도하세요."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "Trace Engine에서 요청이 거부되었습니다."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "제시간에 승인되지 않았습니다. 다시 시도하세요."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine이 요청을 수락하지 않았습니다. 다시 시도하세요."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "무료 모델의 사용 한도를 모두 소진했습니다. 약 {seconds}초 후에 초기화되니 그때 다시 시도하세요."
   },

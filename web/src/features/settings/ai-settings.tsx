@@ -10,6 +10,7 @@ import { ArrowUpRight, Check, LogIn, Play, Plus, RefreshCw, Search, Trash2 } fro
 import { ConfirmDelete } from '../../shared/ui/app-dialog';
 import { Selector } from '../../shared/selector';
 import { OrcaConnect } from '../../shared/ui/orca-connect';
+import { TraceConnect } from '../../shared/ui/trace-connect';
 import { call, CallError, isDesktop } from '../../shared/lib/client';
 import { formatCallError } from '../../shared/i18n/format';
 import aiPresets from '@internal/llm/presets.json';
@@ -72,7 +73,8 @@ function CodexStatus() {
 
 // 右侧详情：密钥、服务地址和模型在同一页直接编辑；测试和同步模型前先保存。
 // 当前使用哪个服务和模型在写作栏里切换，这里只保留必要的配置，标题行固定一行，切换服务时布局不跳动。
-function ProviderDetail({ provider, preset, run, saved, removed }: {
+function ProviderDetail({ provider, preset, run, active, saved, removed }: {
+  active: boolean;
   provider?: AIProvider; preset: AIPreset; run: (task: () => Promise<unknown>) => void;
   saved: (id: string) => void; removed: () => void;
 }) {
@@ -123,6 +125,8 @@ function ProviderDetail({ provider, preset, run, saved, removed }: {
     {preset.endpoint === 'custom' ? <TextInput size="sm" label={t('@yovoice.ai.name')} value={value.name} placeholder={presetName} onChange={name => patch({ name: name.slice(0, 60) })} /> : null}
 
     {preset.key === 'orcarouter' ? <OrcaConnect variant={provider?.keyMask ? 'secondary' : 'primary'} hint /> : null}
+    {preset.key === 'trace-engine' ? <TraceConnect active={active} variant={provider?.keyMask ? 'secondary' : 'primary'}
+      onConnected={next => { setValue(v => ({ ...v, ...next, key: '' })); setReplacingKey(false); setTest(undefined); }} /> : null}
 
     {cli ? <CodexStatus /> : <><VStack className="ai-field" gap={2}>
       {provider?.keyMask && !replacingKey ? <>
@@ -132,7 +136,7 @@ function ProviderDetail({ provider, preset, run, saved, removed }: {
           <Button size="sm" label={t('@yovoice.ai.replaceKey')} onClick={() => setReplacingKey(true)} />
           <Button size="sm" variant="ghost" label={t('@yovoice.ai.clearKey')} isLoading={busy === 'key'} isDisabled={!!busy} onClick={() => void act('key')} />
         </HStack>
-      </> : <TextInput size="sm" label={t('@yovoice.ai.key')} type="password" autoComplete="off" value={value.key} placeholder={preset.endpoint === 'local' ? t('@yovoice.ai.keyOptional') : provider?.keyMask ? '••••••••' : t('@yovoice.ai.keyNotSet')} onChange={key => patch({ key })} />}
+      </> : <TextInput size="sm" label={t('@yovoice.ai.key')} type="password" autoComplete="off" value={value.key} placeholder={preset.endpoint === 'local' && preset.key !== 'trace-engine' ? t('@yovoice.ai.keyOptional') : provider?.keyMask ? '••••••••' : t('@yovoice.ai.keyNotSet')} onChange={key => patch({ key })} />}
       {preset.keyURL ? <HStack gap={0}><Button className="ai-link" size="sm" variant="ghost" label={t('@yovoice.ai.getKeyFrom', { name: preset.name })} endContent={<ArrowUpRight size={14} />} onClick={() => window.open(preset.keyURL, '_blank', 'noopener')} /></HStack> : null}
     </VStack>
 
@@ -174,7 +178,8 @@ function ProviderDetail({ provider, preset, run, saved, removed }: {
 }
 
 // 设置 › AI 服务：左侧是已添加和可添加的服务，右侧直接编辑选中的服务。
-export function AISettings({ state, run, focus }: {
+export function AISettings({ state, run, focus, active }: {
+  active: boolean;
   state: State;
   run: (task: () => Promise<unknown>) => void;
   focus?: { tab: string; modelId: string; request: number };
@@ -190,8 +195,9 @@ export function AISettings({ state, run, focus }: {
   useEffect(() => {
     if (focus?.tab === 'ai') resetToFirst();
   }, [focus?.request, focus?.tab]);
-  // 在 OrcaRouter 预设页一键授权完成后，直接切到新添加的服务。
-  const connected = selection.value === 'preset:orcarouter' ? providers.find(p => p.preset === 'orcarouter')?.id : undefined;
+  // 在 OrcaRouter 或 Trace Engine 预设页一键连接完成后，直接切到新添加的服务。
+  const connectable = ['orcarouter', 'trace-engine'].find(key => selection.value === `preset:${key}`);
+  const connected = connectable ? providers.find(p => p.preset === connectable)?.id : undefined;
   const selected = connected ?? selection.value;
   const provider = providers.find(p => p.id === selected);
   const presetKey = provider?.preset ?? (selection.value.startsWith('preset:') ? selection.value.slice(7) : presets[0].key);
@@ -217,7 +223,7 @@ export function AISettings({ state, run, focus }: {
           {group.items.map(p => <ListItem key={p.key} label={presetName(p)} isSelected={selection.value === `preset:${p.key}`} startContent={<ProviderIcon preset={p} name={presetName(p)} />} onClick={() => select(`preset:${p.key}`)} />)}
         </List>)}
       </VStack>
-      <ProviderDetail key={connected ? `${selection.nonce}:connected` : selection.nonce} provider={provider} preset={preset} run={run}
+      <ProviderDetail key={connected ? `${selection.nonce}:connected` : selection.nonce} provider={provider} preset={preset} run={run} active={active}
         saved={id => setSelection(s => ({ ...s, value: id }))} removed={() => select(providers.find(p => p.id !== provider?.id)?.id ?? `preset:${preset.key}`)} />
     </HStack>
   </VStack>;

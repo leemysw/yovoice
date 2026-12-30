@@ -12,6 +12,7 @@
 - Melody scores: note names follow the key, so a flat key shows Bb4 instead of A#4.
 - MCP: agents such as OpenCode, Claude Code and Cursor can now save a voice as a character with `save_character` (model, voice description, reference voice and parameters, or the settings of an earlier generation) and look characters up with `list_characters`.
 - Ocho follows more arranging rules: real instrument ranges, single-note bass, room for the melody, clash checks at chord changes, swing timing and proper endings.
+- AI services: added Trace Engine, which runs models on the computers you own. **Connect Trace** adds it once you approve yovoice in Trace Engine, with no key to copy.
 
 ### 简体中文
 
@@ -21,6 +22,7 @@
 - 旋律谱：音名跟着调写，降号调里显示 Bb4，不再写成 A#4。
 - MCP：OpenCode、Claude Code、Cursor 等 Agent 可以用 `save_character` 把声音存成角色（模型、声音描述、参考音色与参数，也可沿用某次生成的设置），用 `list_characters` 查看已有角色。
 - Ocho 写编曲多了几条规则：乐器真实的音域、贝斯一次一个音、给旋律留空间、换和弦时检查撞音、摇摆节奏的落点，以及完整的收尾。
+- AI 服务：新增 Trace Engine，在你自己的电脑上运行模型。点“连接 Trace”并在 Trace Engine 中批准 yovoice 即可添加，不用复制密钥。
 
 ## [1.1.0] - 2026-12-24
 

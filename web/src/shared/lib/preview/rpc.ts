@@ -27,6 +27,8 @@ const catalog = catalogFile.models.filter(model => !('engineMinimum' in model) |
 // 预览不监听端口：本机接口只记录开关与端口，用于演示设置页。
 let localApi: LocalAPIStatus = { enabled: false, port: 8080, token: 'preview'.padEnd(64, '0'), running: false };
 let mockPendingPath = '';
+// 预览里等待批准的 Trace Engine 连接。
+let traceWaiting = false;
 
 // 开发预览的测试钩子：浏览器测试据此模拟生成或下载的进度变化（预览没有推理引擎），并读取最近一条消息附带的上下文；
 // __previewFail 让某个方法的下一次调用按给定消息码失败，用来验证界面的错误处理。
@@ -427,6 +429,20 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
       state.aiProviderID = next.id; publish();
     }, 300);
     return { url: '' } as T;
+  }
+  // 预览模拟 Trace Engine 一键连接：给出固定代码，稍后视为已批准并添加服务；测试可用 yovoice-preview-trace-pending 停在等待批准。
+  if (method === 'ai.trace.connect') { traceWaiting = true; return { code: 'TULIP-42' } as T; }
+  if (method === 'ai.trace.cancel') { traceWaiting = false; return true as T; }
+  if (method === 'ai.trace.poll') {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    if (!traceWaiting || localStorage.getItem('yovoice-preview-trace-pending')) return { provider: null } as T;
+    traceWaiting = false;
+    const providers = state.aiProviders ?? [];
+    const old = providers.find(p => p.preset === 'trace-engine');
+    const next: AIProvider = { id: old?.id ?? newId(), preset: 'trace-engine', name: old?.name ?? 'Trace Engine', format: 'chat_completions', baseURL: 'http://127.0.0.1:47631/v1', modelsPath: '/models', model: old?.model || 'default', models: old?.models, keyMask: '••••••••' };
+    state.aiProviders = old ? providers.map(p => p.id === next.id ? next : p) : [...providers, next];
+    state.aiProviderID = next.id; publish();
+    return { provider: next } as T;
   }
   // 旋律谱的完整校验在 Go 中；预览只读出谱头与人声旋律，便于查看导入的谱。
   if (method === 'melody.inspect') return previewInspectMelody((data as { abc: string }).abc) as T;

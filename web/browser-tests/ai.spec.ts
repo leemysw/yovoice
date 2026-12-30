@@ -100,6 +100,42 @@ test('OrcaRouter 一键连接：未配置时通过设置 AI 统一配置，设�
   await expect(assistant.getByRole('textbox')).toBeVisible();
 });
 
+test('Trace Engine 一键连接：显示代码，取消后不添加服务，批准后切到新服务', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('yovoice-preview-trace-pending', '1'));
+  await page.getByTestId('nav-settings').click();
+  await page.getByRole('tab', { name: 'AI 服务', exact: true }).click();
+  const panel = page.getByRole('tabpanel', { name: 'AI 服务' });
+  await panel.getByRole('button', { name: 'Trace Engine', exact: true }).click();
+  const connect = panel.getByRole('button', { name: '连接 Trace', exact: true });
+
+  await connect.click();
+  await expect(panel.getByText('TULIP-42', { exact: true })).toBeVisible();
+  await panel.getByRole('button', { name: '取消', exact: true }).click();
+  await expect(panel.getByText('TULIP-42', { exact: true })).toHaveCount(0);
+  await page.evaluate(() => localStorage.removeItem('yovoice-preview-trace-pending'));
+  // 超过一次询问的时间，确认取消后没有添加服务。
+  await page.waitForTimeout(600);
+  await expect(panel.getByText('已添加')).toHaveCount(0);
+
+  // 离开设置后页面只是隐藏，等待中的连接也要结束。
+  await page.evaluate(() => localStorage.setItem('yovoice-preview-trace-pending', '1'));
+  await connect.click();
+  await expect(panel.getByText('TULIP-42', { exact: true })).toBeVisible();
+  await page.getByTestId('settings-back').click();
+  await page.evaluate(() => localStorage.removeItem('yovoice-preview-trace-pending'));
+  await page.waitForTimeout(600);
+  await page.getByTestId('nav-settings').click();
+  await expect(connect).toBeEnabled();
+  await expect(panel.getByText('已添加')).toHaveCount(0);
+
+  await connect.click();
+  await expect(panel.getByLabel('API 密钥')).toHaveText('••••••••');
+  await expect(panel.getByRole('textbox', { name: '当前模型' })).toHaveValue('default');
+  await expect(panel.getByText('TULIP-42', { exact: true })).toHaveCount(0);
+  await expect(panel.locator('.ai-nav').getByLabel('使用中')).toHaveCount(1);
+});
+
 test('ChatGPT 订阅（Codex）：单独分组，没有地址和密钥，显示本机 Codex CLI 状态', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByRole('button', { name: '设置', exact: true }).click();

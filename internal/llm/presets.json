@@ -197,6 +197,15 @@
     "endpoint": "local"
   },
   {
+    "key": "trace-engine",
+    "name": "Trace Engine",
+    "format": "chat_completions",
+    "baseURL": "http://127.0.0.1:47631/v1",
+    "modelsPath": "/models",
+    "endpoint": "local",
+    "icon": "trace-engine"
+  },
+  {
     "key": "codex",
     "name": "ChatGPT (Codex)",
     "format": "codex_cli",

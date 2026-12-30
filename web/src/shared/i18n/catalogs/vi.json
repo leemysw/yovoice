@@ -2678,6 +2678,33 @@
   "@yovoice.ai.orca.hint": {
     "defaultMessage": "Không cần sao chép khóa: đăng nhập OrcaRouter trên trình duyệt và chấp thuận, dịch vụ sẽ được thêm kèm một mô hình miễn phí."
   },
+  "@yovoice.ai.trace.connect": {
+    "defaultMessage": "Kết nối Trace"
+  },
+  "@yovoice.ai.trace.hint": {
+    "defaultMessage": "Không cần sao chép khóa: chấp thuận yovoice trong Trace Engine, dịch vụ sẽ được thêm với mô hình đã chọn ở đó."
+  },
+  "@yovoice.ai.trace.opening": {
+    "defaultMessage": "Đang tìm Trace Engine…"
+  },
+  "@yovoice.ai.trace.waiting": {
+    "defaultMessage": "Kiểm tra Trace Engine hiển thị đúng mã này, rồi chấp thuận yovoice tại đó."
+  },
+  "@yovoice.ai.trace.download": {
+    "defaultMessage": "Tải Trace Engine"
+  },
+  "@yovoice.error.traceNotRunning": {
+    "defaultMessage": "Trace Engine chưa chạy. Hãy cài đặt hoặc mở ứng dụng rồi thử lại."
+  },
+  "@yovoice.error.traceDenied": {
+    "defaultMessage": "Yêu cầu đã bị từ chối trong Trace Engine."
+  },
+  "@yovoice.error.traceExpired": {
+    "defaultMessage": "Yêu cầu không được chấp thuận kịp thời. Hãy thử lại."
+  },
+  "@yovoice.error.traceFailed": {
+    "defaultMessage": "Trace Engine không chấp nhận yêu cầu. Hãy thử lại."
+  },
   "@yovoice.error.aiFreeRate": {
     "defaultMessage": "Hạn mức của mô hình miễn phí tạm thời đã hết. Hạn mức sẽ được làm mới sau khoảng {seconds} giây; hãy thử lại lúc đó."
   },

@@ -42,6 +42,8 @@ type aiState struct {
 	secrets sync.Mutex
 	// connect 是进行中的 OrcaRouter 一键授权。
 	connect *connectSession
+	// trace 是等待批准的 Trace Engine 一键连接。
+	trace *traceSession
 	// codexLogin 结束进行中的 `codex login`。
 	codexLogin context.CancelFunc
 }
@@ -487,6 +489,7 @@ func (w *Workbench) stopAI() {
 	if connect != nil {
 		w.closeConnect(connect)
 	}
+	w.CancelTraceEngine("")
 	w.ai.mu.Lock()
 	done := w.ai.done
 	if w.ai.codexLogin != nil {
