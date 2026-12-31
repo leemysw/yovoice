@@ -574,6 +574,9 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 		env := diag.Environment{Version: schema.Clip(p.Version, 40), Backend: s.Preferences.Backend}
 		if s.RuntimeVersion != nil {
 			env.Engine = *s.RuntimeVersion
+			if !catalog.VersionAtLeast(env.Engine, catalog.EngineVersion) {
+				env.Recommended = catalog.EngineVersion
+			}
 		}
 		return diag.Summarize(w.Store.Root, env, time.Now())
 	case "logs.export":
