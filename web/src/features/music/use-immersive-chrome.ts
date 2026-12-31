@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { call, isDesktop } from '../../shared/lib/client';
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 播放页的沉浸式窗口与控件显隐：打开时聚焦播放页；桌面端 macOS 让网页铺进标题栏；播放中静置自动隐藏控件和指针；
 // 全屏状态跟随 fullscreenchange；退出时先播放收起动画再关闭。busy 表示正在校准或逐字编辑，此时控件保持显示。

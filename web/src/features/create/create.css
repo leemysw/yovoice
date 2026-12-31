@@ -96,9 +96,7 @@
   .generation-status { color: var(--app-muted); }
   .generation-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .generation-spinner { flex-shrink: 0; animation: generation-spin 1s linear infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    .generation-spinner { animation: none; }
-  }
+  :root[data-motion="reduce"] .generation-spinner { animation: none; }
   .inspector-actions { flex-shrink: 0; }
   .inspector-section-title { font-size: var(--app-ui-font); font-weight: var(--font-weight-medium); }
   .inspector h3,.inspector .astryx-field-label { font-size: var(--app-small-font); color: var(--app-muted); font-weight: var(--font-weight-normal); line-height: 1.5; }

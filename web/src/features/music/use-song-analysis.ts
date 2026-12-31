@@ -4,6 +4,7 @@ import { noticeMessage } from '../../shared/lib/call-error';
 import type { Generation } from '../../shared/workbench';
 import { vocalActivity, type VocalActivity } from './lyric-align';
 import { decodeAudio } from '../../shared/lib/sound';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 包络的时间分辨率（秒）：封面与背景随响度起伏。
 const envelopeStep = 0.05;
@@ -29,8 +30,6 @@ async function analyse(url: string, duration: number): Promise<{ envelope: numbe
     return { envelope: values.map(value => value / peak), activity, duration: buffer.duration };
   } catch { return { envelope: [] }; }
 }
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 音频分析得到的人声片段，用来自动定位歌词。
 export interface SongVoice { activity: VocalActivity; duration: number }

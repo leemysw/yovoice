@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Papier en clair, Encre en sombre"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Réduire les animations"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Les changements de page, l’illustration d’en-tête et les autres animations passent directement à leur état final. Désactivé, l’app suit le réglage du système."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Clair"
   },

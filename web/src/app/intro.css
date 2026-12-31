@@ -63,11 +63,9 @@
     .intro-word { font-size: calc(var(--font-size-2xl) * 2.25); }
     .intro-kinds, .intro-cta { margin-top: var(--spacing-5); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .intro-glow, .intro-word, .intro-word::after, .intro-tagline, .intro-kind, .intro-cta, .intro-cta-sheen { animation: none; }
-    .intro-glow { opacity: 1; }
-    .intro-word { transform: rotateX(8deg) rotateY(-10deg); }
-  }
+  :root[data-motion="reduce"] :is(.intro-glow, .intro-word, .intro-tagline, .intro-kind, .intro-cta, .intro-cta-sheen), :root[data-motion="reduce"] .intro-word::after { animation: none; }
+  :root[data-motion="reduce"] .intro-glow { opacity: 1; }
+  :root[data-motion="reduce"] .intro-word { transform: rotateX(8deg) rotateY(-10deg); }
   @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes intro-rise { from { opacity: 0; transform: translateY(calc(var(--spacing-3) + var(--spacing-0-5))) scale(.97); filter: blur(calc(var(--spacing-2) + var(--spacing-0-5))); } to { opacity: 1; transform: none; filter: none; } }
   @keyframes intro-word-sheen { 0% { background-position: 160% 0, 0 0; } 55%, 100% { background-position: -60% 0, 0 0; } }

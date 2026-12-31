@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Papier bei hell, Tinte bei dunkel"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Bewegung reduzieren"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Seitenwechsel, das Kopfbild und andere Animationen springen direkt ans Ende. Ausgeschaltet folgt die App der Systemeinstellung."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Hell"
   },

@@ -14,6 +14,7 @@ import { CoverCanvas } from '../music/song-cover';
 import { createDeck, type Deck, type DeckFrame } from './deck';
 import { Readout, type ReadoutUpdate } from './readout';
 import { createScratch, type Sound } from './scratch';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 社区音乐：上面是唱机和这首歌的说明（封套、作者、喜欢、歌词），下面是唱片架。
 // 歌从社区接口来，试听经本机服务代理（地址在 song.audio），听过的歌存在本机缓存；喜欢和播放计数用本机的访客标识，不需要登录。
@@ -264,7 +265,7 @@ export function CommunityMusic({ state, active }: { state: State; active: boolea
   useEffect(() => {
     const box = lyricBox.current, row = box?.querySelector<HTMLElement>(`[data-line="${Math.max(0, lyricIndex)}"]`);
     if (!box || !row) return;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reducedMotion();
     box.scrollTo({ top: row.offsetTop - box.clientHeight * 0.3 + row.offsetHeight / 2, behavior: still ? 'auto' : 'smooth' });
   }, [lyricIndex, lyrics]);
 

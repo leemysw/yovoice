@@ -3,6 +3,7 @@ import {
   ALPHA_REST, PIVOT_X, PIVOT_Y, R_DISC, R_LEADIN, R_LOCK, R_PROGRAM, R_PROGRAM_MIN, REV_SECONDS, TAB_PER_REV, W33, alphaForRadius, stylusXY,
 } from './vinyl/geometry.js';
 import { seeded, type CoverArt } from '../music/cover-art';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 唱机：画面由 vinyl 的渲染器画（和落地页社区页同一台），这里把“放到哪了”变成唱盘和唱臂的动作，
 // 并把鼠标在唱片、唱臂上的操作交回给页面。页面只需要告诉它：放的是哪张唱片、是否在播放、进度多少。
@@ -179,7 +180,6 @@ export interface Deck {
 // 浏览器没有 WebGL2 时 Renderer 会抛错，页面据此改为只显示封面。
 export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): Deck {
   const renderer = new Renderer(canvas);
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   const view: DeckView = { thp: 0, al: ALPHA_REST, zt: LIFTED, zoom: 0, ...CAMERA, motor: false, rpm: 100 / 3, empty: true, bare: true, lift: 0, at: AT, dist: 1 };
   const want = { playing: false, progress: 0, onRecord: false };
   type Drag = { orbit: true; x: number; y: number } | { arm: true; offset: number; alpha: number; from: number } | { angle: number; moved: number; scratching: boolean };
@@ -208,27 +208,27 @@ export function createDeck(canvas: HTMLCanvasElement, handlers: DeckHandlers): D
     last = now;
     const scratching = !!drag && 'scratching' in drag && drag.scratching;
     const turning = want.playing && !scratching;
-    if (still.matches) speed = 0;
+    if (reducedMotion()) speed = 0;
     else speed += ((turning ? W33 : 0) - speed) * Math.min(1, elapsed * (turning ? 2.4 : 1.6));
     view.thp = (view.thp + speed * elapsed) % TAU;
     view.motor = want.playing;
     // 唱臂先横着摆到位再落针，离开时先抬针；暂停时唱针抬起停在原处。
     const armDrag = drag && 'arm' in drag ? drag : null;
     const target = armDrag ? armDrag.alpha : want.onRecord ? alphaForRadius(radiusAt(want.progress)) : ALPHA_REST;
-    const ease = still.matches ? 1 : Math.min(1, elapsed * 7);
+    const ease = reducedMotion() ? 1 : Math.min(1, elapsed * 7);
     const near = Math.abs(target - view.al) < 0.004;
     const height = want.onRecord && want.playing && near && !armDrag ? 0 : LIFTED;
     if (view.zt > LIFTED * 0.6 || height === 0) view.al += (target - view.al) * ease;
     // 抬起快，落下慢，像升降杆里的阻尼。
-    view.zt += (height - view.zt) * (still.matches ? 1 : Math.min(1, elapsed * (height > view.zt ? 10 : 3.2)));
+    view.zt += (height - view.zt) * (reducedMotion() ? 1 : Math.min(1, elapsed * (height > view.zt ? 10 : 3.2)));
     // 新唱片被拿着从前方送过来，放平后落到唱盘上，最后轻轻一顿。
-    if (drop > 0) drop = still.matches ? 0 : Math.max(0, drop - elapsed / DROP_SECONDS);
+    if (drop > 0) drop = reducedMotion() ? 0 : Math.max(0, drop - elapsed / DROP_SECONDS);
     const held = drop * drop * (3 - 2 * drop), land = drop < 0.18 ? Math.sin((drop / 0.18) * Math.PI) * 0.0012 : 0;
     view.lift = 0.11 * held + land;
     view.slide = [-0.06 * held * held, -0.24 * held * held];
     view.tilt = 0.5 * held;
     if (resetting) {
-      const back = still.matches ? 1 : Math.min(1, passed * 5);
+      const back = reducedMotion() ? 1 : Math.min(1, passed * 5);
       orbitAz -= orbitAz * back;
       orbitEl -= orbitEl * back;
       if (Math.abs(orbitAz) < 1e-3 && Math.abs(orbitEl) < 1e-3) { orbitAz = orbitEl = 0; resetting = false; }

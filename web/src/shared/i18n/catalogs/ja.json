@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "ライトはペーパー、ダークはインク"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "視差効果を減らす"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "ページの切り替え、ヘッダーのイラストなどのアニメーションを省略して最後の状態で表示します。オフのときはシステム設定に従います。"
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "ライト"
   },

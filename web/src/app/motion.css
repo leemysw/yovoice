@@ -91,8 +91,6 @@
     details[open]::details-content { block-size: auto; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .sidebar-indicator[data-ready] { transition: none; }
-    @supports selector(::details-content) { details::details-content { transition: none; } }
-  }
+  :root[data-motion="reduce"] .sidebar-indicator[data-ready] { transition: none; }
+  @supports selector(::details-content) { :root[data-motion="reduce"] details::details-content { transition: none; } }
 }

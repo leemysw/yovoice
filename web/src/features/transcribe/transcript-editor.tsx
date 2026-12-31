@@ -17,6 +17,7 @@ import { srtTime } from '../media/caption-export';
 import { saveCaptions, type CaptionFormat } from '../media/caption-dialog';
 import { editText, findHits, findRows, joinText, mergeNext, removeAt, replaceAll, splitAt } from './caption-edit';
 import { TranscriptMenu } from './transcript-menu';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 每页显示的字幕行数：长录音有上千行，整页渲染输入框会拖慢输入。
 const pageSize = 50;
@@ -304,7 +305,7 @@ export function TranscriptEditor({ transcript, active, onBack }: { transcript: T
     if (document.activeElement instanceof HTMLTextAreaElement && list.current?.contains(document.activeElement)) { follow.current = false; return; }
     if (!filter && Math.floor(live / pageSize) + 1 !== current) { setPage(Math.floor(live / pageSize) + 1); return; }
     follow.current = false;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = reducedMotion();
     list.current?.querySelector(`[data-line="${live}"]`)?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
   }, [live, current, filter]);
   const mediaEvents = {

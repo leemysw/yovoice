@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Paper when light, Ink when dark"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Reduce motion"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Page changes, header artwork and other animations go straight to their end. When off, the app follows your system setting."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Light"
   },

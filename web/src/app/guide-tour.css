@@ -15,8 +15,6 @@
   .guide-card p { min-height: 0; flex-shrink: 1; overflow-y: auto; margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-base); line-height: 1.6; }
   .guide-count { color: var(--color-text-secondary); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
   .guide-actions { margin-top: var(--spacing-1); }
-  @media (prefers-reduced-motion: reduce) {
-    .guide-card { animation: none; }
-  }
+  :root[data-motion="reduce"] .guide-card { animation: none; }
   @keyframes guide-in { from { opacity: 0; } to { opacity: 1; } }
 }

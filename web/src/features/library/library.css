@@ -27,9 +27,7 @@
     .empty-state { padding-block-start: max(0px, calc(var(--library-hero) - var(--spacing-12) * 3.5)); }
     .empty-art { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .library-page[data-scenic], .library-scene { transition: none; }
-  }
+  :root[data-motion="reduce"] :is(.library-page[data-scenic], .library-scene) { transition: none; }
   .library-controls { min-height: var(--spacing-10); justify-content: center; }
   .history-meta { color: var(--app-muted); font-size: var(--app-small-font); font-variant-numeric: tabular-nums; }
   .history-meta b { color: var(--app-ink); font-weight: var(--font-weight-bold); }
@@ -41,9 +39,7 @@
   .library-entry .avatar-toggle { overflow: visible; }
   .library-entry .avatar-toggle:focus-visible::after { outline: var(--border-width) solid currentColor; }
   .library-entry-actions { position: relative; z-index: 1; margin-inline-start: calc(-1 * var(--spacing-2)); }
-  @media (prefers-reduced-motion: reduce) {
-    .library-entry { transition: none; }
-  }
+  :root[data-motion="reduce"] .library-entry { transition: none; }
   .library-entry h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-family: var(--app-title-family); font-weight: var(--font-weight-semibold); }
   .library-entry .time { white-space: nowrap; color: var(--app-muted); font-family: var(--app-mono); font-size: var(--font-size-xs); }
   .empty-state { padding-block: calc(var(--spacing-8) * 2); text-align: center; color: var(--app-muted); }
@@ -51,9 +47,7 @@
   .empty-state p { font-size: var(--app-ui-font); }
   .empty-art { scale: 1.5; margin-block: var(--spacing-10) var(--spacing-8); animation: empty-float var(--duration-slow-max) ease-in-out infinite alternate; }
   .empty-ring-mark { width: var(--spacing-12); height: var(--spacing-12); border-radius: var(--radius-full); background: var(--app-white); color: var(--app-ink); box-shadow: var(--shadow-low); }
-  @media (prefers-reduced-motion: reduce) {
-    .empty-art { animation: none; }
-  }
+  :root[data-motion="reduce"] .empty-art { animation: none; }
   .empty-icon svg { width: var(--spacing-10); height: var(--spacing-10); stroke-width: 1; }
   /* 右侧的合计与按钮放不下时整组换到下一行，不挤压、不盖住筛选。 */
   .asset-toolbar > .grow { flex: 1 0 auto; }
@@ -115,11 +109,9 @@
 .ticket:hover .record-cover[data-sleeve="true"] .record-disc { translate: var(--spacing-2) 0; animation: record-spin 6s linear infinite; }
 /* 列表入场：卡片依次淡入、由虚变实；不移动卡片，点击和弹出菜单定位不受影响。切换页面时重新播放。 */
 .ticket-list .ticket { animation: ticket-in var(--duration-medium) var(--ease-standard) backwards; animation-delay: calc(var(--duration-fast) / 4 * var(--ticket-index, 0)); }
-@media (prefers-reduced-motion: reduce) {
-  .ticket:hover .record-cover[data-sleeve="true"] .record-disc { translate: none; animation: none; }
-  .ticket-list .ticket,.ticket:hover .tape-hub,.ticket-cover.is-playing .tape-hub,.record-cover .record-disc,.wave-ring-bars { animation: none !important; }
-  .ticket:hover .tape-cover,.ticket:hover .wave-ring-bars { rotate: none; scale: none; }
-}
+:root[data-motion="reduce"] .ticket:hover .record-cover[data-sleeve="true"] .record-disc { translate: none; animation: none; }
+:root[data-motion="reduce"] :is(.ticket-list .ticket, .ticket:hover .tape-hub, .ticket-cover.is-playing .tape-hub, .record-cover .record-disc, .wave-ring-bars) { animation: none !important; }
+:root[data-motion="reduce"] :is(.ticket:hover .tape-cover, .ticket:hover .wave-ring-bars) { rotate: none; scale: none; }
 .ticket-body { min-width: 0; }
 .ticket-body .eyebrow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ticket-body h3 { font-size: var(--font-size-lg); letter-spacing: -.01em; }
@@ -160,10 +152,8 @@
 .project-title::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-container); }
 .project-title:focus-visible::after { outline: var(--border-width) solid currentColor; }
 .project-excerpt { color: var(--app-muted); font-family: var(--app-title-family); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; overflow-wrap: anywhere; white-space: normal; }
-@media (prefers-reduced-motion: reduce) {
-  .ticket.library-entry { transition: none; }
-  .ticket.library-entry:hover { transform: none; }
-}
+:root[data-motion="reduce"] .ticket.library-entry { transition: none; }
+:root[data-motion="reduce"] .ticket.library-entry:hover { transform: none; }
 @media (max-width: 600px) {
   .ticket-main { gap: var(--spacing-3); padding: var(--spacing-2); }
   .ticket-cover { height: calc(var(--spacing-10) * 1.4); }

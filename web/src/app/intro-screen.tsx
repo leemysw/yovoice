@@ -6,6 +6,7 @@ import { useTranslator } from '@astryxdesign/core/i18n';
 import { ArrowRight } from 'lucide-react';
 import { projectIcons } from '../shared/ui/project-icons';
 import { playParticles } from './intro-particles';
+import { reducedMotion } from '../shared/lib/motion';
 
 const kinds = Object.entries(projectIcons) as [keyof typeof projectIcons, (typeof projectIcons)[keyof typeof projectIcons]][];
 // 按钮在约 7.3 秒时出现，与 styles.css 中 .intro-cta 的动画延迟一致。
@@ -25,7 +26,7 @@ export function IntroScreen({ onStart }: { onStart: () => void }) {
   // 淡出结束后进入主界面的定时器；画面在此之前被卸载（如加载出错）时取消，不再回调。
   const leaveTimer = useRef(0);
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     const stop = canvas.current ? playParticles(canvas.current, reduced) : () => {};
     // 按钮出现后把焦点交给它，键盘用户直接按回车即可进入。
     const timer = window.setTimeout(() => root.current?.querySelector<HTMLButtonElement>('button.intro-cta')?.focus(), reduced ? 0 : buttonDelayMs);

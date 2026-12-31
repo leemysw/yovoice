@@ -1,4 +1,5 @@
 import { flushSync } from 'react-dom';
+import { reducedMotion } from './motion';
 
 // 界面结构变化（换页、侧栏或右侧面板收起展开、打开作品、换主题）用视图过渡衔接：浏览器先拍下旧画面，
 // 同步提交新状态后再在两帧之间按 app/motion.css 里命名的区域做形变，让注意力跟着元素走，而不是整页闪一下。
@@ -10,8 +11,7 @@ export type TransitionKind = 'page' | 'sidebar' | 'inspector' | 'open-project' |
 let updating = false;
 
 export function withViewTransition(update: () => void, kind: TransitionKind) {
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (updating || !document.startViewTransition || reduced || document.hidden) { update(); clearSources(); return; }
+  if (updating || !document.startViewTransition || reducedMotion() || document.hidden) { update(); clearSources(); return; }
   const root = document.documentElement;
   root.dataset.transition = kind;
   const done = () => { if (root.dataset.transition === kind) delete root.dataset.transition; clearSources(); };

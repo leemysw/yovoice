@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Papel en modo claro, Tinta en modo oscuro"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Reducir movimiento"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Los cambios de página, la ilustración de la cabecera y otras animaciones pasan directamente a su estado final. Si está desactivado, se sigue la configuración del sistema."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Claro"
   },

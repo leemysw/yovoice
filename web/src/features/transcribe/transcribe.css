@@ -10,9 +10,7 @@
   .transcribe-task.is-working .ticket-main { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--app-white) 70%, transparent) 50%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: transcribe-sheen 2.4s ease-in-out infinite; }
   @keyframes transcribe-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
   @keyframes transcribe-pulse { from { scale: 1; } to { scale: 1.12; } }
-  @media (prefers-reduced-motion: reduce) {
-    .ticket-cover.is-recording .empty-ring-mark, .transcribe-task.is-working .ticket-main { animation: none; transition: none; }
-  }
+  :root[data-motion="reduce"] :is(.ticket-cover.is-recording .empty-ring-mark, .transcribe-task.is-working .ticket-main) { animation: none; transition: none; }
   /* 出错提示只占已有的一行：单行省略，空时也保留行高。 */
   .transcribe-note { min-height: calc(var(--app-small-font) * 1.5); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-red); font-size: var(--app-small-font); }
   .transcribe-actions { min-width: 0; }
@@ -41,7 +39,7 @@
   .transcribe-line-actions { flex-shrink: 0; opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); margin-top: calc((var(--app-editor-font) * 1.9 - var(--spacing-8)) / 2); }
   .transcribe-line:hover .transcribe-line-actions, .transcribe-line:focus-within .transcribe-line-actions { opacity: 1; }
   @media (hover: none) { .transcribe-line-actions { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .transcribe-line-actions { transition: none; } }
+  :root[data-motion="reduce"] .transcribe-line-actions { transition: none; }
 
   /* 原文件是视频时像剪辑软件：画面在上，高度由分隔条调整；字幕列表在下面单独滚动，标题与工具栏不动。 */
   .transcribe-main { min-width: 0; }

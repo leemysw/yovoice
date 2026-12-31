@@ -344,11 +344,9 @@
     .now-playing-stage { flex-direction: column; row-gap: var(--spacing-6); }
     .now-playing-side { width: min(70vw, 36vh); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .now-playing, .now-playing[data-leaving], .now-playing-sync, .now-playing::before, .now-playing::after, .now-playing-line[data-instrumental][data-state="current"], .now-playing-phrase, .now-playing-upcoming, .now-playing-rest, .now-playing-shape, .now-playing-mote, .now-playing-backdrop-cover, .lyric-word-editor { animation: none; }
-    .now-playing-mote { opacity: var(--mote-peak); }
-    .now-playing-line { transition-delay: 0s; }
-  }
+  :root[data-motion="reduce"] :is(.now-playing, .now-playing[data-leaving], .now-playing-sync, .now-playing-line[data-instrumental][data-state="current"], .now-playing-phrase, .now-playing-upcoming, .now-playing-rest, .now-playing-shape, .now-playing-mote, .now-playing-backdrop-cover, .lyric-word-editor), :root[data-motion="reduce"] .now-playing::before, :root[data-motion="reduce"] .now-playing::after { animation: none; }
+  :root[data-motion="reduce"] .now-playing-mote { opacity: var(--mote-peak); }
+  :root[data-motion="reduce"] .now-playing-line { transition-delay: 0s; }
   @keyframes now-playing-in { from { opacity: 0; transform: translateY(4%) scale(.985); } }
   @keyframes now-playing-out { to { opacity: 0; transform: translateY(6%) scale(.985); } }
   @keyframes now-playing-drift { from { transform: translate(0, 0) scale(1) rotate(0); } to { transform: translate(12vmax, 8vmax) scale(1.15) rotate(25deg); } }

@@ -61,9 +61,7 @@
 /* 以下规则在 app 层之外，优先级高于层内规则。 */
 /* 页面常驻以保留筛选与编辑位置，隐藏页面的播放器单独暂停。 */
 .page-panel { height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; animation: page-in var(--duration-fast) var(--ease-standard) backwards; }
-@media (prefers-reduced-motion: reduce) {
-  .page-panel { animation: none; }
-}
+:root[data-motion="reduce"] .page-panel { animation: none; }
 .project-row .project-quick-delete { position: absolute; right: var(--spacing-1); top: 50%; translate: 0 -50%; opacity: 0; pointer-events: none; color: var(--app-muted); }
 .project-quick-delete svg { width: var(--spacing-4); height: var(--spacing-4); }
 .project-row:hover .project-quick-delete,.project-row:focus-within .project-quick-delete { opacity: 1; pointer-events: auto; }
