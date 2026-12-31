@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import type { LyricLine } from './lyric-timing';
 import { clamp } from '../../shared/lib/math';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 浮光样式的逐字动效：一句一屏，字散落在画面中央，唱到时从远处飞入、放大发光，唱过后缩回原位并慢慢偏转、向外漂开。
 // 每个字的位置、倾斜和大小由行号与字序派生，同一句每次显示都一样；动画逐帧写到元素样式上，不经过 React 渲染。
@@ -62,7 +63,7 @@ function target(element: HTMLElement, now: number, level: number): Motion & { st
 export function useKineticLyrics(root: RefObject<HTMLElement | null>, audio: RefObject<HTMLAudioElement | null>, enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reducedMotion();
     const motions = new WeakMap<HTMLElement, Motion>();
     let frame = 0, last = performance.now();
     const tick = (stamp: number) => {
@@ -118,7 +119,7 @@ export function useLyricFollow(box: RefObject<HTMLElement | null>, focus: number
   useEffect(() => { target.current = focus; }, [focus]);
   useEffect(() => {
     if (!enabled) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reducedMotion();
     let frame = 0, last = performance.now(), position = -1;
     const tick = (stamp: number) => {
       const dt = Math.min(.1, (stamp - last) / 1000), now = stamp / 1000, viewport = box.current;

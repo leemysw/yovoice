@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Carta in chiaro, Inchiostro in scuro"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Riduci movimento"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "I cambi di pagina, l’illustrazione dell’intestazione e le altre animazioni passano subito allo stato finale. Se disattivato, l’app segue l’impostazione di sistema."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Chiaro"
   },

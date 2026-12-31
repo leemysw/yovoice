@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { VStack } from '@astryxdesign/core/Layout';
 import { paintScene } from '../lib/scene';
+import { reducedMotion } from '../lib/motion';
 
 // 生成进度画成一次日出：C 是进度，太阳从左侧的地平线下升到右上方；T 让水面的倒影微微晃动。
 const sunrise = `
@@ -25,16 +26,15 @@ export function Dawn({ label, value }: { label: string; value?: number }) {
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let request = 0, last = -frame;
     const tick = (now: number) => {
       request = requestAnimationFrame(tick);
       if (now - last < frame) return;
       last = now;
-      const time = now / 1000, goal = target.current ?? (still.matches ? .12 : .12 + .05 * Math.sin(time * .8));
+      const still = reducedMotion(), time = now / 1000, goal = target.current ?? (still ? .12 : .12 + .05 * Math.sin(time * .8));
       // 进度一格一格跳时，太阳平滑地升过去。
-      position.current = still.matches ? goal : position.current + (goal - position.current) * .12;
-      paintScene(element, { shader: sunrise, count: position.current, time: still.matches ? 0 : time });
+      position.current = still ? goal : position.current + (goal - position.current) * .12;
+      paintScene(element, { shader: sunrise, count: position.current, time: still ? 0 : time });
     };
     request = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(request);

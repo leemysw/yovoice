@@ -101,8 +101,6 @@
   .score-track-head .score-instrument .astryx-selector-indicator-icon { display: none; }
   .score-track:is(:hover, :focus-within) .score-instrument { color: var(--app-ink); }
   .score-key input { width: calc(var(--spacing-10) * 3); }
-  @media (prefers-reduced-motion: reduce) {
-    .score-track { animation: none; }
-  }
+  :root[data-motion="reduce"] .score-track { animation: none; }
   @keyframes score-track-in { from { opacity: 0; filter: blur(var(--spacing-0-5)); } }
 }

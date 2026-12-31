@@ -173,9 +173,7 @@
   @media (max-width: 600px) {
     :root { --app-nav: calc(var(--spacing-8) * 2); --app-title-font: var(--font-size-3xl); --app-editor-font: var(--font-size-lg); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  }
+  :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   @media (forced-colors: active) {
     .astryx-button { border: var(--border-width) solid ButtonText; }
   }

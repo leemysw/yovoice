@@ -37,6 +37,4 @@ Windows 上 WebView2/Chrome 合成这层蒙版时会把整块可视区画成黑�
   @keyframes app-fade-top { from { --app-fade-top: var(--spacing-0); } to { --app-fade-top: var(--app-fade-size); } }
   @keyframes app-fade-bottom { from { --app-fade-bottom: var(--app-fade-size); } to { --app-fade-bottom: var(--spacing-0); } }
 }
-@media (prefers-reduced-motion: reduce) {
-  .astryx-button:active, .nav-item:active, .project-row:active, .astryx-segmented-control-item:active { transform: none; }
-}
+:root[data-motion="reduce"] :is(.astryx-button:active, .nav-item:active, .project-row:active, .astryx-segmented-control-item:active) { transform: none; }

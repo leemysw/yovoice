@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "浅色用纸白，深色用夜墨"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "减弱动态效果"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "换页、页头的画和其他动画直接停在结束的样子。关闭时跟随系统设置。"
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "浅色"
   },

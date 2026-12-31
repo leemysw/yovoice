@@ -1,12 +1,14 @@
 /* 设置页：分组导航、页头的画、外观、模型列表、AI 服务、存储、关于。 */
 
 @layer app {
-  /* 左边导航、右边内容，两栏各自滚动；页头的画（settings-scene.tsx）铺在整块内容区最上面，左侧和底部化进纸面。 */
-  .page-panel:has(.settings-scene) { position: relative; isolation: isolate; }
-  .settings-scene { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: calc(var(--spacing-10) * 3); opacity: 0; pointer-events: none; transition: opacity var(--duration-medium) var(--ease-standard); }
+  /* 左边导航、右边内容，两栏各自滚动；页头的画（settings-scene.tsx）铺在整块内容区最上面，左侧和底部化进纸面。
+     画按文档顺序垫在下面、两栏定位后盖在上面，不用负 z-index：macOS 15 的 WebKit 里，负层级的画布单独合成时，
+     盖在上面的设置项会漏画（按钮、开关不显示），换页时留下上一页的重影（#301）。 */
+  .page-panel:has(.settings-scene) { position: relative; }
+  .settings-scene { position: absolute; inset: 0 0 auto; width: 100%; height: calc(var(--spacing-10) * 3); opacity: 0; pointer-events: none; transition: opacity var(--duration-medium) var(--ease-standard); }
   .settings-scene[data-scene="painted"] { opacity: 1; }
   .settings-page { container: settings / inline-size; max-width: calc(var(--spacing-10) * 29); padding-top: calc(var(--spacing-10) + var(--spacing-2)); padding-bottom: 0; }
-  .settings-page > .settings-layout { flex: 1; min-height: 0; align-items: stretch; }
+  .settings-page > .settings-layout { position: relative; flex: 1; min-height: 0; align-items: stretch; }
   .settings-side { position: relative; flex: none; width: calc(var(--spacing-10) * 4.5); min-height: 0; }
   /* 返回放在标题上方的留白里，不占位置，否则会把“设置”推得比右边的页标题低。 */
   .settings-back.astryx-button { position: absolute; inset: calc(-1 * var(--spacing-10)) auto auto calc(-1 * var(--spacing-3)); padding-inline: var(--spacing-3); min-height: var(--spacing-8); color: var(--app-muted); }

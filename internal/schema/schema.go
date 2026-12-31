@@ -359,6 +359,8 @@ type Preferences struct {
 	HiddenFeatures []string `json:"hiddenFeatures,omitempty"`
 	// Theme 是界面主题（见 Themes），为空时跟随系统外观。
 	Theme string `json:"theme,omitempty"`
+	// ReduceMotion 减弱界面动效（设置 › 外观）：换页、页头的画和各处动画直接落到终点；关闭时仍跟随系统的“减弱动态效果”。
+	ReduceMotion bool `json:"reduceMotion,omitempty"`
 	// Engine 是推理引擎的运行参数（设置 › 推理引擎 › 高级运行参数），为空时全部沿用默认值。
 	Engine *EngineSettings `json:"engine,omitempty"`
 	// Transcribe 是语音转写的限制与断句参数（设置 › 语音转写），为空时全部沿用默认值。

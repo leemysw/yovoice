@@ -48,3 +48,35 @@ test('设置里切换主题立即生效、保存到偏好，刷新后保持；�
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(root(page)).toHaveAttribute('data-astryx-theme', 'yovoice-ink');
 });
+
+test.describe('减弱动态效果', () => {
+  test.use({ reducedMotion: 'no-preference' });
+  const motion = (page: Page) => page.evaluate(() => document.documentElement.dataset.motion ?? null);
+  const savedMotion = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).preferences.reduceMotion ?? false);
+
+  test('设置 › 外观里打开后立即生效、保存到偏好，刷新后保持；关闭后跟随系统', async ({ page }) => {
+    await seedState(page, emptyState());
+    await page.goto('/');
+    await expect.poll(() => motion(page)).toBeNull();
+    await page.getByTestId('nav-settings').click();
+    await page.getByRole('tab', { name: '外观', exact: true }).click();
+    const reduce = page.getByRole('switch', { name: '减弱动态效果' });
+    await expect(reduce).not.toBeChecked();
+
+    await reduce.click();
+    await expect.poll(() => motion(page)).toBe('reduce');
+    await expect.poll(() => savedMotion(page)).toBe(true);
+    await page.reload();
+    await expect.poll(() => motion(page)).toBe('reduce');
+    await page.getByTestId('nav-settings').click();
+    await page.getByRole('tab', { name: '外观', exact: true }).click();
+    await expect(page.getByRole('switch', { name: '减弱动态效果' })).toBeChecked();
+
+    await page.getByRole('switch', { name: '减弱动态效果' }).click();
+    await expect.poll(() => motion(page)).toBeNull();
+    await expect.poll(() => savedMotion(page)).toBe(false);
+    // 关掉应用里的开关后仍跟随系统设置。
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(() => motion(page)).toBe('reduce');
+  });
+});

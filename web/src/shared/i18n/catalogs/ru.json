@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Светлая — «Бумага», тёмная — «Чернила»"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Уменьшить движение"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Смена страниц, рисунок в заголовке и другие анимации сразу показываются в конечном виде. Если выключено, приложение следует настройке системы."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Светлая"
   },

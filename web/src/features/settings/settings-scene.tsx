@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SceneCanvas } from '../../shared/ui/scene-canvas';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 设置页页头的画：一排推子，推子的位置连成山脊，太阳停在当前这一页对应的推子上。换页时推子自己走到这一页的位置，太阳沿山脊滚过去。
 const faders = 16;
@@ -36,7 +37,7 @@ export function SettingsScene({ page }: { page: number }) {
     const from = current.current, to = place(page);
     const put = (next: typeof to) => { current.current = next; setShown(next); };
     if (from.sun === to.sun) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { put(to); return; }
+    if (reducedMotion()) { put(to); return; }
     let frame = 0;
     const start = performance.now();
     const step = (now: number) => {

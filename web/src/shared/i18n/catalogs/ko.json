@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "라이트는 페이퍼, 다크는 잉크"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "동작 줄이기"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "페이지 전환, 머리말 그림 등의 애니메이션을 건너뛰고 끝난 상태로 바로 보여 줍니다. 끄면 시스템 설정을 따릅니다."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "라이트"
   },

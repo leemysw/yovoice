@@ -9,6 +9,7 @@ import { useDraftSession } from './use-draft-session';
 import { WorkbenchChrome } from './workbench-chrome';
 import { readLocal } from '../shared/lib/local-store';
 import { setThemeChoice } from '../shared/theme/themes';
+import { setReduceMotion } from '../shared/lib/motion';
 
 // 应用入口：加载并订阅后端状态，恢复上次打开的作品；界面语言与主题随偏好切换。
 export function App() {
@@ -42,6 +43,8 @@ export function App() {
   // 状态到达前的偏好是空白默认值，不能拿来覆盖上次缓存的主题。
   const theme = state.preferences.theme;
   useEffect(() => { if (ready) setThemeChoice(theme); }, [ready, theme]);
+  const reduceMotion = !!state.preferences.reduceMotion;
+  useEffect(() => { if (ready) setReduceMotion(reduceMotion); }, [ready, reduceMotion]);
   return <LocaleShell preferencesLocale={state.preferences.uiLocale}>
     <WorkbenchChrome state={state} catalog={catalog} catalogRevision={catalogRevision} engine={engine} ready={ready} session={session} error={error} setError={setError} />
   </LocaleShell>;

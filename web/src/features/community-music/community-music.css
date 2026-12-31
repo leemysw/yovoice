@@ -21,7 +21,7 @@
   .community-music-disc .song-cover { border-radius: var(--radius-full); }
   .community-music[data-playing] .community-music-disc { animation: community-music-spin 1.8s linear infinite; }
   @keyframes community-music-spin { to { transform: rotate(1turn); } }
-  @media (prefers-reduced-motion: reduce) { .community-music[data-playing] .community-music-disc { animation: none; } }
+  :root[data-motion="reduce"] .community-music[data-playing] .community-music-disc { animation: none; }
 
   /* 唱针读数：几道细纹，离唱针越远越淡，正放着的一道用强调色；每道用底色垫住身后的，前后有遮挡；圆点是唱针。数字用等宽字，两列。 */
   /* 和唱机本身一样宽：左边空 3%，占八成多（见 deck.ts 的 MARGIN、FILL）。 */

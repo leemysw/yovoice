@@ -5621,6 +5621,12 @@
   "@yovoice.settings.themeSystemHint": {
     "defaultMessage": "Sáng dùng Giấy, tối dùng Mực"
   },
+  "@yovoice.settings.reduceMotion": {
+    "defaultMessage": "Giảm chuyển động"
+  },
+  "@yovoice.settings.reduceMotionHint": {
+    "defaultMessage": "Chuyển trang, hình minh hoạ ở đầu trang và các hiệu ứng khác hiện ngay trạng thái cuối. Khi tắt, ứng dụng theo cài đặt của hệ thống."
+  },
   "@yovoice.settings.themeLight": {
     "defaultMessage": "Sáng"
   },

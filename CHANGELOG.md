@@ -6,6 +6,7 @@
 
 ### English
 
+- Settings: fixed buttons and switches not showing on some pages and the previous page leaving a ghost when switching pages on macOS 15 (#301). Settings › Appearance has a new Reduce motion switch: page changes, the header artwork and other animations go straight to their end; when it is off, the app follows the system setting.
 - Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
 - Added the attribution the ACE Music license asks for: with ACE Music selected, a link to its site shows at the bottom of the Music page, and the About page lists it too.
 - Arrangements: exported MIDI now carries the key signature, and importing MIDI reads it. Sheet music PDFs of scores aligned to a grid use the score's own key instead of MuseScore's guess, so pentatonic and sparse pieces no longer fill up with accidentals; triplets and swing keep their rhythm too.
@@ -15,6 +16,7 @@
 
 ### 简体中文
 
+- 设置：修复 macOS 15 上部分页面的按钮和开关不显示、切换页面时留下上一页重影的问题（#301）。“设置 › 外观”新增“减弱动态效果”开关：换页、页头的画和其他动画直接停在结束的样子；关闭时跟随系统设置。
 - 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
 - 按 ACE Music 的许可补上署名：音乐页选中 ACE Music 时，底部有它的官网链接；关于页也列出。
 - 编曲：导出的 MIDI 带上调号，导入 MIDI 时也会读取。对齐过节拍的谱导出乐谱 PDF 时用谱上写的调，不再由 MuseScore 猜，五声音阶和音符稀疏的曲子不会再满是临时升降号；三连音和摇摆节奏也照原样排出来。

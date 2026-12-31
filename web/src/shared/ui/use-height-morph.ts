@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { reducedMotion } from '../lib/motion';
 
 // 内容变高变矮时让外框跟着平滑过渡：外框包住一个内容元素，内容的自然高度一变，外框就从旧高度动画到新高度，
 // 外框之后的元素（弹窗边缘、下方的面板内容）随之平移，而不是一帧跳过去。
@@ -13,7 +14,7 @@ export function useHeightMorph<T extends HTMLElement>() {
     let running: Animation | null = null;
     const observer = new ResizeObserver(() => {
       const next = inner.getBoundingClientRect().height;
-      if (Math.abs(next - last) < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.hidden) { last = next; return; }
+      if (Math.abs(next - last) < 2 || reducedMotion() || document.hidden) { last = next; return; }
       // 上一段还没走完时从当前实际高度接着走，连续变化不回跳。
       const from = running ? outer.getBoundingClientRect().height : last;
       running?.cancel();

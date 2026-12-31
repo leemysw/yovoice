@@ -192,9 +192,7 @@
 .assistant-launcher .astryx-button-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .assistant-launcher-wrap[data-running] .assistant-launcher .astryx-button-label { color: var(--app-muted); font-weight: var(--font-weight-normal); }
 .assistant-launcher .assistant-launcher-keys { flex-shrink: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .assistant-panel, .assistant-launcher-wrap, .assistant-nudge, .assistant-proposal, .assistant-launcher-hide, .assistant-launcher::before, .assistant-empty-art, .assistant-empty-title, .assistant-empty-hint, .assistant-suggestions, .assistant-history, .assistant-scrim, .assistant-status-label { animation: none; transition: none; }
-}
+:root[data-motion="reduce"] :is(.assistant-panel, .assistant-launcher-wrap, .assistant-nudge, .assistant-proposal, .assistant-launcher-hide, .assistant-empty-art, .assistant-empty-title, .assistant-empty-hint, .assistant-suggestions, .assistant-history, .assistant-scrim, .assistant-status-label), :root[data-motion="reduce"] .assistant-launcher::before { animation: none; transition: none; }
 @media (max-width: 600px) {
   .assistant-launcher .assistant-launcher-keys { display: none; }
 }
@@ -204,9 +202,7 @@
 .assistant-composer:focus-within > div { box-shadow: var(--app-shadow-composer-focus); }
 /* 新消息入场：从下方轻轻浮起并由虚到实；只作用于最后一条，重绘与切换会话不会重播。 */
 .assistant-turn:last-child { animation: app-block-in var(--duration-medium) var(--app-ease-enter) backwards; }
-@media (prefers-reduced-motion: reduce) {
-  .assistant-turn:last-child { animation: none; }
-}
+:root[data-motion="reduce"] .assistant-turn:last-child { animation: none; }
 @keyframes assistant-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @keyframes assistant-status-in { from { opacity: 0; transform: translateY(var(--spacing-1)); } }
 @keyframes assistant-pop { from { opacity: 0; transform: translateY(var(--spacing-2)) scale(.94); } to { opacity: 1; transform: none; } }
