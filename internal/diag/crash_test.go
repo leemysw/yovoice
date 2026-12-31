@@ -78,14 +78,17 @@ func TestSummarizeReportsCrashAndErrorCodesOnly(t *testing.T) {
 	Log(root, "engine.stopped", "family", "kokoro_tts")
 	Log(root, "generation.failed", "error", map[string]any{"code": "err.generateFailed", "params": map[string]any{"detail": "/Users/me/secret.wav"}})
 	Log(root, "engine.exited", "family", "soulx_singer", "exit", "signal: segmentation fault")
-	report, err := Summarize(root, Environment{Version: "0.10.0", Engine: "v0.9.6", Backend: "metal"}, time.Now())
+	// 没有归类的错误：issue 里写出是哪类操作、哪个模型出的错；像路径的模型字段不写。
+	Log(root, "operation.finished", "kind", "generate", "model_id", "qwen3-tts-base", "status", "failed", "error", map[string]any{"code": "err.unknown", "params": map[string]any{"detail": "open /Users/me/a.wav"}})
+	Log(root, "operation.finished", "kind", "convert", "model_id", "/Users/me/models", "status", "failed", "error", map[string]any{"code": "err.unknown"})
+	report, err := Summarize(root, Environment{Version: "0.10.0", Engine: "v0.9.6", Backend: "metal", Recommended: "v0.9.9"}, time.Now())
 	if err != nil {
 		t.Fatal(err)
 	}
 	if report.Crash == nil || report.Crash.Kind != "engine" || report.Crash.Family != "soulx_singer" {
 		t.Fatalf("应识别推理引擎意外退出: %+v", report.Crash)
 	}
-	if len(report.Problems) != 1 || report.Problems[0].Code != "err.generateFailed" {
+	if len(report.Problems) != 3 || report.Problems[2].Code != "err.generateFailed" {
 		t.Fatalf("错误摘要不对: %+v", report.Problems)
 	}
 	link, err := url.Parse(report.IssueURL)
@@ -93,12 +96,13 @@ func TestSummarizeReportsCrashAndErrorCodesOnly(t *testing.T) {
 		t.Fatalf("issue 地址无效: %s", report.IssueURL)
 	}
 	body := link.Query().Get("body")
-	for _, want := range []string{"yovoice: 0.10.0", "audio.cpp v0.9.6 (metal)", "inference engine exited unexpectedly (soulx_singer)", "generation.failed (err.generateFailed)"} {
+	for _, want := range []string{"yovoice: 0.10.0", "audio.cpp v0.9.6 (metal)", "inference engine exited unexpectedly (soulx_singer)", "generation.failed (err.generateFailed)",
+		"older than the recommended v0.9.9", "operation.finished generate qwen3-tts-base (err.unknown)", "operation.finished convert (err.unknown)"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("issue 正文缺少 %q:\n%s", want, body)
 		}
 	}
-	if strings.Contains(body, "secret.wav") {
+	if strings.Contains(body, "secret.wav") || strings.Contains(body, "/Users/me") {
 		t.Fatalf("issue 正文不应包含错误参数里的路径:\n%s", body)
 	}
 	if !strings.HasPrefix(link.Query().Get("title"), "[Crash]") {

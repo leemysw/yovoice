@@ -89,11 +89,13 @@ type Crash struct {
 	Family string    `json:"family,omitempty"`
 }
 
-// Problem 是诊断摘要里的一条错误：只有时间、事件名和错误码，不含正文、路径等细节。
+// Problem 是诊断摘要里的一条错误：只有时间、事件名、错误码，以及出错的操作类型与模型，不含正文、路径等细节。
 type Problem struct {
 	Time  time.Time `json:"time"`
 	Event string    `json:"event"`
 	Code  string    `json:"code,omitempty"`
+	Kind  string    `json:"kind,omitempty"`
+	Model string    `json:"model,omitempty"`
 }
 
 // Report 是反馈问题用的诊断摘要，IssueURL 是预填了环境与最近错误的 GitHub 新建 issue 地址。
@@ -103,9 +105,9 @@ type Report struct {
 	IssueURL string    `json:"issueUrl"`
 }
 
-// Environment 是写进 issue 的运行环境。
+// Environment 是写进 issue 的运行环境；Recommended 只在已装内核旧于应用推荐版本时填写，issue 里会标出。
 type Environment struct {
-	Version, Engine, Backend string
+	Version, Engine, Backend, Recommended string
 }
 
 // reportWindow 内的异常退出与错误才写进摘要；更早的问题多半已经不相关。
@@ -143,7 +145,7 @@ func Summarize(root string, env Environment, now time.Time) (Report, error) {
 		if entry.Level != "ERROR" || len(report.Problems) >= issueProblems {
 			continue
 		}
-		report.Problems = append(report.Problems, Problem{Time: entry.Time, Event: entry.Event, Code: errorCode(entry.Fields["error"])})
+		report.Problems = append(report.Problems, Problem{Time: entry.Time, Event: entry.Event, Code: errorCode(entry.Fields["error"]), Kind: identifier(entry.Fields["kind"]), Model: identifier(entry.Fields["model_id"])})
 	}
 	report.IssueURL = issueURL(env, report)
 	return report, nil
@@ -159,13 +161,32 @@ func errorCode(value any) string {
 	return ""
 }
 
+// identifier 只保留操作类型、模型 ID 这类短标识符；带空格、斜杠等字符的值可能是名称或路径，不写进 issue。
+func identifier(value any) string {
+	text, _ := value.(string)
+	if text == "" || len(text) > 64 {
+		return ""
+	}
+	for _, r := range text {
+		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_' || r == '.') {
+			return ""
+		}
+	}
+	return text
+}
+
 func issueURL(env Environment, report Report) string {
 	var body strings.Builder
 	body.WriteString("### What happened / 发生了什么\n\n<!-- Steps to reproduce and what you expected. 复现步骤和预期结果。 -->\n\n")
 	body.WriteString("### Diagnostics / 诊断包\n\n<!-- Drag the exported yovoice-diagnostics-*.zip here. 把导出的诊断包拖到这里。 -->\n\n")
 	body.WriteString("### Environment / 环境\n\n")
 	fmt.Fprintf(&body, "- yovoice: %s\n- OS: %s %s\n", orUnknown(env.Version), runtime.GOOS, runtime.GOARCH)
-	fmt.Fprintf(&body, "- Engine: audio.cpp %s (%s)\n", orUnknown(env.Engine), orUnknown(env.Backend))
+	fmt.Fprintf(&body, "- Engine: audio.cpp %s (%s)", orUnknown(env.Engine), orUnknown(env.Backend))
+	// 旧内核的问题多半已在新版修复，排查前先看这一项。
+	if env.Recommended != "" {
+		fmt.Fprintf(&body, ", older than the recommended %s", env.Recommended)
+	}
+	body.WriteString("\n")
 	if report.Crash != nil {
 		label, kind := "Last crash", "app service did not exit normally"
 		switch report.Crash.Kind {
@@ -183,6 +204,12 @@ func issueURL(env Environment, report Report) string {
 		body.WriteString("\n### Recent errors / 最近的错误\n\n")
 		for _, p := range report.Problems {
 			line := p.Time.UTC().Format(time.RFC3339) + " " + p.Event
+			if p.Kind != "" {
+				line += " " + p.Kind
+			}
+			if p.Model != "" {
+				line += " " + p.Model
+			}
 			if p.Code != "" {
 				line += " (" + p.Code + ")"
 			}
