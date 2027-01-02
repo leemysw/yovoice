@@ -27,12 +27,12 @@ test('改快捷键：系统保留键被拒绝，冲突时可替换对方，新�
   await openHotkeys(page);
   await expand(page, 'global', '全局', '窗口与面板');
   const row = page.getByTestId('hotkey-global.sidebar');
-  await row.getByRole('button', { name: '修改「收起 / 展开侧栏」的快捷键' }).click();
-  await expect(row.getByText('请按下新的组合键')).toBeVisible();
+  await row.getByRole('button', { name: '修改“收起 / 展开侧栏”的快捷键' }).click();
+  await expect(row.getByText('按下新的组合键')).toBeVisible();
   await page.keyboard.press('ControlOrMeta+c');
   await expect(row.getByRole('alert')).toContainText('被系统占用');
   await page.keyboard.press('ControlOrMeta+j');
-  await expect(row.getByRole('alert')).toContainText('已用于「打开 / 关闭 Ocho」');
+  await expect(row.getByRole('alert')).toContainText('已用于“打开 / 关闭 Ocho”');
   await row.getByRole('button', { name: '替换' }).click();
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'global.sidebar': 'mod+J', 'global.assistant': '' } });
   await expect(page.getByTestId('hotkey-global.assistant')).toContainText('未设置');
@@ -51,7 +51,7 @@ test('改快捷键：系统保留键被拒绝，冲突时可替换对方，新�
   // 恢复默认；全局命令必须带修饰键；录制时按 ⌫ 清除。
   await row.getByRole('button', { name: '恢复默认' }).click();
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'global.assistant': '' } });
-  await row.getByRole('button', { name: '修改「收起 / 展开侧栏」的快捷键' }).click();
+  await row.getByRole('button', { name: '修改“收起 / 展开侧栏”的快捷键' }).click();
   await page.keyboard.press('k');
   await expect(row.getByRole('alert')).toContainText('全局快捷键需要带');
   await page.keyboard.press('Backspace');
@@ -79,7 +79,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await expect(page.getByTestId('sidebar')).toBeVisible();
   await page.getByTestId('nav-settings').click();
   await page.getByRole('switch', { name: '启用快捷键' }).click();
-  await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
+  await page.getByRole('switch', { name: '启用“全局”的快捷键' }).click();
   await expect.poll(() => saved(page)).toEqual({ off: ['global'] });
   await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
@@ -87,7 +87,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await expect(settingsHeading(page)).toBeHidden();
 
   await page.getByTestId('nav-settings').click();
-  await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
+  await page.getByRole('switch', { name: '启用“全局”的快捷键' }).click();
   await expect.poll(() => saved(page)).toBeNull();
   await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
@@ -111,7 +111,7 @@ test('导出改过的快捷键，导入时预览变化：冲突的按键被清�
   await expect(dialog).toContainText('来自 Windows / Linux · 3 项快捷键');
   const changes = dialog.getByTestId('hotkey-import-changes');
   await expect(changes).toContainText('收起 / 展开右侧检查器');
-  await expect(changes).toContainText('与「收起 / 展开右侧检查器」冲突，将清除');
+  await expect(changes).toContainText('与“收起 / 展开右侧检查器”冲突，将清除');
   await expect(dialog).toContainText('跳过 1 项');
   await dialog.getByRole('button', { name: '应用' }).click();
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'global.sidebar': 'mod+shift+B', 'global.inspector': 'mod+J', 'global.assistant': '' } });
@@ -147,11 +147,11 @@ test('录制中点了别处或按 Tab 就结束录制：切到别的页面后打
   await openHotkeys(page);
   await expand(page, 'global', '全局', '窗口与面板');
   const row = page.getByTestId('hotkey-global.sidebar');
-  const edit = row.getByRole('button', { name: '修改「收起 / 展开侧栏」的快捷键' });
+  const edit = row.getByRole('button', { name: '修改“收起 / 展开侧栏”的快捷键' });
   await edit.click();
-  await expect(row.getByText('请按下新的组合键')).toBeVisible();
+  await expect(row.getByText('按下新的组合键')).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(row.getByText('请按下新的组合键')).toHaveCount(0);
+  await expect(row.getByText('按下新的组合键')).toHaveCount(0);
 
   await edit.click();
   await page.getByTestId('settings-back').click();
@@ -168,7 +168,7 @@ test('改键撞上几条同时生效的命令时一并提示，替换时全部�
   await openHotkeys(page);
   await expand(page, 'global', '全局', '底部播放区');
   const row = page.getByTestId('hotkey-player.mute');
-  await row.getByRole('button', { name: '修改「静音」的快捷键' }).click();
+  await row.getByRole('button', { name: '修改“静音”的快捷键' }).click();
   // 单轨播放条在语音生成、音乐、编曲、音效页下方，与这几页的“导出”（都是 ⌘E）同时生效。
   await page.keyboard.press('ControlOrMeta+e');
   await expect(row.getByRole('alert')).toContainText('等 4 条命令');
@@ -178,7 +178,7 @@ test('改键撞上几条同时生效的命令时一并提示，替换时全部�
   await page.getByRole('radio', { name: /已修改/ }).click();
   const exportRow = page.getByTestId('hotkey-create.export');
   await exportRow.getByRole('button', { name: '恢复默认' }).click();
-  await expect(exportRow.getByRole('alert')).toContainText('已用于「静音」。');
+  await expect(exportRow.getByRole('alert')).toContainText('已用于“静音”。');
   await exportRow.getByRole('button', { name: '替换' }).click();
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'player.mute': '', 'music.export': '', 'score.export': '', 'sfx.export': '' } });
 });

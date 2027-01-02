@@ -161,6 +161,6 @@ export function MediaLibrary({ page, state, query, onQueryChange, track, auditio
     {details ? <GenerationDetails item={details} close={() => setDetails(null)} /> : null}
     {confirming ? <ConfirmDelete title={t('@yovoice.library.deletePickedTitle', { n: visiblePicked.length })}
       description={t('@yovoice.library.deletePickedBody') + t('@yovoice.media.deleteVoiceExtra')}
-      confirmLabel={t('@yovoice.library.deletePicked', { n: visiblePicked.length })} busy={deleting} error={batchError} onClose={() => setConfirming(false)} onConfirm={() => void deletePicked()} /> : null}
+      confirmLabel={t('@yovoice.library.deletePicked', { n: visiblePicked.length })} cancelLabel={t('@yovoice.library.keepPicked')} busy={deleting} error={batchError} onClose={() => setConfirming(false)} onConfirm={() => void deletePicked()} /> : null}
   </LibraryPage>;
 }

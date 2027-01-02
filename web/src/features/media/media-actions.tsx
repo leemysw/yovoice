@@ -48,7 +48,7 @@ export function MediaActions({ item, beforeDelete, onError, onEdit, menu }: { on
     </>}
     {action === 'delete' ? <ConfirmDelete title={t('@yovoice.media.deleteTitle', { noun })}
       description={t('@yovoice.media.deleteBody', { name: item.name }) + t(item.kind === 'voices' ? '@yovoice.media.deleteVoiceExtra' : '@yovoice.media.deleteHistoryExtra')}
-      confirmLabel={t('@yovoice.media.deleteConfirm', { noun })} busy={busy} error={error} onClose={() => setAction(null)} onConfirm={() => void submit()} /> : null}
+      confirmLabel={t('@yovoice.media.deleteConfirm', { noun })} cancelLabel={t('@yovoice.media.keep', { noun })} busy={busy} error={error} onClose={() => setAction(null)} onConfirm={() => void submit()} /> : null}
     {action === 'rename' ? <AppDialog title={t('@yovoice.media.renameTitle', { noun })} busy={busy} error={error} onClose={() => setAction(null)} actions={<>
       <Button label={t('@yovoice.action.cancel')} isDisabled={busy} onClick={() => setAction(null)} />
       <Button label={t('@yovoice.media.saveName')} variant="primary" isLoading={busy} isDisabled={!name.trim() || name.trim().length > 120} onClick={() => void submit()} />

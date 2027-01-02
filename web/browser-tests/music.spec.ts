@@ -298,7 +298,7 @@ test('音乐历史版本：工具栏进入历史页，播放页、复用和删�
   // 历史版本用唱片票根：唱片中心试听，标题是风格，摘录是第一句歌词，存根是时长。
   await expect(rows.locator('.record-cover')).toHaveCount(3);
   await expect(rows.locator('.history-meta b')).toHaveText(['版本 3', '版本 2', '版本 1']);
-  await expect(rows.nth(1).locator('.project-excerpt')).toHaveText('「第二版的第一句」');
+  await expect(rows.nth(1).locator('.project-excerpt')).toHaveText('“第二版的第一句”');
   await expect(rows.nth(1).locator('.ticket-stamp')).toContainText('0:30');
 
   // 播放页：滚动歌词按段落估算时间，器乐间隔显示为省略号，关闭后回到历史页。
@@ -335,7 +335,7 @@ test('音乐历史版本：工具栏进入历史页，播放页、复用和删�
   await deleteFromHistory(page, rows.nth(2));
   const dialog = page.getByRole('dialog', { name: '删除这条音频？' });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('button', { name: '取消', exact: true }).click();
+  await dialog.getByRole('button', { name: '保留音频', exact: true }).click();
   await expect(rows).toHaveCount(3);
   await deleteFromHistory(page, rows.nth(2));
   await page.getByRole('dialog').getByRole('button', { name: '删除音频', exact: true }).click();
@@ -468,7 +468,7 @@ test('播放页校准歌词：保存失败时标记都还在、错误显示在�
   await page.evaluate(() => window.__previewFail!('generation.lyricTimes', '@yovoice.error.stateSaveFailed'));
   await page.keyboard.press('ArrowDown');
   const notice = playing.getByTestId('now-playing-notice');
-  await expect(notice).toContainText('状态保存失败');
+  await expect(notice).toContainText('没能保存状态');
   await expect(sync).toContainText('4 / 4 行');
   await expect(page.locator('.notifications .notice')).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('voice-workbench-v1')!).history[0].lyricTimes)).toBeUndefined();

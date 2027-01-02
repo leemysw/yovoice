@@ -49,13 +49,13 @@ export function AppDialog({ title, subtitle, width = 400, busy = false, error, c
   </Dialog>;
 }
 
-export function ConfirmDelete({ title, description, confirmLabel, busy, error, onClose, onConfirm }: {
-  title: string; description: string; confirmLabel: string; busy: boolean; error?: string;
+// 两个按钮都写出结果：取消键写“保留…”，确认键写“删除…”，只看按钮也知道后果。
+export function ConfirmDelete({ title, description, confirmLabel, cancelLabel, busy, error, onClose, onConfirm }: {
+  title: string; description: string; confirmLabel: string; cancelLabel: string; busy: boolean; error?: string;
   onClose: () => void; onConfirm: () => void;
 }) {
-  const t = useTranslator();
   return <AppDialog title={title} busy={busy} error={error} onClose={onClose} actions={<>
-    <Button label={t('@yovoice.action.cancel')} isDisabled={busy} onClick={onClose} />
+    <Button label={cancelLabel} isDisabled={busy} onClick={onClose} />
     <Button label={confirmLabel} variant="destructive" isLoading={busy} onClick={onConfirm} />
   </>}><p className="helper">{description}</p></AppDialog>;
 }

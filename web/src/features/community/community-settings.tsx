@@ -62,8 +62,8 @@ export function CommunitySettings({ state, run }: { state: State; run: (task: ()
     {account && !loadError && items?.length === 0 ? <SettingsRow label={t('@yovoice.community.mineEmpty')} /> : null}
     {account && !loadError ? items?.map(item => <SettingsRow key={item.id} label={item.title} hint={item.reviewNote && item.status !== 'published' ? `${t(statusLabel[item.status])} · ${item.reviewNote in noteLabel ? t(noteLabel[item.reviewNote as keyof typeof noteLabel]) : item.reviewNote}` : t(statusLabel[item.status])}>
       {item.status === 'published' ? <Text type="supporting" color="secondary">{t('@yovoice.community.stats', { likes: item.likeCount, uses: item.useCount })}</Text> : null}
-      <Button size="sm" variant="ghost" isIconOnly label={t('@yovoice.action.delete')} tooltip={t('@yovoice.action.delete')} icon={<Trash2 size={15} />} onClick={() => setDeleting(item)} />
+      <Button size="sm" variant="ghost" isIconOnly label={t('@yovoice.community.deleteTitle')} tooltip={t('@yovoice.community.deleteTitle')} icon={<Trash2 size={15} />} onClick={() => setDeleting(item)} />
     </SettingsRow>) : null}
-    {deleting ? <ConfirmDelete title={t('@yovoice.community.deleteTitle')} description={t('@yovoice.community.deleteConfirm', { name: deleting.title })} confirmLabel={t('@yovoice.action.delete')} busy={busy} onClose={() => setDeleting(null)} onConfirm={() => void remove(deleting)} /> : null}
+    {deleting ? <ConfirmDelete title={t('@yovoice.community.deleteTitle')} description={t('@yovoice.community.deleteConfirm', { name: deleting.title })} confirmLabel={t('@yovoice.community.deleteTitle')} cancelLabel={t('@yovoice.community.keep')} busy={busy} onClose={() => setDeleting(null)} onConfirm={() => void remove(deleting)} /> : null}
   </SettingsGroup></VStack>;
 }

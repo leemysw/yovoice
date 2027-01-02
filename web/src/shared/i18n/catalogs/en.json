@@ -87,13 +87,16 @@
     "defaultMessage": "Collapse sidebar"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "Delete “{title}”?"
+    "defaultMessage": "Its generated versions and timeline audio will be permanently deleted. Versions used in other projects are kept."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Delete project"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Keep project"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Delete project?"
+    "defaultMessage": "Delete “{title}”?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Expand sidebar"
@@ -621,7 +624,7 @@
     "defaultMessage": "Local records could not be read."
   },
   "@yovoice.error.stateSaveFailed": {
-    "defaultMessage": "Failed to save state."
+    "defaultMessage": "Couldn't save state. Try again."
   },
   "@yovoice.error.textRequired": {
     "defaultMessage": "Enter 1–12000 characters of script text."
@@ -633,7 +636,7 @@
     "defaultMessage": "Keep at least 1 second after cropping."
   },
   "@yovoice.error.unknown": {
-    "defaultMessage": "Something went wrong. Please try again."
+    "defaultMessage": "Couldn't finish this action. Try again."
   },
   "@yovoice.error.voiceBusyDelete": {
     "defaultMessage": "Wait until generation finishes before deleting a voice."
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "Delete {noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "Keep {noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Script text and reference voice are kept."
@@ -1407,7 +1413,7 @@
     "defaultMessage": "Preview script"
   },
   "@yovoice.character.example": {
-    "defaultMessage": "Hello, nice to meet you. Let’s share our story with the world."
+    "defaultMessage": "Hello, nice to meet you. Let's share our story with the world."
   },
   "@yovoice.character.copy": {
     "defaultMessage": "Save character as"
@@ -1435,6 +1441,9 @@
   },
   "@yovoice.character.delete": {
     "defaultMessage": "Delete character"
+  },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Keep character"
   },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Delete this character from the library. Existing projects keep their saved settings."
@@ -2019,7 +2028,7 @@
     "defaultMessage": "Add style tag"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "Type a tag, press Enter..."
+    "defaultMessage": "Type a tag and press Enter"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "Style tags"
@@ -2469,7 +2478,10 @@
     "defaultMessage": "Save changes"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "Remove service"
+    "defaultMessage": "Delete service"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Keep service"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Unsaved changes"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "Migrating Data Storage Directory"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "Copying data to the new location. Please do not close the app or disconnect storage devices..."
+    "defaultMessage": "Copying data to the new location… Keep the app open and storage devices connected."
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "The new directory cannot be inside, or contain, the current data directory."
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Delete selected ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Keep reference audio"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "Delete {n} selected reference audio clips?"
@@ -3780,7 +3795,7 @@
     "defaultMessage": "Delete chat: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Delete"
+    "defaultMessage": "Delete chat"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "just now"
@@ -3939,7 +3954,7 @@
     "defaultMessage": "Name, project or character"
   },
   "@yovoice.assets.hint": {
-    "defaultMessage": "Assets in use and timeline media can’t be deleted here: replace them in the character or project first, and remove timeline media from the project’s timeline."
+    "defaultMessage": "Assets in use and timeline media can't be deleted here: replace them in the character or project first, and remove timeline media from the project's timeline."
   },
   "@yovoice.assets.deleteSelected": {
     "defaultMessage": "Delete selected"
@@ -3951,10 +3966,13 @@
     "defaultMessage": "Delete {count} assets?"
   },
   "@yovoice.assets.deleteBody": {
-    "defaultMessage": "The selected files will be permanently deleted, freeing about {size}. This can’t be undone."
+    "defaultMessage": "The selected files will be permanently deleted, freeing about {size}. This can't be undone."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Delete"
+    "defaultMessage": "Delete assets"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Keep assets"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "Deleted {count} items, freed {size}."
@@ -3966,7 +3984,7 @@
     "defaultMessage": "See why"
   },
   "@yovoice.assets.skippedTitle": {
-    "defaultMessage": "Some assets weren’t deleted"
+    "defaultMessage": "Some assets weren't deleted"
   },
   "@yovoice.assets.noMatch": {
     "defaultMessage": "No assets match these filters."
@@ -4122,7 +4140,7 @@
     "defaultMessage": "Dismiss"
   },
   "@yovoice.settings.assistantIntro": {
-    "defaultMessage": "Ocho sees what you’re editing and asks before deleting, downloading or changing settings."
+    "defaultMessage": "Ocho sees what you're editing and asks before deleting, downloading or changing settings."
   },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Proactive tips"
@@ -4646,11 +4664,14 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Delete transcript"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Keep transcript"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "Delete “{name}”?"
   },
   "@yovoice.transcribe.deleteBody": {
-    "defaultMessage": "The subtitles and the saved audio will be deleted. This can’t be undone."
+    "defaultMessage": "The subtitles and the saved audio will be deleted. This can't be undone."
   },
   "@yovoice.transcribe.find": {
     "defaultMessage": "Find"
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Delete stems"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Keep stems"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Delete these stems?"
@@ -5385,7 +5409,7 @@
     "defaultMessage": "Normalize loudness"
   },
   "@yovoice.settings.transcribeNormalizeHint": {
-    "defaultMessage": "Adjusts loudness for recognition and limits peaks. Playback keeps the selected track’s original levels."
+    "defaultMessage": "Adjusts loudness for recognition and limits peaks. Playback keeps the selected track's original levels."
   },
   "@yovoice.settings.transcribeIsolate": {
     "defaultMessage": "Isolate vocals first"
@@ -5561,6 +5585,9 @@
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "Delete “{name}” from the community? This can't be undone."
   },
+  "@yovoice.community.keep": {
+    "defaultMessage": "Keep in community"
+  },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Sign in to your community account first."
   },
@@ -5577,7 +5604,7 @@
     "defaultMessage": "Only full song versions can be shared."
   },
   "@yovoice.community.adaptedUnsupported": {
-    "defaultMessage": "Versions with new lyrics can’t be shared to the community yet."
+    "defaultMessage": "Versions with new lyrics can't be shared to the community yet."
   },
   "@yovoice.community.reason.emailUnverified": {
     "defaultMessage": "Verify the email on your leemysw account before sharing."
@@ -6426,7 +6453,7 @@
     "defaultMessage": "Only changed shortcuts"
   },
   "@yovoice.hotkeys.exportModifiedHint": {
-    "defaultMessage": "{count} items; other shortcuts keep the importer’s settings."
+    "defaultMessage": "{count} items; other shortcuts keep the importer's settings."
   },
   "@yovoice.hotkeys.exportAll": {
     "defaultMessage": "All shortcuts"
@@ -6738,7 +6765,7 @@
     "defaultMessage": "No LoRAs imported yet."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Delete"
+    "defaultMessage": "Delete pack"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Community music"

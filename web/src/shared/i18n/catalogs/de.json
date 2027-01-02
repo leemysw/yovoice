@@ -87,13 +87,16 @@
     "defaultMessage": "Seitenleiste einklappen"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "„{title}“ löschen?"
+    "defaultMessage": "Die erzeugten Versionen und das Audio der Timeline werden endgültig gelöscht. Versionen, die andere Projekte verwenden, bleiben erhalten."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Projekt löschen"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Projekt behalten"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Projekt löschen?"
+    "defaultMessage": "„{title}“ löschen?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Seitenleiste ausklappen"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "{noun} löschen"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "{noun} behalten"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Skripttext und Referenzstimme bleiben erhalten."
@@ -1435,6 +1441,9 @@
   },
   "@yovoice.character.delete": {
     "defaultMessage": "Charakter löschen"
+  },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Charakter behalten"
   },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Diesen Charakter aus der Bibliothek löschen. Bestehende Projekte behalten ihre gespeicherten Einstellungen."
@@ -2469,7 +2478,10 @@
     "defaultMessage": "Änderungen speichern"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "Dienst entfernen"
+    "defaultMessage": "Dienst löschen"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Dienst behalten"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Ungespeicherte Änderungen"
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Auswahl löschen ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Referenzaudios behalten"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "{n} ausgewählte Referenzaudios löschen?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "Chat löschen: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Löschen"
+    "defaultMessage": "Chat löschen"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "gerade eben"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "Die ausgewählten Dateien werden endgültig gelöscht, etwa {size} werden frei. Dies kann nicht rückgängig gemacht werden."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Löschen"
+    "defaultMessage": "Ressourcen löschen"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Ressourcen behalten"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "{count} Elemente gelöscht, {size} freigegeben."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Transkript löschen"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Transkript behalten"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "„{name}“ löschen?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Spuren löschen"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Spuren behalten"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Diese Spuren löschen?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "„{name}“ aus der Community löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "In der Community behalten"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Melde dich zuerst bei deinem Community-Konto an."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "Noch keine LoRAs importiert."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Löschen"
+    "defaultMessage": "Paket löschen"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Community-Musik"

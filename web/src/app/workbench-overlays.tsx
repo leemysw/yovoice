@@ -52,8 +52,8 @@ export function WorkbenchOverlays({ state, catalog, ready, error, setError, page
     {ready && !draft.subtitles && !instrumental && isIndexModel(draft.modelId) && page === 'create' && !voicePicker && !pronunciation && !deleteTarget ? <PageBoundary name="selection-action"><SelectionAction key={draft.id} editor={editor} onEdit={annotate} /></PageBoundary> : null}
 
     {voiceTarget ? <PageBoundary name="voice-target"><VoiceTarget voice={voiceTarget} drafts={projectList} apply={applyToTarget} close={() => setVoiceTarget(null)} /></PageBoundary> : null}
-    {deleteTarget ? <ConfirmDelete title={t('@yovoice.app.deleteProjectTitle')} description={t('@yovoice.app.deleteProjectBody', { title: deleteTarget.title })}
-      confirmLabel={t('@yovoice.app.deleteProjectConfirm')} busy={deleting} error={formatNotice(t, deleteError)} onClose={() => setDeleteTarget(null)} onConfirm={() => void deleteDraft()} /> : null}
+    {deleteTarget ? <ConfirmDelete title={t('@yovoice.app.deleteProjectTitle', { title: deleteTarget.title })} description={t('@yovoice.app.deleteProjectBody')}
+      confirmLabel={t('@yovoice.app.deleteProjectConfirm')} cancelLabel={t('@yovoice.app.keepProject')} busy={deleting} error={formatNotice(t, deleteError)} onClose={() => setDeleteTarget(null)} onConfirm={() => void deleteDraft()} /> : null}
     {nowPlaying ? <PageBoundary name="now-playing"><Suspense fallback={null}><NowPlaying item={nowPlaying} title={nowPlaying.title} versions={state.history.filter(item => item.settings.id === nowPlaying.settings.id && !item.segment)}
       aligner={state.models.some(model => isAligner(model.id))} activity={activity} getAligner={() => { setNowPlaying(null); openSettings(catalog.find(model => model.family === 'lyric_align')?.id, 'models'); }} close={() => setNowPlaying(null)} /></Suspense></PageBoundary> : null}
     {voiceEditor ? <PageBoundary name="voice-editor"><VoiceEditor item={voiceEditor} state={state} close={() => setVoiceEditor(null)} /></PageBoundary> : null}

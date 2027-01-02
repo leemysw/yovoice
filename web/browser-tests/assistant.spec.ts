@@ -151,7 +151,7 @@ test('助手对话：发送后流式回复，工具卡片联动编辑器与页�
   await expect(panel.getByText('帮我写四小节钢琴旋律').first()).toBeVisible();
   await panel.getByTestId('assistant-history-toggle').click();
   await history.getByRole('button', { name: /删除会话：你好/ }).click();
-  await history.getByRole('button', { name: '删除', exact: true }).click();
+  await history.getByRole('button', { name: '删除会话', exact: true }).click();
   await expect(history.locator('.assistant-history-item')).toHaveCount(1);
   await history.getByRole('button', { name: '返回对话', exact: true }).click();
   await expect(history).toHaveCount(0);
@@ -234,7 +234,7 @@ test('助手：发送失败时内容回到输入框、面板内提示，重发�
   await input.fill('看看作品列表');
   await input.press('Enter');
   const notice = panel.getByTestId('assistant-error');
-  await expect(notice).toContainText('请等待当前操作结束');
+  await expect(notice).toContainText('等当前操作结束');
   await expect(input).toHaveText('看看作品列表');
   await expect(page.locator('.notifications .notice')).toHaveCount(0);
   // 不改动直接重发：成功后输入框清空，提示收起。

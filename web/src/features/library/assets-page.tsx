@@ -198,7 +198,7 @@ export function AssetsPage({ state, active, run, onError, openProject }: {
     {track ? <Player track={track} suspended={!active} onError={onError} reveal={false} /> : null}
 
     {confirming ? <AppDialog title={t('@yovoice.assets.deleteTitle', { count: picked.length })} busy={deleting} error={deleteError} onClose={() => setConfirming(false)}
-      actions={<><Button label={t('@yovoice.action.cancel')} isDisabled={deleting} onClick={() => setConfirming(false)} /><Button variant="destructive" label={t('@yovoice.assets.deleteConfirm')} isLoading={deleting} onClick={() => void remove()} /></>}>
+      actions={<><Button label={t('@yovoice.assets.keep')} isDisabled={deleting} onClick={() => setConfirming(false)} /><Button variant="destructive" label={t('@yovoice.assets.deleteConfirm')} isLoading={deleting} onClick={() => void remove()} /></>}>
       <p>{t('@yovoice.assets.deleteBody', { size: formatBytes(pickedBytes) })}</p>
     </AppDialog> : null}
     {showFailures && outcome ? <AppDialog title={t('@yovoice.assets.skippedTitle')} onClose={() => setShowFailures(false)}
