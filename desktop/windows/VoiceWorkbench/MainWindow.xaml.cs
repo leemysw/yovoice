@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private bool restartRequested;
     private readonly Forms.NotifyIcon tray;
     private readonly Forms.ContextMenuStrip trayMenu;
+    private readonly TrayMenuRenderer trayRenderer = new();
     private readonly Forms.ToolStripItem trayOpen;
     private readonly Forms.ToolStripItem trayExit;
     // 本地服务意外停止后正在询问或重新启动，避免重复弹窗。
@@ -52,7 +53,9 @@ public partial class MainWindow : Window
             trayIcon = new System.Drawing.Icon(stream);
         trayMenu = new Forms.ContextMenuStrip();
         trayOpen = trayMenu.Items.Add("", null, (_, _) => RestoreWindow());
+        trayMenu.Items.Add(new Forms.ToolStripSeparator());
         trayExit = trayMenu.Items.Add("", null, (_, _) => RequestExit());
+        trayRenderer.Attach(trayMenu);
         tray = new Forms.NotifyIcon { Icon = trayIcon, Text = "yovoice", ContextMenuStrip = trayMenu, Visible = true };
         tray.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) RestoreWindow(); };
         updater = new AppUpdater(this, CheckUpdatesMenu, service.Root);
@@ -337,6 +340,12 @@ public partial class MainWindow : Window
                 SetSystemBrush(resources, "ThemeDialogButtonBackground", SystemColors.ControlColor);
                 SetSystemBrush(resources, "ThemeDialogPrimaryBackground", SystemColors.HighlightColor);
                 SetSystemBrush(resources, "ThemeDialogPrimaryForeground", SystemColors.HighlightTextColor);
+                SetSystemBrush(resources, "ThemeTooltipBackground", SystemColors.InfoColor);
+                SetSystemBrush(resources, "ThemeTooltipForeground", SystemColors.InfoTextColor);
+                SetSystemBrush(resources, "ThemeScrollThumb", SystemColors.ControlDarkDarkColor);
+                SetSystemBrush(resources, "ThemeCaptionCloseHover", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeCaptionClosePressed", SystemColors.HighlightColor);
+                SetSystemBrush(resources, "ThemeCaptionCloseForeground", SystemColors.HighlightTextColor);
             }
             else
             {
@@ -355,7 +364,15 @@ public partial class MainWindow : Window
                 SetBrush(resources, "ThemeDialogButtonBackground", palette.DialogButtonBackground);
                 SetBrush(resources, "ThemeDialogPrimaryBackground", palette.DialogPrimaryBackground);
                 SetBrush(resources, "ThemeDialogPrimaryForeground", palette.DialogPrimaryForeground);
+                // 提示气泡反色，与网页提示一致；滚动条滑块取弱化文字色。
+                SetBrush(resources, "ThemeTooltipBackground", palette.DialogPrimaryBackground);
+                SetBrush(resources, "ThemeTooltipForeground", palette.DialogPrimaryForeground);
+                SetBrush(resources, "ThemeScrollThumb", palette.ChromeMutedForeground with { A = 0x80 });
+                SetBrush(resources, "ThemeCaptionCloseHover", new ArgbColor(0xFF, 0xC4, 0x2B, 0x1C));
+                SetBrush(resources, "ThemeCaptionClosePressed", new ArgbColor(0xE6, 0xC4, 0x2B, 0x1C));
+                SetBrush(resources, "ThemeCaptionCloseForeground", new ArgbColor(0xFF, 0xFF, 0xFF, 0xFF));
             }
+            trayRenderer.Apply(SystemParameters.HighContrast ? null : WindowTheme.BuildPalette(resolved));
         }
         if (web is not null) web.DefaultBackgroundColor = System.Drawing.Color.FromArgb(resolved.R, resolved.G, resolved.B);
         var handle = new WindowInteropHelper(this).Handle;
@@ -451,10 +468,26 @@ public partial class MainWindow : Window
         catch (InvalidOperationException) { return false; }
     }
     private void ExitMenu_Click(object sender, RoutedEventArgs e) => RequestExit();
+    // 窗口图标菜单按应用主题绘制，代替系统的经典窗口菜单；Alt+空格仍打开系统菜单。
     private void ShowWindowMenu_Click(object sender, RoutedEventArgs e)
     {
-        var icon = (FrameworkElement)sender;
-        SystemCommands.ShowSystemMenu(this, icon.PointToScreen(new Point(0, icon.ActualHeight)));
+        bool maximized = WindowState == WindowState.Maximized;
+        var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = (UIElement)sender, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        System.Windows.Controls.MenuItem Item(string header, RoutedEventHandler click, bool enabled = true, string gesture = "")
+        {
+            var item = new System.Windows.Controls.MenuItem { Header = header, IsEnabled = enabled, InputGestureText = gesture };
+            item.Click += click;
+            menu.Items.Add(item);
+            return item;
+        }
+        Item(HostL10n.T("还原", "Restore"), (_, _) => SystemCommands.RestoreWindow(this), maximized);
+        Item(HostL10n.T("最小化", "Minimize"), Minimize_Click);
+        Item(HostL10n.T("最大化", "Maximize"), (_, _) => SystemCommands.MaximizeWindow(this), !maximized);
+        menu.Items.Add(new System.Windows.Controls.Separator());
+        Item(HostL10n.T("关闭", "Close"), Close_Click, gesture: "Alt+F4");
+        menu.Items.Add(new System.Windows.Controls.Separator());
+        Item(HostL10n.T("退出 yovoice", "Quit yovoice"), ExitMenu_Click);
+        menu.IsOpen = true;
     }
     private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
     private void Maximize_Click(object sender, RoutedEventArgs e)
@@ -557,8 +590,8 @@ public partial class MainWindow : Window
         {
             Container.Children.Clear();
             var panel = new System.Windows.Controls.StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = 560 };
-            panel.Children.Add(new System.Windows.Controls.TextBlock { Text = HostL10n.T("界面无法打开。请确认已安装 Microsoft WebView2 Runtime。\n", "The interface couldn't open. Make sure Microsoft WebView2 Runtime is installed.\n") + error.Message, TextWrapping = TextWrapping.Wrap });
-            var retry = new System.Windows.Controls.Button { Content = HostL10n.T("重试", "Try Again"), Margin = new Thickness(0, 20, 0, 0) };
+            panel.Children.Add(new System.Windows.Controls.TextBlock { LineHeight = 22, Text = HostL10n.T("界面无法打开。请确认已安装 Microsoft WebView2 Runtime。\n", "The interface couldn't open. Make sure Microsoft WebView2 Runtime is installed.\n") + error.Message, TextWrapping = TextWrapping.Wrap });
+            var retry = new System.Windows.Controls.Button { Content = HostL10n.T("重试", "Try Again"), Margin = new Thickness(0, 20, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)FindResource("ThemePrimaryButton") };
             retry.Click += async (_, _) => await InitializeWebAsync(); panel.Children.Add(retry); Container.Children.Add(panel);
         }
         finally { recovering = false; }

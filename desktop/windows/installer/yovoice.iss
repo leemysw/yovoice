@@ -22,7 +22,22 @@ OutputDir={#OutputDir}
 OutputBaseFilename={#OutputName}
 SetupIconFile=..\VoiceWorkbench\Resources\AppIcon.ico
 UninstallDisplayIcon={app}\yovoice.exe
+; 向导外观随编译器版本逐级启用，旧版 Inno Setup 仍能编译：
+; 6.5.2 起用应用图标替换 Inno 自带的默认插图（插图由 scripts/desktop/installer-art.py 生成）；
+; 6.6 起跟随系统深浅色，并换成 Windows 11 风格的控件；6.7 起去掉分隔线，底色与应用的纸色、墨色一致。
+#if Ver >= EncodeVer(6, 7, 0)
+WizardStyle=modern dynamic windows11 hidebevels
+WizardBackColor=#F7F7F7
+WizardBackColorDynamicDark=#0F0F11
+#elif Ver >= EncodeVer(6, 6, 0)
+WizardStyle=modern dynamic windows11
+#else
 WizardStyle=modern
+#endif
+#if Ver >= EncodeVer(6, 5, 2)
+WizardImageFile=art\wizard-100.png,art\wizard-150.png,art\wizard-200.png
+WizardSmallImageFile=art\wizard-small-100.png,art\wizard-small-150.png,art\wizard-small-200.png
+#endif
 Compression=lzma2
 SolidCompression=yes
 
