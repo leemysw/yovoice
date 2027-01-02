@@ -55,6 +55,7 @@
   "ai.connect",
   "ai.codex.login",
   "melody.plan",
+  "melody.rewrite",
   "melody.cover",
   "melody.dismiss",
   "ai.dismiss",

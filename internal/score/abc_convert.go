@@ -41,39 +41,15 @@ func chordPitches(name string) (int, []int, bool) {
 }
 
 // Score 把旋律谱转换成编曲乐谱，供轨道视图显示：人声旋律、器乐旋律、和弦铺底与低音各一轨，空轨省略。
-// 小节与拍按谱面小节换算，拍以四分音符计，与编曲乐谱一致。
+// 拍以四分音符计，与编曲乐谱一致。
 func (s *ABCScore) Score() schema.Score {
 	out := schema.Score{Tempo: float64(s.Tempo), TimeSignature: []int{s.Meter[0], s.Meter[1]}, Key: abcKeyName(s.Key)}
-	bars := s.Vocal().Bars
-	// 编曲乐谱只有一个拍号：谱中途改成更长的拍子（如 4/4 里夹一小节 9/8）时，改按绝对时间排到固定小节网格上，
-	// 保证每个音都落在小节内、试听时间不变；只有这种谱的小节号会与谱面略有出入。
+	// 编曲乐谱只有一个拍号，这里按绝对时间排到固定的小节网格上：谱中途换拍号（如 4/4 里夹一小节 7/8 或 9/8）时，
+	// 试听时间和谱面仍然一致，不会多停或少停；只有这种谱的小节号会与谱面略有出入。
 	grid := s.Meter[0] * ABCTicksPerWhole / s.Meter[1]
-	regular := !slices.ContainsFunc(bars, func(b ABCBar) bool { return b.Length > grid })
-	locate := func(at int) (int, float64) {
-		if !regular {
-			return at/grid + 1, 1 + float64(at%grid)/abcQuarter
-		}
-		i, _ := slices.BinarySearchFunc(bars, at, func(b ABCBar, t int) int {
-			if t < b.Start {
-				return 1
-			}
-			if t >= b.Start+b.Length {
-				return -1
-			}
-			return 0
-		})
-		i = min(i, len(bars)-1)
-		return i + 1, 1 + float64(at-bars[i].Start)/abcQuarter
-	}
+	locate := func(at int) (int, float64) { return at/grid + 1, 1 + float64(at%grid)/abcQuarter }
 	// barEnd 是 at 所在小节的结束位置，和弦铺底在这里切开。
-	barEnd := func(at int) int {
-		if !regular {
-			return (at/grid + 1) * grid
-		}
-		bar, _ := locate(at)
-		b := bars[bar-1]
-		return b.Start + b.Length
-	}
+	barEnd := func(at int) int { return (at/grid + 1) * grid }
 	melody := func(id, name, role string, program, velocity int, notes []ABCNote) {
 		if len(notes) == 0 {
 			return
@@ -117,10 +93,10 @@ func (s *ABCScore) Score() schema.Score {
 	}
 	// 段落起止换算到同一套小节号上。
 	at := func(bar int) int {
-		if bar > len(bars) {
+		if bar > s.Bars() {
 			return s.Vocal().time
 		}
-		return bars[bar-1].Start
+		return s.Vocal().Bars[bar-1].Start
 	}
 	lastBar, _ := locate(max(s.Vocal().time-1, 0))
 	for i, section := range s.Sections {

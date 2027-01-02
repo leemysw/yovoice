@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Melodienoten werden geschrieben"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Takte {from}–{to} werden neu geschrieben"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Melodie wird aus dem Song extrahiert"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Das Modell hat keine Melodienoten geliefert. Versuche es erneut oder passe den Text an."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 hat keine passenden Takte geschrieben. Versuche es erneut oder wähle einen anderen Bereich."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "Die Kompositions-LoRA hat YuE2 eine fehlerhafte Partitur schreiben lassen (Tonart oder Takt fehlt), deshalb wurde nicht gesungen. Verringere die Stärke der Kompositions-LoRA und versuche es erneut."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Spätere Refrains und andere wiederholte Teile übernehmen die Akkorde ihres ersten Auftretens. Die Melodie bleibt gleich."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Melodielinie: Takte durch Ziehen auswählen"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Keine Takte ausgewählt"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Takte {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Nur diese Takte anhören"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Neu schreiben"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Noch eine Version"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Versionen"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Original"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Auswahl aufheben"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Neu schreiben ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Die ausgewählten Takte sind neu geschrieben"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "Die Gesangslinie liegt tief (mittlerer Ton {note}). YuE2 hält seine eigenen Gesangslinien zwischen C4 und A#5; außerhalb davon kann der Gesang leiden."

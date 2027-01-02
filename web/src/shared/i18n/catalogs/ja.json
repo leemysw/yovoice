@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "メロディ譜を作成中"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "{from}〜{to}小節を書き直し中"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "曲からメロディを抽出中"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "モデルがメロディ譜を返しませんでした。再試行するか歌詞を調整してください。"
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 がつながる小節を書けませんでした。もう一度試すか、範囲を変えてください。"
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "作曲 LoRA の影響で YuE2 が壊れた譜（調号や拍子がない）を書いたため、歌唱を始めませんでした。作曲 LoRA の強さを下げて再試行してください。"
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "2回目以降のサビなど、繰り返すセクションのコードを最初に出てきたときのものに揃えます。メロディは変わりません。"
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "メロディライン：ドラッグで小節を選択"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "小節は未選択"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "{from}〜{to}小節"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "この部分だけ聴く"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "書き直す"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "もう一案"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "候補を選ぶ"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "元のまま"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "選択を解除"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "書き直し（{bars}）"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "選んだ小節を書き直しました"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "ボーカルラインが低めです（中央の音 {note}）。YuE2 が自分で書く譜ではボーカルは C4〜A#5 に収まり、外れると歌が崩れることがあります。"

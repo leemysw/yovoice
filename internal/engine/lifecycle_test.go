@@ -80,6 +80,11 @@ func TestEngineLifecycle(t *testing.T) {
 	if e != nil || planned != testkit.ABC || truncated {
 		t.Fatal(planned, e)
 	}
+	// 接着已有的谱写：谱放在歌词后面的 <abc> 之后，返回的只有新写的部分。
+	passage, e := engine.ContinueMelody(ctx, executable, yue, "cpu", false, song, MelodyPassage{Prompt: "X:1\nT:", Chords: true, Bars: 2, Seed: 7}, func() {}, func(msg.Code, msg.Params) {})
+	if e != nil || passage != testkit.PassageABC {
+		t.Fatal(passage, e)
+	}
 	song.Abc = testkit.ABC
 	if generated, e = engine.Generate(ctx, executable, yue, "cpu", false, song, "", "", out, func(msg.Code, msg.Params) {}); e != nil || generated != "" {
 		t.Fatal(generated, e)

@@ -116,6 +116,29 @@
   .melody-staff .abcjs-note, .melody-staff .abcjs-rest { cursor: pointer; }
   .melody-staff .melody-note-playing, .melody-staff .melody-note-playing * { fill: var(--app-accent); color: var(--app-accent); }
   .melody-score .melody-listen { flex: none; }
+  /* 旋律线：整首歌的走向画成一条线，上面是段落名；拖动选中的小节换成强调色，重写时这一截化成流动的虚线。 */
+  .melody-line { user-select: none; }
+  .melody-line-sections { position: relative; height: var(--spacing-5); }
+  .melody-line-sections > button { position: absolute; inset-block: 0; overflow: hidden; padding: 0 var(--spacing-1); border: 0; background: none; color: var(--app-muted); font: inherit; font-size: calc(var(--app-small-font) - var(--spacing-0-5) / 2); text-align: start; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; transition: color var(--duration-fast) var(--ease-standard); }
+  .melody-line-sections > button:is(:hover, [aria-pressed="true"]):not(:disabled) { color: var(--app-accent); }
+  .melody-line-track { height: calc(var(--spacing-10) * 1.2); border-radius: var(--radius-inner); cursor: text; touch-action: pan-y; outline: none; }
+  .melody-line-track:focus-visible { box-shadow: 0 0 0 var(--border-width) var(--color-border-emphasized); }
+  .melody-line-track[aria-disabled="true"] { cursor: default; }
+  .melody-line-track > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .melody-line :is(path, line) { fill: none; vector-effect: non-scaling-stroke; }
+  .melody-line-vocal { stroke: var(--app-ink); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+  .melody-line-ins { stroke: var(--app-ink); stroke-width: 1px; stroke-linecap: round; opacity: .2; }
+  .melody-line-bar, .melody-line-edge { stroke: var(--app-ink); stroke-width: 1px; opacity: .05; }
+  .melody-line-edge { opacity: .16; }
+  .melody-line-head { stroke: var(--app-accent); stroke-width: 1px; }
+  .melody-line-picked { fill: color-mix(in srgb, var(--app-accent) 10%, var(--app-white)); }
+  .melody-line path[data-picked] { stroke: var(--app-accent); opacity: 1; }
+  .melody-line .melody-line-ins[data-picked] { opacity: .45; }
+  .melody-line[data-writing="true"] path[data-picked] { stroke-dasharray: 2 6; animation: melody-line-write 1.2s linear infinite; }
+  @keyframes melody-line-write { to { stroke-dashoffset: -32; } }
+  .melody-staff .melody-note-picked, .melody-staff .melody-note-picked * { fill: var(--app-accent); color: var(--app-accent); }
+  .melody-passage { min-height: var(--spacing-8); }
+  .melody-passage-bars { flex: none; color: var(--app-ink); font-variant-numeric: tabular-nums; }
   .melody-source.melody-source-expanded textarea { height: 55vh; }
   .melody-source-issue { color: var(--color-text-red); }
   .melody-source textarea { height: var(--melody-view-height); resize: none; font-family: var(--app-mono); font-size: var(--app-small-font); line-height: 1.6; white-space: pre; overflow-x: auto; }

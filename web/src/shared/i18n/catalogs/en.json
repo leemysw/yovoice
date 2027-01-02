@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Writing the melody score"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Rewriting bars {from}–{to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Extracting the melody from the song"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "The model returned no melody score. Try again or adjust the lyrics."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 did not write bars that fit here. Try again, or select a different range."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "The composition LoRA made YuE2 write a broken score (missing key or meter), so singing did not start. Lower the composition LoRA strength and try again."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Later choruses and other repeated sections take the chords of their first appearance. The melody stays the same."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Melody line: drag to select bars"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "No bars selected"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Bars {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Listen to these bars"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Rewrite"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Another take"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Takes"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Original"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Clear selection"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Rewrite ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "The selected bars have been rewritten"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "The vocal line sits low (middle note {note}). YuE2 keeps its own vocal lines between C4 and A#5; outside that range the singing can suffer."

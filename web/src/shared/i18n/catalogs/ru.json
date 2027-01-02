@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Пишется партитура мелодии"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Переписываются такты {from}–{to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Извлечение мелодии из песни"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Модель не вернула партитуру. Повторите попытку или измените текст песни."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 не написал подходящие такты. Попробуйте ещё раз или выберите другой диапазон."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "Из-за LoRA композиции YuE2 записала испорченную партитуру (нет тональности или размера), поэтому пение не началось. Уменьшите силу LoRA композиции и попробуйте снова."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Следующие припевы и другие повторяющиеся части получают аккорды из своего первого появления. Мелодия не меняется."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Линия мелодии: выделите такты перетаскиванием"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Такты не выбраны"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Такты {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Слушать только этот фрагмент"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Переписать"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Ещё вариант"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Варианты"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Исходный"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Снять выделение"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Переписать ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Выбранные такты переписаны"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "Вокальная линия лежит низко (средняя нота {note}). YuE2 сам пишет вокал в пределах C4–A#5; за этими пределами пение может страдать."

@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { VStack } from '@astryxdesign/core/Layout';
 import { useTranslator } from '@astryxdesign/core/i18n';
 import type { NoteTimingEvent } from 'abcjs';
+import { reducedMotion } from '../../shared/lib/motion';
 
 // 五线谱视图：用 abcjs 按 ABC 谱面排版，人声与伴奏两行成组、和弦标在人声上方；abcjs 按需加载，不进首屏包。
 // 试听时按播放时间高亮正在响的音符，并在谱面框内滚动跟随；点音符跳到对应时间。
+// picked 是选中的小节在谱上的起止秒数，这一段的音符用强调色标出并滚到能看见的地方。
 // abcjs 没取到（离线、更新后旧文件已不在）或排版出错时，谱面框里说明无法渲染，其余视图照常。
-export function MelodyStaff({ abc, label, time, active, seek }: {
-  abc: string; label: string; time: number; active: boolean; seek: (seconds: number) => void;
+export function MelodyStaff({ abc, label, time, active, picked, seek }: {
+  abc: string; label: string; time: number; active: boolean; picked?: [number, number]; seek: (seconds: number) => void;
 }) {
   const t = useTranslator();
   const box = useRef<HTMLDivElement>(null);
@@ -16,6 +18,8 @@ export function MelodyStaff({ abc, label, time, active, seek }: {
   const lit = useRef<Element[]>([]);
   const seekRef = useRef(seek);
   const [failed, setFailed] = useState(false);
+  // 每次排好版加一，选中的小节据此重新标上。
+  const [drawn, setDrawn] = useState(0);
   useEffect(() => { seekRef.current = seek; });
 
   useEffect(() => {
@@ -58,11 +62,28 @@ export function MelodyStaff({ abc, label, time, active, seek }: {
         lit.current = [];
         // 只取音符时间表，不启动 abcjs 自己的计时器，进度以试听音频为准。
         timings.current = tune ? new abcjs.TimingCallbacks(tune, {}).noteTimings.filter(event => event.type === 'event' && event.elements?.length) : [];
-        setFailed(false);
+        setFailed(false); setDrawn(count => count + 1);
       }, () => { if (live) setFailed(true); }).catch(() => { if (live) setFailed(true); });
     }, 150);
     return () => { live = false; clearTimeout(timer); observer?.disconnect(); };
   }, [abc]);
+
+  const from = picked?.[0], to = picked?.[1];
+  useEffect(() => {
+    if (from === undefined || to === undefined) return;
+    // 半个三十二分音符以内的误差算在边界上。
+    const slack = 20, elements = timings.current.filter(event => event.milliseconds >= from * 1000 - slack && event.milliseconds < to * 1000 - slack).flatMap(event => (event.elements ?? []).flat());
+    const frame = box.current, first = elements[0];
+    // 符杠不在音符时间表里，按同一行、同一小节、同一声部的类名找到。
+    const beams = new Set(elements.map(element => ['abcjs-beam-elem', ...(element.getAttribute('class') ?? '').match(/\babcjs-[lmv]\d+/g) ?? []].map(name => `.${name}`).join('')));
+    if (beams.size) elements.push(...host.current?.querySelectorAll<HTMLElement>([...beams].join()) ?? []);
+    elements.forEach(element => element.classList.add('melody-note-picked'));
+    if (frame && first) {
+      const top = first.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+      if (top < 0 || top > frame.clientHeight * 0.75) frame.scrollTo({ top: frame.scrollTop + top - frame.clientHeight / 3, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+    return () => elements.forEach(element => element.classList.remove('melody-note-picked'));
+  }, [from, to, drawn]);
 
   useEffect(() => {
     lit.current.forEach(element => element.classList.remove('melody-note-playing'));

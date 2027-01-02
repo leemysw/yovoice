@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Écriture de la partition mélodique"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Réécriture des mesures {from} à {to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Extraction de la mélodie du morceau"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Le modèle n’a renvoyé aucune partition. Réessayez ou modifiez les paroles."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 n’a pas écrit de mesures qui s’enchaînent. Réessayez ou choisissez une autre plage."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "La LoRA de composition a fait écrire à YuE2 une partition cassée (tonalité ou mesure manquante) ; le chant n’a pas commencé. Baissez l’intensité de la LoRA de composition et réessayez."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Les refrains suivants et les autres sections répétées reprennent les accords de leur première apparition. La mélodie ne change pas."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Ligne mélodique : faites glisser pour choisir des mesures"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Aucune mesure choisie"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Mesures {from} à {to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Écouter ce passage"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Réécrire"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Autre version"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Versions"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Original"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Annuler la sélection"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Réécrire ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Les mesures choisies sont réécrites"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "La ligne vocale est grave (note centrale {note}). YuE2 garde ses propres lignes vocales entre C4 et A#5 ; au-delà, le chant peut en pâtir."

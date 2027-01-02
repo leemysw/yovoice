@@ -248,6 +248,13 @@ func RunFakeEngine() {
 			} else if strings.Contains(style, "残谱") {
 				planned = strings.Replace(ABC, "c16|", "c8|", 1)
 			}
+			// 接着已有的谱往下写：歌词后面带 <abc> 和开了头的谱，只返回新写的部分。
+			if lyrics, _ := p.Request.Options["lyrics"].(string); strings.Contains(lyrics, "\n<abc>X:1\n") {
+				planned = PassageABC
+				if strings.Contains(style, "残谱") {
+					planned = strings.Replace(PassageABC, "c16|", "c2|", 1)
+				}
+			}
 			result["artifacts"] = append(artifacts, map[string]any{"id": "score", "kind": "custom", "payload": base64.StdEncoding.EncodeToString([]byte(planned)), "meta": map[string]string{"format": "abc", "truncated": "false"}})
 		}
 		if p.Request.Options["stop_after"] != "abc" && p.Request.Audio == "" {
@@ -277,6 +284,13 @@ const SemanticCodes = "[11,22,33]"
 
 // RecognizedText 是模拟引擎识别任何声音样本得到的文字。
 const RecognizedText = "今天天气真好，我们去散步吧。"
+
+// PassageABC 是模拟 YuE2 接着已有的谱写出的一组小节；先重复的 X:1 和真模型一样。
+const PassageABC = `X:1
+"F"A16c16|"Am"E32|
+V: Ins
+Z2|
+`
 
 // ABC 是模拟引擎返回的 YuE2 旋律谱：两小节，带和弦与段落。
 const ABC = `X:1

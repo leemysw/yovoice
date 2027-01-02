@@ -6,6 +6,7 @@ export type PreviewStatus = 'idle' | 'rendering' | 'playing' | 'paused';
 // 旋律谱试听：用音色库把谱渲染成音频，在谱面里自己播放，不占用底部的歌曲播放器。
 // 同一份谱、同一种音色只渲染一次；播放中换音色会从当前位置接着播。
 // 谱改了就停止并丢掉旧的试听。播放时暂停页面上其他正在播放的音频。
+// 也可以只听一段：从 from 播到 to 就停，在这段里再按一次是暂停。
 // 渲染是异步的：谱改了或组件卸载后才回来的结果直接丢弃，不会冒出一段停不下来的声音；音频地址用完释放。
 export function useMelodyPreview(abc: string, program: number | undefined, onError: (e: unknown) => void) {
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -14,6 +15,9 @@ export function useMelodyPreview(abc: string, program: number | undefined, onErr
   const seq = useRef(0);
   const [status, setStatus] = useState<PreviewStatus>('idle');
   const [time, setTime] = useState(0);
+  // 只听一段时停下来的位置；整首试听时为空。
+  const until = useRef<number | undefined>(undefined);
+  const [passage, setPassage] = useState(false);
 
   const stop = () => {
     seq.current++;
@@ -28,8 +32,18 @@ export function useMelodyPreview(abc: string, program: number | undefined, onErr
     document.querySelectorAll('audio').forEach(other => { if (other !== element) other.pause(); });
     void element.play().catch(onError);
   };
+  const limit = (to?: number) => { until.current = to; setPassage(to !== undefined); };
+  const playPassage = async (from: number, to: number) => {
+    const element = audio.current;
+    if (element && !element.paused && until.current === to) { element.pause(); return; }
+    limit(to);
+    if (!element) { await render(from); return; }
+    element.currentTime = from; setTime(from);
+    start(element);
+  };
   const toggle = async () => {
     const element = audio.current;
+    limit();
     if (element) {
       if (element.paused) start(element); else element.pause();
       return;
@@ -38,7 +52,7 @@ export function useMelodyPreview(abc: string, program: number | undefined, onErr
   };
   const render = async (from: number) => {
     const token = ++seq.current;
-    setStatus('rendering');
+    setStatus('rendering'); setTime(from);
     try {
       const { fileName } = await call<{ fileName: string }>('melody.listen', { abc, program });
       if (token !== seq.current) return;
@@ -51,6 +65,7 @@ export function useMelodyPreview(abc: string, program: number | undefined, onErr
         if (Math.abs(next.currentTime - last) >= 0.05) { last = next.currentTime; setTime(last); }
         if (!next.paused) requestAnimationFrame(tick);
       };
+      next.ontimeupdate = () => { if (until.current !== undefined && next.currentTime >= until.current) next.pause(); };
       next.onplay = () => { setStatus('playing'); requestAnimationFrame(tick); };
       next.onpause = () => setStatus(next.ended ? 'idle' : 'paused');
       next.onended = () => { setStatus('idle'); setTime(0); next.currentTime = 0; };
@@ -75,5 +90,5 @@ export function useMelodyPreview(abc: string, program: number | undefined, onErr
     if (!element) return;
     element.currentTime = seconds; setTime(seconds);
   };
-  return { status, time, audio, toggle, seek };
+  return { status, time, audio, passage, toggle, playPassage, seek };
 }

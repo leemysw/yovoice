@@ -26,6 +26,8 @@ When a song feels flat ("the chorus doesn't lift", "it all sounds the same"), va
 
 State which bars change and which motif stays, then `update_work` with the new `abc` and check `melodyChanges`. After generating, point the user at the exact spot to compare (for example verse into chorus) between the old and new take.
 
+To have YuE2 write new notes for a few bars instead of writing them yourself, use `plan_melody` with `fromBar` and `toBar`. It continues from the bars before the passage and does not look at the bars after it, so check how the last new bar leads into the next one, and apply the same change to later repeats yourself when the user wants them to match.
+
 ## Reharmonize
 
 - Mark held notes, strong-beat notes, cadences and phrase ends in both voices first.

@@ -82,6 +82,9 @@ func (w *Workbench) getGenerationStatusTool(ctx context.Context, req *mcp.CallTo
 	if m := s.Melody; m != nil && m.ProjectID == d.ID {
 		melody := melodySummary(InspectMelody(m.Abc))
 		melody["source"], melody["truncated"], melody["abc"] = m.Source, m.Truncated, m.Abc
+		if m.Source == "passage" {
+			melody["fromBar"], melody["toBar"] = m.From, m.To
+		}
 		out["melody"] = melody
 	}
 	for _, g := range s.History {

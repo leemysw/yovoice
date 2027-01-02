@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Scrittura dello spartito della melodia"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Riscrittura delle battute {from}–{to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Estrazione della melodia dal brano"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Il modello non ha restituito alcuno spartito. Riprova o modifica il testo."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 non ha scritto battute adatte. Riprova o scegli un altro intervallo."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "La LoRA di composizione ha fatto scrivere a YuE2 uno spartito rotto (manca la tonalità o il tempo), quindi il canto non è partito. Abbassa l’intensità della LoRA di composizione e riprova."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "I ritornelli successivi e le altre sezioni ripetute prendono gli accordi della loro prima comparsa. La melodia resta uguale."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Linea melodica: trascina per scegliere le battute"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Nessuna battuta scelta"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Battute {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Ascolta solo questo passaggio"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Riscrivi"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Altra versione"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Versioni"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Originale"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Annulla selezione"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Riscrivi ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Le battute scelte sono state riscritte"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "La linea vocale è bassa (nota centrale {note}). YuE2 tiene le proprie linee vocali tra C4 e A#5; fuori da lì il canto può peggiorare."

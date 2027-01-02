@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Escrevendo a partitura da melodia"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Reescrevendo os compassos {from}–{to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Extraindo a melodia da música"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "O modelo não retornou nenhuma partitura. Tente novamente ou ajuste a letra."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "O YuE2 não escreveu compassos que se encaixem. Tente de novo ou escolha outro trecho."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "A LoRA de composição fez o YuE2 escrever uma partitura quebrada (sem tonalidade ou compasso), por isso o canto não começou. Diminua a intensidade da LoRA de composição e tente de novo."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Refrões seguintes e outras seções repetidas usam os acordes da primeira vez em que aparecem. A melodia não muda."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Linha melódica: arraste para escolher compassos"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Nenhum compasso escolhido"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Compassos {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Ouvir só este trecho"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Reescrever"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Outra versão"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Versões"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Original"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Limpar seleção"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Reescrever ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Os compassos escolhidos foram reescritos"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "A linha vocal está grave (nota central {note}). O YuE2 mantém as próprias linhas vocais entre C4 e A#5; fora disso o canto pode piorar."

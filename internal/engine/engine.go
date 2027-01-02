@@ -508,6 +508,55 @@ func (e *Engine) Generate(ctx context.Context, executable string, m schema.Insta
 
 // PlanMelody 只运行 YuE2 的规划阶段（stop_after=abc），返回带和弦的旋律谱和是否因长度上限被截断。
 func (e *Engine) PlanMelody(ctx context.Context, executable string, m schema.InstalledModel, backend string, performanceFirst bool, d schema.Draft, progress func(msg.Code, msg.Params)) (score string, truncated bool, err error) {
+	return e.writeMelody(ctx, executable, m, backend, performanceFirst, d, func(map[string]any) {}, func() { progress(msg.ActivityPlanMelody, nil) }, progress)
+}
+
+// MelodyPassage 是接着已有的谱往下写的请求：Prompt 是选区之前的谱，停在人声行该写音符的位置；
+// Chords 表示谱里有和弦；Bars 是要写的小节数，用来定写作上限。
+// Steady 在前几次没写出能接上的小节后设为真：按作品原来的采样写得更稳，写作上限也放宽一倍。
+type MelodyPassage struct {
+	Prompt string
+	Chords bool
+	Bars   int
+	Seed   int
+	Steady bool
+}
+
+// 接着写时的随机性。按出谱的默认值（温度 0.7）接着写，开头几小节几乎总和原来一样；调到 1 才会写出不同的旋律，
+// 调、和弦与字数仍然跟着前文。作品里设得更高时用作品的。
+const (
+	passageTemperature = 1.0
+	passageTopP        = 0.95
+)
+
+// ContinueMelody 让 YuE2 接着 p.Prompt 往下写谱，返回新写的部分（不含 Prompt），由调用方截取需要的小节。
+// 内核的出谱阶段没有续写参数，但分词时会识别正文里的 <abc> 标记：把开了头的谱接在歌词后面，模型就从断处往下写。
+func (e *Engine) ContinueMelody(ctx context.Context, executable string, m schema.InstalledModel, backend string, performanceFirst bool, d schema.Draft, p MelodyPassage, report func(), progress func(msg.Code, msg.Params)) (string, error) {
+	written, _, err := e.writeMelody(ctx, executable, m, backend, performanceFirst, d, func(request map[string]any) {
+		options := request["options"].(map[string]any)
+		lyrics := fmt.Sprintf("%v\n<abc>%s", options["lyrics"], p.Prompt)
+		request["text"], options["lyrics"], options["seed"] = lyrics, lyrics, p.Seed
+		options["cot"] = "melody"
+		if p.Chords {
+			options["cot"] = "full"
+		}
+		// 人声和伴奏两行一小节平均约 30 个 token，写够就停，不让它把后面整首都写完。模型习惯四小节一组，
+		// 只要一两小节也按一组给，不然人声写完就停了，轮不到伴奏那一行。
+		limit := 40 * (max(p.Bars, 4) + 1)
+		if p.Steady {
+			limit *= 2
+		} else {
+			temperature, _ := options["abc_temperature"].(float64)
+			topP, _ := options["abc_top_p"].(float64)
+			options["abc_temperature"], options["abc_top_p"] = max(temperature, passageTemperature), max(topP, passageTopP)
+		}
+		options["abc_max_tokens"] = limit
+	}, report, progress)
+	return written, err
+}
+
+// writeMelody 运行 YuE2 的规划阶段；adjust 在发送前改写请求，report 在引擎就绪、开始写谱时调用。
+func (e *Engine) writeMelody(ctx context.Context, executable string, m schema.InstalledModel, backend string, performanceFirst bool, d schema.Draft, adjust func(request map[string]any), report func(), progress func(msg.Code, msg.Params)) (score string, truncated bool, err error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	defer func() {
@@ -530,11 +579,13 @@ func (e *Engine) PlanMelody(ctx context.Context, executable string, m schema.Ins
 	if definition, err = withAdapters(e.root, d, definition); err != nil {
 		return "", false, err
 	}
-	payload["request"].(map[string]any)["options"].(map[string]any)["stop_after"] = "abc"
+	request := payload["request"].(map[string]any)
+	request["options"].(map[string]any)["stop_after"] = "abc"
+	adjust(request)
 	if err = e.start(ctx, executable, m.Path, definition, backend, performanceFirst, 0, progress); err != nil {
 		return "", false, err
 	}
-	progress(msg.ActivityPlanMelody, nil)
+	report()
 	result, err := e.run(ctx, payload)
 	if err != nil {
 		return "", false, err

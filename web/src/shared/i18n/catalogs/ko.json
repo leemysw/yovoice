@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "멜로디 악보 작성 중"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "{from}–{to}마디 다시 쓰는 중"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "곡에서 멜로디 추출 중"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "모델이 멜로디 악보를 만들지 못했습니다. 다시 시도하거나 가사를 조정하세요."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2가 이어지는 마디를 쓰지 못했습니다. 다시 시도하거나 범위를 바꿔 보세요."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "작곡 LoRA 때문에 YuE2가 깨진 악보(조표나 박자표 없음)를 써서 노래를 시작하지 않았습니다. 작곡 LoRA 강도를 낮춘 뒤 다시 시도하세요."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "두 번째 후렴 등 반복되는 구간의 코드를 처음 나온 구간의 코드로 맞춥니다. 멜로디는 그대로입니다."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "멜로디 라인: 드래그해 마디 선택"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "선택한 마디 없음"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "{from}–{to}마디"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "이 부분만 듣기"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "다시 쓰기"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "한 번 더"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "버전 선택"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "원본"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "선택 해제"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "다시 쓰기({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "선택한 마디를 다시 썼습니다"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "보컬 라인이 낮습니다(중간 음 {note}). YuE2가 직접 쓴 악보는 보컬을 C4~A#5 사이에 두며, 벗어나면 노래가 불안정할 수 있습니다."

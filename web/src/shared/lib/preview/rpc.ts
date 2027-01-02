@@ -11,7 +11,7 @@ import { blobDelete, blobStore } from './blobs';
 import { previewImportVoice } from './media';
 import { previewCommunityLike, previewCommunityLikes, previewCommunityPlayed, previewCommunitySong, previewCommunitySongs } from './community';
 import { decodeAudio, encodeWav } from '../sound';
-import { previewInspectMelody, previewTransformMelody } from './melody';
+import { previewInspectMelody, previewRewriteMelody, previewTransformMelody } from './melody';
 import { assistantCancel, assistantDelete, assistantForget, assistantNew, assistantOpen, assistantProposal, assistantSend } from './assistant';
 
 // 预览里“我的分享”只存在内存中，刷新后清空。
@@ -27,6 +27,8 @@ const catalog = catalogFile.models.filter(model => !('engineMinimum' in model) |
 // 预览不监听端口：本机接口只记录开关与端口，用于演示设置页。
 let localApi: LocalAPIStatus = { enabled: false, port: 8080, token: 'preview'.padEnd(64, '0'), running: false };
 let mockPendingPath = '';
+// 预览里重写旋律的次数，每次换出来的音不同。
+let rewrites = 0;
 
 // 开发预览的测试钩子：浏览器测试据此模拟生成或下载的进度变化（预览没有推理引擎），并读取最近一条消息附带的上下文；
 // __previewFail 让某个方法的下一次调用按给定消息码失败，用来验证界面的错误处理。
@@ -437,6 +439,21 @@ async function dispatch<T>(method: string, data: unknown): Promise<T> {
   if (method === 'melody.transform') {
     const { abc, op, tempo } = data as { abc: string; op: string; tempo: number };
     return previewTransformMelody(abc, op, tempo) as T;
+  }
+  // 预览没有 YuE2：重写选中的小节用换音级代替，演示选段、写几版、来回比较的过程。
+  if (method === 'melody.rewrite') {
+    const { draft, from, to } = data as { draft: Draft; from: number; to: number };
+    if (state.activity?.status === 'running') throw new CallError('@yovoice.error.busy');
+    if (!state.models.some(model => model.id === draft.modelId)) throw new CallError('@yovoice.error.modelRequired');
+    const activity: Activity = { kind: 'generate', task: 'melody', code: '@yovoice.activity.rewriteMelody', params: { from, to }, status: 'running', received: 0, total: to - from + 1, modelId: draft.modelId, projectId: draft.id, startedAt: new Date().toISOString(), errorCode: null, errorParams: null };
+    state.activity = activity; publish();
+    setTimeout(() => {
+      if (state.activity !== activity) return;
+      rewrites++;
+      state.melody = { id: newId(), projectId: draft.id, source: 'passage', from, to, abc: previewRewriteMelody(draft.abc ?? '', from, to, rewrites % 6 + 1), createdAt: new Date().toISOString() };
+      state.activity = { ...activity, status: 'completed', code: '@yovoice.activity.completed' }; publish();
+    }, 900);
+    return true as T;
   }
   if (method === 'melody.dismiss') {
     if (state.melody?.id === (data as { id: string }).id) { delete state.melody; publish(); }

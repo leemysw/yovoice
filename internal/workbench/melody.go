@@ -8,10 +8,12 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 	"yovoice/internal/audio"
 	"yovoice/internal/catalog"
 	"yovoice/internal/diag"
+	"yovoice/internal/engine"
 	"yovoice/internal/msg"
 	"yovoice/internal/schema"
 	"yovoice/internal/score"
@@ -38,8 +40,11 @@ type MelodyInspection struct {
 	// Keys 是整首可以移到的同调式的其他调，各带要移的半音数（方向按人声音区选好）。
 	Keys []score.KeyOption `json:"keys,omitempty"`
 	// Repeats 表示谱里有重复出现的同名段落，可以同步它们的和弦。
-	Repeats bool          `json:"repeats,omitempty"`
-	Score   *schema.Score `json:"score,omitempty"`
+	Repeats bool `json:"repeats,omitempty"`
+	// Sections 是段落名和开始的小节；BarStarts 是每个小节在谱上开始的秒数，界面按它选段、定位。
+	Sections  []score.ABCSection `json:"sections,omitempty"`
+	BarStarts []float64          `json:"barStarts,omitempty"`
+	Score     *schema.Score      `json:"score,omitempty"`
 	// VocalNotes 是人声线每个音在谱上的起止秒数，播放页按一字一音推算逐字歌词时间。
 	VocalNotes [][2]float64 `json:"vocalNotes,omitempty"`
 }
@@ -55,7 +60,11 @@ func InspectMelody(text string) MelodyInspection {
 		return MelodyInspection{Issue: issue}
 	}
 	converted := s.Score()
-	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Score: &converted, VocalNotes: s.VocalSeconds()}
+	out := MelodyInspection{Tempo: s.Tempo, Meter: s.Meter, Key: converted.Key, Bars: s.Bars(), Seconds: s.Seconds(), Chords: s.HasChords(), Keys: s.KeyOptions(), Repeats: s.HasRepeats(), Sections: s.Sections, Score: &converted, VocalNotes: s.VocalSeconds()}
+	for bar := range s.Bars() {
+		start, _ := s.BarSeconds(bar + 1)
+		out.BarStarts = append(out.BarStarts, start)
+	}
 	if middle, ok := s.VocalMiddle(); ok {
 		out.VocalMiddle = s.PitchName(middle)
 		if middle < score.VocalLow {
@@ -140,6 +149,104 @@ func (w *Workbench) PlanMelody(d schema.Draft) error {
 		w.tagActivity("melody")
 	}
 	return e
+}
+
+// 重写一段时，模型偶尔会数错拍子，那几小节就接不上。连续 passageSteady 次没写成就让它写得稳一些，
+// 连续 passageTries 次还不行就放弃。
+const (
+	passageSteady = 2
+	passageTries  = 6
+)
+
+// RewriteMelody 让 YuE2 重写作品旋律谱的第 from–to 小节（1 起，含两端），其余小节不动，结果写入会话状态。
+// 模型从选区前一小节接着往下写；一次没写够就从断处再接，直到写满，段落、拍号和调仍按原谱。
+func (w *Workbench) RewriteMelody(d schema.Draft, from, to int) error {
+	w.edit.Lock()
+	defer w.edit.Unlock()
+	before, e := score.ParseABC(d.Abc)
+	if e != nil {
+		return melodyIssue(e)
+	}
+	if from < 1 || to < from || to > before.Bars() {
+		return msg.Err(msg.ErrRequestInvalid, nil)
+	}
+	m, e := catalog.Lookup(d.ModelID)
+	if e != nil || m.Family != "yue2" {
+		return msg.Err(msg.ErrModelUnsupported, nil)
+	}
+	// 写谱要看风格和歌词，和出谱一样先检查。
+	planning := d
+	planning.Abc = ""
+	if e := schema.Validate(planning); e != nil {
+		return e
+	}
+	s := w.Store.Read()
+	model, e := w.engineModel(s, d.ModelID)
+	if e != nil {
+		return e
+	}
+	if e = w.saveDraft(d); e != nil {
+		return e
+	}
+	// 没填歌词的纯音乐按谱上的段落写。
+	if d.Instrumental && strings.TrimSpace(d.Lyrics) == "" {
+		d.Lyrics = before.SectionTags()
+	}
+	_, e = w.start("generate", msg.ActivityRewriteMelody, msg.Params{"from": from, "to": to}, &d.ModelID, func(ctx context.Context) error {
+		abc := d.Abc
+		// 偶尔会写出和原来一模一样的小节，再写一次。
+		for round := 0; round < passageTries && abc == d.Abc; round++ {
+			next, e := w.writePassage(ctx, s, model, d, before.HasChords(), from, to)
+			if e != nil {
+				return e
+			}
+			if after, e := score.ParseABC(next); e != nil {
+				return e
+			} else if c := score.CompareABC(before, after); len(c.Vocal)+len(c.Ins)+len(c.Chords) > 0 {
+				abc = next
+			}
+		}
+		if abc == d.Abc {
+			return msg.Err(msg.ErrMelodyPassage, nil)
+		}
+		return w.offer(schema.MelodyResult{ProjectID: d.ID, Source: "passage", Abc: abc, From: from, To: to})
+	}, "", d.ID)
+	if e == nil {
+		w.tagActivity("melody")
+	}
+	return e
+}
+
+// writePassage 写满第 from–to 小节，返回改好的整份谱；chords 表示谱里有和弦。
+func (w *Workbench) writePassage(ctx context.Context, s schema.State, model schema.InstalledModel, d schema.Draft, chords bool, from, to int) (string, error) {
+	abc, tries := d.Abc, 0
+	report := func(at int) {
+		w.progress(msg.ActivityRewriteMelody, msg.Params{"from": from, "to": to}, int64(at-from), int64(to-from+1))
+	}
+	for at := from; at <= to; {
+		if tries++; tries > passageTries {
+			return "", msg.Err(msg.ErrMelodyPassage, nil)
+		}
+		p, e := score.NextPassage(abc, at, to)
+		if e != nil {
+			return "", e
+		}
+		written, e := w.engine.ContinueMelody(ctx, *s.RuntimePath, model, s.Preferences.Backend, performanceFirst(s), d,
+			engine.MelodyPassage{Prompt: p.Prompt, Chords: chords, Bars: p.To - p.From + 1, Seed: int(rand.Int32N(1 << 30)), Steady: tries > passageSteady},
+			func() { report(at) }, func(code msg.Code, params msg.Params) { w.progress(code, params, 0, 1) })
+		if e != nil {
+			return "", e
+		}
+		next, count, e := p.Graft(written)
+		if e != nil {
+			return "", e
+		}
+		diag.Log(w.Store.Root, "melody.passage", "project_id", d.ID, "from", at, "to", p.To, "written", count, "try", tries)
+		if count > 0 {
+			abc, at, tries = next, at+count, 0
+		}
+	}
+	return abc, nil
 }
 
 // CoverMelody 用 SheetSage2 从上传的歌曲扒出旋律谱，用于翻唱。扒出的和弦默认去掉，
@@ -234,7 +341,11 @@ func (w *Workbench) saveDraftKeepingMelody(d schema.Draft) error {
 }
 
 func (w *Workbench) offerMelody(projectID, source, abc string, truncated bool) error {
-	result := schema.MelodyResult{ID: schema.NewID(), ProjectID: projectID, Source: source, Abc: abc, Truncated: truncated, CreatedAt: time.Now().UTC()}
+	return w.offer(schema.MelodyResult{ProjectID: projectID, Source: source, Abc: abc, Truncated: truncated})
+}
+
+func (w *Workbench) offer(result schema.MelodyResult) error {
+	result.ID, result.CreatedAt = schema.NewID(), time.Now().UTC()
 	return w.Store.Update(func(s *schema.State) { s.Melody = &result }, false)
 }
 

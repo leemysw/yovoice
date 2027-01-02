@@ -59,6 +59,34 @@ func TestPlanMelody(t *testing.T) {
 	}
 }
 
+// 重写选中的小节：只换选区，其余照旧；作品里的谱先存下，结果等界面填入。模型总写不出能用的小节时报错。
+func TestRewriteMelody(t *testing.T) {
+	wb, d := yueWorkbench(t)
+	d.Abc = testkit.ABC
+	must(t, wb.RewriteMelody(d, 2, 2))
+	<-wb.Done()
+	state := wb.Store.Read()
+	want := strings.Replace(testkit.ABC, `"G"B8G8D16|`, `"F"A16c16|`, 1)
+	if m := state.Melody; m == nil || m.Source != "passage" || m.From != 2 || m.To != 2 || m.Abc != want || m.ProjectID != d.ID {
+		t.Fatalf("%+v %+v", state.Activity, state.Melody)
+	}
+	if state.Activity.Task != "melody" || state.Drafts[0].Abc != testkit.ABC || len(state.History) != 0 {
+		t.Fatalf("%+v", state.Activity)
+	}
+	var ce *msg.CallError
+	for _, bars := range [][2]int{{0, 1}, {2, 1}, {1, 3}} {
+		if err := wb.RewriteMelody(d, bars[0], bars[1]); !errors.As(err, &ce) || ce.Code != msg.ErrRequestInvalid {
+			t.Fatal(bars, err)
+		}
+	}
+	d.Text += "，残谱"
+	must(t, wb.RewriteMelody(d, 1, 2))
+	<-wb.Done()
+	if a := wb.Store.Read().Activity; a.Status != "failed" || a.ErrorCode == nil || *a.ErrorCode != msg.ErrMelodyPassage {
+		t.Fatalf("%+v", a)
+	}
+}
+
 // 直接生成时引擎附带这次所用的谱，存进版本；按谱生成时版本保存的是作品里的谱。
 func TestGenerationKeepsMelody(t *testing.T) {
 	wb, d := yueWorkbench(t)
@@ -204,7 +232,7 @@ func TestAssistantMelodyTools(t *testing.T) {
 	// 工具注册时会推导参数 schema，写法不合规会直接 panic。
 	_ = wb.newAssistantServer()
 	ctx := context.Background()
-	_, _, err := wb.planMelodyTool(ctx, toolReq, workIDInput{ID: d.ID})
+	_, _, err := wb.planMelodyTool(ctx, toolReq, planMelodyInput{ID: d.ID})
 	must(t, err)
 	<-wb.Done()
 	_, status, err := wb.getGenerationStatusTool(ctx, toolReq, workIDInput{ID: d.ID})
@@ -219,6 +247,19 @@ func TestAssistantMelodyTools(t *testing.T) {
 	if wb.Store.Read().Melody != nil {
 		t.Fatal("填入作品后应清除等待中的出谱结果")
 	}
+	// 只重写一段：结果是整首谱，并写明是哪几小节；超出小节数时说明这份谱有多长。
+	_, _, err = wb.planMelodyTool(ctx, toolReq, planMelodyInput{ID: d.ID, From: 2})
+	must(t, err)
+	<-wb.Done()
+	_, status, err = wb.getGenerationStatusTool(ctx, toolReq, workIDInput{ID: d.ID})
+	must(t, err)
+	if melody, _ = status.(map[string]any)["melody"].(map[string]any); melody["source"] != "passage" || melody["fromBar"] != 2 || melody["toBar"] != 2 || melody["bars"] != 2 {
+		t.Fatalf("%+v", status)
+	}
+	if _, _, err = wb.planMelodyTool(ctx, toolReq, planMelodyInput{ID: d.ID, From: 1, To: 9}); err == nil || !strings.Contains(err.Error(), "2 小节") {
+		t.Fatal(err)
+	}
+	must(t, wb.DismissMelody(wb.Store.Read().Melody.ID))
 	_, out, err := wb.transformMelodyTool(ctx, toolReq, transformMelodyInput{ID: d.ID, Op: "instrumental"})
 	must(t, err)
 	summary := out.(map[string]any)
@@ -238,7 +279,7 @@ func TestAssistantMelodyTools(t *testing.T) {
 	}
 	text := schema.DefaultDraft()
 	must(t, wb.saveDraft(text))
-	if _, _, err = wb.planMelodyTool(ctx, toolReq, workIDInput{ID: text.ID}); err == nil {
+	if _, _, err = wb.planMelodyTool(ctx, toolReq, planMelodyInput{ID: text.ID}); err == nil {
 		t.Fatal("非 YuE2 作品不应出谱")
 	}
 }

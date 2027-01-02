@@ -5,7 +5,7 @@ import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { useTranslator } from '@astryxdesign/core/i18n';
-import { CircleAlert, FileMusic, ListMusic, LoaderCircle, Maximize2, Mic2, MoreHorizontal, Pause, Play, Square, Undo2 } from 'lucide-react';
+import { CircleAlert, FileMusic, ListMusic, LoaderCircle, Maximize2, Mic2, MoreHorizontal, Pause, PenLine, Play, Square, Undo2, X } from 'lucide-react';
 import { AppDialog } from '../../shared/ui/app-dialog';
 import { MorphFrame } from '../../shared/ui/morph-frame';
 import { call, CallError, coverMelodyFile, saveText } from '../../shared/lib/client';
@@ -14,6 +14,7 @@ import { formatTime, type Draft, type MelodyInspection, type MelodyResult, type 
 import { ScoreArrangement } from '../score/score-arrangement';
 import { InstrumentIcon } from '../score/instrument-icon';
 import { readLocal, writeLocal } from '../../shared/lib/local-store';
+import { MelodyLine, type BarRange } from './melody-line';
 import { MelodyStaff } from './melody-staff';
 import { Selector } from '../../shared/selector';
 import { useMelodyPreview } from './melody-preview';
@@ -115,10 +116,43 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   };
   const lastAction = undo.length ? undo[undo.length - 1].action : '';
   const undoButton = lastAction ? <Button size="sm" variant="ghost" isIconOnly icon={<Undo2 />} label={t('@yovoice.melody.undo', { action: lastAction })} tooltip={t('@yovoice.melody.undo', { action: lastAction })} onClick={revert} /> : null;
+  // 重写一段：在旋律线上选几小节，让 YuE2 接着前面的谱重写，写几版都留着来回比较，直到取消选择。
+  // takes 第一份是重写前的谱，后面是各版；当前的谱不在其中，说明别处又改过，这些版本就不再用。
+  const [range, setRange] = useState<BarRange | null>(null);
+  const [takes, setTakes] = useState<string[]>([]);
+  const [asked, setAsked] = useState<{ abc: string; range: BarRange } | null>(null);
+  const versions = takes.includes(abc) ? takes : [];
+  const pick = (next: BarRange | null) => { setRange(next); setTakes([]); };
+  const rangeLabel = (bars: BarRange) => bars.from === bars.to ? t('@yovoice.melody.where.bar', { bar: bars.from }) : t('@yovoice.melody.passage.bars', { from: bars.from, to: bars.to });
+  // 在各版之间换来换去只算一步撤回，撤回就回到重写前。
+  const choose = (next: string, all: string[]) => {
+    if (!range || next === abc) return;
+    const action = t('@yovoice.melody.passage.action', { bars: rangeLabel(range) });
+    setUndo(stack => {
+      const top = stack[stack.length - 1], rest = top && top.before === all[0] && all.includes(top.after) ? stack.slice(0, -1) : stack;
+      return next === all[0] ? rest : [...rest.slice(-19), { before: all[0], after: next, action }];
+    });
+    // 正在听这一段时，换了版本接着从这一段开头听。
+    resume.current = preview.passage && preview.status === 'playing';
+    change({ abc: next });
+  };
+  const rewritePassage = (bars: BarRange) => attempt(async () => {
+    await call('melody.rewrite', { draft, from: bars.from, to: bars.to });
+    setAsked({ abc, range: bars });
+  });
+  // 写好的这一版正是当前这份谱、当前选区要的，就直接换上；谱或选区已经变了，改为提示是否替换。
+  const fresh = pending?.source === 'passage' && asked?.abc === abc && range && asked.range.from === range.from && asked.range.to === range.to ? pending : undefined;
+  const receive = useEffectEvent(() => {
+    if (!fresh) return;
+    const all = [...(versions.length ? versions : [abc]), fresh.abc];
+    setTakes(all); setAsked(null); choose(fresh.abc, all);
+    void call('melody.dismiss', { id: fresh.id }).catch(fail);
+  });
+  useEffect(() => receive(), [fresh?.id]);
   const apply = (melody: MelodyResult) => {
     if (abc.trim()) replace(melody.abc, t('@yovoice.melody.replace')); else change({ abc: melody.abc });
     setNotice(melody.truncated ? { kind: 'truncated' } : melody.source === 'cover' ? { kind: 'cover' } : null);
-    switchView('tracks');
+    if (melody.source !== 'passage') switchView('tracks');
     void call('melody.dismiss', { id: melody.id }).catch(fail);
   };
   // 作品里还没有谱时，写好的谱直接填入；已有谱时等用户决定是否替换。
@@ -149,6 +183,13 @@ export function MelodyScore({ draft, state, change, onError, active }: {
   const [timbre, setTimbre] = useState(() => timbres.find(item => item.id === readLocal('yovoice.melody.timbre')) ?? timbres[0]);
   const preview = useMelodyPreview(abc, timbre.id === 'voice' ? undefined : timbre.program, fail);
   const playing = preview.status === 'playing';
+  const starts = inspection?.barStarts, span: [number, number] | undefined = range && starts && range.to <= starts.length ? [starts[range.from - 1], starts[range.to] ?? inspection.seconds ?? 0] : undefined;
+  const resume = useRef(false);
+  const replay = useEffectEvent(() => { if (resume.current && span) void preview.playPassage(...span); resume.current = false; });
+  useEffect(() => replay(), [abc]);
+  // 谱变短到选区之外（换了谱、删了小节）时取消选择。
+  const trim = useEffectEvent(() => { if (range && starts && range.to > starts.length) pick(null); });
+  useEffect(() => trim(), [starts]);
   const canPlan = !busy && !!draft.text.trim() && (draft.instrumental || !!draft.lyrics?.trim());
   // 谱里还有人声旋律时，菜单里可以把它转给乐器。
   const sung = !!inspection?.score?.tracks.some(track => track.id === 'vocal');
@@ -177,6 +218,26 @@ export function MelodyScore({ draft, state, change, onError, active }: {
     <LoaderCircle size={14} className="generation-spinner" aria-hidden="true" />
     <small className="grow">{formatActivity(t, working)}</small>
     <Button size="sm" label={t('@yovoice.action.cancel')} onClick={() => void attempt(() => call('operation.cancel'))} />
+  </HStack> : null;
+
+  // 选中几小节后出现的一行：听这一段、在原来和各版之间切换、重写。写的时候这一行换成进度。
+  const rewriting = working && activity?.code === '@yovoice.activity.rewriteMelody';
+  const passageBar = range && span ? <HStack className="melody-passage" gap={2} vAlign="center" role="group" aria-label={rangeLabel(range)}>
+    {rewriting ? <LoaderCircle size={14} className="generation-spinner" aria-hidden="true" />
+      : <Button size="sm" variant="ghost" isIconOnly icon={preview.status === 'rendering' && preview.passage ? <LoaderCircle className="generation-spinner" /> : playing && preview.passage ? <Pause /> : <Play />}
+        label={t(playing && preview.passage ? '@yovoice.melody.pause' : '@yovoice.melody.passage.listen')} tooltip={t(playing && preview.passage ? '@yovoice.melody.pause' : '@yovoice.melody.passage.listen')}
+        isDisabled={preview.status === 'rendering'} onClick={() => void preview.playPassage(...span)} />}
+    <small className="melody-passage-bars">{rewriting ? formatActivity(t, working) : rangeLabel(range)}</small>
+    <HStack className="grow" gap={0} hAlign="end">
+      {versions.length > 1 && !rewriting ? <SegmentedControl label={t('@yovoice.melody.passage.takes')} size="sm" value={String(versions.indexOf(abc))} onChange={value => choose(versions[Number(value)], versions)}>
+        {versions.map((_, i) => <SegmentedControlItem key={i} value={String(i)} label={i ? String(i) : t('@yovoice.melody.passage.original')} />)}
+      </SegmentedControl> : null}
+    </HStack>
+    {rewriting ? <Button size="sm" label={t('@yovoice.action.cancel')} onClick={() => void attempt(() => call('operation.cancel'))} />
+      : <>
+        <Button size="sm" variant="secondary" icon={<PenLine />} label={t(versions.length > 1 ? '@yovoice.melody.passage.again' : '@yovoice.melody.passage.rewrite')} isDisabled={!canPlan} tooltip={canPlan || busy ? undefined : t('@yovoice.melody.planNeeds')} onClick={() => void rewritePassage(range)} />
+        <Button size="sm" variant="ghost" isIconOnly icon={<X />} label={t('@yovoice.melody.passage.clear')} tooltip={t('@yovoice.melody.passage.clear')} onClick={() => pick(null)} />
+      </>}
   </HStack> : null;
 
   // 外框随内容高度平滑变化：没有谱时只有几颗按钮，出谱后展开成谱面；切换视图时也一样。
@@ -233,13 +294,16 @@ export function MelodyScore({ draft, state, change, onError, active }: {
         onChange={event => setTempo(event.target.value)} onBlur={commitTempo} onKeyDown={event => { if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey && !event.altKey && !composing(event.nativeEvent)) commitTempo(); }} /><small aria-hidden="true">BPM</small></label>
     </HStack> : null}
 
-    {pending && abc.trim() ? <HStack className="melody-notice" data-tone="info" gap={3} vAlign="center" wrap="wrap" role="status">
-      <VStack className="grow" gap={0}><b>{t(pending.source === 'cover' ? '@yovoice.melody.readyCover' : '@yovoice.melody.readyPlan')}</b><small>{t('@yovoice.melody.readyReplace')}</small></VStack>
+    {view !== 'source' && inspection?.barStarts && !inspection.issue ? <MelodyLine inspection={inspection} range={range} pick={pick} writing={!!rewriting} playhead={preview.status === 'idle' ? undefined : preview.time} /> : null}
+    {view !== 'source' ? passageBar : null}
+
+    {pending && !fresh && abc.trim() ? <HStack className="melody-notice" data-tone="info" gap={3} vAlign="center" wrap="wrap" role="status">
+      <VStack className="grow" gap={0}><b>{t(pending.source === 'cover' ? '@yovoice.melody.readyCover' : pending.source === 'passage' ? '@yovoice.melody.passage.ready' : '@yovoice.melody.readyPlan')}</b><small>{t('@yovoice.melody.readyReplace')}</small></VStack>
       <Button size="sm" variant="ghost" label={t('@yovoice.ai.discard')} onClick={() => void call('melody.dismiss', { id: pending.id }).catch(fail)} />
       <Button size="sm" variant="primary" label={t('@yovoice.melody.replace')} onClick={() => apply(pending)} />
     </HStack> : null}
 
-    {progress}
+    {rewriting && passageBar && view !== 'source' ? null : progress}
 
     {/* 还没有谱时只留三个来源：写谱、从音频提取（歌曲或哼唱）、导入谱文件；哼唱中换成停止按钮。 */}
     {!abc.trim() ? working ? null : <HStack className="melody-empty" gap={2} wrap="wrap" vAlign="center">
@@ -267,7 +331,7 @@ export function MelodyScore({ draft, state, change, onError, active }: {
         <small className="grow">{t(`@yovoice.melody.register.${register}`, { note: inspection?.vocalMiddle ?? '' })}</small>
         <Button size="sm" variant="secondary" label={t(register === 'low' ? '@yovoice.melody.octaveUp' : '@yovoice.melody.octaveDown')} isDisabled={busy} onClick={() => void octave(register === 'low' ? 1 : -1)} />
       </HStack> : null}
-      {view === 'staff' && !inspection?.issue ? <MelodyStaff abc={abc} label={t('@yovoice.melody.viewStaff')} time={preview.time} active={preview.status !== 'idle'} seek={preview.seek} />
+      {view === 'staff' && !inspection?.issue ? <MelodyStaff abc={abc} label={t('@yovoice.melody.viewStaff')} time={preview.time} active={preview.status !== 'idle'} picked={span} seek={preview.seek} />
         : view === 'tracks' && score ? <ScoreArrangement readOnly score={score} selected={selected} select={setSelected} updateTrack={() => {}}
           playhead={preview.status !== 'idle' ? { time: preview.time, playing } : undefined} seek={preview.seek}
           label={t('@yovoice.melody.tracksLabel', { bars: inspection?.bars ?? 0 })} />

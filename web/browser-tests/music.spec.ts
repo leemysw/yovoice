@@ -197,6 +197,81 @@ V: Ins
 Z2|
 `;
 
+// 两段、六小节，没有跨小节的音，方便核对哪几小节变了。
+const passageABC = melodyABC.replace(/% verse[\s\S]*/, `% verse
+V: Vocal
+"C"E8G8c16|"G"B8G8D16|
+V: Ins
+Z2|
+% chorus
+V: Vocal
+"F"A8c8f16|"C"e8c8G16|"G"B8d8g16|"C"c32|
+V: Ins
+Z4|
+`);
+
+test('YuE2 旋律谱：在旋律线上选几小节重写，几版来回比较，撤回一次回到重写前', async ({ page }, testInfo) => {
+  const draft = { ...createMusicDraft('zh-CN'), id: 'f'.repeat(32), modelId: 'yue2-3b-q8', instrumental: false, abc: passageABC };
+  const state = emptyState();
+  state.drafts = [draft];
+  state.models = [{ id: 'yue2-3b-q8', path: 'Yue2-3B-GGUF', managed: true }];
+  await seedState(page, state);
+  await page.goto('/');
+  const line = page.getByRole('slider', { name: /^旋律线/ });
+  await expect(line).toHaveAttribute('aria-valuetext', '没有选小节');
+  const vocal = () => page.evaluate(() => (JSON.parse(localStorage.getItem('voice-workbench-v1') ?? '{}').drafts[0].abc as string).split('\n').filter(row => row.endsWith('|') && !row.startsWith('Z')));
+  const [verse, chorus] = await vocal();
+  // 点段落名选整段；方向键和 Shift 也能选；拖动选几小节。
+  await page.getByRole('button', { name: 'Chorus', exact: true }).click();
+  await expect(line).toHaveAttribute('aria-valuetext', '第 3–6 小节');
+  await line.press('ArrowLeft');
+  await line.press('Shift+ArrowRight');
+  await expect(line).toHaveAttribute('aria-valuetext', '第 2–3 小节');
+  await line.press('Escape');
+  await expect(line).toHaveAttribute('aria-valuetext', '没有选小节');
+  await line.scrollIntoViewIfNeeded();
+  const box = (await line.boundingBox())!, at = (bar: number) => box.x + box.width * (bar - 0.5) / 6;
+  await page.mouse.move(at(4), box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(at(5), box.y + box.height / 2, { steps: 3 });
+  await page.mouse.up();
+  const passage = page.getByRole('group', { name: '第 4–5 小节' });
+  await expect(passage).toBeVisible();
+  await expect(page.locator('.melody-staff .melody-note-picked').first()).toBeVisible();
+
+  // 写好直接换上，只动选中的两小节。
+  await passage.getByRole('button', { name: '重写这一段' }).click();
+  await expect(passage.getByText('正在重写第 4–5 小节')).toBeVisible();
+  await expect(passage.getByRole('radio', { name: '1', exact: true })).toBeChecked();
+  await expect.poll(async () => (await vocal())[1]).not.toBe(chorus);
+  const [, first] = await vocal();
+  const bars = (row: string) => row.split('|');
+  expect((await vocal())[0]).toBe(verse);
+  expect([0, 3].map(i => bars(first)[i])).toEqual([0, 3].map(i => bars(chorus)[i]));
+  expect([1, 2].map(i => bars(first)[i] === bars(chorus)[i])).toEqual([false, false]);
+  await page.screenshot({ path: testInfo.outputPath('melody-passage.png') });
+
+  // 再写一版仍从选区前接着写；几版之间来回换，撤回一次就回到重写前。
+  await passage.getByRole('button', { name: '再写一版' }).click();
+  await expect(passage.getByRole('radio', { name: '2', exact: true })).toBeChecked();
+  await expect.poll(async () => (await vocal())[1]).not.toBe(first);
+  await passage.getByRole('radio', { name: '1', exact: true }).click();
+  await expect.poll(async () => (await vocal())[1]).toBe(first);
+  await page.getByRole('button', { name: '撤回：重写第 4–5 小节' }).click();
+  await expect.poll(async () => (await vocal())[1]).toBe(chorus);
+  await expect(passage.getByRole('radio', { name: '原来' })).toBeChecked();
+  await expect(page.getByRole('button', { name: /^撤回/ })).toHaveCount(0);
+
+  // 重写途中谱又改过，写好后先问要不要换，不直接覆盖。
+  await passage.getByRole('button', { name: '再写一版' }).click();
+  await expect(passage.getByText('正在重写第 4–5 小节')).toBeVisible();
+  await page.getByRole('radio', { name: 'ABC 谱面' }).click();
+  await page.getByLabel('ABC 谱面', { exact: true }).fill(passageABC.replace('Q:1/4=120', 'Q:1/4=100'));
+  await expect(page.getByText('选中的小节重写好了')).toBeVisible();
+  await page.getByRole('button', { name: '放弃' }).click();
+  await expect(page.getByText('选中的小节重写好了')).toBeHidden();
+});
+
 test('YuE2 旋律谱：导入 ABC，看轨道与谱面，调速度、只留旋律后按谱生成', async ({ page }, testInfo) => {
   const draft = { ...createMusicDraft('zh-CN'), id: 'f'.repeat(32), modelId: 'yue2-3b-q8', instrumental: false };
   const state = emptyState();

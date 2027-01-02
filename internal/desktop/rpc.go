@@ -335,6 +335,17 @@ func Call(ctx context.Context, w *workbench.Workbench, method string, data json.
 			return nil, msg.Err(msg.ErrRequestInvalid, nil)
 		}
 		return true, w.PlanMelody(d)
+	case "melody.rewrite":
+		// 只重写选中的小节：draft 带当前的谱，from、to 是起止小节（1 起，含两端）。
+		input := struct {
+			Draft schema.Draft `json:"draft"`
+			From  int          `json:"from"`
+			To    int          `json:"to"`
+		}{Draft: schema.DefaultDraft()}
+		if e := json.Unmarshal(data, &input); e != nil {
+			return nil, msg.Err(msg.ErrRequestInvalid, nil)
+		}
+		return true, w.RewriteMelody(input.Draft, input.From, input.To)
 	case "melody.cover":
 		var input struct {
 			ProjectID string `json:"projectId"`

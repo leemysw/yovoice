@@ -32,9 +32,11 @@ var (
 	}
 	abcChord = regexp.MustCompile(`^([A-G](?:bb|##|b|#)?)(maj7|m\(maj7\)|m7b5|7sus4|dim7|dim|aug|sus4|sus2|m7|m6|m|7|6)?(?:/([A-G](?:bb|##|b|#)?))?$`)
 	abcToken = regexp.MustCompile(`^(?:"([^"\n]*)"|\[K:([^\]\n]+)\]|(\^\^|__|\^|_|=)?([A-Ga-gz])([,']*)([0-9]*)(-?))`)
-	abcMeter = regexp.MustCompile(`^([1-9][0-9]*)/([1-9][0-9]*)$`)
-	abcRests = regexp.MustCompile(`^Z([2-4])?$`)
-	abcKeys  = func() map[string]int {
+	// abcQuoted 是写在音符行里的和弦记号。
+	abcQuoted = regexp.MustCompile(`"[^"\n]*"`)
+	abcMeter  = regexp.MustCompile(`^([1-9][0-9]*)/([1-9][0-9]*)$`)
+	abcRests  = regexp.MustCompile(`^Z([2-4])?$`)
+	abcKeys   = func() map[string]int {
 		keys := map[string]int{}
 		for i, k := range []string{"Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#"} {
 			keys[k] = i - 7

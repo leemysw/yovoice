@@ -157,12 +157,12 @@ export interface State {
   assistantMissing?: boolean;
 }
 
-// 引擎写出的旋律谱，与 Go 的 schema.MelodyResult 一致：plan 为按歌词出谱，cover 为从歌曲扒谱；只在本次会话有效。
+// 引擎写出的旋律谱，与 Go 的 schema.MelodyResult 一致：plan 为按歌词出谱，cover 为从歌曲扒谱，passage 为只重写了第 from–to 小节；只在本次会话有效。
 /** 从版本扒出 MIDI 后新建的编曲作品，界面打开后清除。 */
 export interface MidiImport { id: string; projectId: string; sourceId: string }
 /** 导入或从风格包下载的 YuE2 LoRA 适配器，由 adapter.list 返回，不属于作品状态；part 是它作用的阶段（ar 作曲 / nar 音色），pack 是来源风格包的 ID。 */
 export interface Adapter { id: string; name: string; size: number; part: 'ar' | 'nar'; pack?: string; createdAt: string }
-export interface MelodyResult { id: string; projectId: string; source: 'plan' | 'cover'; abc: string; truncated?: boolean; createdAt: string }
+export interface MelodyResult { id: string; projectId: string; source: 'plan' | 'cover' | 'passage'; abc: string; truncated?: boolean; from?: number; to?: number; createdAt: string }
 // 识别声音样本得到的文字，与 Go 的 schema.TranscriptResult 一致，只在本次会话有效，由发起识别的输入框填入后清除。
 export interface TranscriptResult { id: string; voiceId: string; text: string; language?: string; createdAt: string }
 // 转写页保存的转写记录，与 Go 的 schema.Transcript 一致；字幕内容由 transcript.read 读取。
@@ -177,7 +177,8 @@ export interface TranscriptContent { text: string; words: AlignedWord[]; caption
 /** 后端解析旋律谱的结果；issue 指出第一处问题所在的小节与声部。 */
 export interface MelodyIssue { code: string; line?: number; bar?: number; voice?: string; detail?: string }
 // vocalMiddle 是人声线中位音的音名（谱面写法，升降号跟着调号）；register 表示它低于 C4 或高于 A#5。
-export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: string; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; score?: Score; vocalNotes?: [number, number][] }
+// sections 是段落名和开始的小节（1 起），barStarts 是每个小节在谱上开始的秒数。
+export interface MelodyInspection { issue?: MelodyIssue; tempo?: number; meter?: [number, number]; key?: string; bars?: number; seconds?: number; chords?: boolean; vocalMiddle?: string; register?: 'low' | 'high'; keys?: { name: string; shift: number }[]; repeats?: boolean; sections?: { name: string; bar: number }[]; barStarts?: number[]; score?: Score; vocalNotes?: [number, number][] }
 
 // 社区状态，与 Go 的 schema.Community* 一致。登录在浏览器里确认：code 是要核对的确认码，url 是确认页。
 export interface CommunityAccount { nickname: string; email: string }

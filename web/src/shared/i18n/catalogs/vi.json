@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "Đang viết bản nhạc giai điệu"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "Đang viết lại ô nhịp {from}–{to}"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "Đang trích xuất giai điệu từ bài hát"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "Mô hình không trả về bản nhạc nào. Hãy thử lại hoặc chỉnh lời bài hát."
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 chưa viết được ô nhịp nối vào đây. Hãy thử lại hoặc chọn đoạn khác."
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "LoRA sáng tác khiến YuE2 viết ra bản nhạc bị hỏng (thiếu giọng hoặc nhịp), nên chưa bắt đầu hát. Hãy giảm cường độ LoRA sáng tác rồi thử lại."
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "Các điệp khúc sau và những đoạn lặp lại khác dùng hợp âm của lần xuất hiện đầu tiên. Giai điệu giữ nguyên."
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "Đường giai điệu: kéo để chọn ô nhịp"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "Chưa chọn ô nhịp"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "Ô nhịp {from}–{to}"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "Chỉ nghe đoạn này"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "Viết lại"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "Bản khác"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "Chọn bản"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "Bản gốc"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "Bỏ chọn"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "Viết lại ({bars})"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "Đã viết lại các ô nhịp đã chọn"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "Dòng giọng hát nằm thấp (nốt giữa {note}). YuE2 tự viết giọng hát trong khoảng C4 đến A#5; ra ngoài khoảng đó giọng hát có thể kém đi."

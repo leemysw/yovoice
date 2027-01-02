@@ -10,7 +10,8 @@
 - Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
 - Added the attribution the ACE Music license asks for: with ACE Music selected, a link to its site shows at the bottom of the Music page, and the About page lists it too.
 - Arrangements: exported MIDI now carries the key signature, and importing MIDI reads it. Sheet music PDFs of scores aligned to a grid use the score's own key instead of MuseScore's guess, so pentatonic and sparse pieces no longer fill up with accidentals; triplets and swing keep their rhythm too.
-- Melody scores: note names follow the key, so a flat key shows Bb4 instead of A#4.
+- Melody scores: rewrite just the part you don't like (#306). A line above the score shows the tune of the whole song; drag over a few bars or click a section name, and YuE2 writes those bars again while everything else stays. Listen to just that passage, switch between the original and each new take, and undo once to go back. Ocho can do it too.
+- Melody scores: note names follow the key, so a flat key shows Bb4 instead of A#4. Scores that change meter no longer pause or drift while you listen, and a bar of rest at a key change is written correctly.
 - MCP: agents such as OpenCode, Claude Code and Cursor can now save a voice as a character with `save_character` (model, voice description, reference voice and parameters, or the settings of an earlier generation) and look characters up with `list_characters`.
 - Ocho follows more arranging rules: real instrument ranges, single-note bass, room for the melody, clash checks at chord changes, swing timing and proper endings.
 - Problem reports: each recent error in the pre-filled issue now names the kind of task and the model it came from, and an inference engine older than the recommended version is marked.
@@ -21,7 +22,8 @@
 - 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
 - 按 ACE Music 的许可补上署名：音乐页选中 ACE Music 时，底部有它的官网链接；关于页也列出。
 - 编曲：导出的 MIDI 带上调号，导入 MIDI 时也会读取。对齐过节拍的谱导出乐谱 PDF 时用谱上写的调，不再由 MuseScore 猜，五声音阶和音符稀疏的曲子不会再满是临时升降号；三连音和摇摆节奏也照原样排出来。
-- 旋律谱：音名跟着调写，降号调里显示 Bb4，不再写成 A#4。
+- 旋律谱：哪一段不满意就只重写哪一段（#306）。谱面上方画出整首歌的旋律线，拖动选几小节或点段落名，YuE2 重新写这几小节，其余不动。可以只听这一段，在原来和每一版之间来回换，撤回一次就回到重写前。也可以让 Ocho 来做。
+- 旋律谱：音名跟着调写，降号调里显示 Bb4，不再写成 A#4。中途换拍号的谱试听时不再停顿、错位；换调处的整小节休止也能正确写出。
 - MCP：OpenCode、Claude Code、Cursor 等 Agent 可以用 `save_character` 把声音存成角色（模型、声音描述、参考音色与参数，也可沿用某次生成的设置），用 `list_characters` 查看已有角色。
 - Ocho 写编曲多了几条规则：乐器真实的音域、贝斯一次一个音、给旋律留空间、换和弦时检查撞音、摇摆节奏的落点，以及完整的收尾。
 - 反馈问题：预填的 issue 里每条最近错误写明是哪类任务、哪个模型出的错；推理引擎旧于推荐版本时也会标出。

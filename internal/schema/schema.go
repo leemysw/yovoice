@@ -441,13 +441,16 @@ type MidiImport struct {
 	SourceID  string `json:"sourceId"`
 }
 
-// MelodyResult 是引擎写出的旋律谱：Source 为 plan（YuE2 按歌词出谱）或 cover（从歌曲扒谱）。
+// MelodyResult 是引擎写出的旋律谱：Source 为 plan（YuE2 按歌词出谱）、cover（从歌曲扒谱）
+// 或 passage（只重写了第 From–To 小节，其余照旧；Abc 是改好的整份谱）。
 type MelodyResult struct {
 	ID        string    `json:"id"`
 	ProjectID string    `json:"projectId"`
 	Source    string    `json:"source"`
 	Abc       string    `json:"abc"`
 	Truncated bool      `json:"truncated,omitempty"`
+	From      int       `json:"from,omitempty"`
+	To        int       `json:"to,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
 }
 

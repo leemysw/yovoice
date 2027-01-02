@@ -3206,6 +3206,9 @@
   "@yovoice.activity.planMelody": {
     "defaultMessage": "正在写旋律谱"
   },
+  "@yovoice.activity.rewriteMelody": {
+    "defaultMessage": "正在重写第 {from}–{to} 小节"
+  },
   "@yovoice.activity.transcribe": {
     "defaultMessage": "正在从歌曲提取旋律"
   },
@@ -3238,6 +3241,9 @@
   },
   "@yovoice.error.melodyEmpty": {
     "defaultMessage": "模型没有写出旋律谱，请重试或调整歌词。"
+  },
+  "@yovoice.error.melodyPassage": {
+    "defaultMessage": "YuE2 没写出能接上的小节，再试一次，或换个范围。"
   },
   "@yovoice.error.melodyGarbled": {
     "defaultMessage": "作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。"
@@ -4189,6 +4195,39 @@
   },
   "@yovoice.melody.syncChordsHint": {
     "defaultMessage": "后面的副歌等重复段落改用第一次出现时的和弦，旋律不变。"
+  },
+  "@yovoice.melody.line": {
+    "defaultMessage": "旋律线：拖动选小节"
+  },
+  "@yovoice.melody.passage.none": {
+    "defaultMessage": "没有选小节"
+  },
+  "@yovoice.melody.passage.bars": {
+    "defaultMessage": "第 {from}–{to} 小节"
+  },
+  "@yovoice.melody.passage.listen": {
+    "defaultMessage": "只听这一段"
+  },
+  "@yovoice.melody.passage.rewrite": {
+    "defaultMessage": "重写这一段"
+  },
+  "@yovoice.melody.passage.again": {
+    "defaultMessage": "再写一版"
+  },
+  "@yovoice.melody.passage.takes": {
+    "defaultMessage": "选一版"
+  },
+  "@yovoice.melody.passage.original": {
+    "defaultMessage": "原来"
+  },
+  "@yovoice.melody.passage.clear": {
+    "defaultMessage": "取消选择"
+  },
+  "@yovoice.melody.passage.action": {
+    "defaultMessage": "重写{bars}"
+  },
+  "@yovoice.melody.passage.ready": {
+    "defaultMessage": "选中的小节重写好了"
   },
   "@yovoice.melody.register.low": {
     "defaultMessage": "人声线偏低（中位音 {note}）。YuE2 自己写的谱把人声放在 C4 到 A#5 之间，超出时可能唱不好。"

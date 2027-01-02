@@ -2,7 +2,6 @@ package score
 
 import (
 	"fmt"
-	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -129,6 +128,13 @@ func (s *ABCScore) rewrite(text string, notes [2][]ABCNote) (string, error) {
 			if e != nil {
 				e.Voice, e.Bar = abcVoices[vi], b+1
 				return "", e
+			}
+			// 整小节休止的 Z 前面不能带换调，写成实际时值的休止。
+			if prefix != "" && body == "Z" {
+				body = ""
+				for _, units := range splitUnits(bar.Length * s.Unit / ABCTicksPerWhole) {
+					body += "z" + unitText(units)
+				}
 			}
 			written = append(written, prefix+body)
 		}
@@ -357,9 +363,8 @@ func StripABCChords(text string) (string, error) {
 		return "", e
 	}
 	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
-	quoted := regexp.MustCompile(`"[^"\n]*"`)
 	for i := range s.musicLines {
-		lines[i] = quoted.ReplaceAllString(lines[i], "")
+		lines[i] = abcQuoted.ReplaceAllString(lines[i], "")
 	}
 	out := strings.Join(lines, "\n")
 	result, e := ParseABC(out)
