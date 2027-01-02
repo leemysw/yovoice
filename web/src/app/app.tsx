@@ -7,6 +7,7 @@ import { isUiLocale } from '../shared/i18n/locale';
 import { LocaleShell, ensureUiLocalePersisted, bootLocale } from './locale-shell';
 import { useDraftSession } from './use-draft-session';
 import { WorkbenchChrome } from './workbench-chrome';
+import { TitleTips } from './title-tips';
 import { readLocal } from '../shared/lib/local-store';
 import { setThemeChoice } from '../shared/theme/themes';
 import { setReduceMotion } from '../shared/lib/motion';
@@ -47,5 +48,6 @@ export function App() {
   useEffect(() => { if (ready) setReduceMotion(reduceMotion); }, [ready, reduceMotion]);
   return <LocaleShell preferencesLocale={state.preferences.uiLocale}>
     <WorkbenchChrome state={state} catalog={catalog} catalogRevision={catalogRevision} engine={engine} ready={ready} session={session} error={error} setError={setError} />
+    <TitleTips />
   </LocaleShell>;
 }

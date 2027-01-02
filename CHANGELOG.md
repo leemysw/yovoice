@@ -6,6 +6,7 @@
 
 ### English
 
+- Windows look and feel: hover hints across the app are now the app's own rounded tooltips instead of the system's square ones. The tray menu, the window icon menu, title bar tooltips, scroll bars, dialogs and the startup screen follow the current theme, and the Close button turns red on hover. The installer follows light and dark mode and shows the yovoice icon instead of the stock Inno Setup pictures.
 - Settings: fixed buttons and switches not showing on some pages and the previous page leaving a ghost when switching pages on macOS 15 (#301). Settings › Appearance has a new Reduce motion switch: page changes, the header artwork and other animations go straight to their end; when it is off, the app follows the system setting.
 - Stories: dragging the handle above the timeline to change its height now follows the pointer smoothly, even with many clips. In a short window, dragging back from the maximum height responds right away.
 - Added the attribution the ACE Music license asks for: with ACE Music selected, a link to its site shows at the bottom of the Music page, and the About page lists it too.
@@ -17,6 +18,7 @@
 
 ### 简体中文
 
+- Windows 外观：应用里的悬停提示统一换成应用自己的圆角提示，不再弹出系统的方角提示框。托盘菜单、窗口图标菜单、标题栏提示、滚动条、对话框和启动画面跟随当前主题，关闭按钮悬停时变红。安装程序跟随系统深浅色，插图换成 yovoice 图标，不再是 Inno Setup 自带的图片。
 - 设置：修复 macOS 15 上部分页面的按钮和开关不显示、切换页面时留下上一页重影的问题（#301）。“设置 › 外观”新增“减弱动态效果”开关：换页、页头的画和其他动画直接停在结束的样子；关闭时跟随系统设置。
 - 故事：拖动时间线上方的手柄调整高度时跟手、不再卡顿，片段很多时也一样；窗口较矮时，拉到最高后往回拖立即响应。
 - 按 ACE Music 的许可补上署名：音乐页选中 ACE Music 时，底部有它的官网链接；关于页也列出。

@@ -28,6 +28,7 @@ public partial class AppDialog : Window
         SourceInitialized += (_, _) =>
         {
             var handle = new WindowInteropHelper(this).Handle;
+            if (Environment.OSVersion.Version.Build < 22000) Frame.CornerRadius = new CornerRadius(0);
             int corners = 2;
             _ = DwmSetWindowAttribute(handle, 33, ref corners, sizeof(int));
             MainWindow.ApplyDwmDarkMode(handle, MainWindow.IsDarkTheme);
