@@ -9,7 +9,7 @@
     "defaultMessage": "代理地址"
   },
   "@yovoice.error.proxyURL": {
-    "defaultMessage": "请输入有效的 HTTP、HTTPS 或 SOCKS5 代理地址及端口，不包含路径或账号密码。"
+    "defaultMessage": "输入有效的 HTTP、HTTPS 或 SOCKS5 代理地址及端口，不含路径或账号密码。"
   },
   "@yovoice.action.cancel": {
     "defaultMessage": "取消"
@@ -87,13 +87,16 @@
     "defaultMessage": "收起侧栏"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "确定删除「{title}」？"
+    "defaultMessage": "作品生成的版本和时间轴里的音频会被永久删除，其他作品在用的版本保留。"
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "删除作品"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "保留作品"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "删除作品？"
+    "defaultMessage": "删除“{title}”？"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "展开侧栏"
@@ -417,10 +420,10 @@
     "defaultMessage": "导出音频编码失败，可改用 WAV 或其他格式重试。"
   },
   "@yovoice.error.audioDuration": {
-    "defaultMessage": "请选择 1 秒到 10 分钟的音频；超过 60 秒的录音会自动截取最清楚的一段。"
+    "defaultMessage": "选择 1 秒到 10 分钟的音频；超过 60 秒的录音会自动截取最清楚的一段。"
   },
   "@yovoice.error.audioFormat": {
-    "defaultMessage": "请选择有效的单声道或双声道 PCM / Float WAV 音频。"
+    "defaultMessage": "选择有效的单声道或双声道 PCM / Float WAV 音频。"
   },
   "@yovoice.error.audioIDInvalid": {
     "defaultMessage": "音频编号无效。"
@@ -438,7 +441,7 @@
     "defaultMessage": "音频路径不能是符号链接。"
   },
   "@yovoice.error.audioPlayClick": {
-    "defaultMessage": "请点击播放按钮开始试听。"
+    "defaultMessage": "点击播放按钮开始试听。"
   },
   "@yovoice.error.audioPlayFailed": {
     "defaultMessage": "音频无法播放，请检查文件。"
@@ -456,7 +459,7 @@
     "defaultMessage": "无法解码此音频，请选择未加密且未损坏的 AAC、M4A、MP3 或 WAV 文件。"
   },
   "@yovoice.error.busy": {
-    "defaultMessage": "请等待当前操作结束，或先取消。"
+    "defaultMessage": "等当前操作结束，或先取消它。"
   },
   "@yovoice.error.cpuBundleInvalid": {
     "defaultMessage": "内置内核不是有效文件。"
@@ -486,7 +489,7 @@
     "defaultMessage": "下载源的文件大小不匹配。"
   },
   "@yovoice.error.downloadSource": {
-    "defaultMessage": "请选择有效的下载来源。"
+    "defaultMessage": "选择有效的下载来源。"
   },
   "@yovoice.error.downloadStale": {
     "defaultMessage": "断点已失效，请重试下载。"
@@ -504,10 +507,10 @@
     "defaultMessage": "情绪强度需为 0–1。"
   },
   "@yovoice.error.emotionTextRequired": {
-    "defaultMessage": "请输入情绪描述，或选择理解正文。"
+    "defaultMessage": "输入情绪描述，或选择理解正文。"
   },
   "@yovoice.error.emotionVoiceRequired": {
-    "defaultMessage": "请添加情绪参考音频。"
+    "defaultMessage": "添加情绪参考音频。"
   },
   "@yovoice.error.engineNoAudio": {
     "defaultMessage": "引擎没有返回音频。"
@@ -576,7 +579,7 @@
     "defaultMessage": "模型文件已移动，请重新导入。"
   },
   "@yovoice.error.modelRequired": {
-    "defaultMessage": "请先在设置中下载或导入模型。"
+    "defaultMessage": "先在设置中下载或导入模型。"
   },
   "@yovoice.error.modelUnsupported": {
     "defaultMessage": "不支持的模型。"
@@ -591,10 +594,10 @@
     "defaultMessage": "不支持的平台架构。"
   },
   "@yovoice.error.previewDesktopOnly": {
-    "defaultMessage": "请在桌面应用中使用此功能；浏览器可预览界面、编辑正文和试听参考音频。"
+    "defaultMessage": "这个功能要在桌面应用中使用；浏览器可预览界面、编辑正文和试听参考音频。"
   },
   "@yovoice.error.recordTooShort": {
-    "defaultMessage": "请至少录制 1 秒。"
+    "defaultMessage": "至少录制 1 秒。"
   },
   "@yovoice.error.requestInvalid": {
     "defaultMessage": "请求参数无效。"
@@ -609,10 +612,10 @@
     "defaultMessage": "运行时解压体积异常。"
   },
   "@yovoice.error.runtimeMissing": {
-    "defaultMessage": "请先在设置中安装推理引擎。"
+    "defaultMessage": "先在设置中安装推理引擎。"
   },
   "@yovoice.error.runtimeRequired": {
-    "defaultMessage": "请先安装或更新当前设备对应的推理内核。"
+    "defaultMessage": "先安装或更新当前设备对应的推理内核。"
   },
   "@yovoice.error.runtimeUnique": {
     "defaultMessage": "运行库未包含唯一的推理服务。"
@@ -621,10 +624,10 @@
     "defaultMessage": "本地记录无法读取。"
   },
   "@yovoice.error.stateSaveFailed": {
-    "defaultMessage": "状态保存失败。"
+    "defaultMessage": "没能保存状态，再试一次。"
   },
   "@yovoice.error.textRequired": {
-    "defaultMessage": "请输入 1–12000 字的正文。"
+    "defaultMessage": "输入 1–12000 字的正文。"
   },
   "@yovoice.error.titleLength": {
     "defaultMessage": "作品名称需为 1–120 字。"
@@ -633,13 +636,13 @@
     "defaultMessage": "裁剪后请至少保留 1 秒。"
   },
   "@yovoice.error.unknown": {
-    "defaultMessage": "出了点问题，请重试。"
+    "defaultMessage": "操作没有完成，再试一次。"
   },
   "@yovoice.error.voiceBusyDelete": {
-    "defaultMessage": "请等待生成结束后再删除声音。"
+    "defaultMessage": "等生成结束后再删除声音。"
   },
   "@yovoice.error.voiceRequired": {
-    "defaultMessage": "请先添加音色参考音频。"
+    "defaultMessage": "先添加音色参考音频。"
   },
   "@yovoice.error.voxModeInvalid": {
     "defaultMessage": "VoxCPM2 生成方式无效。"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "删除{noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "保留{noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "作品正文和参考音色保留。"
@@ -873,7 +879,7 @@
     "defaultMessage": "升级到 {version}"
   },
   "@yovoice.settings.removeBlocked": {
-    "defaultMessage": "请先结束相关操作，再移除此模型。"
+    "defaultMessage": "先结束相关操作，再移除此模型。"
   },
   "@yovoice.settings.performanceFirst": {
     "defaultMessage": "性能优先"
@@ -1290,13 +1296,13 @@
     "defaultMessage": "文字描述设计音色"
   },
   "@yovoice.error.voiceDescriptionRequired": {
-    "defaultMessage": "请填写声音描述。"
+    "defaultMessage": "填写声音描述。"
   },
   "@yovoice.error.omniAttributes": {
     "defaultMessage": "OmniVoice 仅接受预定义音色属性，同一类别只能选择一个。"
   },
   "@yovoice.error.speakerInvalid": {
-    "defaultMessage": "请选择有效的内置音色。"
+    "defaultMessage": "选择有效的内置音色。"
   },
   "@yovoice.reference.speaker.Vivian": {
     "defaultMessage": "明亮年轻女声 · 中文"
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "删除角色"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "保留角色"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "删除库中的角色，已有作品保留使用时的参数。"
   },
@@ -1500,7 +1509,7 @@
     "defaultMessage": "角色名称不能超过 120 个字符。"
   },
   "@yovoice.library.nameRequired": {
-    "defaultMessage": "请填写名称后再保存。"
+    "defaultMessage": "填写名称后再保存。"
   },
   "@yovoice.library.textLimit": {
     "defaultMessage": "台词不能超过 2000 个字符，请缩短后再保存。"
@@ -1710,7 +1719,7 @@
     "defaultMessage": "角色名称"
   },
   "@yovoice.error.voiceReferenced": {
-    "defaultMessage": "参考音频正在被「{names}」使用，请先替换或移除引用。"
+    "defaultMessage": "参考音频正在被“{names}”使用，请先替换或移除引用。"
   },
   "@yovoice.voice.confirmSelection": {
     "defaultMessage": "使用所选参考音频"
@@ -1977,7 +1986,7 @@
     "defaultMessage": "重命名演绎"
   },
   "@yovoice.error.musicStyle": {
-    "defaultMessage": "请用 1–{max} 字描述风格。"
+    "defaultMessage": "用 1–{max} 字描述风格。"
   },
   "@yovoice.error.musicLyrics": {
     "defaultMessage": "歌词最多 4000 字。"
@@ -2019,7 +2028,7 @@
     "defaultMessage": "添加风格标签"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "输入标签或描述，按回车添加…"
+    "defaultMessage": "输入标签或描述，按回车添加"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "风格标签"
@@ -2471,6 +2480,9 @@
   "@yovoice.ai.removeProvider": {
     "defaultMessage": "删除服务"
   },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "保留服务"
+  },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "有未保存的更改"
   },
@@ -2478,7 +2490,7 @@
     "defaultMessage": "种演绎"
   },
   "@yovoice.library.excerpt": {
-    "defaultMessage": "「{text}」"
+    "defaultMessage": "“{text}”"
   },
   "@yovoice.library.performanceUnitOne": {
     "defaultMessage": "种演绎"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "正在迁移数据存储目录"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "正在将数据复制到新存储位置，请勿关闭应用或断开存储设备…"
+    "defaultMessage": "正在把数据复制到新位置…完成前不要关闭应用或断开存储设备。"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "新目录不能位于当前数据目录内，也不能包含当前数据目录。"
@@ -2843,6 +2855,9 @@
   "@yovoice.library.deletePicked": {
     "defaultMessage": "删除所选（{n}）"
   },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "保留参考音频"
+  },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "删除所选的 {n} 条参考音频？"
   },
@@ -2850,7 +2865,7 @@
     "defaultMessage": "将删除所选参考音频及其音频文件，无法撤销。"
   },
   "@yovoice.library.batchDeleteReferenced": {
-    "defaultMessage": "「{names}」仍被角色或作品使用，未删除，请先替换或移除引用。"
+    "defaultMessage": "“{names}”仍被角色或作品使用，未删除，请先替换或移除引用。"
   },
   "@yovoice.app.exportVersion": {
     "defaultMessage": "导出音频"
@@ -3180,7 +3195,7 @@
     "defaultMessage": "无法读取这个 EPUB 文件，请确认它没有加密（DRM）且未损坏。"
   },
   "@yovoice.book.unsupported": {
-    "defaultMessage": "请导入 TXT、Markdown 或 EPUB 格式的小说。"
+    "defaultMessage": "只支持导入 TXT、Markdown 或 EPUB 格式的小说。"
   },
   "@yovoice.book.savedPartial": {
     "defaultMessage": "已保存 {count} 章，重试时不会重复创建。"
@@ -3219,7 +3234,7 @@
     "defaultMessage": "正在识别参考文本"
   },
   "@yovoice.error.alignModelRequired": {
-    "defaultMessage": "请先在设置的音乐模型里下载歌词对齐模型"
+    "defaultMessage": "先在设置的音乐模型里下载歌词对齐模型"
   },
   "@yovoice.error.alignLyrics": {
     "defaultMessage": "这个版本没有可对齐的歌词"
@@ -3228,7 +3243,7 @@
     "defaultMessage": "没能从人声里对上歌词，可以手动校准"
   },
   "@yovoice.error.recognizeModelRequired": {
-    "defaultMessage": "请先在“设置 › 模型 › 语音识别模型”里下载一个语音识别模型"
+    "defaultMessage": "先在“设置 › 模型 › 语音识别模型”里下载一个语音识别模型"
   },
   "@yovoice.error.recognizeEmpty": {
     "defaultMessage": "没有识别出文字，请换一段人声更清晰的样本"
@@ -3282,7 +3297,7 @@
     "defaultMessage": "先写旋律谱"
   },
   "@yovoice.melody.planNeeds": {
-    "defaultMessage": "请先填写风格和歌词"
+    "defaultMessage": "先填写风格和歌词"
   },
   "@yovoice.melody.replan": {
     "defaultMessage": "按歌词重新出谱"
@@ -3780,7 +3795,7 @@
     "defaultMessage": "删除会话：{title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "删除"
+    "defaultMessage": "删除会话"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "刚刚"
@@ -3840,7 +3855,7 @@
     "defaultMessage": "导入字幕或整本小说，为多个角色逐句配音，再在时间轴上剪辑、加背景音乐并导出。"
   },
   "@yovoice.guide.music": {
-    "defaultMessage": "写风格和歌词生成歌曲；切到「编曲生成」标签，可以导入 MIDI 或让 AI 写谱，用音色库渲染配乐。"
+    "defaultMessage": "写风格和歌词生成歌曲；切到“编曲生成”标签，可以导入 MIDI 或让 AI 写谱，用音色库渲染配乐。"
   },
   "@yovoice.guide.voices": {
     "defaultMessage": "保存参考音频和常用的声音设置，在不同作品里保持同一个声线。"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "将永久删除所选文件，释放约 {size}，无法撤销。"
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "删除"
+    "defaultMessage": "删除资源"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "保留资源"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "已删除 {count} 项，释放 {size}。"
@@ -3990,7 +4008,7 @@
     "defaultMessage": "更多操作：{name}"
   },
   "@yovoice.assets.openProject": {
-    "defaultMessage": "打开作品「{name}」"
+    "defaultMessage": "打开作品“{name}”"
   },
   "@yovoice.assets.reveal": {
     "defaultMessage": "打开所在位置"
@@ -4347,7 +4365,7 @@
     "defaultMessage": "录音长 {total}，已自动截取最清楚的 {start}–{end} 作为参考，可用“裁剪”调整。"
   },
   "@yovoice.error.musicSourceRequired": {
-    "defaultMessage": "请选择本作品已生成的一个版本作为改编或重绘的起点，或切回文字生成。"
+    "defaultMessage": "选择本作品已生成的一个版本作为改编或重绘的起点，或切回文字生成。"
   },
   "@yovoice.settings.modelDesc.stableAudio.music": {
     "defaultMessage": "根据英文描述生成纯音乐，可改编或局部重绘 · 最长 2 分钟 · Stability AI 社区许可"
@@ -4646,8 +4664,11 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "删除转写"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "保留转写"
+  },
   "@yovoice.transcribe.deleteTitle": {
-    "defaultMessage": "删除「{name}」？"
+    "defaultMessage": "删除“{name}”？"
   },
   "@yovoice.transcribe.deleteBody": {
     "defaultMessage": "字幕和保存的原音频会一起删除，无法恢复。"
@@ -4698,7 +4719,7 @@
     "defaultMessage": "导入本地 GGUF 文件（音色库为 SF2），文件原地使用"
   },
   "@yovoice.error.localModelInvalid": {
-    "defaultMessage": "请选择与所选模型家族匹配的 audio.cpp GGUF，或受支持的 SF2。PyTorch／MLX 原始权重须先转换。"
+    "defaultMessage": "选择与所选模型家族匹配的 audio.cpp GGUF，或受支持的 SF2。PyTorch／MLX 原始权重须先转换。"
   },
   "@yovoice.error.localModelIncomplete": {
     "defaultMessage": "模型包缺少文件或校验不符。请选择主 GGUF，并保留全部配套文件的原目录结构。"
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "删除分轨"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "保留分轨"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "删除这次分离的音轨？"
@@ -5145,7 +5169,7 @@
     "defaultMessage": "选一张图片，让接入的 AI 服务读出音乐风格标签；服务需要支持看图。"
   },
   "@yovoice.error.imageInvalid": {
-    "defaultMessage": "请选择 JPEG、PNG 或 WebP 图片，大小不超过 8 MB。"
+    "defaultMessage": "选择 JPEG、PNG 或 WebP 图片，大小不超过 8 MB。"
   },
   "@yovoice.voice.previewExcerpt": {
     "defaultMessage": "试听选段"
@@ -5250,7 +5274,7 @@
     "defaultMessage": "{date} 更新前"
   },
   "@yovoice.transcribe.more": {
-    "defaultMessage": "「{name}」的更多操作"
+    "defaultMessage": "“{name}”的更多操作"
   },
   "@yovoice.transcribe.rename": {
     "defaultMessage": "重命名"
@@ -5481,7 +5505,7 @@
     "defaultMessage": "可自由使用（含商用）"
   },
   "@yovoice.community.licenseHint": {
-    "defaultMessage": "请先确认生成这首歌的模型允许商用。"
+    "defaultMessage": "先确认生成这首歌的模型允许商用。"
   },
   "@yovoice.community.contents": {
     "defaultMessage": "会上传这一版的音频、歌词和生成设置，不包含参考音色。审核通过后公开。"
@@ -5561,8 +5585,11 @@
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "从社区删除“{name}”？此操作无法撤销。"
   },
+  "@yovoice.community.keep": {
+    "defaultMessage": "保留在社区"
+  },
   "@yovoice.community.loginRequired": {
-    "defaultMessage": "请先登录社区账号。"
+    "defaultMessage": "先登录社区账号。"
   },
   "@yovoice.community.network": {
     "defaultMessage": "连不上社区服务：{detail}"
@@ -5580,7 +5607,7 @@
     "defaultMessage": "改词换唱的版本暂时不能分享到社区。"
   },
   "@yovoice.community.reason.emailUnverified": {
-    "defaultMessage": "请先在 leemysw 账号里验证邮箱，再来分享。"
+    "defaultMessage": "先在 leemysw 账号里验证邮箱，再来分享。"
   },
   "@yovoice.community.reason.dailyLimit": {
     "defaultMessage": "今天的分享次数已用完，明天再来。"
@@ -6363,7 +6390,7 @@
     "defaultMessage": "已停用"
   },
   "@yovoice.hotkeys.areaSwitch": {
-    "defaultMessage": "启用「{area}」的快捷键"
+    "defaultMessage": "启用“{area}”的快捷键"
   },
   "@yovoice.hotkeys.unset": {
     "defaultMessage": "未设置"
@@ -6378,13 +6405,13 @@
     "defaultMessage": "或"
   },
   "@yovoice.hotkeys.edit": {
-    "defaultMessage": "修改「{name}」的快捷键"
+    "defaultMessage": "修改“{name}”的快捷键"
   },
   "@yovoice.hotkeys.reset": {
     "defaultMessage": "恢复默认"
   },
   "@yovoice.hotkeys.recording": {
-    "defaultMessage": "请按下新的组合键"
+    "defaultMessage": "按下新的组合键"
   },
   "@yovoice.hotkeys.recordingHint": {
     "defaultMessage": "Esc 取消 · ⌫ 清除"
@@ -6399,10 +6426,10 @@
     "defaultMessage": "全局快捷键需要带 {mods}，这样在输入框里也能用。"
   },
   "@yovoice.hotkeys.conflict": {
-    "defaultMessage": "{keys} 已用于「{name}」。"
+    "defaultMessage": "{keys} 已用于“{name}”。"
   },
   "@yovoice.hotkeys.conflictFixed": {
-    "defaultMessage": "{keys} 已用于「{name}」，这个按键不能修改，换一个组合吧。"
+    "defaultMessage": "{keys} 已用于“{name}”，这个按键不能修改，换一个组合吧。"
   },
   "@yovoice.hotkeys.replace": {
     "defaultMessage": "替换"
@@ -6477,7 +6504,7 @@
     "defaultMessage": "覆盖你改过的按键"
   },
   "@yovoice.hotkeys.importConflict": {
-    "defaultMessage": "与「{name}」冲突，将清除"
+    "defaultMessage": "与“{name}”冲突，将清除"
   },
   "@yovoice.hotkeys.importReset": {
     "defaultMessage": "恢复默认"
@@ -6510,7 +6537,7 @@
     "defaultMessage": "移走后可从右上角打开"
   },
   "@yovoice.hotkeys.conflictMany": {
-    "defaultMessage": "{keys} 已用于「{name}」等 {count} 条命令。"
+    "defaultMessage": "{keys} 已用于“{name}”等 {count} 条命令。"
   },
   "@yovoice.hotkeys.introNoKey": {
     "defaultMessage": "速查浮层现在没有快捷键，可以点“快捷键速查”打开，查看当前页面能用的快捷键。"
@@ -6738,7 +6765,7 @@
     "defaultMessage": "还没有导入 LoRA。"
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "删除"
+    "defaultMessage": "删除风格包"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "社区音乐"
@@ -6822,7 +6849,7 @@
     "defaultMessage": "这张唱片暂时放不出来。"
   },
   "@yovoice.communityMusic.emptyLead": {
-    "defaultMessage": "做好一首歌后，在播放栏点「分享到社区」，它就会出现在这里。"
+    "defaultMessage": "做好一首歌后，在播放栏点“分享到社区”，它就会出现在这里。"
   },
   "@yovoice.communityMusic.mine": {
     "defaultMessage": "我的分享"

@@ -80,31 +80,31 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `timeline.invalid` 音轨设置无效，请检查片段范围；最多 32 条音轨、2000 个片段及 24 小时。
 - `timeline.inUse` 这段音频正在作品音轨中使用，请先移除对应片段。
 - `subtitle.invalid` 字幕格式或内容无效。支持 SRT、VTT、ASS/SSA，最多 2 MB、2000 句、100 位说话人和 12000 字；请检查时间和说话人设置。
-- `error.voiceReferenced` 参考音频正在被「{names}」使用，请先替换或移除引用。
+- `error.voiceReferenced` 参考音频正在被“{names}”使用，请先替换或移除引用。
 - `error.voiceInUse` 此音色正在被角色使用，请先在角色中替换或解除引用。
 - `error.characterInvalid` 角色或音色信息无效，请检查名称、台词长度及记录是否存在。
 - `error.omniReferenceRequired` OmniVoice 克隆需要填写参考音频原文。
 - `error.referenceTextRequired` {model} 克隆需要填写参考音频的完整原文。
 - `error.xttsReferenceDuration` XTTS v2 需要 6–30 秒的参考音频。
-- `error.voiceDescriptionRequired` 请填写声音描述。
+- `error.voiceDescriptionRequired` 填写声音描述。
 - `error.omniAttributes` OmniVoice 仅接受预定义音色属性，同一类别只能选择一个。
-- `error.speakerInvalid` 请选择有效的内置音色。
-- `community.loginRequired` 请先登录社区账号。
+- `error.speakerInvalid` 选择有效的内置音色。
+- `community.loginRequired` 先登录社区账号。
 - `community.network` 连不上社区服务：{detail}
 - `community.rejected` 社区没有接受这次请求：{message}
 - `community.tooLarge` 这首歌超过了社区的大小上限（{limit} MB）。
 - `community.sourceInvalid` 只有完整的歌曲版本可以分享。
 - `community.adaptedUnsupported` 改词换唱的版本暂时不能分享到社区。
 - `community.lyricsUnaligned` 有歌词的歌要先对齐歌词才能分享。可以在播放页一键对齐，或逐行校准。
-- `community.reason.emailUnverified` 请先在 leemysw 账号里验证邮箱，再来分享。
+- `community.reason.emailUnverified` 先在 leemysw 账号里验证邮箱，再来分享。
 - `community.reason.dailyLimit` 今天的分享次数已用完，明天再来。
 - `community.reason.pendingLimit` 待审核的分享太多了，等审核完成后再提交。
 - `community.reason.tags` 标签最多 8 个，每个不超过 24 个字。
 - `community.reason.packInvalid` 分享包没有通过社区的检查，请重新生成这一版后再试。
 - `community.reason.unavailable` 社区暂时不可用，请稍后再试。
 - `community.reason.notFound` 这个作品已经不在社区里了。
-- `error.busy` 请等待当前操作结束，或先取消。
-- `error.proxyURL` 请输入有效的 HTTP、HTTPS 或 SOCKS5 代理地址及端口，不包含路径或账号密码。
+- `error.busy` 等当前操作结束，或先取消它。
+- `error.proxyURL` 输入有效的 HTTP、HTTPS 或 SOCKS5 代理地址及端口，不含路径或账号密码。
 - `error.modelDirAbsolute` 模型目录必须是绝对路径。
 - `error.modelDirSpace` 模型目录磁盘空间不足。
 - `error.downloadHTTP` 下载失败（HTTP {status}），请检查网络或更换来源。
@@ -117,7 +117,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.downloadNetwork` 连不上 {host}：{detail}。请检查网络、代理或 hosts 设置后重试。
 - `error.generateFailed` 生成失败，请检查模型、显存和参考音频。可在设置中打开日志。
 - `error.paramsOutOfRange` 生成参数超出范围。
-- `error.stateSaveFailed` 状态保存失败。
+- `error.stateSaveFailed` 没能保存状态，再试一次。
 - `error.stateCorrupt` 本地记录无法读取。
 - `error.audioPathInvalid` 音频路径无效。
 - `error.audioPathSymlink` 音频路径不能是符号链接。
@@ -125,38 +125,38 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.audioKindInvalid` 音频类型无效。
 - `error.audioIDInvalid` 音频编号无效。
 - `error.audioTooLarge` 参考音频需小于 20 MB。
-- `error.audioDuration` 请选择 1 秒到 10 分钟的音频；超过 60 秒的录音会自动截取最清楚的一段。
-- `error.audioFormat` 请选择有效的单声道或双声道 PCM / Float WAV 音频。
+- `error.audioDuration` 选择 1 秒到 10 分钟的音频；超过 60 秒的录音会自动截取最清楚的一段。
+- `error.audioFormat` 选择有效的单声道或双声道 PCM / Float WAV 音频。
 - `error.audioDecode` 无法解码音频，请检查文件是否损坏、加密或缺少音轨。
 - `error.audioEncode` 导出音频编码失败，可改用 WAV 或其他格式重试。
 - `error.audioConverterMissing` 安装包缺少音频转换器，请重新安装完整的 yovoice 安装包。
 - `error.nameLength` 名称需为 1–120 个字符。
 - `error.draftLimits` 作品内容超出限制。
 - `error.draftIDInvalid` 作品编号无效。
-- `error.textRequired` 请输入 1–12000 字的正文。
+- `error.textRequired` 输入 1–12000 字的正文。
 - `error.titleLength` 作品名称需为 1–120 字。
 - `error.languageUnsupported` 当前模型不支持此语言。
 - `error.modeInvalid` 表达方式无效。
 - `error.emotionInvalid` 情绪参数无效。
 - `error.emotionStrength` 情绪强度需为 0–1。
-- `error.emotionTextRequired` 请输入情绪描述，或选择理解正文。
-- `error.emotionVoiceRequired` 请添加情绪参考音频。
-- `error.voiceRequired` 请先添加音色参考音频。
-- `error.voiceBusyDelete` 请等待生成结束后再删除声音。
+- `error.emotionTextRequired` 输入情绪描述，或选择理解正文。
+- `error.emotionVoiceRequired` 添加情绪参考音频。
+- `error.voiceRequired` 先添加音色参考音频。
+- `error.voiceBusyDelete` 等生成结束后再删除声音。
 - `error.streamingRetry` VoxCPM2 流式生成不支持失败重试，请关闭重试或流式输出。
 - `error.modelOptionUnsupported` 当前推理引擎不支持参数 {name}。请使用兼容的引擎，或移除此设置。
 - `error.localModelProtected` 切换模型来源前，请先移除当前模型的登记。
 - `error.localModelVersion` 这个文件是 IndexTTS {actual}。请选择对应的 {actual} 型号导入，当前选的是 {expected}。
 - `error.modelConversion` 本地模型转换失败。{detail}
-- `error.localModelInvalid` 请选择与所选模型家族匹配的 audio.cpp GGUF，或受支持的 SF2。PyTorch／MLX 原始权重须先转换。
+- `error.localModelInvalid` 选择与所选模型家族匹配的 audio.cpp GGUF，或受支持的 SF2。PyTorch／MLX 原始权重须先转换。
 - `error.localModelIncomplete` 模型包缺少文件或校验不符。请选择主 GGUF，并保留全部配套文件的原目录结构。
-- `error.modelRequired` 请先在设置中下载或导入模型。
+- `error.modelRequired` 先在设置中下载或导入模型。
 - `error.modelUnsupported` 不支持的模型。
 - `error.modelMoved` 模型文件已移动，请重新导入。
 - `error.modelForgetBlocked` 此模型暂不可移除，请先结束相关操作。
-- `error.downloadSource` 请选择有效的下载来源。
-- `error.runtimeRequired` 请先安装或更新当前设备对应的推理内核。
-- `error.runtimeMissing` 请先在设置中安装推理引擎。
+- `error.downloadSource` 选择有效的下载来源。
+- `error.runtimeRequired` 先安装或更新当前设备对应的推理内核。
+- `error.runtimeMissing` 先在设置中安装推理引擎。
 - `error.runtimeUnique` 运行库未包含唯一的推理服务。
 - `error.runtimeArchivePath` 压缩包包含非法路径。
 - `error.runtimeArchiveLink` 运行库包含不支持的链接或特殊文件。
@@ -179,11 +179,11 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.legacyRestore` 旧数据无法读取。
 - `error.jobMissing` 任务不存在或已过期。
 - `error.jobConflict` 任务 ID 已用于不同参数，或推理服务繁忙。
-- `error.musicStyle` 请用 1–{max} 字描述风格。
+- `error.musicStyle` 用 1–{max} 字描述风格。
 - `error.musicLyrics` 歌词最多 4000 字。
 - `error.musicParams` 音乐参数超出当前模型的范围，请检查时长、速度或重绘区间。
 - `error.musicLyricsRequired` YuE2 生成带人声的歌曲需要歌词；不写歌词可以切到纯音乐。
-- `error.musicSourceRequired` 请选择本作品已生成的一个版本作为改编或重绘的起点，或切回文字生成。
+- `error.musicSourceRequired` 选择本作品已生成的一个版本作为改编或重绘的起点，或切回文字生成。
 - `error.scoreInvalid` 乐谱格式不正确：请检查速度、拍号、声部和音符位置（最多 512 小节、32 个声部、20000 个音符、10 分钟）。
 - `error.scoreTooLong` 乐谱太长：最多 {minutes} 分钟、{bars} 小节，请删减小节或调快速度后再试。
 - `error.midiInvalid` 无法读取这个 MIDI 文件，请使用含音符的标准类型 0 或 1 MIDI。
@@ -192,8 +192,8 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.melodyGarbled` 作曲 LoRA 让 YuE2 写出了坏掉的谱（缺调号或拍号），没有开始演唱。请调低作曲 LoRA 的强度后重试。
 - `error.coverModelRequired` 从歌曲提取旋律需要 SheetSage2 模型，请在“设置 › 模型 › 音乐模型”中下载。
 - `error.melodySoundFontRequired` 试听旋律谱需要一个音色库，请在“设置 › 模型 › 编曲音色库”中下载。
-- `error.alignModelRequired` 请先在设置的音乐模型里下载歌词对齐模型
-- `error.recognizeModelRequired` 请先在“设置 › 模型 › 语音识别模型”里下载一个语音识别模型
+- `error.alignModelRequired` 先在设置的音乐模型里下载歌词对齐模型
+- `error.recognizeModelRequired` 先在“设置 › 模型 › 语音识别模型”里下载一个语音识别模型
 - `error.recognizeEmpty` 没有识别出文字，请换一段人声更清晰的样本
 - `error.transcribeVocalModel` 预先提取人声需要安装 BS-RoFormer 或歌词对齐模型。
 - `error.transcribeNoTrack` 这个文件没有音轨。
@@ -227,7 +227,7 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.resingSource` 只有 YuE2 按旋律谱生成的版本能局部重唱，而且当前作品也要有旋律谱。
 - `error.resingWhole` 速度、调、小节数或段落数改了，没法只换一段，请整首重新生成。
 - `error.resingNoChange` 谱和歌词都和这一版一样，没有要重唱的地方。
-- `error.imageInvalid` 请选择 JPEG、PNG 或 WebP 图片，大小不超过 8 MB。
+- `error.imageInvalid` 选择 JPEG、PNG 或 WebP 图片，大小不超过 8 MB。
 - `error.resingAlign` 新唱的和原版差别太大，接不上。请整首重新生成，或换个种子再试。
 - `error.replaySource` 只有用当前版本应用生成的 YuE2 版本才能重新渲染，请先重新生成一次。
 - `error.alignLyrics` 这个版本没有可对齐的歌词
@@ -262,5 +262,5 @@ Errors reach you as stable codes (in <ui_context>, get_generation_status, get_re
 - `error.storageRestartRequired` 数据目录已迁移，请完全退出 yovoice 并重新打开后再继续操作。
 - `error.dataRootMissing` 数据目录已不存在或无法访问：{path}。如果在外置磁盘上请重新连接；目录被删除时请退出后重新打开 yovoice 选择处理方式。
 - `error.diskFull` 磁盘空间不足，内容未能保存。请清理磁盘空间，或在“设置 › 存储”中清理残留、把数据目录迁移到空间更大的磁盘后重试。
-- `error.unknown` 出了点问题，请重试。
+- `error.unknown` 操作没有完成，再试一次。
 <!-- errors:end -->

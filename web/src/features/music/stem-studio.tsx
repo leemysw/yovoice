@@ -198,6 +198,6 @@ export function StemStudio({ target, history, project, onClose, onExport, onResp
       </VStack></VStack>
     </VStack>
     {confirmDelete && source && onDeleteStems ? <ConfirmDelete title={t('@yovoice.stems.deleteTitle')} description={t('@yovoice.stems.deleteDescription')}
-      confirmLabel={t('@yovoice.stems.delete')} busy={deleting} error={deleteError} onClose={() => setConfirmDelete(false)} onConfirm={() => void removeStems(source, onDeleteStems)} /> : null}
+      confirmLabel={t('@yovoice.stems.delete')} cancelLabel={t('@yovoice.stems.keep')} busy={deleting} error={deleteError} onClose={() => setConfirmDelete(false)} onConfirm={() => void removeStems(source, onDeleteStems)} /> : null}
   </Dialog>;
 }

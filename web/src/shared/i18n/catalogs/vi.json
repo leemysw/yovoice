@@ -87,13 +87,16 @@
     "defaultMessage": "Thu gọn thanh bên"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "Xóa “{title}”?"
+    "defaultMessage": "Các phiên bản đã tạo và âm thanh trên dòng thời gian sẽ bị xóa vĩnh viễn. Các phiên bản mà dự án khác đang dùng vẫn được giữ."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Xóa dự án"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Giữ dự án"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Xóa dự án?"
+    "defaultMessage": "Xóa “{title}”?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Mở rộng thanh bên"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "Xóa {noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "Giữ {noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Kịch bản và giọng tham chiếu vẫn được giữ lại."
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "Xóa nhân vật"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Giữ nhân vật"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Xóa nhân vật này khỏi thư viện. Các dự án hiện có vẫn giữ cài đặt đã lưu."
   },
@@ -2019,7 +2028,7 @@
     "defaultMessage": "Thêm thẻ phong cách"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "Nhập thẻ, nhấn Enter..."
+    "defaultMessage": "Nhập thẻ, nhấn Enter…"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "Thẻ phong cách"
@@ -2469,7 +2478,10 @@
     "defaultMessage": "Lưu thay đổi"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "Gỡ dịch vụ"
+    "defaultMessage": "Xóa dịch vụ"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Giữ dịch vụ"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Có thay đổi chưa lưu"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "Đang di chuyển thư mục lưu trữ dữ liệu"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "Đang sao chép dữ liệu sang vị trí mới. Vui lòng không đóng ứng dụng hoặc ngắt kết nối thiết bị lưu trữ..."
+    "defaultMessage": "Đang sao chép dữ liệu sang vị trí mới. Vui lòng không đóng ứng dụng hoặc ngắt kết nối thiết bị lưu trữ…"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "Thư mục mới không được nằm trong, hoặc chứa, thư mục dữ liệu hiện tại."
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Xóa mục đã chọn ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Giữ âm thanh tham chiếu"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "Xóa {n} đoạn âm thanh tham chiếu đã chọn?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "Xóa cuộc trò chuyện: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Xóa"
+    "defaultMessage": "Xóa cuộc trò chuyện"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "vừa xong"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "Các tệp đã chọn sẽ bị xóa vĩnh viễn, giải phóng khoảng {size}. Không thể hoàn tác."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Xóa"
+    "defaultMessage": "Xóa tài nguyên"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Giữ tài nguyên"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "Đã xóa {count} mục, giải phóng {size}."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Xóa bản chép lời"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Giữ bản chép lời"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "Xóa “{name}”?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Xóa các track tách"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Giữ các track tách"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Xóa các track đã tách?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "Xóa “{name}” khỏi cộng đồng? Thao tác này không thể hoàn tác."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "Giữ trên cộng đồng"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Hãy đăng nhập tài khoản cộng đồng trước."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "Chưa nhập LoRA nào."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Xóa"
+    "defaultMessage": "Xóa gói"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Nhạc cộng đồng"

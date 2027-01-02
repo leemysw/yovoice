@@ -124,7 +124,7 @@ test('上传音频转写后保存为记录：编辑字幕自动保存，重新�
   const saved = await download;
   await saved.saveAs(testInfo.outputPath('采访录音.srt'));
   expect(await readFile(testInfo.outputPath('采访录音.srt'), 'utf8')).toBe('1\n00:00:00,000 --> 00:00:01,450\n浏览器预览\n\n2\n00:00:01,500 --> 00:00:06,250\n不运行识别模型这是示例的转写文字\n\n3\n00:00:06,300 --> 00:00:09,550\n用来演示字幕编辑！\n');
-  await editor.getByRole('button', { name: '「采访录音」的更多操作', exact: true }).click();
+  await editor.getByRole('button', { name: '“采访录音”的更多操作', exact: true }).click();
   await page.getByRole('menuitem', { name: '删除转写', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: '删除转写', exact: true }).click();
   await expect(page.getByTestId('transcribe-page').getByText('把录音、访谈或视频里的话转成文字')).toBeVisible();
@@ -172,8 +172,8 @@ test('录音后直接转写：停止录音即上传，新记录自动打开；�
   await expect(page.getByTestId('transcript-editor').locator('.transcribe-line')).toHaveCount(3);
   // 返回列表：票根显示名称与字幕摘录；从更多操作重命名。
   await page.getByRole('button', { name: '返回转写列表', exact: true }).click();
-  await expect(pageRoot.getByText('「浏览器预览不运行识别模型')).toBeVisible();
-  await pageRoot.getByRole('button', { name: /^「录音 .*」的更多操作$/ }).click();
+  await expect(pageRoot.getByText('“浏览器预览不运行识别模型')).toBeVisible();
+  await pageRoot.getByRole('button', { name: /^“录音 .*”的更多操作$/ }).click();
   await page.getByRole('menuitem', { name: '重命名', exact: true }).click();
   await page.getByRole('dialog').getByRole('textbox', { name: '转写名称' }).fill('周会');
   await page.getByRole('dialog').getByRole('button', { name: '保存名称', exact: true }).click();

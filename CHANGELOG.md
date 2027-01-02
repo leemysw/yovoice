@@ -14,6 +14,7 @@
 - MCP: agents such as OpenCode, Claude Code and Cursor can now save a voice as a character with `save_character` (model, voice description, reference voice and parameters, or the settings of an earlier generation) and look characters up with `list_characters`.
 - Ocho follows more arranging rules: real instrument ranges, single-note bass, room for the melody, clash checks at chord changes, swing timing and proper endings.
 - Problem reports: each recent error in the pre-filled issue now names the kind of task and the model it came from, and an inference engine older than the recommended version is marked.
+- Clearer wording: delete dialogs name what you are deleting, say what will be lost, and offer a Keep button instead of Cancel. Errors say what to do next, and Chinese hints drop the extra "please" and use one quote style.
 
 ### 简体中文
 
@@ -25,6 +26,7 @@
 - MCP：OpenCode、Claude Code、Cursor 等 Agent 可以用 `save_character` 把声音存成角色（模型、声音描述、参考音色与参数，也可沿用某次生成的设置），用 `list_characters` 查看已有角色。
 - Ocho 写编曲多了几条规则：乐器真实的音域、贝斯一次一个音、给旋律留空间、换和弦时检查撞音、摇摆节奏的落点，以及完整的收尾。
 - 反馈问题：预填的 issue 里每条最近错误写明是哪类任务、哪个模型出的错；推理引擎旧于推荐版本时也会标出。
+- 文案更清楚：删除确认框写明删的是什么、会失去什么，取消键改成“保留…”；报错都给出下一步，中文提示去掉多余的“请”，引号统一成 “”。
 
 ## [1.1.0] - 2026-12-24
 

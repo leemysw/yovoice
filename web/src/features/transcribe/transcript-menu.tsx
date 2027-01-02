@@ -39,7 +39,7 @@ export function TranscriptMenu({ transcript, extra = [], beforeDelete, onDeleted
         { id: 'delete', label: t('@yovoice.transcribe.delete'), icon: <Trash2 className="project-menu-icon" strokeWidth={1.5} />, variant: 'destructive', onClick: () => openDialog('delete') },
       ]} />
     {action === 'delete' ? <ConfirmDelete title={t('@yovoice.transcribe.deleteTitle', { name: title })} description={t('@yovoice.transcribe.deleteBody')}
-      confirmLabel={t('@yovoice.transcribe.delete')} busy={busy} error={error} onClose={() => setAction(null)} onConfirm={() => void submit()} /> : null}
+      confirmLabel={t('@yovoice.transcribe.delete')} cancelLabel={t('@yovoice.transcribe.keep')} busy={busy} error={error} onClose={() => setAction(null)} onConfirm={() => void submit()} /> : null}
     {action === 'rename' ? <AppDialog title={t('@yovoice.transcribe.renameTitle')} busy={busy} error={error} onClose={() => setAction(null)} actions={<>
       <Button label={t('@yovoice.action.cancel')} isDisabled={busy} onClick={() => setAction(null)} />
       <Button label={t('@yovoice.media.saveName')} variant="primary" isLoading={busy} isDisabled={!name.trim() || name.trim().length > 120} onClick={() => void submit()} />

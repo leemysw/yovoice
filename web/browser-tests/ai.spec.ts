@@ -45,7 +45,7 @@ test('AI 服务：未配置时引导到设置，左侧选服务、右侧直接�
 
   await panel.getByRole('button', { name: 'Ollama', exact: true }).click();
   await panel.getByRole('button', { name: '删除服务', exact: true }).click();
-  await page.getByRole('dialog').getByRole('button', { name: '删除', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '删除服务', exact: true }).click();
   await expect(panel.getByRole('button', { name: 'Ollama', exact: true })).toBeVisible();
   await expect(panel.getByText('已添加')).toBeVisible();
   await panel.getByRole('button', { name: 'DeepSeek', exact: true }).click();

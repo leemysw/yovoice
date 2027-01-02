@@ -87,13 +87,16 @@
     "defaultMessage": "サイドバーを折りたたむ"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "「{title}」を削除しますか？"
+    "defaultMessage": "生成したバージョンとタイムラインの音声は完全に削除されます。ほかの作品で使っているバージョンは残ります。"
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "作品を削除"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "作品を残す"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "作品を削除しますか？"
+    "defaultMessage": "「{title}」を削除しますか？"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "サイドバーを展開"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "{noun}を削除"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "{noun}を残す"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "本文と参照ボイスは残ります。"
@@ -1435,6 +1441,9 @@
   },
   "@yovoice.character.delete": {
     "defaultMessage": "キャラクターを削除"
+  },
+  "@yovoice.character.keep": {
+    "defaultMessage": "キャラクターを残す"
   },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "このキャラクターをライブラリから削除します。既存の作品は保存済みの設定をそのまま使います。"
@@ -2471,6 +2480,9 @@
   "@yovoice.ai.removeProvider": {
     "defaultMessage": "サービスを削除"
   },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "サービスを残す"
+  },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "未保存の変更"
   },
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "選択項目を削除（{n}）"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "参照音声を残す"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "選択した {n} 件の参照音声を削除しますか？"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "チャットを削除：{title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "削除"
+    "defaultMessage": "チャットを削除"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "たった今"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "選択したファイルを完全に削除し、約 {size} を解放します。元に戻せません。"
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "削除"
+    "defaultMessage": "アセットを削除"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "アセットを残す"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "{count} 件を削除し、{size} を解放しました。"
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "文字起こしを削除"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "文字起こしを残す"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "「{name}」を削除しますか？"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "分離トラックを削除"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "分離トラックを残す"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "これらの分離トラックを削除しますか？"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "「{name}」をコミュニティから削除しますか？この操作は取り消せません。"
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "コミュニティに残す"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "先にコミュニティアカウントにログインしてください。"
@@ -6738,7 +6765,7 @@
     "defaultMessage": "LoRA はまだインポートされていません。"
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "削除"
+    "defaultMessage": "スタイルパックを削除"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "コミュニティの曲"

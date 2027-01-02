@@ -87,13 +87,16 @@
     "defaultMessage": "Comprimi barra laterale"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "Eliminare “{title}”?"
+    "defaultMessage": "Le versioni generate e l’audio della timeline verranno eliminati definitivamente. Le versioni usate da altri progetti vengono mantenute."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Elimina progetto"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Mantieni progetto"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Eliminare il progetto?"
+    "defaultMessage": "Eliminare “{title}”?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Espandi barra laterale"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "Elimina {noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "Mantieni {noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Il testo e la voce di riferimento vengono mantenuti."
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "Elimina personaggio"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Mantieni personaggio"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Elimina questo personaggio dalla libreria. I progetti esistenti mantengono le impostazioni salvate."
   },
@@ -2019,7 +2028,7 @@
     "defaultMessage": "Aggiungi tag di stile"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "Scrivi un tag e premi Invio..."
+    "defaultMessage": "Scrivi un tag e premi Invio…"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "Tag di stile"
@@ -2469,7 +2478,10 @@
     "defaultMessage": "Salva modifiche"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "Rimuovi servizio"
+    "defaultMessage": "Elimina servizio"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Mantieni servizio"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Modifiche non salvate"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "Migrazione della cartella dei dati"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "Copia dei dati nella nuova posizione. Non chiudere l’app e non scollegare i dispositivi di archiviazione..."
+    "defaultMessage": "Copia dei dati nella nuova posizione. Non chiudere l’app e non scollegare i dispositivi di archiviazione…"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "La nuova cartella non può trovarsi all’interno della cartella dei dati attuale, né contenerla."
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Elimina selezionati ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Mantieni audio di riferimento"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "Eliminare {n} audio di riferimento selezionati?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "Elimina chat: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Elimina"
+    "defaultMessage": "Elimina chat"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "proprio ora"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "I file selezionati verranno eliminati definitivamente, liberando circa {size}. L’operazione non è reversibile."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Elimina"
+    "defaultMessage": "Elimina risorse"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Mantieni risorse"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "Eliminati {count} elementi, liberati {size}."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Elimina trascrizione"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Mantieni trascrizione"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "Eliminare «{name}»?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Elimina tracce"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Mantieni tracce"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Eliminare queste tracce?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "Eliminare «{name}» dalla community? L'operazione non può essere annullata."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "Mantieni nella community"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Accedi prima al tuo account della community."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "Nessun LoRA importato."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Elimina"
+    "defaultMessage": "Elimina pacchetto"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Musica della community"

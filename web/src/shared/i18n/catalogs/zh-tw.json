@@ -87,13 +87,16 @@
     "defaultMessage": "收合側欄"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "確定刪除「{title}」？"
+    "defaultMessage": "作品生成的版本和時間軸裡的音訊會被永久刪除，其他作品正在使用的版本會保留。"
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "刪除作品"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "保留作品"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "刪除作品？"
+    "defaultMessage": "刪除「{title}」？"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "展開側欄"
@@ -621,7 +624,7 @@
     "defaultMessage": "本機紀錄無法讀取。"
   },
   "@yovoice.error.stateSaveFailed": {
-    "defaultMessage": "狀態儲存失敗。"
+    "defaultMessage": "沒能儲存狀態，再試一次。"
   },
   "@yovoice.error.textRequired": {
     "defaultMessage": "請輸入 1–12000 字的正文。"
@@ -633,7 +636,7 @@
     "defaultMessage": "裁剪後請至少保留 1 秒。"
   },
   "@yovoice.error.unknown": {
-    "defaultMessage": "發生問題，請重試。"
+    "defaultMessage": "操作沒有完成，再試一次。"
   },
   "@yovoice.error.voiceBusyDelete": {
     "defaultMessage": "請等待生成結束後再刪除聲音。"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "刪除{noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "保留{noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "作品正文和參考音色會保留。"
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "刪除角色"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "保留角色"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "刪除庫中的角色，既有作品會保留使用時的參數。"
   },
@@ -2019,7 +2028,7 @@
     "defaultMessage": "新增風格標籤"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "輸入標籤或描述，按 Enter 新增…"
+    "defaultMessage": "輸入標籤或描述，按 Enter 新增"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "風格標籤"
@@ -2469,7 +2478,10 @@
     "defaultMessage": "儲存變更"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "移除服務"
+    "defaultMessage": "刪除服務"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "保留服務"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "有未儲存的變更"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "正在遷移資料儲存目錄"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "正在將資料複製到新的儲存位置，請勿關閉應用程式或中斷儲存裝置連線…"
+    "defaultMessage": "正在把資料複製到新位置…完成前不要關閉應用程式或中斷儲存裝置連線。"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "新目錄不能位於目前資料目錄內，也不能包含目前資料目錄。"
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "刪除所選（{n}）"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "保留參考音訊"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "刪除所選的 {n} 筆參考音訊？"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "刪除對話：{title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "刪除"
+    "defaultMessage": "刪除對話"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "剛剛"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "將永久刪除所選檔案，釋放約 {size}，無法復原。"
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "刪除"
+    "defaultMessage": "刪除資源"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "保留資源"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "已刪除 {count} 項，釋放 {size}。"
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "刪除轉寫"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "保留轉寫"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "刪除「{name}」？"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "刪除分軌"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "保留分軌"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "刪除這次分離的音軌？"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "從社群刪除「{name}」？此操作無法復原。"
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "保留在社群"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "請先登入社群帳號。"
@@ -6738,7 +6765,7 @@
     "defaultMessage": "還沒有匯入 LoRA。"
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "刪除"
+    "defaultMessage": "刪除風格包"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "社群音樂"

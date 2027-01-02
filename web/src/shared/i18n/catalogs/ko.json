@@ -87,13 +87,16 @@
     "defaultMessage": "사이드바 접기"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "“{title}”을(를) 삭제할까요?"
+    "defaultMessage": "생성한 버전과 타임라인 오디오가 영구 삭제됩니다. 다른 프로젝트에서 쓰는 버전은 남습니다."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "프로젝트 삭제"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "프로젝트 유지"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "프로젝트를 삭제할까요?"
+    "defaultMessage": "“{title}”을(를) 삭제할까요?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "사이드바 펼치기"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "{noun} 삭제"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "{noun} 유지"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "대본과 참조 음성은 유지됩니다."
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "캐릭터 삭제"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "캐릭터 유지"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "라이브러리에서 이 캐릭터를 삭제합니다. 기존 프로젝트에 저장된 설정은 유지됩니다."
   },
@@ -2019,7 +2028,7 @@
     "defaultMessage": "스타일 태그 추가"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "태그를 입력하고 Enter를 누르세요..."
+    "defaultMessage": "태그를 입력하고 Enter를 누르세요…"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "스타일 태그"
@@ -2469,7 +2478,10 @@
     "defaultMessage": "변경 사항 저장"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "서비스 제거"
+    "defaultMessage": "서비스 삭제"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "서비스 유지"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "저장하지 않은 변경 사항"
@@ -2802,7 +2814,7 @@
     "defaultMessage": "데이터 저장 디렉터리 이전 중"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "데이터를 새 위치로 복사하는 중입니다. 앱을 닫거나 저장 장치를 분리하지 마세요..."
+    "defaultMessage": "데이터를 새 위치로 복사하는 중입니다. 앱을 닫거나 저장 장치를 분리하지 마세요…"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "새 디렉터리는 현재 데이터 디렉터리 안에 있거나 이를 포함할 수 없습니다."
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "선택 항목 삭제 ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "참조 오디오 유지"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "선택한 참조 오디오 클립 {n}개를 삭제할까요?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "대화 삭제: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "삭제"
+    "defaultMessage": "대화 삭제"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "방금"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "선택한 파일을 영구 삭제하고 약 {size}를 확보합니다. 되돌릴 수 없습니다."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "삭제"
+    "defaultMessage": "자산 삭제"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "자산 유지"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "{count}개를 삭제하고 {size}를 확보했습니다."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "받아쓰기 삭제"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "받아쓰기 유지"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "“{name}”을(를) 삭제할까요?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "분리 트랙 삭제"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "분리 트랙 유지"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "분리된 트랙을 삭제할까요?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "'{name}'을(를) 커뮤니티에서 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "커뮤니티에 유지"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "먼저 커뮤니티 계정에 로그인하세요."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "아직 가져온 LoRA가 없습니다."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "삭제"
+    "defaultMessage": "스타일 팩 삭제"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "커뮤니티 음악"

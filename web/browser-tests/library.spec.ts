@@ -198,9 +198,9 @@ test('参考音频批量删除跳过仍在使用的条目', async ({ page }) => 
   await page.getByRole('button', { name: '删除所选（3）', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: '删除所选（3）', exact: true }).click();
-  await expect(dialog.getByText('「在用音色」仍被角色或作品使用，未删除', { exact: false })).toBeVisible();
+  await expect(dialog.getByText('“在用音色”仍被角色或作品使用，未删除', { exact: false })).toBeVisible();
   await expect(dialog.getByRole('button', { name: '删除所选（1）', exact: true })).toBeVisible();
-  await dialog.getByRole('button', { name: '取消', exact: true }).click();
+  await dialog.getByRole('button', { name: '保留参考音频', exact: true }).click();
   await expect(page.getByRole('heading', { name: '试音一' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '试音二' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '在用音色' })).toBeVisible();

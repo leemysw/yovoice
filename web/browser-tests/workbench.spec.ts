@@ -271,7 +271,7 @@ test('语音生成只有历史生成：工具栏进入历史页，试听不改�
   await expect(rows.locator('audio[src]')).toHaveCount(1);
   await expect(rows.nth(1).locator('audio[src]')).toHaveCount(1);
   await deleteFromHistory(page, rows.first());
-  await page.getByRole('button', { name: '取消', exact: true }).click();
+  await page.getByRole('button', { name: '保留音频', exact: true }).click();
   await expect(rows).toHaveCount(3);
   // 生成结果连同当时的参数一起存为角色：角色编辑器带着名称、模型和语速打开，保存后进入我的声音。
   await rows.nth(1).getByRole('button', { name: '音频操作', exact: true }).click();

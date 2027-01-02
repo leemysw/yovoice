@@ -169,7 +169,7 @@ function ProviderDetail({ provider, preset, run, saved, removed }: {
         <Button size="sm" variant="primary" label={provider ? t('@yovoice.ai.saveChanges') : t('@yovoice.ai.saveProvider')} isLoading={busy === 'save'} isDisabled={!!busy || !dirty} onClick={() => void act('save')} />
       </HStack>
     </HStack>
-    {removing && provider ? <ConfirmDelete title={t('@yovoice.ai.deleteTitle')} description={t('@yovoice.ai.deleteBody', { name: provider.name })} confirmLabel={t('@yovoice.action.delete')} busy={false} onClose={() => setRemoving(false)} onConfirm={() => { setRemoving(false); removed(); run(() => call('ai.provider.delete', { id: provider.id })); }} /> : null}
+    {removing && provider ? <ConfirmDelete title={t('@yovoice.ai.deleteTitle')} description={t('@yovoice.ai.deleteBody', { name: provider.name })} confirmLabel={t('@yovoice.ai.removeProvider')} cancelLabel={t('@yovoice.ai.keepProvider')} busy={false} onClose={() => setRemoving(false)} onConfirm={() => { setRemoving(false); removed(); run(() => call('ai.provider.delete', { id: provider.id })); }} /> : null}
   </VStack>;
 }
 

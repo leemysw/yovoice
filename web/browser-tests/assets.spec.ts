@@ -57,7 +57,7 @@ test('资源页汇总各类资源，筛选、统计，并只能批量删除未�
   await assets.locator('thead').getByRole('checkbox').check();
   await expect(assets.getByRole('button', { name: '删除所选' })).toBeVisible();
   await assets.getByRole('button', { name: '删除所选' }).click();
-  await page.getByRole('dialog', { name: '删除 4 项资源？' }).getByRole('button', { name: '删除', exact: true }).click();
+  await page.getByRole('dialog', { name: '删除 4 项资源？' }).getByRole('button', { name: '删除资源', exact: true }).click();
   await expect(assets.getByText(/^已删除 4 项/)).toBeVisible();
   await expect(assets.getByText('没有符合条件的资源。')).toBeVisible();
   await assets.getByRole('combobox', { name: '使用情况' }).click();
@@ -81,6 +81,6 @@ test('资源页按大小排序，并能从更多菜单跳到所属作品', async
   await expect(assets.locator('tbody tr').first()).toContainText('长篇试读');
   // 所属作品收在每行的“更多”菜单里。
   await assets.locator('tbody tr').filter({ hasText: '长篇试读' }).getByRole('button', { name: '更多操作：长篇试读' }).click();
-  await page.getByRole('menuitem', { name: '打开作品「旁白练习」' }).click();
+  await page.getByRole('menuitem', { name: '打开作品“旁白练习”' }).click();
   await expect(page.getByLabel('作品名称')).toHaveValue('旁白练习');
 });

@@ -186,7 +186,7 @@ export function CharacterLibrary({ state, catalog, create, edit, apply, onError,
         </>} />)}
     </LibraryPage>
     {deleting ? <ConfirmDelete title={t('@yovoice.character.delete')} description={`${deleting.name} — ${t('@yovoice.character.deleteConfirm')}`}
-      confirmLabel={t('@yovoice.character.delete')} busy={saving} error={formatNotice(t, error)} onClose={() => setDeleting(null)}
+      confirmLabel={t('@yovoice.character.delete')} cancelLabel={t('@yovoice.character.keep')} busy={saving} error={formatNotice(t, error)} onClose={() => setDeleting(null)}
       onConfirm={() => { setSaving(true); setError(''); void call('character.delete', { id: deleting.id }).then(() => { setDeleting(null); setPlaying(null); }).catch(e => setError(formatCallError(t, e))).finally(() => setSaving(false)); }} /> : null}
   </>;
 }

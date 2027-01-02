@@ -53,7 +53,7 @@ test('本地模型按所选精度请求原生文件框，取消不改变状态�
   await expect(row).toHaveAttribute('data-installed', 'false');
   await page.evaluate(() => { window.__localImportResult = 'error'; });
   await row.getByRole('button', { name: '导入本地模型' }).click();
-  await expect(page.getByText(/请选择与所选模型家族匹配/)).toBeVisible();
+  await expect(page.getByText(/选择与所选模型家族匹配/)).toBeVisible();
   await expect(row).toHaveAttribute('data-installed', 'false');
   await page.evaluate(() => { window.__localImportResult = 'success'; });
   await row.getByRole('button', { name: '导入本地模型' }).click();

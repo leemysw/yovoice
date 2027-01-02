@@ -87,13 +87,16 @@
     "defaultMessage": "Свернуть боковую панель"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "Удалить «{title}»?"
+    "defaultMessage": "Созданные версии и аудио на таймлайне будут удалены безвозвратно. Версии, которые используют другие проекты, сохранятся."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Удалить проект"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Оставить проект"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Удалить проект?"
+    "defaultMessage": "Удалить «{title}»?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Развернуть боковую панель"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "Удалить {noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "Оставить {noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Текст и референсный голос сохранятся."
@@ -1436,6 +1442,9 @@
   "@yovoice.character.delete": {
     "defaultMessage": "Удалить персонажа"
   },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Оставить персонажа"
+  },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Персонаж будет удалён из библиотеки. Существующие проекты сохранят свои настройки."
   },
@@ -2019,7 +2028,7 @@
     "defaultMessage": "Добавить тег стиля"
   },
   "@yovoice.music.addTagPlaceholder": {
-    "defaultMessage": "Введите тег и нажмите Enter..."
+    "defaultMessage": "Введите тег и нажмите Enter…"
   },
   "@yovoice.music.tags": {
     "defaultMessage": "Теги стиля"
@@ -2471,6 +2480,9 @@
   "@yovoice.ai.removeProvider": {
     "defaultMessage": "Удалить сервис"
   },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Оставить сервис"
+  },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Несохранённые изменения"
   },
@@ -2802,7 +2814,7 @@
     "defaultMessage": "Перенос папки данных"
   },
   "@yovoice.settings.relocatingHint": {
-    "defaultMessage": "Данные копируются в новое расположение. Не закрывайте приложение и не отключайте накопители..."
+    "defaultMessage": "Данные копируются в новое расположение. Не закрывайте приложение и не отключайте накопители…"
   },
   "@yovoice.error.storageInsideData": {
     "defaultMessage": "Новая папка не может находиться внутри текущей папки данных или содержать её."
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Удалить выбранное ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Оставить референсное аудио"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "Удалить выбранное референсное аудио ({n})?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "Удалить чат: {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Удалить"
+    "defaultMessage": "Удалить чат"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "только что"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "Выбранные файлы будут удалены безвозвратно, освободится около {size}. Отменить нельзя."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Удалить"
+    "defaultMessage": "Удалить ресурсы"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Оставить ресурсы"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "Удалено: {count}, освобождено {size}."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Удалить расшифровку"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Оставить расшифровку"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "Удалить «{name}»?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Удалить дорожки"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Оставить дорожки"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Удалить эти дорожки?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "Удалить «{name}» из сообщества? Это действие нельзя отменить."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "Оставить в сообществе"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Сначала войдите в учётную запись сообщества."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "LoRA ещё не импортированы."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Удалить"
+    "defaultMessage": "Удалить пакет"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Музыка сообщества"

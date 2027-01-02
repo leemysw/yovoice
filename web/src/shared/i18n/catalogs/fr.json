@@ -87,13 +87,16 @@
     "defaultMessage": "Réduire la barre latérale"
   },
   "@yovoice.app.deleteProjectBody": {
-    "defaultMessage": "Supprimer « {title} » ?"
+    "defaultMessage": "Ses versions générées et l’audio de sa timeline seront définitivement supprimés. Les versions utilisées par d’autres projets sont conservées."
   },
   "@yovoice.app.deleteProjectConfirm": {
     "defaultMessage": "Supprimer le projet"
   },
+  "@yovoice.app.keepProject": {
+    "defaultMessage": "Garder le projet"
+  },
   "@yovoice.app.deleteProjectTitle": {
-    "defaultMessage": "Supprimer le projet ?"
+    "defaultMessage": "Supprimer « {title} » ?"
   },
   "@yovoice.app.expandSidebar": {
     "defaultMessage": "Développer la barre latérale"
@@ -691,6 +694,9 @@
   },
   "@yovoice.media.deleteConfirm": {
     "defaultMessage": "Supprimer {noun}"
+  },
+  "@yovoice.media.keep": {
+    "defaultMessage": "Garder {noun}"
   },
   "@yovoice.media.deleteHistoryExtra": {
     "defaultMessage": "Le texte et la voix de référence sont conservés."
@@ -1435,6 +1441,9 @@
   },
   "@yovoice.character.delete": {
     "defaultMessage": "Supprimer le personnage"
+  },
+  "@yovoice.character.keep": {
+    "defaultMessage": "Garder le personnage"
   },
   "@yovoice.character.deleteConfirm": {
     "defaultMessage": "Supprimer ce personnage de la bibliothèque de sons. Les projets existants conservent leurs réglages enregistrés."
@@ -2469,7 +2478,10 @@
     "defaultMessage": "Enregistrer les modifications"
   },
   "@yovoice.ai.removeProvider": {
-    "defaultMessage": "Retirer le service"
+    "defaultMessage": "Supprimer le service"
+  },
+  "@yovoice.ai.keepProvider": {
+    "defaultMessage": "Garder le service"
   },
   "@yovoice.ai.unsaved": {
     "defaultMessage": "Modifications non enregistrées"
@@ -2842,6 +2854,9 @@
   },
   "@yovoice.library.deletePicked": {
     "defaultMessage": "Supprimer la sélection ({n})"
+  },
+  "@yovoice.library.keepPicked": {
+    "defaultMessage": "Garder les audios de référence"
   },
   "@yovoice.library.deletePickedTitle": {
     "defaultMessage": "Supprimer les {n} audios de référence sélectionnés ?"
@@ -3783,7 +3798,7 @@
     "defaultMessage": "Supprimer la discussion : {title}"
   },
   "@yovoice.assistant.deleteConfirm": {
-    "defaultMessage": "Supprimer"
+    "defaultMessage": "Supprimer la discussion"
   },
   "@yovoice.assistant.justNow": {
     "defaultMessage": "à l’instant"
@@ -3954,7 +3969,10 @@
     "defaultMessage": "Les fichiers sélectionnés seront définitivement supprimés, libérant environ {size}. Action irréversible."
   },
   "@yovoice.assets.deleteConfirm": {
-    "defaultMessage": "Supprimer"
+    "defaultMessage": "Supprimer les ressources"
+  },
+  "@yovoice.assets.keep": {
+    "defaultMessage": "Garder les ressources"
   },
   "@yovoice.assets.deleted": {
     "defaultMessage": "{count} éléments supprimés, {size} libérés."
@@ -4646,6 +4664,9 @@
   "@yovoice.transcribe.delete": {
     "defaultMessage": "Supprimer la transcription"
   },
+  "@yovoice.transcribe.keep": {
+    "defaultMessage": "Garder la transcription"
+  },
   "@yovoice.transcribe.deleteTitle": {
     "defaultMessage": "Supprimer « {name} » ?"
   },
@@ -4855,6 +4876,9 @@
   },
   "@yovoice.stems.delete": {
     "defaultMessage": "Supprimer les pistes"
+  },
+  "@yovoice.stems.keep": {
+    "defaultMessage": "Garder les pistes"
   },
   "@yovoice.stems.deleteTitle": {
     "defaultMessage": "Supprimer ces pistes ?"
@@ -5560,6 +5584,9 @@
   },
   "@yovoice.community.deleteConfirm": {
     "defaultMessage": "Supprimer « {name} » de la communauté ? Cette action est irréversible."
+  },
+  "@yovoice.community.keep": {
+    "defaultMessage": "Garder dans la communauté"
   },
   "@yovoice.community.loginRequired": {
     "defaultMessage": "Connectez-vous d'abord à votre compte de la communauté."
@@ -6738,7 +6765,7 @@
     "defaultMessage": "Aucun LoRA importé pour l’instant."
   },
   "@yovoice.lora.deletePack": {
-    "defaultMessage": "Supprimer"
+    "defaultMessage": "Supprimer le pack"
   },
   "@yovoice.nav.communityMusic": {
     "defaultMessage": "Musique de la communauté"
