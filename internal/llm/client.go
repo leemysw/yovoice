@@ -280,7 +280,8 @@ func Models(ctx context.Context, client *http.Client, c Config) ([]string, error
 	if strings.TrimSpace(c.ModelsPath) == "" {
 		return nil, msg.Err(msg.ErrAIModelsPath, nil)
 	}
-	body, e := send(ctx, client, c, http.MethodGet, Join(c.BaseURL, c.ModelsPath), nil)
+	target := Join(c.BaseURL, c.ModelsPath)
+	body, e := send(ctx, client, c, http.MethodGet, target, nil)
 	if e != nil {
 		return nil, e
 	}
@@ -295,7 +296,27 @@ func Models(ctx context.Context, client *http.Client, c Config) ([]string, error
 		Data   []entry `json:"data"`
 		Models []entry `json:"models"`
 	}
-	if e = json.Unmarshal(body, &v); e != nil {
+	// Infron 的同一份目录也列出语音、图像和向量模型。只在这个预设的聊天接口上解析其专用字段。
+	if p, ok := LookupPreset("infron"); ok && c.Format == p.Format && target == Join(p.BaseURL, p.ModelsPath) {
+		var catalog struct {
+			Data []struct {
+				ID          string   `json:"id"`
+				Category    string   `json:"category_type"`
+				Endpoints   []string `json:"supported_endpoint_types"`
+				Deprecated  bool     `json:"deprecated"`
+				DisplayOnly bool     `json:"is_display_only"`
+			} `json:"data"`
+		}
+		e = json.Unmarshal(body, &catalog)
+		for _, m := range catalog.Data {
+			if m.Category == "LLM" && !m.Deprecated && !m.DisplayOnly && slices.Contains(m.Endpoints, "openai") {
+				v.Data = append(v.Data, entry{ID: m.ID})
+			}
+		}
+	} else {
+		e = json.Unmarshal(body, &v)
+	}
+	if e != nil {
 		return nil, msg.Err(msg.ErrAIResponse, msg.Params{"status": 200, "detail": Sanitize(string(body), c.Key)})
 	}
 	var ids []string

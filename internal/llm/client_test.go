@@ -170,6 +170,53 @@ func TestTruncatedAndModels(t *testing.T) {
 	}
 }
 
+type modelListTransport func(*http.Request) (*http.Response, error)
+
+func (f modelListTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	return f(r)
+}
+
+// 同名目录字段可能在其他网关中有不同含义，专用规则只能影响 Infron。
+func TestInfronChatModels(t *testing.T) {
+	p, ok := LookupPreset("infron")
+	if !ok || p.Format != FormatChat || p.Endpoint != "fixed" {
+		t.Fatal("缺少 Infron 聊天预设")
+	}
+	c := Config{Format: p.Format, BaseURL: p.BaseURL, ModelsPath: p.ModelsPath, Key: "test"}
+	client := &http.Client{Transport: modelListTransport(func(r *http.Request) (*http.Response, error) {
+		if r.Method != http.MethodGet || r.Header.Get("Authorization") != "Bearer test" {
+			t.Fatal("请求方法或鉴权不对")
+		}
+		var body string
+		switch r.URL.String() {
+		case "https://llm.onerouter.pro/v1/models":
+			body = `{"data":[
+				{"id":"openai/gpt-4o-mini","category_type":"LLM","supported_endpoint_types":["responses","openai"]},
+				{"id":"video","category_type":"Text to Video","supported_endpoint_types":["openai"]},
+				{"id":"hidden","category_type":"LLM","supported_endpoint_types":["openai"],"is_display_only":true},
+				{"id":"old","category_type":"LLM","supported_endpoint_types":["openai"],"deprecated":true},
+				{"id":"other","category_type":"LLM","supported_endpoint_types":["responses"]},
+				{"id":"no-endpoint","category_type":"LLM"}
+			]}`
+		case "https://other.test/v1/models":
+			body = `{"data":[{"id":"plain","deprecated":"unknown"}]}`
+		default:
+			t.Fatalf("未预期的模型目录地址 %v", r.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})}
+	for _, tc := range []struct{ base, want string }{
+		{p.BaseURL, "openai/gpt-4o-mini"},
+		{"https://other.test/v1", "plain"},
+	} {
+		c.BaseURL = tc.base
+		ids, err := Models(context.Background(), client, c)
+		if err != nil || len(ids) != 1 || ids[0] != tc.want {
+			t.Fatal(tc.base, ids, err)
+		}
+	}
+}
+
 // 网关给模型标了可用接口时（如 OpenCode），只列出当前协议能调用的模型；没标的照常列出。
 func TestModelsFilterByAPI(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

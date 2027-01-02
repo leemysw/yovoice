@@ -98,6 +98,15 @@
     "endpoint": "fixed"
   },
   {
+    "key": "infron",
+    "name": "Infron",
+    "format": "chat_completions",
+    "baseURL": "https://llm.onerouter.pro/v1",
+    "modelsPath": "/models",
+    "keyURL": "https://infron.ai/dashboard/apiKeys",
+    "endpoint": "fixed"
+  },
+  {
     "key": "opencode",
     "name": "OpenCode Zen",
     "format": "chat_completions",
